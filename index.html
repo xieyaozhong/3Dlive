@@ -6,11 +6,11 @@
 .modelpanel{border:1px solid #294456;border-radius:18px;background:#101a29;padding:12px 14px}.modelpanel summary{cursor:pointer;font-weight:650;color:#b9f4f3;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}.modelpanel summary::-webkit-details-marker{display:none}.modelpanel summary::after{content:'＋';color:#8ea4b8}.modelpanel[open] summary::after{content:'−'}.modelpanel .modelrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.modelpanel select,.modelpanel input[type=url]{min-width:0;flex:1;background:#0d1827;color:#e6f4ff;border:1px solid #294456;border-radius:11px;padding:10px;font:inherit;font-size:13px}.modelpanel button{font-size:12px;padding:10px}.modelpanel label{font-size:12px;color:#9db8c7}.modelpanel input[type=range]{min-width:80px;flex:1;accent-color:#9ce6ed}.modelpanel .modelnote{font-size:11px;color:#8ea4b8;line-height:1.6;margin:10px 0 0;overflow-wrap:anywhere}.modelpanel .modelname{font-size:11px;color:#8ee9d2;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto}.modelpanel .danger{color:#f1a9a9}.modelpanel input[type=file]{display:none}
 </style></head><body><main id="app">
 <header><div><div class="brand">LUMEN / SPATIAL COMPANION</div><div class="name">心語 <small style="font-size:11px;color:#9aaebf">3D LIVE</small></div></div><div id="status" class="status" role="status">初始化中</div></header>
-<section id="stage" class="stage" aria-label="立體角色場景"><div class="hud">SPATIAL WINDOW · 01<br><b id="track">MANUAL VIEW</b><br><span id="coords">X +0.00 / Y +0.00</span></div><video id="video" class="preview" playsinline muted hidden></video><div class="tag">X I N Y U &nbsp; • &nbsp; V 0 . 2</div><div id="error" class="error" hidden></div></section>
+<section id="stage" class="stage" aria-label="立體角色場景"><div class="hud">SPATIAL WINDOW · 01<br><b id="track">MANUAL VIEW</b><br><span id="coords">X +0.00 / Y +0.00</span></div><video id="video" class="preview" playsinline muted hidden></video><div class="tag">X I N Y U &nbsp; • &nbsp; V 0 . 3</div><div id="error" class="error" hidden></div></section>
 <div class="controls"><button id="camera" class="primary">開啟追蹤</button><button id="wave">打招呼</button><button id="dance">跳舞</button><button id="reset">校正</button></div>
-<details class="modelpanel" id="modelpanel" open><summary>角色工作室 <span class="modelname" id="modelname">內建 · 心語</span></summary>
-<div class="modelrow"><select id="slot" aria-label="角色選擇"><option value="builtin">內建 · 心語</option></select><button id="removeModel" class="danger" disabled>刪除存檔</button></div>
-<div class="modelrow"><button id="importModel" class="primary">＋ 匯入 GLB / GLTF</button><input id="fileModel" type="file" multiple accept=".glb,.gltf,.bin,.png,.jpg,.jpeg,.webp,.ktx2,.avif" aria-label="選擇模型及資源"><button id="rotateModel" disabled>旋轉 90°</button></div>
+<details class="modelpanel" id="modelpanel" open><summary>角色工作室 <span class="modelname" id="modelname">內建 · 心語 Lumen</span></summary>
+<div class="modelrow"><select id="slot" aria-label="角色選擇"><option value="builtin">內建 · 心語 Lumen</option></select><button id="removeModel" class="danger" disabled>刪除存檔</button></div>
+<div class="modelrow"><button id="importModel" class="primary">＋ 匯入 GLB / GLTF</button><input id="fileModel" type="file" multiple accept=".glb,.gltf,.bin,.png,.jpg,.jpeg,.webp,.ktx2,.avif" aria-label="選擇模型及資源"><button id="rotateModel">旋轉 90°</button><button id="exportPreview">匯出預覽 GLB</button></div>
 <div class="modelrow"><input id="remoteModel" type="url" placeholder="HTTPS 模型直連網址（選填）" aria-label="模型直連網址"><button id="loadRemote">載入網址</button></div>
 <div class="modelrow"><select id="animation" aria-label="模型動畫" disabled><option value="auto">自動互動</option></select><button id="pauseAnim" disabled>暫停</button><label for="animSpeed">速度</label><input id="animSpeed" type="range" min=".25" max="2" step=".25" value="1" aria-label="動畫速度"></div>
 <p class="modelnote" id="modelnote" role="status">支援 3D AI Studio、Meshy、Blender 匯出的 GLB。最多保存 3 個本機角色；GLTF 請同時選取所有 .bin 及貼圖。建議使用包含材質與動畫的 GLB（小於 40 MB）。</p></details>
@@ -38,23 +38,74 @@ function group(p,x=0,y=0,z=0){const g=new THREE.Group();g.position.set(x,y,z);p.
 function cyl(p,m,x,y,z,a,b,h,n=32){return mesh(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z)}
 function line(p,m,pts,r=.015){const curve=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3(...q)));return mesh(new THREE.TubeGeometry(curve,22,r,8,false),m,p)}
 const avatar=group(scene,0,0,-.6), body=group(avatar);
-const torso=ell(body,cloth,0,1.62,0,.36,.51,.23);ell(body,dark,0,1.23,0,.31,.21,.23);
-const skirt=cyl(body,dark,0,1.18,0,.24,.49,.43,40);cyl(body,trim,0,.97,0,.49,.49,.035,40);
-for(let i=0;i<12;i++){const a=i*Math.PI/6;line(body,metal,[[Math.sin(a)*.26,1.38,Math.cos(a)*.26],[Math.sin(a)*.37,1.17,Math.cos(a)*.37],[Math.sin(a)*.47,1.00,Math.cos(a)*.47]],.008)}
-ell(body,trim,0,1.79,.226,.07,.19,.03);ell(body,dark,0,1.99,0,.24,.06,.16);cyl(body,skin,0,2.04,0,.12,.14,.20);
-for(const s of [-1,1]){const leg=group(body,s*.17,.99,0);ell(leg,skin,0,-.18,0,.115,.24,.12);ell(leg,dark,0,-.54,0,.12,.29,.13);ell(leg,dark,0,-.78,.09,.145,.12,.22);ell(leg,trim,0,-.64,.11,.055,.055,.025)}
+// LUMEN / XINYU — original procedural character with hand-shaped surfaces.
+body.name='Xinyu';
+const porcelain=mat(0xffd9c8,.76), silk=mat(0xeaf4ff,.47), midnight=mat(0x15283d,.52), teal=mat(0x287c8d,.36), deepTeal=mat(0x123f51,.44), lightTeal=mat(0x61cfce,.4), gold=mat(0xdcb981,.35,.65), lip=mat(0xe49a9a,.75), pupil=mat(0x102d40,.38), eyeLight=mat(0xf5feff,.35), eyeTeal=mat(0x218eaa,.35), eyeMint=mat(0x7ce6d8,.35), seam=mat(0xbacfe5,.55), emit=new THREE.MeshStandardMaterial({color:0x79efe5,emissive:0x42dacf,emissiveIntensity:.5,roughness:.35});
+const sphere=new THREE.SphereGeometry(1,32,24);
+function oval(p,m,x,y,z,a,b,c){const o=mesh(sphere,m,p,x,y,z);o.scale.set(a,b,c);return o}
+function ringSurface(p,m,profile,segments=64,pleat=0){const v=[],idx=[];for(let i=0;i<profile.length;i++){const [y,rx,rz,zc=0]=profile[i];for(let j=0;j<=segments;j++){const a=j/segments*Math.PI*2, f=1+pleat*Math.cos(a*16)*(i/(profile.length-1));v.push(Math.sin(a)*rx*f,y,zc+Math.cos(a)*rz*f)}}for(let i=0;i<profile.length-1;i++)for(let j=0;j<segments;j++){let a=i*(segments+1)+j,b=a+segments+1;idx.push(a,a+1,b,b,a+1,b+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();const o=mesh(g,m,p);m.side=THREE.DoubleSide;return o}
+function strand(p,m,points,width,depth=width*.55){const c=new THREE.CatmullRomCurve3(points.map(q=>new THREE.Vector3(...q)));const N=36,R=12,vs=[],inds=[];for(let i=0;i<=N;i++){const t=i/N,pt=c.getPoint(t),tan=c.getTangent(t).normalize();const side=new THREE.Vector3().crossVectors(tan,new THREE.Vector3(0,0,1)).normalize();if(side.lengthSq()<.01)side.set(1,0,0);const back=new THREE.Vector3().crossVectors(side,tan).normalize();const f=Math.max(.025,Math.sin(Math.PI*(.14+.86*t))**.65);for(let j=0;j<=R;j++){const a=j/R*Math.PI*2;const q=pt.clone().addScaledVector(side,Math.cos(a)*width*f).addScaledVector(back,Math.sin(a)*depth*f);vs.push(q.x,q.y,q.z)}}for(let i=0;i<N;i++)for(let j=0;j<R;j++){const a=i*(R+1)+j,b=a+R+1;inds.push(a,b,a+1,a+1,b,b+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vs,3));g.setIndex(inds);g.computeVertexNormals();return mesh(g,m,p)}
+function tor(p,m,x,y,z,r,t,rx=0,ry=0,rz=0){const o=mesh(new THREE.TorusGeometry(r,t,10,48),m,p,x,y,z);o.rotation.set(rx,ry,rz);return o}
+function limb(p,m,a,b,r1,r2){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),mid=A.clone().add(B).multiplyScalar(.5);const o=mesh(new THREE.CylinderGeometry(r2,r1,d.length(),24),m,p,mid.x,mid.y,mid.z);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
+// Tailored fitted bodice; sculpted rather than assembled from spheres.
+ringSurface(body,silk,[[1.29,.24,.17],[1.33,.25,.18],[1.43,.20,.16],[1.54,.21,.16],[1.66,.28,.20],[1.77,.32,.21],[1.87,.30,.17],[1.94,.23,.14],[1.97,.13,.115]]);
+ringSurface(body,midnight,[[1.30,.245,.175],[1.34,.253,.184],[1.40,.22,.17],[1.44,.208,.162]]);
+for(const side of [-1,1]){line(body,seam,[[side*.18,1.43,.091],[side*.20,1.59,.16],[side*.23,1.75,.16],[side*.17,1.90,.12]],.009);line(body,teal,[[side*.19,1.34,.125],[side*.14,1.5,.14],[side*.10,1.65,.19]],.013)}
+ringSurface(body,midnight,[[.90,.48,.34],[.94,.46,.33],[1.02,.40,.30],[1.13,.31,.23],[1.25,.26,.18],[1.34,.243,.17]],64,.025);
+ringSurface(body,silk,[[.96,.44,.315],[.99,.425,.304],[1.08,.35,.27],[1.22,.275,.205],[1.29,.25,.18]],96,.065);
+ringSurface(body,teal,[[.946,.446,.321],[.96,.444,.319],[.975,.433,.31]],96,.06);
+for(let i=0;i<16;i++){let a=i*Math.PI/8;line(body,seam,[[Math.sin(a)*.256,1.28,Math.cos(a)*.184],[Math.sin(a)*.321,1.15,Math.cos(a)*.246],[Math.sin(a)*.414,1.0,Math.cos(a)*.301]],.006)}
+ringSurface(body,gold,[[1.305,.248,.181],[1.32,.249,.182],[1.335,.246,.179]]);
+const gem=mesh(new THREE.OctahedronGeometry(.10),emit,body,0,1.72,.221);gem.scale.set(.55,1.12,.36);
+tor(body,gold,0,1.72,.225,.087,.009).scale.set(.76,1.25,1);
+for(const q of [-1,1]){line(body,midnight,[[q*.13,1.94,.104],[q*.18,1.87,.146],[q*.085,1.79,.205]],.018);line(body,gold,[[q*.13,1.94,.112],[q*.18,1.87,.153],[q*.085,1.79,.212]],.006)}
+cyl(body,porcelain,0,2.035,0,.105,.12,.19);ringSurface(body,midnight,[[1.96,.128,.12],[2.005,.116,.112],[2.025,.112,.109]]);tor(body,gold,0,2.015,0,.113,.008,Math.PI/2);
+// Long fitted boots, small soles and metallic inlays.
+for(const side of [-1,1]){const leg=group(body,side*.166,.97,0);leg.name=side<0?'Leg_L':'Leg_R';
+ringSurface(leg,porcelain,[[-.31,.078,.081],[-.23,.09,.093],[-.10,.117,.105],[0,.12,.11]]);
+ringSurface(leg,midnight,[[-.88,.078,.084,.01],[-.82,.079,.088],[-.67,.091,.099],[-.49,.104,.103],[-.34,.09,.096],[-.28,.093,.099]]);
+ringSurface(leg,teal,[[-.335,.094,.10],[-.315,.097,.102],[-.29,.094,.10]]);line(leg,gold,[[side*.052,-.32,.085],[side*.065,-.50,.078],[side*.046,-.73,.075]],.007);
+oval(leg,midnight,0,-.85,.075,.10,.095,.175);oval(leg,teal,0,-.93,.072,.105,.026,.178);oval(leg,silk,0,-.831,.181,.079,.048,.06);}
+// Articulated shoulder, elbow and detailed mitten-like fingers.
 const arms=[];
-for(const s of [-1,1]){const shoulder=group(body,s*.34,1.94,0);ell(shoulder,cloth,0,-.11,0,.14,.22,.14);const elbow=group(shoulder,0,-.33,0);ell(elbow,dark,0,-.14,0,.11,.20,.11);ell(elbow,skin,0,-.32,0,.095,.105,.08);ell(elbow,trim,0,-.24,.015,.114,.04,.11);shoulder.rotation.z=s*.18;arms.push({shoulder,elbow,s})}
-const head=group(body,0,2.43,0);ell(head,hair,0,.055,-.09,.52,.56,.43);ell(head,skin,0,-.045,.045,.445,.47,.375);
-for(const s of [-1,1]){ell(head,skin,s*.43,-.05,0,.09,.145,.10);ell(head,dark,s*.49,.03,-.015,.055,.17,.14);ell(head,trim,s*.53,.03,.015,.025,.09,.09);
-const lock=ell(head,hair,s*.40,-.12,.12,.105,.36,.16);lock.rotation.z=s*.17;
-const cheek=ell(head,rose,s*.25,-.17,.338,.071,.035,.013);cheek.rotation.y=s*.26;
-const eye=group(head,s*.174,.015,.353);ell(eye,white,0,0,0,.125,.095,.043);ell(eye,iris,0,-.005,.033,.067,.083,.024);ell(eye,black,0,-.008,.052,.035,.055,.011);ell(eye,white,-.023,.027,.064,.022,.023,.009);ell(eye,white,.02,-.032,.062,.011,.012,.007);line(eye,black,[[-.124,.021,.015],[-.08,.084,.035],[0,.095,.04],[.085,.065,.025],[.122,.021,.012]],.013);
-line(head,hair,[[s*.08,.155,.366],[s*.17,.175,.36],[s*.26,.15,.335]],.014);eye.name='eye';}
-ell(head,skin,0,-.09,.409,.052,.05,.044);const mouth=ell(head,rose,0,-.235,.365,.071,.021,.015);
-for(let i=0;i<6;i++){const x=(i-2.5)*.134;const o=ell(head,i%2?hair:hairHi,x,.30,.27,.13,.29,.18);o.rotation.z=-.37+x*.45}
+for(const side of [-1,1]){const shoulder=group(body,side*.30,1.87,0);shoulder.name=side<0?'Shoulder_L':'Shoulder_R';
+oval(shoulder,silk,0,-.04,0,.132,.149,.136);oval(shoulder,porcelain,0,-.176,0,.079,.19,.076);ringSurface(shoulder,teal,[[-.124,.10,.10],[-.106,.108,.106],[-.084,.118,.113]]);
+const elbow=group(shoulder,0,-.32,0);elbow.name=side<0?'Elbow_L':'Elbow_R';
+ringSurface(elbow,midnight,[[-.255,.062,.067],[-.20,.068,.071],[-.12,.087,.084],[-.025,.091,.085],[.015,.082,.08]]);
+ringSurface(elbow,gold,[[-.251,.067,.07],[-.23,.07,.073]]);oval(elbow,porcelain,0,-.302,0,.067,.081,.045);
+for(let j=0;j<4;j++){const x=(j-1.5)*.025, len=[.061,.075,.071,.056][j];oval(elbow,porcelain,x,-.36,0,.015,len,.018)}const thumb=oval(elbow,porcelain,-side*.054,-.313,.013,.022,.055,.021);thumb.rotation.z=-side*.42;
+line(elbow,emit,[[0,-.044,.089],[0,-.15,.084],[0,-.205,.071]],.008);shoulder.rotation.z=side*.18;arms.push({shoulder,elbow,s:side})}
+// Face: sculpted jaw, subtle nose, layered iris and eyelashes.
+const head=group(body,0,2.405,0);head.name='Head';
+ringSurface(head,porcelain,[[-.418,.025,.035,.071],[-.395,.13,.14,.065],[-.34,.235,.22,.045],[-.24,.322,.285,.024],[-.12,.382,.326,.006],[.025,.397,.343,0],[.18,.393,.327,-.014],[.31,.339,.284,-.026],[.40,.23,.20,-.032],[.442,.025,.03,-.04]],80);
+oval(head,deepTeal,0,.10,-.12,.432,.445,.341);
+const blush=new THREE.MeshStandardMaterial({color:0xf1a6a4,transparent:true,opacity:.22,roughness:1,depthWrite:false});
+for(const side of [-1,1]){oval(head,porcelain,side*.382,-.078,-.017,.069,.105,.063);oval(head,lip,side*.407,-.082,.027,.024,.045,.019);
+const eye=group(head,side*.16,-.004,.315);eye.name='eye';eye.rotation.y=side*.16;
+oval(eye,eyeLight,0,0,0,.132,.09,.032);oval(eye,deepTeal,0,-.005,.023,.073,.085,.025);oval(eye,eyeTeal,0,-.008,.039,.063,.073,.017);oval(eye,eyeMint,0,-.033,.050,.049,.036,.010);oval(eye,pupil,0,.002,.055,.036,.058,.009);oval(eye,eyeLight,-.025,.032,.066,.022,.023,.006);oval(eye,eyeLight,.024,-.026,.064,.011,.013,.005);
+line(eye,midnight,[[-.132,.012,.007],[-.105,.06,.02],[-.052,.086,.03],[.014,.091,.027],[.082,.072,.018],[.127,.026,.006]],.010);
+for(let i=0;i<3;i++){const x=side*(.094+i*.014),y=.059-i*.012;line(eye,midnight,[[x,y,.012],[x+side*.025,y+.028,.009]],.0045)}
+line(head,deepTeal,[[side*.055,.139,.326],[side*.14,.159,.329],[side*.237,.14,.291]],.011);
+const cheek=oval(head,blush,side*.252,-.13,.285,.077,.039,.015);cheek.rotation.y=side*.30;
+const clip=tor(head,gold,side*.405,-.088,.015,.058,.009,0,side*Math.PI/2);oval(head,emit,side*.408,-.15,.02,.023,.032,.023);}
+oval(head,porcelain,0,-.09,.353,.043,.043,.038);oval(head,lip,0,-.209,.325,.062,.015,.009);const mouth=oval(head,midnight,0,-.209,.333,.046,.015,.008);line(head,lip,[[-.057,-.203,.33],[0,-.218,.338],[.057,-.203,.33]],.006);
+// Flowing ribbon-like locks with tapered tips and narrow specular highlights.
+const bangs=[
+[[-.18,.391,.03],[-.23,.32,.23],[-.21,.19,.32],[-.26,.06,.313],[-.33,-.056,.24]],
+[[-.03,.429,.01],[-.10,.34,.21],[-.12,.24,.34],[-.17,.15,.356],[-.22,.11,.333]],
+[[.08,.438,.00],[.036,.35,.24],[.045,.25,.355],[-.02,.12,.366],[-.06,.065,.349]],
+[[.19,.405,.00],[.23,.32,.21],[.24,.20,.326],[.18,.12,.35],[.12,.092,.348]],
+[[.27,.355,-.005],[.34,.23,.20],[.36,.085,.25],[.34,-.08,.25],[.26,-.235,.232]]
+];
+bangs.forEach((p,i)=>{strand(head,i===2?lightTeal:teal,p,.105,.072);const q=p.map(v=>[v[0]-.02,v[1],v[2]+.045]);strand(head,i%2?lightTeal:teal,q,.028,.012)});
 const tails=[];
-for(const s of [-1,1]){const root=group(head,s*.43,.25,-.13);ell(root,trim,0,0,0,.13,.13,.13);const tail=group(root);for(let i=0;i<4;i++){const o=ell(tail,i%2?hair:hairHi,s*(.10+i*.025),-.21-i*.21,-.08,.16-i*.019,.30,.15-i*.012);o.rotation.z=s*.14}tails.push({tail,s})}
+for(const side of [-1,1]){const root=group(head,side*.378,.22,-.14);root.name=side<0?'TailRoot_L':'TailRoot_R';oval(root,deepTeal,0,0,0,.14,.16,.13);tor(root,gold,side*.015,0,.006,.126,.016,0,side*.8,0);
+const tail=group(root);tail.name=side<0?'HairTail_L':'HairTail_R';
+for(let j=0;j<6;j++){const w=j-2.5;const pts=[[side*.02,0,-.014*w],[side*(.20+.028*w),-.20,-.08+.047*w],[side*(.32+.033*w),-.48,-.09+.057*w],[side*(.26+.037*w),-.85,.018+.052*w],[side*(.37+.038*w),-1.14,.10+.057*w],[side*(.30+.06*w),-1.40,.18+.05*w]];strand(tail,j===2||j===4?lightTeal:j===0?deepTeal:teal,pts,.105-j*.006,.07);if(j%2===0)strand(tail,lightTeal,pts.map(v=>[v[0]+side*.018,v[1],v[2]+.035]),.022,.012)}
+const lockPts=[[side*.34,.27,.01],[side*.39,.08,.17],[side*.385,-.19,.20],[side*.31,-.40,.195],[side*.26,-.54,.12]];strand(head,teal,lockPts,.09,.07);strand(head,lightTeal,lockPts.map(v=>[v[0]-side*.015,v[1],v[2]+.037]),.023,.012);
+tails.push({tail,s:side});}
+// Small luminous hair ornament and asymmetrical star-shaped brooch.
+const star=mesh(new THREE.OctahedronGeometry(.067),emit,head,-.295,.262,.343);star.scale.set(.55,1,.45);star.rotation.z=.25;tor(head,gold,-.295,.262,.341,.060,.007);
 const floor=mesh(new THREE.CircleGeometry(8,64),mat(0x0c1c2b,.85),scene,0,.02,-.6);floor.rotation.x=-Math.PI/2;
 const grid=new THREE.GridHelper(16,32,0x29576a,0x19374b);grid.position.y=.027;grid.material.transparent=true;grid.material.opacity=.46;scene.add(grid);
 for(const [r,t,c] of [[.78,.014,0x8af4e9],[.95,.008,0x315b79],[1.17,.012,0x3d9ba8]]){let o=mesh(new THREE.TorusGeometry(r,t,8,96),new THREE.MeshBasicMaterial({color:c}),scene,0,.045,-.6);o.rotation.x=Math.PI/2}
@@ -66,23 +117,23 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)retur
 function projection(){const d=5.6+pos.z*.8, x=pos.x*1.55,y=1.68+pos.y*1.0;cam.position.set(x,y,d);cam.rotation.set(0,0,0);const halfH=Math.max(1.9,.94/aspect),halfW=halfH*aspect,n=.08;cam.projectionMatrix.makePerspective((-halfW-x)*n/d,(halfW-x)*n/d,(halfH+1.68-y)*n/d,(-halfH+1.68-y)*n/d,n,60);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}
 function action(g){gesture=g;until=performance.now()+ (g==='dance'?7000:3000)}
 function tick(now){requestAnimationFrame(tick);const t=now/1000;if(stream&&now-lastFace>900){target={x:0,y:0,z:0};track.textContent='LOOKING FOR FACE'}for(const k of ['x','y','z'])pos[k]+=(target[k]-pos[k])*.095;projection();coords.textContent='X '+pos.x.toFixed(2)+' / Y '+pos.y.toFixed(2);
-const active=now<until?gesture:'';body.position.y=reduced?0:Math.sin(t*2)*.018;body.rotation.z=active==='dance'?Math.sin(t*5)*.16:0;avatar.rotation.y=active==='dance'?Math.sin(t*3)*.6:pos.x*.12;head.rotation.y=pos.x*.22;head.rotation.x=-pos.y*.14;head.rotation.z=reduced?0:Math.sin(t*.9)*.025;
+const active=now<until?gesture:'';body.position.y=reduced?0:Math.sin(t*2)*.018;body.rotation.z=active==='dance'?Math.sin(t*5)*.16:0;avatar.rotation.y=(imported?0:previewYaw)+(active==='dance'?Math.sin(t*3)*.6:pos.x*.12);head.rotation.y=pos.x*.22;head.rotation.x=-pos.y*.14;head.rotation.z=reduced?0:Math.sin(t*.9)*.025;
 for(const a of arms){a.shoulder.rotation.z=a.s*(.17+(active==='dance'?.65+.4*Math.sin(t*6+a.s):0));a.elbow.rotation.z=0;if(active==='wave'&&a.s===-1){a.shoulder.rotation.z=-2.35;a.elbow.rotation.z=.42+Math.sin(t*10)*.5}}
 for(const q of tails)q.tail.rotation.z=q.s*(.08+Math.sin(t*2)*.04+(active==='dance'?.15*Math.sin(t*5):0));
-const blink=(t%4.6)>4.43? .12:1;for(const o of head.children)if(o.name==='eye')o.scale.y=blink;mouth.scale.y=speaking?.025+Math.abs(Math.sin(t*15))*.033:.021;dust.rotation.y=t*.025;updateImported(now,t,active);renderer.render(scene,cam)}
+const blink=(t%4.6)>4.43? .12:1;for(const o of head.children)if(o.name==='eye')o.scale.y=blink;mouth.scale.y=speaking?.012+Math.abs(Math.sin(t*15))*.025:.008;dust.rotation.y=t*.025;updateImported(now,t,active);renderer.render(scene,cam)}
 // Character studio: imported models are separate from the built-in procedural avatar.
 const studioRoot=group(avatar), modelUI=$('modelnote');
 const MAX_BYTES=40*1024*1024, MAX_MODELS=3;
-let imported=null, currentSlot='builtin', storedModels=[], busy=false, paused=false, animMode='auto', modelYaw=0, lastFrame=0, loaderModules=null;
+let previewYaw=0;let imported=null, currentSlot='builtin', storedModels=[], busy=false, paused=false, animMode='auto', modelYaw=0, lastFrame=0, loaderModules=null;
 const explain=s=>modelUI.textContent=s;
 function database(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error('此瀏覽器不支援本機資料庫'));return}const q=indexedDB.open('xinyu-3dlive',1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('models'))q.result.createObjectStore('models',{keyPath:'id'})};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error);q.onblocked=()=>reject(new Error('資料庫被其他分頁占用'))})}
 async function dbRequest(mode,fn){const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('models',mode), q=fn(tx.objectStore('models'));tx.oncomplete=()=>resolve(q.result);tx.onabort=tx.onerror=()=>reject(tx.error||new Error('儲存失敗'))})}finally{db.close()}}
-function paintSlots(){const select=$('slot');select.replaceChildren(new Option('內建 · 心語','builtin'));for(const p of storedModels)select.add(new Option(p.name,p.id));if(currentSlot==='remote'||currentSlot==='temporary')select.add(new Option(currentSlot==='remote'?'網址角色':'臨時角色',currentSlot));select.value=currentSlot;$('removeModel').disabled=busy||!storedModels.some(m=>m.id===currentSlot)}
-function setBusy(v){busy=v;for(const id of ['slot','importModel','loadRemote','rotateModel','animation','pauseAnim'])$(id).disabled=v||(['rotateModel','animation','pauseAnim'].includes(id)&&!imported)||(['animation','pauseAnim'].includes(id)&&!imported?.clips.length);paintSlots()}
+function paintSlots(){const select=$('slot');select.replaceChildren(new Option('內建 · 心語 Lumen','builtin'));for(const p of storedModels)select.add(new Option(p.name,p.id));if(currentSlot==='remote'||currentSlot==='temporary')select.add(new Option(currentSlot==='remote'?'網址角色':'臨時角色',currentSlot));select.value=currentSlot;$('removeModel').disabled=busy||!storedModels.some(m=>m.id===currentSlot)}
+function setBusy(v){busy=v;for(const id of ['slot','importModel','loadRemote','rotateModel','animation','pauseAnim'])$(id).disabled=v||(['animation','pauseAnim'].includes(id)&&!imported)||(['animation','pauseAnim'].includes(id)&&!imported?.clips.length);paintSlots()}
 async function refreshSlots(){storedModels=(await dbRequest('readonly',s=>s.getAll())).sort((a,b)=>a.created-b.created);paintSlots()}
 function disposeTree(root){const geos=new Set(),mats=new Set(),tex=new Set();root.traverse(o=>{if(o.geometry)geos.add(o.geometry);for(const m of [].concat(o.material||[])){mats.add(m);for(const v of Object.values(m))if(v?.isTexture)tex.add(v)}if(o.isSkinnedMesh)o.skeleton?.dispose()});geos.forEach(g=>g.dispose());tex.forEach(t=>t.dispose());mats.forEach(m=>m.dispose())}
 function clearImported(){if(imported){imported.mixer.stopAllAction();imported.mixer.uncacheRoot(imported.model);studioRoot.remove(imported.pivot);disposeTree(imported.model);imported=null}body.visible=true;studioRoot.rotation.set(0,0,0);studioRoot.position.set(0,0,0)}
-function showBuiltin(){clearImported();currentSlot='builtin';$('modelname').textContent='內建 · 心語';$('animation').replaceChildren(new Option('自動互動','auto'));animMode='auto';paused=false;$('pauseAnim').textContent='暫停';setBusy(false);explain('已切換內建角色。自訂角色保存在此裝置的瀏覽器內。')}
+function showBuiltin(){clearImported();previewYaw=0;currentSlot='builtin';$('modelname').textContent='內建 · 心語 Lumen';$('animation').replaceChildren(new Option('自動互動','auto'));animMode='auto';paused=false;$('pauseAnim').textContent='暫停';setBusy(false);explain('已切換內建角色。自訂角色保存在此裝置的瀏覽器內。')}
 async function modules(){if(!loaderModules)loaderModules=Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/loaders/DRACOLoader.js'),import('three/addons/libs/meshopt_decoder.module.js'),import('three/addons/loaders/KTX2Loader.js')]).catch(e=>{loaderModules=null;throw e});return loaderModules}
 async function getLoader(manager){const [g,d,m,k]=await modules();const draco=new d.DRACOLoader(manager).setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/draco/gltf/');const ktx=new k.KTX2Loader(manager).setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/libs/basis/').detectSupport(renderer);const loader=new g.GLTFLoader(manager).setDRACOLoader(draco).setMeshoptDecoder(m.MeshoptDecoder).setKTX2Loader(ktx);return {loader,cleanup:()=>{draco.dispose();ktx.dispose()}}}
 async function fromFiles(files){const main=files.find(f=>/\.glb$/i.test(f.name))||files.find(f=>/\.gltf$/i.test(f.name));if(!main)throw new Error('請選取 .glb 或 .gltf 主模型');if(files.reduce((n,f)=>n+f.size,0)>MAX_BYTES)throw new Error('檔案總大小超過 40 MB');const manager=new THREE.LoadingManager(),urls=new Map(),byName=new Map();for(const f of files){const url=URL.createObjectURL(f);urls.set(f,url);byName.set(f.name,url);if(f.webkitRelativePath)byName.set(f.webkitRelativePath,url)}
@@ -102,7 +153,8 @@ $('fileModel').onchange=()=>{const files=Array.from($('fileModel').files||[]);$(
 $('slot').onchange=()=>{const id=$('slot').value;if(id==='builtin'){showBuiltin();return}const p=storedModels.find(m=>m.id===id);if(!p)return;runLoad(async()=>{prepare(await fromFiles(p.files),p.name,p.id)})};
 $('removeModel').onclick=()=>{const p=storedModels.find(m=>m.id===currentSlot);if(!p||!confirm('刪除此裝置上的「'+p.name+'」模型存檔？'))return;runLoad(async()=>{await dbRequest('readwrite',s=>s.delete(p.id));storedModels=storedModels.filter(m=>m.id!==p.id);showBuiltin();explain('已刪除本機角色存檔。')})};
 $('loadRemote').onclick=()=>{const url=$('remoteModel').value.trim();if(!url)return;runLoad(async()=>{const u=new URL(url);const name=decodeURIComponent(u.pathname.split('/').pop()||'網址角色');prepare(await fromURL(url),name,'remote');explain(modelUI.textContent+' 網址角色不會自動存入本機。')})};
-$('rotateModel').onclick=()=>{modelYaw+=Math.PI/2};$('animation').onchange=()=>{animMode=$('animation').value;paused=false;$('pauseAnim').textContent='暫停'};$('pauseAnim').onclick=()=>{paused=!paused;$('pauseAnim').textContent=paused?'繼續':'暫停'};
+$('rotateModel').onclick=()=>{if(imported)modelYaw+=Math.PI/2;else previewYaw+=Math.PI/2};$('animation').onchange=()=>{animMode=$('animation').value;paused=false;$('pauseAnim').textContent='暫停'};$('pauseAnim').onclick=()=>{paused=!paused;$('pauseAnim').textContent=paused?'繼續':'暫停'};
+$('exportPreview').onclick=async()=>{const btn=$('exportPreview');btn.disabled=true;try{const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js');const copy=body.clone(true);copy.visible=true;copy.position.set(0,0,0);copy.rotation.set(0,0,0);copy.traverse(o=>{if(o.name==='eye')o.scale.y=1;if(/^(Head|HairTail_|Shoulder_|Elbow_)/.test(o.name))o.rotation.set(0,0,0);if(o.name==='Shoulder_L')o.rotation.z=-.18;if(o.name==='Shoulder_R')o.rotation.z=.18});const exp=new GLTFExporter();const quat=z=>new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),z).toArray();const qt=(name,times,angles)=>new THREE.QuaternionKeyframeTrack(name+'.quaternion',times,angles.flatMap(quat));const idle=new THREE.AnimationClip('Idle',4,[new THREE.VectorKeyframeTrack('Xinyu.position',[0,2,4],[0,0,0,0,.025,0,0,0,0]),qt('Head',[0,2,4],[0,.035,0])]);const wave=new THREE.AnimationClip('Wave',3,[qt('Shoulder_L',[0,.4,2.6,3],[-.18,-2.35,-2.35,-.18]),qt('Elbow_L',[0,.4,.8,1.2,1.6,2,2.4,3],[0,.4,.85,.1,.85,.1,.4,0])]);const dance=new THREE.AnimationClip('Dance',2,[qt('Xinyu',[0,.5,1,1.5,2],[0,.12,0,-.12,0]),qt('Shoulder_L',[0,.5,1,1.5,2],[-.2,-.95,-.3,-.95,-.2]),qt('Shoulder_R',[0,.5,1,1.5,2],[.2,.3,.95,.3,.2])]);const data=await exp.parseAsync(copy,{binary:true,animations:[idle,wave,dance]});const url=URL.createObjectURL(new Blob([data],{type:'model/gltf-binary'}));const a=document.createElement('a');a.href=url;a.download='Xinyu-Lumen.glb';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);explain('已產生預覽 GLB，包含待機、揮手、舞蹈三段節點動畫。')}catch(e){explain('匯出失敗：'+e.message)}finally{btn.disabled=false}};
 refreshSlots().catch(()=>explain('本機儲存不可用，仍可暫時匯入模型或載入網址。'));
 requestAnimationFrame(tick);status.textContent='手動視角';
 stage.addEventListener('pointerdown',e=>{if(stream)return;drag=true;stage.setPointerCapture(e.pointerId);move(e)});stage.addEventListener('pointermove',e=>{if(drag&&!stream)move(e)});for(const k of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(k,()=>{drag=false});function move(e){const b=stage.getBoundingClientRect();target.x=clamp((e.clientX-b.left)/b.width*2-1,-1,1);target.y=clamp(1-(e.clientY-b.top)/b.height*2,-1,1)}
