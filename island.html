@@ -54,7 +54,7 @@ body.clean{grid-template-rows:minmax(0,1fr)}body.clean #view{grid-row:1}body.cle
 @media(max-width:350px){.residentHero .portraitArt{width:90px;height:132px}}
  .animalEntry{display:flex;width:100%;align-items:center;gap:10px;text-align:left;margin:7px 0;padding:10px;border-radius:12px}.animalEntry .moriIcon{width:35px;height:35px;color:#dbc697;flex:none}.animalEntry strong{display:block;color:#ead5af}.animalEntry span{display:block;color:#b9cab9;font:11px/1.6 sans-serif}.animalEntry[disabled]{opacity:.55}.animalHero{display:flex;align-items:center;gap:12px;padding:14px;background:#294138;border:1px solid #849b7755;border-radius:13px;margin:10px 0}.animalHero .moriIcon{width:65px;height:65px;color:#e3c994}.animalHero h3{margin:3px 0}.animalBookLink{width:100%;margin:8px 0 12px}
 </style></head><body class="tools-closed"><div id="view"></div><div id="load">森庭<br>正在生成島嶼…</div>
-<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / 09.1</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑</button><button id="animalBook">島上生靈</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle">原創島嶼配樂</span></div></div></div></div>
+<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / 09.2</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑</button><button id="animalBook">島上生靈</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle">原創島嶼配樂</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑">圖鑑</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="spring">春 · 櫻</option><option value="summer" selected>夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="tools"></div><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="bookContent" class="bookContent"></div></dialog>
 <script type="module">
@@ -305,14 +305,96 @@ function basin(x,y,z,n){add('rock',0x777f72,x,y+.08,z,.25,.10,.23);add('cyl',0x9
 function fox(x,y,z,n){const c=0xc8c6af,d=0x817f70;add('box',d,x,y+.07,z,.34,.14,.32);add('rock',c,x,y+.24,z,.11,.17,.12);add('ball',c,x,y+.43,z+.025,.108,.11,.10);for(const side of [-1,1]){add('pine',c,x+side*.068,y+.555,z+.01,.048,.13,.042,0,0,-side*.16);add('ball',0x4f574e,x+side*.045,y+.447,z+.105,.012,.008,.006)}add('rock',c,x,y+.40,z+.11,.062,.046,.075);add('ball',0x53594e,x,y+.403,z+.166,.023,.016,.018);add('ball',0xb34f3b,x,y+.32,z+.09,.095,.055,.035);add('rock',c,x+.12,y+.24,z-.09,.075,.19,.085,0,0,-.30);add('ball',0xe4c88b,x,y+.27,z+.13,.024,.026,.012)}
 function mossRock(x,y,z,n){for(let i=0;i<4;i++){const dx=(rng(n*5+i)-.5)*.40,dz=(rng(n*9+i+3)-.5)*.38,r=.13+rng(n+i)*.14;add('rock',pick([0x6f7a70,0x596861,0x91998b],n+i),x+dx,y+r*.45,z+dz,r,r*.65,r*.84,0,rng(n+i)*5);add('leaf',season==='winter'?0xd0dcd3:0x688557,x+dx,y+r*.88,z+dz,r*.84,r*.18,r*.75)}}
 function fireflyGrass(x,y,z,n){for(let i=0;i<8;i++){const u=x+(rng(n+i*7)-.5)*.65,v=z+(rng(n+i*11+99)-.5)*.65;add('pine',0x75925e,u,y+.12,v,.038,.24,.038,0,0,(rng(i+n)-.5)*.6);if(i%2===0)add('ball',0xe1d5a1,u,y+.24,v,.025,.027,.025)}}
-const waterMat=new T.MeshStandardMaterial({color:0x326d72,roughness:.31,metalness:.1,transparent:true,opacity:.93});
+// One procedural sea surface and a small terrain-aware coast distance texture.
+const SEA_RES=192,SEA_SPAN=(N+4)*S,SEA_MAX=2.4;
+function seaDistance(grid,kind,res=SEA_RES,span=SEA_SPAN){
+ const d=new Float32Array(res*res),step=span/res,diag=Math.SQRT2*step;d.fill(SEA_MAX);
+ for(let z=0;z<res;z++)for(let x=0;x<res;x++){
+ const tx=Math.round(((x+.5)*step-span*.5)/S+10),tz=Math.round(((z+.5)*step-span*.5)/S+10);
+ if(!valid(tx,tz))continue;const a=grid[key(tx,tz)];
+ if(kind==='land'?a.h>0:!a.h&&['torii','pier','shrine','shrine_part'].includes(a.o))d[z*res+x]=0;
+ }
+ for(let z=0;z<res;z++)for(let x=0;x<res;x++){const i=z*res+x;let v=d[i];if(x)v=Math.min(v,d[i-1]+step);if(z){v=Math.min(v,d[i-res]+step);if(x)v=Math.min(v,d[i-res-1]+diag);if(x+1<res)v=Math.min(v,d[i-res+1]+diag)}d[i]=v}
+ for(let z=res-1;z>=0;z--)for(let x=res-1;x>=0;x--){const i=z*res+x;let v=d[i];if(x+1<res)v=Math.min(v,d[i+1]+step);if(z+1<res){v=Math.min(v,d[i+res]+step);if(x)v=Math.min(v,d[i+res-1]+diag);if(x+1<res)v=Math.min(v,d[i+res+1]+diag)}d[i]=v}
+ return d;
+}
+function seaField(grid,res=SEA_RES,span=SEA_SPAN){const land=seaDistance(grid,'land',res,span),structures=seaDistance(grid,'structure',res,span),pixels=new Uint8Array(res*res*4);for(let i=0;i<land.length;i++){pixels[i*4]=Math.round(255*Math.min(1,land[i]/SEA_MAX));pixels[i*4+1]=Math.round(255*Math.min(1,structures[i]/SEA_MAX));pixels[i*4+3]=255}return pixels}
+let seaSignature='',seaRich=true;try{seaRich=localStorage.getItem('moriniwa-sea-fx')!=='off'}catch(e){}
+const seaPixels=new Uint8Array(SEA_RES*SEA_RES*4);seaPixels.fill(255);
+const seaTexture=new T.DataTexture(seaPixels,SEA_RES,SEA_RES,T.RGBAFormat,T.UnsignedByteType);seaTexture.minFilter=T.LinearFilter;seaTexture.magFilter=T.LinearFilter;seaTexture.generateMipmaps=false;seaTexture.needsUpdate=true;
+const seaU={uTime:{value:0},uMode:{value:2},uRich:{value:1},uField:{value:seaTexture},uSpan:{value:SEA_SPAN},uMax:{value:SEA_MAX},uDetail:{value:1},uEye:{value:new T.Vector3(.5,.6,.5)},uLight:{value:new T.Vector3(-.5,.75,.3)},uFog:{value:new T.Color(0x223c38)},uFogDensity:{value:.023},uDeep:{value:new T.Color(0x21545b)},uShallow:{value:new T.Color(0x548b83)},uSky:{value:new T.Color(0x738a92)},uGlint:{value:new T.Color(0xc0d6df)},uFoam:{value:new T.Color(0xc4ddd3)}};
+const waterMat=new T.ShaderMaterial({uniforms:seaU,depthWrite:true,transparent:false,vertexShader:`
+varying vec2 vSea;
+varying float vDepth;
+void main(){vec4 world=modelMatrix*vec4(position,1.0);vec4 view=viewMatrix*world;vSea=world.xz;vDepth=-view.z;gl_Position=projectionMatrix*view;}
+`,fragmentShader:`
+uniform float uTime,uMode,uRich,uSpan,uMax,uDetail,uFogDensity;
+uniform sampler2D uField;
+uniform vec3 uEye,uLight,uFog,uDeep,uShallow,uSky,uGlint,uFoam;
+varying vec2 vSea;
+varying float vDepth;
+float crest(float x){return .5+.5*sin(x);}
+void main(){
+ vec2 p=vSea;float t=uTime;
+ vec2 uv=p/uSpan+.5;
+ float inside=step(0.0,uv.x)*step(0.0,uv.y)*step(uv.x,1.0)*step(uv.y,1.0);
+ vec2 field=mix(vec2(uMax),texture2D(uField,clamp(uv,0.0,1.0)).rg*uMax,inside);
+ float shore=field.x,structure=field.y;
+ float shallow=1.0-smoothstep(.02,1.85,shore);
+ float a=dot(p,vec2(2.15,.92))-t*.95;
+ float b=dot(p,vec2(-.65,3.25))+t*.71;
+ float c=dot(p,vec2(4.9,-2.25))-t*1.18;
+ float d=dot(p,vec2(-9.3,6.8))+t*1.75;
+ float fine=uDetail*uRich;
+ float waves=sin(a)*.42+sin(b)*.25+sin(c)*.15+sin(d)*.05*fine;
+ float dx=cos(a)*.115-cos(b)*.032+cos(c)*.065-cos(d)*.035*fine;
+ float dz=cos(a)*.050+cos(b)*.100-cos(c)*.030+cos(d)*.025*fine;
+ vec3 n=normalize(vec3(-dx,1.0,-dz)),eye=normalize(uEye),light=normalize(uLight);
+ float fresnel=pow(1.0-clamp(dot(n,eye),0.0,1.0),3.0);
+ vec3 col=mix(uDeep,uShallow,shallow*.87);
+ col*=.96+waves*(.12+.09*uRich);
+ col=mix(col,uSky,fresnel*.35+.055);
+ if(uRich>.5){
+   float ripple=pow(crest(a*2.0+b*.33+sin(c)*.50),9.0);
+   float glints=pow(crest(c+d*.42),13.0)*ripple*fine;
+   col+=uGlint*(ripple*.024+glints*.12);
+   float irregular=sin(p.x*4.1+p.y*3.4)*.045+sin(p.x*11.0-p.y*7.0+t*.45)*.017;
+   float travel=fract(shore*1.35+t*.26+irregular);
+   float edge=smoothstep(.035,.12,shore)*(1.0-smoothstep(.50,1.20,shore));
+   float foam=(1.0-smoothstep(.035,.16,abs(travel-.49)))*edge;
+   float broken=.44+.56*crest(dot(p,vec2(5.2,7.4))+t*.46+sin(a));
+   col=mix(col,uFoam,foam*broken*.48);
+   float surf=(1.0-smoothstep(.04,.25,abs(shore-.13+irregular)))*.33;
+   col=mix(col,uFoam,surf*(.45+.55*crest(a+b)));
+   float caustic=pow(crest(c+sin(b)*1.7)*crest(a*2.8-sin(c)*.9),3.0);
+   col+=uFoam*caustic*shallow*.045*fine;
+   float wake=(1.0-smoothstep(.08,.83,structure))*smoothstep(.015,.09,structure);
+   float rings=pow(crest(structure*27.0-t*2.25+sin(a)*.38),7.0);
+   col=mix(col,uFoam,wake*rings*.25);
+   float spec=pow(max(dot(reflect(-light,n),eye),0.0),mix(35.0,76.0,fine));
+   float width=uMode==1.0?2.7:1.8;
+   vec2 dir=normalize(light.xz+vec2(.0001));
+   float crossDist=dot(p,vec2(-dir.y,dir.x)),along=dot(p,dir);
+   float band=exp(-pow(crossDist/(width+.12*abs(along)),2.0))*exp(-pow((along-3.0)/23.0,2.0));
+   float shimmer=pow(crest(dot(p,vec2(2.5,12.5))+sin(a)*2.0+t*2.0),8.0);
+   float spark=pow(crest(dot(p,vec2(11.3,-5.7))+t*.9),6.0);
+   float strength=uMode==1.0?.54:uMode==2.0?.19:.24;
+   col+=uGlint*(spec*.33+band*strength*(.08+.75*shimmer*(.38+.62*spark)));
+ }
+ float fog=1.0-exp(-uFogDensity*uFogDensity*vDepth*vDepth);
+ col=mix(col,uFog,clamp(fog,0.0,.94));
+ gl_FragColor=vec4(max(col,vec3(0.0)),1.0);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}
+`});
 const ocean=new T.Mesh(new T.PlaneGeometry(160,160),waterMat);ocean.rotation.x=-Math.PI/2;ocean.position.y=-.21;scene.add(ocean);
-// Sunset palette and shimmering golden reflections on the open sea.
 const skyCanvas=document.createElement('canvas');skyCanvas.width=8;skyCanvas.height=256;const skyCtx=skyCanvas.getContext('2d'),skyGrad=skyCtx.createLinearGradient(0,0,0,256);skyGrad.addColorStop(0,'#7c809d');skyGrad.addColorStop(.42,'#c18c91');skyGrad.addColorStop(.78,'#e8a779');skyGrad.addColorStop(1,'#e8bc8c');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,8,256);const sunsetSky=new T.CanvasTexture(skyCanvas);sunsetSky.colorSpace=T.SRGBColorSpace;
-const reflectionMat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:{value:0}},vertexShader:'varying vec2 vSea; void main(){vec4 p=modelMatrix*vec4(position,1.0);vSea=p.xz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'varying vec2 vSea; uniform float uTime; void main(){vec2 p=vSea;float width=2.5+0.065*abs(p.y+7.0);float band=exp(-pow((p.x+5.5+0.24*p.y)/width,2.0))*exp(-pow((p.y+5.0)/18.0,2.0));float rip=0.5+0.5*sin(p.y*26.0+sin(p.x*4.0+uTime*0.5)*1.7+uTime*2.0);float grain=0.5+0.5*sin(p.x*12.0+p.y*8.0+uTime*1.2);float glow=band*(0.10+0.38*pow(rip,5.0)*grain);gl_FragColor=vec4(1.0,0.66,0.32,glow); #include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'.replace('; #include',';\n#include')});
-const sunsetReflection=new T.Mesh(new T.PlaneGeometry(80,80),reflectionMat);sunsetReflection.rotation.x=-Math.PI/2;sunsetReflection.position.y=-.203;sunsetReflection.visible=false;scene.add(sunsetReflection);
-const seaLines=new T.Group();scene.add(seaLines);
-for(let i=0;i<46;i++){const a=new T.Mesh(G.box,new T.MeshBasicMaterial({color:0x8ec2bc,transparent:true,opacity:.12,depthWrite:false}));a.position.set((rng(i+2)-.5)*29,-.193,(rng(i+101)-.5)*28);a.scale.set(.12+rng(i+9)*.88,.005,.018);seaLines.add(a)}
+function updateSeaField(){const sig=tiles.map(a=>a.h?'L':['torii','pier','shrine','shrine_part'].includes(a.o)?'S':'.').join('');if(sig===seaSignature)return;seaSignature=sig;seaPixels.set(seaField(tiles));seaTexture.needsUpdate=true}
+function seaSettings(){seaU.uRich.value=seaRich?1:0;iconLabel($('seaFx'),'water',seaRich?'海面特效 · 開':'海面特效 · 關');$('seaFx').setAttribute('aria-pressed',String(seaRich));$('seaFx').classList.toggle('active',seaRich)}
+$('seaFx').onclick=()=>{seaRich=!seaRich;try{localStorage.setItem('moriniwa-sea-fx',seaRich?'on':'off')}catch(e){}seaSettings();closeMore();message(seaRich?'已開啟海浪、反光與浪花。':'已切換簡約海面模式。')};
+function seaLighting(){const dusk=timeOfDay==='sunset',night=timeOfDay==='night',u=seaU;u.uMode.value=dusk?1:night?2:0;u.uDeep.value.set(night?0x163f4b:dusk?0x575b74:0x397b85);u.uShallow.value.set(night?0x3e746b:dusk?0x9a9990:0x7fb8ad);u.uSky.value.set(night?0x536d81:dusk?0xc28b83:0x9fc5c5);u.uGlint.value.set(night?0xa2cbe1:dusk?0xffbd76:0xe3f1e0);u.uFoam.value.set(night?0x98c8c6:dusk?0xe7c4a3:0xe0eee2);u.uFog.value.copy(scene.fog.color);u.uFogDensity.value=scene.fog.density;u.uLight.value.copy(sun.position).normalize();if(night)u.uLight.value.set(-.6,.65,.35).normalize()}
+function animateSea(t){seaU.uTime.value=t;seaU.uEye.value.copy(camera.position).sub(pan).normalize();seaU.uDetail.value=clamp(8/Math.max(zoom,1),.18,1)}
 const fallMat=new T.MeshStandardMaterial({color:0x83c6c9,roughness:.48,transparent:true,opacity:.72,emissive:0x427d83,emissiveIntensity:.24});
 function waterfall(x,y,z,height,dx,dz,n){if(height<.2)return;const o=new T.Mesh(G.box,fallMat);o.position.set(x+dx*.445,y-height/2,z+dz*.445);o.scale.set(dx?.045:.56,height,dz?.045:.56);world.add(o);falls.push(o);for(let k=0;k<7;k++){const p=new T.Mesh(G.box,fallMat);p.position.set(x+dx*.47+(dz?k*.075-.23:0),y-height*rng(n+k),z+dz*.47+(dx?k*.075-.23:0));p.scale.set(dx?.05:.015,.22,dz?.05:.015);world.add(p);p.userData={top:y,height,phase:rng(n+k+88)};falls.push(p)}}
 const hitMat=new T.MeshBasicMaterial({visible:false});const hover=new T.Mesh(new T.BoxGeometry(S+.035,.035,S+.035),new T.MeshBasicMaterial({color:0xf7d38d,transparent:true,opacity:.48,depthWrite:false}));hover.visible=false;scene.add(hover);
@@ -489,13 +571,13 @@ renderFauna();
 for(const b of batch.values()){const inst=new T.InstancedMesh(G[b.g],b.m,b.data.length);b.data.forEach((m,i)=>inst.setMatrixAt(i,m));inst.instanceMatrix.needsUpdate=true;world.add(inst)}
 // Warm pools of illumination; limit active lights to keep mobile rendering responsive.
 for(let i=0;i<Math.min(4,lanterns.length);i++){const pos=lanterns[Math.floor(i*lanterns.length/Math.min(4,lanterns.length))];const light=new T.PointLight(0xffc678,timeOfDay==='night'?3.8:timeOfDay==='sunset'?2.1:.45,2.5,1.8);light.position.set(...pos);world.add(light)}
-refreshFireflies();lighting();dirty=false;stats()}
+updateSeaField();refreshFireflies();lighting();dirty=false;stats()}
 function lighting(){const dusk=timeOfDay==='sunset';night=timeOfDay==='night';scene.background=dusk?sunsetSky:new T.Color(night?0x223c38:0x9cadab);scene.fog.color.set(dusk?0xd6a690:night?0x223c38:0x9cadab);
 hemi.color.set(dusk?0xffd2b2:0xc6d9dc);hemi.groundColor.set(dusk?0x6d5368:0x344b3c);hemi.intensity=night?.85:dusk?1.25:2.0;
 sun.position.set(dusk?-19:-10,dusk?6:20,dusk?-8:8);sun.intensity=night?.48:dusk?2.5:2.8;sun.color.set(night?0xb6c7d3:dusk?0xffa45e:0xffe2b3);
 rim.color.set(dusk?0xb8a3d1:0x8cbcc6);rim.intensity=night?1.25:dusk?.85:.65;glowMat.opacity=night?.85:dusk?.57:.19;
 iconLabel($('day'),night?'sun':dusk?'moon':'sunset',night?'白天':dusk?'夜晚':'夕陽');$('day').title='目前：'+(night?'夜晚':dusk?'夕陽':'白天')+'；點擊切換時段';$('day').setAttribute('aria-label',$('day').title);
-waterMat.color.set(night?0x285c60:dusk?0x736f7d:0x558d91);waterMat.roughness=dusk?.24:.31;sunsetReflection.visible=dusk;for(const line of seaLines.children)line.material.color.set(dusk?0xf1bd86:0x8ec2bc);
+seaLighting();
 $('fireflyToggle').classList.toggle('active',fireflyEnabled);$('fireflyToggle').setAttribute('aria-pressed',String(fireflyEnabled))}
 function stats(){const land=tiles.filter(a=>a.h).length,build=tiles.filter(a=>a.o&&a.o!=='shrine_part').length,count=tiles.filter(a=>a.o==='shrine').length;iconLabel($('bookQuick'),'torii',String(count||'圖鑑'));$('bookQuick').setAttribute('aria-label','神社圖鑑，共 '+count+' 座');$('stats').textContent=land+' 塊土地 · '+build+' 個景物 · '+(saveOK?'本機自動存檔':'存檔不可用')}
 function message(s){$('message').textContent=s}
@@ -649,6 +731,6 @@ function end(e){if(!pointers.has(e.pointerId))return;if(e.type==='pointerup'&&po
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 $('shot').onclick=()=>{renderer.render(scene,camera);cv.toBlob(b=>{if(b)download(b,'moriniwa-'+Date.now()+'.png')},'image/png')};
 let recorder=null,chunks=[],recordStream=null;const rec=$('record');if(!window.MediaRecorder||!cv.captureStream){rec.disabled=true;rec.title='此瀏覽器不支援錄影'}else rec.onclick=()=>{if(recorder?.state==='recording'){recorder.stop();return}try{recordStream=cv.captureStream(24);const type=['video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=type?new MediaRecorder(recordStream,{mimeType:type}):new MediaRecorder(recordStream);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const m=recorder.mimeType||type||'video/webm';download(new Blob(chunks,{type:m}),'moriniwa-'+Date.now()+(m.includes('mp4')?'.mp4':'.webm'));recordStream.getTracks().forEach(t=>t.stop());rec.classList.remove('active');iconLabel(rec,'video','錄影');message('已匯出島嶼錄影。')};recorder.start(1000);rec.classList.add('active');iconLabel(rec,'stop','停止錄影');message('錄影中，可繼續建造與旋轉島嶼。')}catch(e){recordStream?.getTracks().forEach(t=>t.stop());message('此裝置無法開始錄影，可使用截圖。')}};
-function animate(now){requestAnimationFrame(animate);autoStep(now);if(dirty)rebuild();const t=now*.001;reflectionMat.uniforms.uTime.value=t;animateFlies(t);animateResidents(t);animateFauna(t);for(const o of falls)if(o.userData.height)o.position.y=o.userData.top-((t*.85+o.userData.phase)%1)*o.userData.height;for(let i=0;i<seaLines.children.length;i++){const a=seaLines.children[i];a.material.opacity=.08+.05*Math.sin(t+i);a.position.x+=.0008*Math.sin(t+i)}renderer.render(scene,camera)}
-for(const [id,k,label] of [['undo','undo','復原'],['fireflyToggle','firefly','螢火蟲'],['shot','camera','截圖'],['record','video','錄影'],['fit','fit','重設取景'],['reset','reset','新島'],['shrineBook','book','神社圖鑑'],['animalBook','rabbit','島上生靈'],['autoStop','stop','停止'],['more','more','']])iconLabel($(id),k,label);$('more').setAttribute('aria-label','更多功能');iconLabel($('toolToggle'),'plus','建造工具');animalSettings();autoUI('待命');repairComplexes(tiles);syncShrines();syncResidents();rebuild();save();$('load').hidden=true;requestAnimationFrame(animate);
+function animate(now){requestAnimationFrame(animate);autoStep(now);if(dirty)rebuild();const t=now*.001;animateSea(t);animateFlies(t);animateResidents(t);animateFauna(t);for(const o of falls)if(o.userData.height)o.position.y=o.userData.top-((t*.85+o.userData.phase)%1)*o.userData.height;renderer.render(scene,camera)}
+for(const [id,k,label] of [['undo','undo','復原'],['fireflyToggle','firefly','螢火蟲'],['shot','camera','截圖'],['record','video','錄影'],['fit','fit','重設取景'],['reset','reset','新島'],['shrineBook','book','神社圖鑑'],['animalBook','rabbit','島上生靈'],['autoStop','stop','停止'],['more','more','']])iconLabel($(id),k,label);$('more').setAttribute('aria-label','更多功能');iconLabel($('toolToggle'),'plus','建造工具');animalSettings();seaSettings();autoUI('待命');repairComplexes(tiles);syncShrines();syncResidents();rebuild();save();$('load').hidden=true;requestAnimationFrame(animate);
 </script><script>setTimeout(()=>{const l=document.getElementById('load');if(!l.hidden)l.textContent='無法載入 3D 引擎，請確認網路或使用 Safari / Chrome 重新開啟。'},12000)</script></body></html>
