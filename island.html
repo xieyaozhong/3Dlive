@@ -375,7 +375,8 @@ void main(){
    float width=uMode==1.0?2.7:1.8;
    vec2 dir=normalize(light.xz+vec2(.0001));
    float crossDist=dot(p,vec2(-dir.y,dir.x)),along=dot(p,dir);
-   float band=exp(-pow(crossDist/(width+.12*abs(along)),2.0))*exp(-pow((along-3.0)/23.0,2.0));
+   float axis=crossDist/(width+.12*abs(along)),reach=(along-3.0)/23.0;
+   float band=exp(-axis*axis-reach*reach);
    float shimmer=pow(crest(dot(p,vec2(2.5,12.5))+sin(a)*2.0+t*2.0),8.0);
    float spark=pow(crest(dot(p,vec2(11.3,-5.7))+t*.9),6.0);
    float strength=uMode==1.0?.54:uMode==2.0?.19:.24;
