@@ -1,0 +1,80 @@
+// 森庭 MORINIWA game server on Cloudflare Workers (free plan).
+// One Durable Object ("world") holds every player in SQLite and runs actions one at a time,
+// which gives the same all-or-nothing behaviour the Firestore transactions had.
+import { DurableObject } from 'cloudflare:workers';
+import { handle, GameError } from './game.js';
+import { verifyIdToken } from './auth.js';
+
+const rnd = {
+  int(min, max) {
+    const range = max - min, limit = Math.floor(0x100000000 / range) * range, buf = new Uint32Array(1);
+    do crypto.getRandomValues(buf); while (buf[0] >= limit);
+    return min + (buf[0] % range);
+  },
+  hex(n) { return [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join(''); },
+};
+
+export class World extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS players (uid TEXT PRIMARY KEY, data TEXT NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS codes (code TEXT PRIMARY KEY, uid TEXT NOT NULL)');
+    const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0];
+    this.db = {
+      get: uid => { const r = one('SELECT data FROM players WHERE uid = ?', uid); return r ? JSON.parse(r.data) : null; },
+      put: p => { this.sql.exec('INSERT INTO players (uid, data) VALUES (?, ?) ON CONFLICT(uid) DO UPDATE SET data = excluded.data', p.uid, JSON.stringify(p)); },
+      getCode: code => one('SELECT uid FROM codes WHERE code = ?', code)?.uid || null,
+      putCode: (code, uid) => { this.sql.exec('INSERT INTO codes (code, uid) VALUES (?, ?)', code, uid); },
+    };
+  }
+  run(auth, data, now) {
+    try {
+      return { ok: true, data: this.ctx.storage.transactionSync(() => handle(this.db, auth, data, now, rnd)) };
+    } catch (e) {
+      if (e instanceof GameError || e?.code === 'failed-precondition') return { ok: false, code: e.code, message: e.message };
+      console.error('game action failed', data?.action, e && e.stack);
+      return { ok: false, code: 'internal', message: '伺服器暫時無法處理，請稍後重試' };
+    }
+  }
+}
+
+const STATUS = { 'failed-precondition': 400, 'invalid-argument': 400, unauthenticated: 401, internal: 500 };
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url), origin = request.headers.get('origin') || '';
+    const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+    const emulator = env.AUTH_EMULATOR === '1';
+    const cors = {
+      'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now' : ''),
+      'Access-Control-Max-Age': '86400',
+      Vary: 'Origin',
+    };
+    const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
+
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
+    if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
+
+    const text = await request.text();
+    if (text.length > 8192) return reply({ error: '請求過大' }, 413);
+    let data;
+    try { data = JSON.parse(text || '{}'); } catch (e) { return reply({ error: '格式錯誤' }, 400); }
+
+    const testNow = emulator ? Number(request.headers.get('x-test-now')) : NaN;
+    const now = Number.isFinite(testNow) && testNow > 0 ? testNow : Date.now();
+    const bearer = /^Bearer (.+)$/.exec(request.headers.get('authorization') || '')?.[1];
+    let auth;
+    try { auth = bearer ? await verifyIdToken(bearer, env, now) : null; }
+    catch (e) { console.error(e.message); return reply({ error: '登入服務暫時無法連線，請稍後重試' }, 503); }
+    if (!auth) return reply({ error: '請使用 Google 帳號登入' }, 401);
+
+    const world = env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' });
+    const out = await world.run(auth, data, now);
+    return out.ok ? reply(out.data) : reply({ error: out.message, code: out.code }, STATUS[out.code] || 500);
+  },
+};

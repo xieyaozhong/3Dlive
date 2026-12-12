@@ -1,11 +1,11 @@
 {
   "enabled": false,
   "required": true,
-  "region": "asia-east1",
+  "api": "",
   "firebase": {
-    "apiKey": "",
-    "authDomain": "",
-    "projectId": "",
-    "appId": ""
+    "apiKey": "AIzaSyAR8ybhKLN77qfYcpFh9TL0slzU_hfqkBo",
+    "authDomain": "moriniwa-d34e8.firebaseapp.com",
+    "projectId": "moriniwa-d34e8",
+    "appId": "1:986784185224:web:714faa48c24285ee35d83d"
   }
 }

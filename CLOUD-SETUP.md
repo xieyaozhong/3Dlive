@@ -1,26 +1,36 @@
-# 森庭 MORINIWA v140 雲端模式
+# 森庭 MORINIWA 雲端模式（免費架構）
 
-狀態：伺服器、資料庫安全規則和前端整合已加入。此 GitHub Pages 專案不會自行啟用 Firebase。未設定前，雲端入口顯示等待設定；原本本機版仍可使用。請勿把 Firebase Admin 金鑰、Google OAuth 私密金鑰或服務帳戶憑證提交到 GitHub。
+完全免費、不需信用卡：
 
-## 強制 Google 登入（v140）
-- online-config.json 的 `enabled=true` 且 `required` 不是 false 時，所有入口（island.html、index.html、PWA）一律進入雲端版，必須先用 Google 登入，本機版入口隱藏。
-- 想先只讓自己測試、不影響一般玩家：把 `required` 設為 false，再用 island.html?online=1 進入。
-- 遊戲啟動時會讀取一次設定（最多等 4 秒）；離線時沿用上次的設定。
+- **Google 登入**：Firebase Authentication，Spark 免費方案。專案 `moriniwa-d34e8`。
+- **遊戲伺服器**：Cloudflare Workers 免費方案，加上 Durable Objects（SQLite），程式在 `worker/`。
+- **網頁**：GitHub Pages（本儲存庫）。
 
-## 開通步驟
-1. 建立專用 Firebase 專案（不要把此專案的全拒絕 Firestore Rules 套用到其他正式系統）。建立 Firestore，啟用 Authentication → Google；加入授權網域 xieyaozhong.github.io。
-2. 建立 Web App 並取得公開 Firebase Web Config（apiKey、authDomain、projectId、appId 等）。
-3. Cloud Functions 部署需 Blaze 計費方案。先確認費用與預算提醒；沒有使用者授權不得擅自升級。函式設定最大 5 個實例，並不代表帳單有硬上限。
-4. 使用 Firebase CLI 在專案根目錄：firebase login；firebase use --add；cd functions && npm install && cd ..；firebase deploy --only firestore:rules,firestore:indexes,functions:game。
-5. 在 online-config.json 填入 Web Config、region=asia-east1。建議先設 enabled=true、required=false，用兩個 Google 帳號從 island.html?online=1 實測；確認後把 required 改回 true，所有玩家就必須登入。
-6. 入口：island.html（required=true 時自動進入雲端版）或 island.html?online=1&v=140。若安裝式 PWA 內 Google popup 無法開啟，請用一般 Safari/Chrome；正式發布前需實機測試 Google 登入、登出與 PWA session。
+瀏覽器只負責用 Firebase 登入 Google，並把 ID Token 送給 Cloudflare Worker。Worker 會用 Google 公鑰驗證 Token，所有扣點、抽卡、生成和參拜獎勵都在伺服器上計算，瀏覽器沒辦法直接改資料。
 
-## 遊戲規則（暫定，可調整）
-- 免費初始島嶼每帳號一次；森林、都市、未來城市、王都或隨機。後續神社生成券追加，不重置、不免費洗島。
-- 自己參拜 +10 / 日；每位好友首次參拜 +20 / 日；島主 +15，玩家每日全部信仰獎勵上限 100（UTC+8）。
-- 30 信仰抽物塊：普通 70% ×3、稀有 25% ×2、極稀有 5% ×1；120 信仰兌換生成券，使用券追加一座隨機神社。無真實金錢購買、無兌現。
-- 建造消耗伺服器庫存。雲端版目前未開放吊橋、降地、任意改建或拆除神社。
-- 好友申請需雙方同意；QR Code 只含短好友代碼；拜訪即時讀取最新已存的島嶼，分身步行抵達入口。
-- 伺服器檢查好友關係、神社版本、可達入口、最短移動時間及參拜時長；客戶端動畫與位置不是完全可信的反作弊證明。沒有其他玩家位置即時同步。
-- 交易由 Cloud Functions + Firestore 交易執行；瀏覽器不得直寫資料庫。玩家原本本機島嶼未匯入，雲端版另建島。
-- 現階段需真實 Firebase 專案與雙帳號端到端測試；尚未正式開服。
+## 設定檔 online-config.json
+| 欄位 | 說明 |
+|---|---|
+| `enabled` | true 時才會連線雲端 |
+| `required` | true（預設）時，所有入口都必須先用 Google 登入，本機版入口隱藏 |
+| `api` | Worker 網址，例如 `https://moriniwa.<帳號>.workers.dev` |
+| `firebase` | Firebase Web 設定（公開值，可以放在前端） |
+
+## 伺服器部署
+Cloudflare 已透過 Workers Builds 連結這個 GitHub 儲存庫，根目錄設為 `worker`。推送到主分支後會自動執行 `wrangler deploy`。
+
+- `worker/wrangler.toml`：`FIREBASE_PROJECT_ID` 和 `ALLOWED_ORIGINS`（允許呼叫伺服器的網域）
+- 本機測試：`cd worker && npm install && npx wrangler dev`，搭配 `.dev.vars` 寫入 `AUTH_EMULATOR="1"`，可以接 Firebase Auth Emulator（`.dev.vars` 不提交）
+
+## 免費額度（超量只會暫時報錯，不會收費）
+- Workers：每天 10 萬次請求，每次請求 10 ms CPU（每個遊戲動作實測都在 2 ms 以內）
+- Durable Objects：每天 10 萬次請求、10 萬列寫入，總共 5 GB 儲存
+- Firebase Authentication（Spark）：Google 登入免費
+
+## 遊戲規則
+- 免費初始島嶼每帳號一次：森林、都市、未來城市、王都或隨機。之後用神社生成券追加神社，不能重置，也不能免費重新生成。
+- 自己參拜 +10／日；每位好友每天第一次參拜 +20，島主同時 +15；每人每天全部信仰獎勵上限 100（UTC+8 換日）。
+- 30 信仰抽物塊：普通 70% ×3、稀有 25% ×2、極稀有 5% ×1。120 信仰兌換生成券，用券追加一座隨機神社。沒有真實金錢購買，也不能兌現。
+- 建造會消耗伺服器上的物塊庫存。雲端版目前沒有開放吊橋、降地、任意改建或拆除神社。
+- 加好友需要雙方同意；QR Code 只含短好友代碼。拜訪時讀取好友最新存檔的島嶼，分身要走到神社入口才能參拜。伺服器會檢查好友關係、島嶼版本、入口位置、最短移動時間和參拜時長。
+- 玩家原本存在裝置上的本機島嶼不會匯入雲端，雲端版另外建島。

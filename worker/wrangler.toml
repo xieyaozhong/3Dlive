@@ -1,0 +1,23 @@
+# 森庭 MORINIWA game server — Cloudflare Workers free plan.
+# Deployed automatically by Cloudflare Workers Builds from this folder (root directory: worker).
+name = "moriniwa"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "WORLD"
+class_name = "World"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["World"]
+
+[vars]
+# Public values only. The Firebase project ID is used to check Google sign-in tokens.
+FIREBASE_PROJECT_ID = "moriniwa-d34e8"
+ALLOWED_ORIGINS = "https://xieyaozhong.github.io"
+
+[observability]
+enabled = true
