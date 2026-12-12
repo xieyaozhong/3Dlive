@@ -1,7 +1,7 @@
 // Game rules shared by the server. Pure functions, no I/O.
 const N=21,key=(x,z)=>z*N+x,valid=(x,z)=>Number.isInteger(x)&&Number.isInteger(z)&&x>=0&&z>=0&&x<N&&z<N;
-const items={raise:'升地',path:'石板路',grass:'草地',water:'水池',rice:'稻田',tree:'樹木',bamboo:'竹林',flower:'花叢',lamp:'石燈籠',rock:'岩石',torii:'鳥居',basin:'手水舍',jizo:'地藏',fox:'石狐',firefly:'螢火蟲',pier:'碼頭',city:'都市樓房',cybercity:'霓虹樓房',shop:'商店',cybershop:'霓虹商店'};
-const pools=[{weight:70,items:['raise','path','grass','flower','tree','rock','lamp','water','rice','bamboo']},{weight:25,items:['torii','basin','jizo','fox','firefly','pier','shop']},{weight:5,items:['city','cybercity','cybershop']}];
+const items={raise:'升地',path:'石板路',grass:'草地',water:'水池',rice:'稻田',tree:'樹木',bamboo:'竹林',flower:'花叢',lamp:'石燈籠',rock:'岩石',torii:'鳥居',basin:'手水舍',jizo:'地藏',fox:'石狐',firefly:'螢火蟲',pier:'碼頭',city:'都市樓房',cybercity:'霓虹樓房',shop:'商店',cybershop:'霓虹商店',saisen:'賽錢箱'};
+const pools=[{weight:70,items:['raise','path','grass','flower','tree','rock','lamp','water','rice','bamboo']},{weight:25,items:['torii','basin','jizo','fox','firefly','pier','shop','saisen']},{weight:5,items:['city','cybercity','cybershop']}];
 const COST_DRAW=30,COST_GENERATE=120,MAX_FAITH=1000000;
 function ensure(ok,msg){if(!ok){const e=Error(msg);e.code='failed-precondition';throw e}}
 function seedRandom(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
@@ -17,10 +17,23 @@ function makeIsland(seed,theme='random'){
   for(let k=0;k<6;k++){const isl=buildIsland(seed+k*7919,theme,false);if(isl)return isl}
   return buildIsland(seed,theme,true);
 }
-function buildIsland(seed,theme,plain){
+// Gold generation ticket: richer terrain, a 4x4 shrine from the rare families, and a fully dressed island.
+const GOLD_FAMILIES=[['royal',2],['urban',1.5],['cyber',1.5],['gongen',2],['phantom',1.5],['mirror',1.5],['mountain',1],['inari',1]];
+const GOLD_DRESSING={forest:{bamboo:4,flower:4},mountain:{rock:4,bamboo:3},rice:{rice:6,water:3}};
+function makeGoldIsland(seed,theme='random'){
+  let isl=null;for(let k=0;k<6&&!isl;k++)isl=buildIsland(seed+k*7919,theme,false,true);
+  if(!isl)isl=buildIsland(seed,theme,true,true);
+  const R=seedRandom(seed^0x5bd1e995),anchor=isl.tiles.findIndex(a=>a.o==='shrine'),c=isl.tiles[anchor].complex;
+  district(isl.tiles,{x:c.x,z:c.z,size:c.size},c.family,R);
+  isl.gold=true;return isl;
+}
+// Decoration for a gold island, applied a few kinds at a time (see goldDress) so each request stays light.
+function goldDressPlan(isl){return Object.entries({lamp:6,saisen:1,basin:1,tree:6,flower:6,jizo:2,fox:2,firefly:3,...(GOLD_DRESSING[isl.theme]||{})})}
+function goldDress(isl,steps,seed){const shared={};for(const [tool,n] of steps){try{autoPlace(isl,{[tool]:n},tool,n,seed+tool.length*131,{batch:true,inPlace:true,ctx:shared.ctx,ctxOut:shared})}catch(e){}}return isl}
+function buildIsland(seed,theme,plain,gold=false){
   const R=seedRandom(seed);
   if(!START_THEMES.includes(theme))theme=START_THEMES[Math.floor(R()*START_THEMES.length)];
-  const terrain=plain?'gentle':weighted(TERRAINS,R),sx=8,zz=7,sz=3;
+  const terrain=plain?'gentle':weighted(gold?TERRAINS.filter(([k])=>k!=='gentle'):TERRAINS,R),sx=8,zz=gold?6:7,sz=gold?4:3;
   const core=(x,z)=>(x>=sx&&x<sx+sz&&z>=zz&&z<zz+sz)||(x>=5&&x<=15&&z>=12&&z<=17)||((x===9||x===10)&&z>=zz+sz&&z<=18);
   const road=(x,z)=>x===7||x===12||z===6||z===11||z===18||x===4||x===16;
   // Coastline: a wobbly radius with optional coves.
@@ -54,9 +67,9 @@ function buildIsland(seed,theme,plain){
     else if(theme==='mountain'){if(r<density+(a.h>2?.22:0))a.o=['tree','tree','rock','bamboo'][Math.floor(R()*4)]}
     else if(r<density+(a.h>3?.12:0))a.o=a.h>3?['tree','rock','tree','bamboo'][Math.floor(R()*4)]:['tree','flower','bamboo','rock'][Math.floor(R()*4)];
   }
-  shrine(g,sx,zz,sz,{forest:'classic',mountain:'mountain',rice:'inari'}[theme],seed);
+  shrine(g,sx,zz,sz,gold?weighted(GOLD_FAMILIES,R):{forest:'classic',mountain:'mountain',rice:'inari'}[theme],seed);
   const season=weighted(theme==='mountain'?[['autumn',6],['winter',1.5],['summer',2.5]]:theme==='rice'?[['spring',3],['summer',5],['autumn',2]]:[['spring',3.5],['summer',4],['autumn',2.5]],R);
-  const island={tiles:g,bridges:[],season,timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain};
+  const island={tiles:g,bridges:[],season,timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain,theme};
   if(!plain&&(spawn(g)<0||!allShrinesReachable(g)))return null;
   return island;
 }
@@ -166,13 +179,15 @@ function pickWeighted(list,random){let r=random()*list.reduce((n,[,w])=>n+w,0);f
 // route to any shrine or a shrine entrance, and keeps the largest free shrine spot so generation tickets still fit.
 const WALKABLE_OBJECTS=new Set(['flower','firefly','torii','pier']);
 function spotSize(t){for(const size of [4,3,2])for(let z=2;z<=18-size;z++)for(let x=2;x<=18-size;x++){const h=t[key(x,z)].h;if(!h)continue;let ok=true;for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const a=t[key(x+dx,z+dz)];if(a.h!==h||a.t!=='grass'||a.o){ok=false;break}}if(ok&&Array.from({length:size},(_,j)=>t[key(x+j,z+size)]).some(a=>a.h===h&&['','flower','torii'].includes(a.o)&&['grass','path'].includes(a.t)))return size}return 0}
-function autoPlace(island,inventory,tool,count,seed){
+function autoPlace(island,inventory,tool,count,seed,opts={}){
   ensure(Object.hasOwn(items,tool)&&tool!=='grass','這種物塊請手動放置');
   ensure(Number.isInteger(count)&&count>0&&(inventory[tool]||0)>=count,'物塊不足，請至信仰商店抽取');
-  const g=clone(island),t=g.tiles,inv={...inventory},R=seedRandom(seed);
+  const g=opts.inPlace?island:clone(island),t=g.tiles,inv={...inventory},R=seedRandom(seed);
   const terrainTool=['raise','path','water','rice'].includes(tool);
   const blocking=tool==='raise'||tool==='water'||tool==='rice'||(!terrainTool&&!WALKABLE_OBJECTS.has(tool));
-  const anchors=t.flatMap((a,i)=>a.o==='shrine'?[i]:[]),gr=graph(t),entry=new Set(anchors.flatMap(i=>entrances(t,gr,i)));
+  const ctx=opts.ctx||(()=>{const anchors=t.flatMap((a,i)=>a.o==='shrine'?[i]:[]),gr=graph(t),entry=new Set(anchors.flatMap(i=>entrances(t,gr,i))),start=spawn(t),cheb0=(i,j)=>Math.max(Math.abs(i%N-j%N),Math.abs(Math.floor(i/N)-Math.floor(j/N)));return {anchors,entry,start,nearShrine:t.map((_,i)=>anchors.length?Math.min(...anchors.map(k=>cheb0(i,k))):99)}})();
+  if(opts.ctxOut)opts.ctxOut.ctx=ctx;
+  const {anchors,entry,start,nearShrine}=ctx;
   const cheb=(i,j)=>Math.max(Math.abs(i%N-j%N),Math.abs(Math.floor(i/N)-Math.floor(j/N)));
   const around=(i,r)=>{const out=[],x=i%N,z=Math.floor(i/N);for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++)if((dx||dz)&&valid(x+dx,z+dz))out.push(key(x+dx,z+dz));return out};
   const side=(i,fn)=>{const x=i%N,z=Math.floor(i/N);let n=0;for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])if(valid(x+dx,z+dz)&&fn(t[key(x+dx,z+dz)]))n++;return n};
@@ -183,6 +198,7 @@ function autoPlace(island,inventory,tool,count,seed){
       case 'tree':case 'bamboo':return j+count(2,b=>b.o==='tree'||b.o==='bamboo')*.5+(a.h>2?.6:0)-(near<=2?3:0)-path*.3;
       case 'flower':return j+path*.8+(near<=4?1:0)+water*.3;
       case 'lamp':case 'jizo':case 'fox':case 'basin':return path?j+2+(near<=4?2:0)-(count(1,b=>b.o===tool)?1.5:0):-1;
+      case 'saisen':return path&&near<=4?j+4-near*.5-(count(3,b=>b.o==='saisen')?3:0):-1;
       case 'torii':return j+(near<=5?3-near*.4:0)-(count(2,b=>b.o==='torii')?3:0);
       case 'rock':return j+count(1,b=>b.h>a.h)*.5+(a.h>2?.5:0);
       case 'firefly':return j+water+side(i,b=>b.t==='rice')*.6+count(2,b=>b.o==='tree')*.2;
@@ -196,9 +212,16 @@ function autoPlace(island,inventory,tool,count,seed){
     return j;
   };
   const apply=i=>{const a=t[i];if(tool==='raise')a.h++;else if(terrainTool)a.t=tool;else{a.o=tool;if(tool.endsWith('shop'))a.v=i%14}};
-  const start=spawn(t),reach=()=>{const g2=graph(t);if(!g2.nodes.has(start))return false;const d=distances(g2,start);return anchors.every(k=>entrances(t,g2,k).some(j=>d.has(j)))};
-  const nearShrine=t.map((_,i)=>anchors.length?Math.min(...anchors.map(k=>cheb(i,k))):99);
+  const reach=()=>{const g2=graph(t);if(!g2.nodes.has(start))return false;const d=distances(g2,start);return anchors.every(k=>entrances(t,g2,k).some(j=>d.has(j)))};
   const keep=spotSize(t),placed=[];
+  if(opts.batch){ // score once, place a whole batch, verify once; fall back to one-by-one if the batch breaks a rule
+    const cand=[];for(let i=0;i<t.length;i++)if(eligible(i)){const sc=score(i);if(sc>=0)cand.push([sc,i])}
+    cand.sort((a,b)=>b[0]-a[0]);const spread=!['tree','bamboo','flower','rice','water','raise','path','city','cybercity','shop','cybershop'].includes(tool),chosen=[];
+    for(const [,i] of cand){if(chosen.length>=count)break;if(spread&&chosen.some(k=>cheb(i,k)<=1))continue;chosen.push(i)}
+    const before=chosen.map(i=>({...t[i]}));for(const i of chosen)apply(i);
+    if((!blocking||reach())&&(!keep||spotSize(t)>=keep)){inv[tool]-=chosen.length;return {island:g,inventory:inv,placed:chosen}}
+    chosen.forEach((i,k)=>{t[i]=before[k]});
+  }
   for(let n=0;n<count;n++){
     const cand=[];for(let i=0;i<t.length;i++)if(eligible(i)){const sc=score(i);if(sc>=0)cand.push([sc,i])}
     cand.sort((a,b)=>b[0]-a[0]);
@@ -212,8 +235,20 @@ function autoPlace(island,inventory,tool,count,seed){
   }
   return {island:g,inventory:inv,placed};
 }
+
+// ---------- Fortune slips (籤詩) written by the island owner ----------
+const FORTUNE_GRADES=['大吉','吉','中吉','小吉','半吉','末吉','末小吉','凶'],FORTUNE_MAX=8,FORTUNE_TITLE=12,FORTUNE_TEXT=80;
+const cleanText=(v,max)=>Array.from(String(v??'').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028\u2029\u2060\ufeff]/g,' ').replace(/\s+/g,' ').trim()).slice(0,max).join('');
+function setFortunes(island,i,list){
+  const a=island.tiles[i];ensure(Number.isInteger(i)&&a?.o==='shrine','無效神社');
+  ensure(Array.isArray(list)&&list.length<=FORTUNE_MAX,'籤詩最多 '+FORTUNE_MAX+' 支');
+  const out=list.map(f=>({grade:FORTUNE_GRADES.includes(f?.grade)?f.grade:'吉',title:cleanText(f?.title,FORTUNE_TITLE),text:cleanText(f?.text,FORTUNE_TEXT)}));
+  ensure(out.every(f=>f.title&&f.text),'每支籤都需要標題和內容');
+  if(out.length)a.fortunes=out;else delete a.fortunes;
+  return out;
+}
 function addFaith(p,n){p.faith=Math.min(MAX_FAITH,p.faith+n)}
 function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 function rewards(player,owner,self,now){resetDay(player,now);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=100,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;return {visitor:10,owner:0}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=100,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const n=Math.min(15,Math.max(0,100-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;return {visitor:20,owner:n}}
-export {day,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {day,makeGoldIsland,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};

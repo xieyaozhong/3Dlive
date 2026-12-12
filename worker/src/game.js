@@ -19,11 +19,18 @@ function publicPlayer(p, now) {
     staff, pendingFaith: staff.reduce((n, r) => n + r.pending, 0), shards: p.shards || { staff: 0, pet: 0 },
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
+    guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), dressLeft: (p.dressPlan || []).length,
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
 const OMEN_COOLDOWN = 15000, OMEN_TTL = 150000, OMEN_MIN_AGE = 2000, OMEN_DAILY = 10, OBSERVE_DAILY = 6;
 const OMEN_REWARD = { ambient: 8, visit: 12 }, OMEN_CHANCE = { ambient: 30, visit: 35 };
+// Wandering staff (v151): besides the shop, staff only join by chance. While the owner is on their own island the
+// client asks every ~minute; the server rolls at most once per WANDER_CHECK, at most WANDER_DAILY times a day,
+// and only while a shrine has room. Recruiting the wanderer is free but must happen before it leaves.
+const WANDER_CHECK = 50000, WANDER_TTL = 180000, WANDER_DAILY = 1, WANDER_CHANCE = 6;
+const WANDER_ROLES = [['monk', 34], ['miko', 30], ['negi', 18], ['onmyoji', 12], ['guji', 6]];
+function wanderView(p, now) { const w = p.wanderer; return w && now < w.until ? { id: w.id, role: w.role, roleName: C.STAFF[w.role].name, left: w.until - now } : null; }
 function kamiReset(p, now) { const d = C.day(now); if (p.kamiDay !== d) { p.kamiDay = d; p.kamiGranted = 0; p.kamiSeen = 0; } }
 function grantOmen(p, island, owner, i, trigger, now, rnd, chance = OMEN_CHANCE[trigger]) {
   kamiReset(p, now);
@@ -35,8 +42,22 @@ function grantOmen(p, island, owner, i, trigger, now, rnd, chance = OMEN_CHANCE[
 }
 // Terrain update (v143): players whose island existed before it get one free generation ticket, once.
 const TERRAIN_GIFT = { tickets: 1, reason: 'terrain-v143' };
+// Guests: the host keeps a short log of friends arriving, praying and leaving, and sees who is there now.
+const GUEST_LOG = 60, GUEST_PRESENT_MS = 10 * 60000;
+function guestEvent(host, guest, kind, extra, now) {
+  host.guests = [{ uid: guest.uid, name: guest.name, kind, t: now, ...extra }, ...(host.guests || [])].slice(0, GUEST_LOG);
+}
+function guestView(p, now) {
+  const log = (p.guests || []).filter(e => p.friendIds.includes(e.uid)), latest = new Map();
+  for (const e of log) if (!latest.has(e.uid)) latest.set(e.uid, e);
+  const present = [...latest.values()].filter(e => e.kind !== 'leave' && now - e.t < GUEST_PRESENT_MS);
+  const seen = p.guestsSeen || 0, unseen = new Set(log.filter(e => e.t > seen && e.kind !== 'leave').map(e => e.uid)).size;
+  return { present, log: log.slice(0, 30), unseen, now };
+}
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
-  if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; p._migrated = changed; return p; };
+  if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
+  // v151: every player who existed before silver/gold tickets gets one of each, once.
+  if (p.premiumGift === undefined) { p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.premiumGift = now; p._gift = { ...(p._gift || {}), silver: 1, gold: 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; p._migrated = changed; return p; };
 const invalidateSession = p => { p.session = null; p.ritual = null; };
 
 // auth: { uid, name, provider } from a verified Firebase ID token.
@@ -55,14 +76,14 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); const gift = existing._gift; delete existing._gift; if (existing._migrated) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
+    if (existing) { migrate(existing, now); /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
     const p = {
       uid, name, code, faith: 0, tickets: 0, inventory: { ...starterInventory }, island: null, revision: 0,
       friendIds: [], incoming: [], outgoing: [], visits: [], session: null, ritual: null,
-      rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 }, terrainGift: 0,
+      rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 }, terrainGift: 0, premiumGift: 0, silver: 0, gold: 0,
     };
     db.putCode(code, uid); db.put(p);
     return state(p);
@@ -88,10 +109,10 @@ export function handle(db, auth, d, now, rnd) {
     other = read(target);
   } else if (['accept', 'decline', 'visit'].includes(action)) other = read(d.uid);
   else if (action === 'finish' && p.ritual?.owner && p.ritual.owner !== uid) other = read(p.ritual.owner);
-  else if ((action === 'begin' || action === 'omen') && p.session?.owner) other = read(p.session.owner);
+  else if ((action === 'begin' || action === 'omen' || action === 'home') && p.session?.owner) other = read(p.session.owner);
 
   // Background manifestation checks have their own limits and never block the player's own taps.
-  if (action !== 'omen' && action !== 'observe') { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
+  if (!['omen', 'observe', 'guests', 'wander'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
   const result = gift ? { gift } : {};
 
   switch (action) {
@@ -162,6 +183,27 @@ export function handle(db, auth, d, now, rnd) {
       p.faith = Math.min(1000000, p.faith + n); result.collected = n;
       break;
     }
+    case 'wander': {
+      const today = C.day(now); if (p.wanderDay !== today) { p.wanderDay = today; p.wanderCount = 0; }
+      if (p.wanderer && now >= p.wanderer.until) p.wanderer = null;
+      if (!p.wanderer && p.island && !p.session && C.freeShrine(p.island) >= 0 && p.wanderCount < WANDER_DAILY && now - (p.wanderAsked || 0) >= WANDER_CHECK) {
+        p.wanderAsked = now;
+        if (rnd.int(0, 100) < (d._testWanderChance ?? WANDER_CHANCE)) { p.wanderCount++; p.wanderer = { id: rnd.hex(8), role: C.pickWeighted(WANDER_ROLES, () => rnd.int(0, 1000000) / 1000000), until: now + WANDER_TTL }; }
+      }
+      result.wanderer = wanderView(p, now);
+      break;
+    }
+    case 'recruit': {
+      const w = p.wanderer;
+      C.ensure(w && w.id === d.id && now < w.until, '這位遊方神職已經離開了');
+      C.ensure(p.island && !p.session, '請回到自己的島上再招募');
+      result.hired = C.addStaff(p.island, w.role, seed(), now); p.wanderer = null;
+      break;
+    }
+    case 'wanderLeave': {
+      if (p.wanderer && p.wanderer.id === d.id) p.wanderer = null;
+      break;
+    }
     case 'omen': {
       const host = p.session ? other : p;
       C.ensure(host?.island, '沒有神社');
@@ -194,6 +236,38 @@ export function handle(db, auth, d, now, rnd) {
       result.auto = { tool, placed: x.placed.length, requested: count, tiles: x.placed, left: p.inventory[tool] || 0 };
       break;
     }
+    case 'regen': {
+      C.ensure(p.island, '請先生成島嶼');
+      const kind = d.kind === 'gold' ? 'gold' : 'silver';
+      C.ensure((p[kind] || 0) > 0, kind === 'gold' ? '需要黃金生成券' : '需要白銀生成券');
+      const old = p.island, staff = C.shrineAnchors(old).flatMap(i => (old.tiles[i].residents || []).filter(r => Number.isFinite(r.since)));
+      const isl = kind === 'gold' ? C.makeGoldIsland(seed(), d.theme) : C.makeIsland(seed(), d.theme);
+      C.normalizeStaff(isl, now); isl.pets = (old.pets || []).slice(0, C.PET_CAP);
+      let refunded = 0;
+      for (const r of staff) { const at = C.freeShrine(isl); if (at >= 0) isl.tiles[at].residents.push(r); else { refunded++; p.shards.staff += C.STAFF_SHARDS; } }
+      p.island = isl; p[kind]--; p.revision++; invalidateSession(p);
+      p.dressPlan = kind === 'gold' ? C.goldDressPlan(isl) : null;
+      const main = isl.tiles.find(a => a.o === 'shrine');
+      result.regen = { kind, family: main?.complex?.family, size: main?.complex?.size, moved: staff.length - refunded, refunded, pets: isl.pets.length, terrain: isl.terrain, dressLeft: (p.dressPlan || []).length };
+      break;
+    }
+    case 'goldDress': {
+      C.ensure(p.island && p.dressPlan?.length, '沒有需要布置的黃金島嶼');
+      C.goldDress(p.island, p.dressPlan.slice(0, 3), seed());
+      p.dressPlan = p.dressPlan.slice(3); if (!p.dressPlan.length) p.dressPlan = null; p.revision++; invalidateSession(p);
+      result.dressLeft = (p.dressPlan || []).length;
+      break;
+    }
+    case 'guests': {
+      if (d.seen) p.guestsSeen = now;
+      result.guests = guestView(p, now);
+      break;
+    }
+    case 'setFortunes': {
+      C.ensure(p.island, '請先生成島嶼');
+      result.fortunes = C.setFortunes(p.island, d.i, d.fortunes);
+      break;
+    }
     case 'request':
       C.ensure(other.uid !== uid, '不能加入自己');
       C.ensure(p.friendIds.length < 40 && other.friendIds.length < 40 && p.outgoing.length < 40 && other.incoming.length < 40, '好友名額已滿');
@@ -218,9 +292,11 @@ export function handle(db, auth, d, now, rnd) {
       p.session = { id: id(), owner: other.uid, revision: other.revision, at, entered: now };
       p.ritual = null;
       result.visit = { uid: other.uid, name: other.name, island: other.island, at, session: p.session.id };
+      guestEvent(other, p, 'arrive', { tile: at }, now); write(other);
       break;
     }
     case 'home':
+      if (other && p.session?.owner === other.uid) { guestEvent(other, p, 'leave', {}, now); write(other); }
       invalidateSession(p);
       break;
     case 'begin': {
@@ -235,7 +311,8 @@ export function handle(db, auth, d, now, rnd) {
         C.ensure(C.entrances(host.island.tiles, gr, i).includes(d.at) && Number.isInteger(dist) && dist > 0, '請先走到神社入口');
         C.ensure(now - p.session.entered >= dist * 350, '移動時間不足');
       }
-      p.ritual = { id: id(), owner: host.uid, revision: host.revision, i, seed: a.lore.seed, started: now, session: guest ? p.session.id : null };
+      p.ritual = { id: id(), owner: host.uid, revision: host.revision, i, seed: a.lore.seed, started: now, session: guest ? p.session.id : null, at: guest ? d.at : null };
+      if (guest) { guestEvent(host, p, 'pray', { tile: d.at, shrine: i, shrineName: a.lore.name }, now); write(host); }
       result.ritual = p.ritual.id;
       break;
     }
@@ -248,7 +325,7 @@ export function handle(db, auth, d, now, rnd) {
       try { reward = C.rewards(p, host, host === p, now); } catch (e) { if (e.code !== 'failed-precondition') throw e; notice = e.message; }
       p.ritual = null;
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
-      if (host !== p) write(host);
+      if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }
       result.reward = { ...reward, notice };
       result.omen = grantOmen(p, host.island, host.uid, w.i, 'visit', now, rnd, d._testOmenChance ?? OMEN_CHANCE.visit);
       break;
