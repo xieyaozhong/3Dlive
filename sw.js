@@ -1,0 +1,25 @@
+
+'use strict';
+const RELEASE=138;
+const PREFIX='moriniwa-pwa-';
+const CACHE=PREFIX+'v'+RELEASE;
+const ROOT=new URL('./',self.location.href);
+const asset=p=>new URL(p,ROOT).href;
+const ENGINE='https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
+const SHELL=asset('island.html');
+const INDEX=asset('index.html');
+const OFFLINE_HTML='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森庭離線</title><body style="background:#162a29;color:#eee9d9;font:16px system-ui;padding:32px"><h1>森庭 MORINIWA</h1><p>尚未下載完整遊戲。請連線後重新開啟；原本的島嶼存檔不會被刪除。</p><button onclick="location.reload()">重新連線</button></body></html>';
+const core=['index.html','manifest.webmanifest?v=138','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
+const optional=['city-roster','cityGuard','net','royalGuardian','skyTransit','trade'].map(k=>'portraits/kami-'+k+'.webp.b64?v=135').concat(['sea','water','rice','harvest','mountain','forest','plain'].map(k=>'portraits/kami-'+k+'.webp?v=103'));
+async function fetchTimed(request,ms=9000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:c.signal})}finally{clearTimeout(timer)}}
+async function checkedShell(response){if(!response?.ok)return false;const html=await response.clone().text();return html.includes('name="moriniwa-release" content="'+RELEASE+'"')}
+async function warm(cache,path){try{const url=path.startsWith('https:')?path:asset(path),r=await fetchTimed(new Request(url,{mode:'cors',credentials:url===ENGINE?'omit':'same-origin'}),12000);if(r.ok)await cache.put(url,r);return r.ok}catch(e){return false}}
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);const r=await fetchTimed(asset('island.html?v='+RELEASE),15000);if(!await checkedShell(r))throw Error('Release shell not yet available');await cache.put(SHELL,r);const ok=await Promise.all([warm(cache,ENGINE),warm(cache,'vendor/qrcode-generator.js?v=137')]);if(ok.some(x=>!x))throw Error('Core engine or QR encoder unavailable');await Promise.allSettled(core.filter(x=>!x.startsWith('vendor/')).map(x=>warm(cache,x)));await self.skipWaiting()})())});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE)await caches.delete(name);await self.clients.claim();for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true}))c.postMessage({type:'MORINIWA_VERSION',release:RELEASE});const cache=await caches.open(CACHE);await Promise.allSettled(optional.map(x=>warm(cache,x)))})())});
+self.addEventListener('message',event=>{if(event.data?.type==='MORINIWA_GET_VERSION')event.source?.postMessage({type:'MORINIWA_VERSION',release:RELEASE})});
+function isGameNav(u){return u.origin===ROOT.origin&&(u.pathname===ROOT.pathname||u.pathname===new URL('index.html',ROOT).pathname||u.pathname===new URL('island.html',ROOT).pathname)}
+async function navigation(req){const cache=await caches.open(CACHE),u=new URL(req.url),isIndex=u.pathname!==new URL('island.html',ROOT).pathname,canonical=isIndex?INDEX:SHELL;try{const r=await fetchTimed(req,6500);if(r.ok){if(!isIndex){const html=await r.clone().text();const match=html.match(/name="moriniwa-release" content="(\d+)"/);if(match&&Number(match[1])>=RELEASE){if(Number(match[1])===RELEASE)await cache.put(SHELL,r.clone());return r}const known=await cache.match(SHELL);if(known)return known}else{await cache.put(INDEX,r.clone());return r}}}catch(e){}const hit=await cache.match(canonical);if(hit)return hit;if(isIndex)return Response.redirect(SHELL+'?v='+RELEASE,302);return new Response(OFFLINE_HTML,{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}})}
+function allowedAsset(u){return u.href===ENGINE||u.origin===ROOT.origin&&u.pathname.startsWith(ROOT.pathname)&&(/^(?:icons|portraits|vendor)\//.test(u.pathname.slice(ROOT.pathname.length))||u.pathname===new URL('manifest.webmanifest',ROOT).pathname)}
+async function getAsset(req){const cache=await caches.open(CACHE);const hit=await cache.match(req);if(hit)return hit;try{const r=await fetchTimed(req,12000);if(r.ok)await cache.put(req,r.clone());return r}catch(e){return new Response('',{status:503,statusText:'Offline'})}}
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||req.headers.has('range'))return;const u=new URL(req.url);if(req.mode==='navigate'&&isGameNav(u)){event.respondWith(navigation(req));return}if(allowedAsset(u)){event.respondWith(getAsset(req));return}});
+// version.json is deliberately never cached so update checks reflect the deployed release.
