@@ -18,9 +18,25 @@ function publicPlayer(p, now) {
     outgoing: p.outgoing, visits: p.visits || [],
     staff, pendingFaith: staff.reduce((n, r) => n + r.pending, 0), shards: p.shards || { staff: 0, pet: 0 },
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
+    kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
   };
 }
-const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; p._migrated = changed; return p; };
+// Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
+const OMEN_COOLDOWN = 15000, OMEN_TTL = 150000, OMEN_MIN_AGE = 2000, OMEN_DAILY = 10, OBSERVE_DAILY = 6;
+const OMEN_REWARD = { ambient: 8, visit: 12 }, OMEN_CHANCE = { ambient: 30, visit: 35 };
+function kamiReset(p, now) { const d = C.day(now); if (p.kamiDay !== d) { p.kamiDay = d; p.kamiGranted = 0; p.kamiSeen = 0; } }
+function grantOmen(p, island, owner, i, trigger, now, rnd, chance = OMEN_CHANCE[trigger]) {
+  kamiReset(p, now);
+  if (p.omen && !p.omen.observed && now < p.omen.expires) return null; // one at a time
+  if (p.kamiGranted >= OMEN_DAILY || rnd.int(0, 100) >= chance) return null;
+  p.kamiGranted++;
+  p.omen = { id: rnd.hex(8), i, owner, seed: island.tiles[i].lore?.seed ?? 0, trigger, started: now, expires: now + OMEN_TTL, observed: false };
+  return { id: p.omen.id, i, trigger, reward: OMEN_REWARD[trigger] };
+}
+// Terrain update (v143): players whose island existed before it get one free generation ticket, once.
+const TERRAIN_GIFT = { tickets: 1, reason: 'terrain-v143' };
+const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
+  if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; p._migrated = changed; return p; };
 const invalidateSession = p => { p.session = null; p.ritual = null; };
 
 // auth: { uid, name, provider } from a verified Firebase ID token.
@@ -39,14 +55,14 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); if (existing._migrated) { delete existing._migrated; db.put(existing); } return state(existing); }
+    if (existing) { migrate(existing, now); const gift = existing._gift; delete existing._gift; if (existing._migrated) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
     const p = {
       uid, name, code, faith: 0, tickets: 0, inventory: { ...starterInventory }, island: null, revision: 0,
       friendIds: [], incoming: [], outgoing: [], visits: [], session: null, ritual: null,
-      rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 },
+      rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 }, terrainGift: 0,
     };
     db.putCode(code, uid); db.put(p);
     return state(p);
@@ -56,13 +72,14 @@ export function handle(db, auth, d, now, rnd) {
     const p = db.get(uid); C.ensure(p, '請先登入');
     const ids = [...new Set([...p.friendIds, ...p.incoming, ...p.outgoing])];
     return {
-      player: publicPlayer((migrate(p, now), delete p._migrated, p), now),
+      player: publicPlayer((migrate(p, now), delete p._migrated, delete p._gift, p), now),
       people: ids.map(x => db.get(x)).filter(Boolean).map(a => ({ uid: a.uid, name: a.name, generated: !!a.island })),
     };
   }
 
   const p = migrate(read(uid), now);
   delete p._migrated;
+  const gift = p._gift; delete p._gift;
   let other = null;
   if (action === 'request') {
     const code = String(d.code || '').trim().toUpperCase();
@@ -71,16 +88,16 @@ export function handle(db, auth, d, now, rnd) {
     other = read(target);
   } else if (['accept', 'decline', 'visit'].includes(action)) other = read(d.uid);
   else if (action === 'finish' && p.ritual?.owner && p.ritual.owner !== uid) other = read(p.ritual.owner);
-  else if (action === 'begin' && p.session?.owner) other = read(p.session.owner);
+  else if ((action === 'begin' || action === 'omen') && p.session?.owner) other = read(p.session.owner);
 
-  C.ensure(now - p.lastAction >= 180, '操作過快，請稍候');
-  p.lastAction = now;
-  const result = {};
+  // Background manifestation checks have their own limits and never block the player's own taps.
+  if (action !== 'omen' && action !== 'observe') { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
+  const result = gift ? { gift } : {};
 
   switch (action) {
     case 'generate':
       C.ensure(!p.island, '每個帳號僅可免費生成一次');
-      p.island = C.makeIsland(seed(), d.theme); p.revision++;
+      p.island = C.makeIsland(seed(), d.theme); p.revision++; p.terrainGift = 0;
       C.normalizeStaff(p.island, now);
       if (rnd.int(0, 100) < 55) result.bonusStaff = C.addStaff(p.island, ['miko', 'miko', 'negi', 'monk'][rnd.int(0, 4)], seed(), now);
       if (rnd.int(0, 100) < 60) {
@@ -145,6 +162,27 @@ export function handle(db, auth, d, now, rnd) {
       p.faith = Math.min(1000000, p.faith + n); result.collected = n;
       break;
     }
+    case 'omen': {
+      const host = p.session ? other : p;
+      C.ensure(host?.island, '沒有神社');
+      const i = d.i, a = host.island.tiles[i];
+      C.ensure(Number.isInteger(i) && a?.o === 'shrine', '無效神社');
+      if (now - (p.omenAsked || 0) < OMEN_COOLDOWN) { result.omen = null; break; }
+      p.omenAsked = now;
+      result.omen = grantOmen(p, host.island, host.uid, i, 'ambient', now, rnd, d._testOmenChance ?? OMEN_CHANCE.ambient);
+      break;
+    }
+    case 'observe': {
+      const o = p.omen;
+      C.ensure(o && o.id === d.id && !o.observed, '這次顯現已經記錄過了');
+      C.ensure(now <= o.expires, '神明已經離去');
+      C.ensure(now - o.started >= OMEN_MIN_AGE, '神明仍在降臨中');
+      kamiReset(p, now); o.observed = true;
+      if (p.kamiSeen >= OBSERVE_DAILY) { result.kami = { faith: 0, notice: '今日觀察神明的信仰獎勵已達上限（' + OBSERVE_DAILY + ' 次）' }; break; }
+      const gain = OMEN_REWARD[o.trigger] || 8; p.kamiSeen++; p.faith = Math.min(1000000, p.faith + gain);
+      result.kami = { faith: gain, notice: '', seen: p.kamiSeen, limit: OBSERVE_DAILY };
+      break;
+    }
     case 'request':
       C.ensure(other.uid !== uid, '不能加入自己');
       C.ensure(p.friendIds.length < 40 && other.friendIds.length < 40 && p.outgoing.length < 40 && other.incoming.length < 40, '好友名額已滿');
@@ -201,6 +239,7 @@ export function handle(db, auth, d, now, rnd) {
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
       if (host !== p) write(host);
       result.reward = { ...reward, notice };
+      result.omen = grantOmen(p, host.island, host.uid, w.i, 'visit', now, rnd, d._testOmenChance ?? OMEN_CHANCE.visit);
       break;
     }
     default:

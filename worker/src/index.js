@@ -49,7 +49,7 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now' : ''),
+      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen' : ''),
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
     };
@@ -65,6 +65,8 @@ export default {
     let data;
     try { data = JSON.parse(text || '{}'); } catch (e) { return reply({ error: '格式錯誤' }, 400); }
 
+    if (data && typeof data === 'object') delete data._testOmenChance; // never trust this from a player
+    if (emulator && request.headers.get('x-test-omen')) data._testOmenChance = Number(request.headers.get('x-test-omen'));
     const testNow = emulator ? Number(request.headers.get('x-test-now')) : NaN;
     const now = Number.isFinite(testNow) && testNow > 0 ? testNow : Date.now();
     const bearer = /^Bearer (.+)$/.exec(request.headers.get('authorization') || '')?.[1];

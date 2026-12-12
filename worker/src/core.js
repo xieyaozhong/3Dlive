@@ -9,31 +9,56 @@ const clone=v=>JSON.parse(JSON.stringify(v));
 const cell=(h=0,t='grass',o='')=>({h,t,o});
 function shrine(grid,x,z,size,family,seed){const i=key(x+Math.floor(size/2),z+Math.floor(size/2)),h=grid[i].h;for(let dz=0;dz<size;dz++)for(let dx=0;dx<size;dx++){const j=key(x+dx,z+dz);grid[j]=j===i?cell(h,'grass','shrine'):{...cell(h,'grass','shrine_part'),owner:i}}const names={classic:'森守神社',forest:'青葉神社',urban:'天都大神社',cyber:'星環神宮',royal:'白鷺皇城御社',inari:'稻月神社',mountain:'雲峰神社',water:'水鏡神社',mirror:'水鏡神社',bamboo:'竹影神社',snow:'雪見神社',ruin:'苔生古祠',gongen:'金彩權現社',phantom:'幻光神社'};const types={forest:'forest',bamboo:'forest',ruin:'forest',inari:'rice',mountain:'mountain',snow:'mountain',water:'water',mirror:'water'};const styles={cyber:'sacred',phantom:'sacred',royal:'ornate',urban:'ornate',gongen:'ornate',forest:'aged',ruin:'ruin'};const a=grid[i];a.complex={size,x,z,style:styles[family]||'simple',family};a.lore={type:types[family]||'plain',seed,name:(names[family]||'月庭神社')+'・'+String(seed%10000).padStart(4,'0')};a.residents=[];return i}
 // Starting islands are nature only. Royal, city and future-city shrines appear later and rarely (generation tickets).
+// Every island also gets its own coastline, terrain style and season, so no two starts look alike.
 const START_THEMES=['forest','mountain','rice'];
+const TERRAINS=[['gentle',1.5],['hills',3],['mesa',2.5],['ridge',2],['lake',2],['cliffs',1.5]];
+const weighted=(list,R)=>{let r=R()*list.reduce((n,[,w])=>n+w,0);for(const [k,w] of list){r-=w;if(r<0)return k}return list[0][0]};
 function makeIsland(seed,theme='random'){
+  for(let k=0;k<6;k++){const isl=buildIsland(seed+k*7919,theme,false);if(isl)return isl}
+  return buildIsland(seed,theme,true);
+}
+function buildIsland(seed,theme,plain){
   const R=seedRandom(seed);
   if(!START_THEMES.includes(theme))theme=START_THEMES[Math.floor(R()*START_THEMES.length)];
-  const g=Array.from({length:441},()=>cell()),sx=8,zz=7,sz=3;
-  // Mountain: two smooth peaks behind the shrine. Roads stay at sea-level 2 so every path keeps working.
-  const peaks=theme==='mountain'?[0,1].map(j=>({x:j?11+R()*6:3+R()*6,z:2.5+R()*3,a:2.6+R()*1.2})):[];
-  const lift=(x,z)=>peaks.reduce((n,p)=>n+p.a*Math.exp(-((x-p.x)**2+(z-p.z)**2)/9),0);
+  const terrain=plain?'gentle':weighted(TERRAINS,R),sx=8,zz=7,sz=3;
+  const core=(x,z)=>(x>=sx&&x<sx+sz&&z>=zz&&z<zz+sz)||(x>=5&&x<=15&&z>=12&&z<=17)||((x===9||x===10)&&z>=zz+sz&&z<=18);
+  const road=(x,z)=>x===7||x===12||z===6||z===11||z===18||x===4||x===16;
+  // Coastline: a wobbly radius with optional coves.
+  const base=plain?9.5:8.1+R()*1.7,waves=plain?[]:[2,3,4,5].map(k=>({k,a:R()*(k===2?1.3:.8),ph:R()*6.283}));
+  const coves=plain?[]:Array.from({length:Math.floor(R()*3)},()=>({ang:R()*6.283,depth:1.5+R()*2.5,width:.3+R()*.4}));
+  const radius=th=>{let r=base+waves.reduce((n,w)=>n+w.a*Math.sin(w.k*th+w.ph),0);for(const c of coves){const d=Math.abs(Math.atan2(Math.sin(th-c.ang),Math.cos(th-c.ang)));if(d<c.width)r-=c.depth*(1-d/c.width)}return r};
+  const isLand=(x,z)=>x>=2&&x<=18&&z>=2&&z<=18&&(core(x,z)||Math.hypot(x-10,z-10)<=radius(Math.atan2(z-10,x-10)));
+  // Height field: smooth bumps, flat-topped mesas, stepped cliffs.
+  const bumps=[],mesas=[],away=()=>{for(let k=0;k<20;k++){const x=2+R()*16,z=2+R()*16;if(!(x>4&&x<16&&z>6&&z<18))return {x,z}}return {x:3,z:3}};
+  if(terrain==='hills')for(let j=0,n=2+Math.floor(R()*3);j<n;j++)bumps.push({...away(),a:1.4+R()*2.1,s:5+R()*6});
+  if(terrain==='ridge'){const z0=2.5+R()*2.5,x0=2.5+R()*3,x1=14.5+R()*3;for(let t=0;t<=1.001;t+=.2)bumps.push({x:x0+(x1-x0)*t,z:z0+R()*1.6,a:2.4+R()*1.6,s:3.5+R()*2})}
+  if(theme==='mountain')for(let j=0;j<2;j++)bumps.push({x:j?11+R()*6:3+R()*6,z:2.5+R()*3,a:2.6+R()*1.2,s:9});
+  if(terrain==='mesa')for(let j=0,n=1+Math.floor(R()*2);j<n;j++)mesas.push({...away(),r:1.8+R()*2,top:3+Math.floor(R()*2)});
+  const cliff=terrain==='cliffs'?(()=>{const side=Math.floor(R()*3);return side===0?{test:(x,z)=>x<=3+Math.floor(R()*2),h:2}:side===1?{test:(x,z)=>x>=16-Math.floor(R()*2),h:2}:{test:(x,z)=>z<=4+Math.floor(R()*2),h:1+Math.floor(R()*2)}})():null;
+  const H=(x,z)=>{if(core(x,z))return 2;let h=2+bumps.reduce((n,b)=>n+b.a*Math.exp(-((x-b.x)**2+(z-b.z)**2)/b.s),0);for(const m of mesas)if(Math.hypot(x-m.x,z-m.z)<=m.r)h=Math.max(h,m.top);if(cliff&&cliff.test(x,z))h+=cliff.h;return Math.max(2,Math.min(7,Math.round(h)))};
+  const g=Array.from({length:441},()=>cell());
+  for(let z=2;z<=18;z++)for(let x=2;x<=18;x++)if(isLand(x,z))g[key(x,z)]=cell(H(x,z),road(x,z)&&!core(x,z)?'path':'grass');
+  // Roads follow the land but never step more than one level, so every route stays walkable.
+  const walk=i=>g[i].h>0&&(g[i].t==='path'||core(i%N,Math.floor(i/N)));
+  for(let pass=0,changed=true;changed&&pass<60;pass++){changed=false;for(let i=0;i<g.length;i++){if(!walk(i)||core(i%N,Math.floor(i/N)))continue;const x=i%N,z=Math.floor(i/N);for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){if(!valid(x+dx,z+dz))continue;const j=key(x+dx,z+dz);if(walk(j)&&g[i].h>g[j].h+1){g[i].h=g[j].h+1;changed=true}}}}
+  for(let z=zz+sz;z<=18;z++)for(const x of [9,10])if(g[key(x,z)].h)g[key(x,z)]=cell(2,'path');
+  // Lake: centred on open land away from the shrine and plaza; roads crossing it become causeways.
+  let lake=null;if(terrain==='lake'){const cand=[];for(let i=0;i<g.length;i++){const x=i%N,z=Math.floor(i/N);if(g[i].h&&g[i].t==='grass'&&!core(x,z)&&Math.abs(x-9.5)+Math.abs(z-12)>5)cand.push({x,z})}if(cand.length){const c=cand[Math.floor(R()*cand.length)];lake={x:c.x,z:c.z,r:1.6+R()*1.4}}}
+  // Water, fields and plants.
+  const density=theme==='forest'?.3+R()*.2:theme==='mountain'?.38+R()*.15:.12+R()*.1;
   for(let z=2;z<=18;z++)for(let x=2;x<=18;x++){
-    if((x===2||x===18)&&(z===2||z===18))continue;
-    if((x-10)**2+(z-10)**2>91)continue;
-    const reserved=(x>=sx&&x<sx+sz&&z>=zz&&z<zz+sz)||(x>=5&&x<=15&&z>=12&&z<=17);
-    const road=x===7||x===12||z===6||z===11||z===18||x===4||x===16;
-    const h=2+(reserved||road||z>=10?0:Math.min(4,Math.round(lift(x,z))));
-    const a=g[key(x,z)]=cell(h);
-    if(reserved)continue;
-    if(road){a.t='path';continue}
+    const a=g[key(x,z)];if(!a.h||core(x,z)||a.t==='path')continue;
+    if(lake&&Math.hypot(x-lake.x,z-lake.z)<=lake.r){a.t='water';continue}
     const r=R();
-    if(theme==='rice'){if(r<.36)a.t='rice';else if(r<.48)a.t='water';else if(r<.62)a.o=['tree','flower','bamboo'][Math.floor(R()*3)]}
-    else if(theme==='mountain'){if(r<(h>2?.66:.42))a.o=['tree','tree','rock','bamboo'][Math.floor(R()*4)]}
-    else if(r<.40)a.o=['tree','flower','bamboo','rock'][Math.floor(R()*4)];
+    if(theme==='rice'){if(r<.36)a.t='rice';else if(r<.46&&a.h===2)a.t='water';else if(r<.46+density)a.o=['tree','flower','bamboo'][Math.floor(R()*3)]}
+    else if(theme==='mountain'){if(r<density+(a.h>2?.22:0))a.o=['tree','tree','rock','bamboo'][Math.floor(R()*4)]}
+    else if(r<density+(a.h>3?.12:0))a.o=a.h>3?['tree','rock','tree','bamboo'][Math.floor(R()*4)]:['tree','flower','bamboo','rock'][Math.floor(R()*4)];
   }
-  for(let z=zz+sz;z<=18;z++)for(const x of [9,10])g[key(x,z)]=cell(2,'path');
   shrine(g,sx,zz,sz,{forest:'classic',mountain:'mountain',rice:'inari'}[theme],seed);
-  return {tiles:g,bridges:[],season:theme==='mountain'?'autumn':'summer',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[]};
+  const season=weighted(theme==='mountain'?[['autumn',6],['winter',1.5],['summer',2.5]]:theme==='rice'?[['spring',3],['summer',5],['autumn',2]]:[['spring',3.5],['summer',4],['autumn',2.5]],R);
+  const island={tiles:g,bridges:[],season,timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain};
+  if(!plain&&(spawn(g)<0||!allShrinesReachable(g)))return null;
+  return island;
 }
 function graph(g){const nodes=new Set(),edges=new Map();for(let i=0;i<g.length;i++){const a=g[i];if(a.h>0&&['grass','path'].includes(a.t)&&['','flower','firefly','torii','pier'].includes(a.o))nodes.add(i)}for(const i of nodes){const a=g[i],list=[];for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i%N+dx,z=Math.floor(i/N)+dz;if(!valid(x,z))continue;const j=key(x,z),b=g[j];if(nodes.has(j)&&(a.h===b.h||Math.abs(a.h-b.h)===1&&(a.t==='path'&&b.t==='path'||['torii','pier'].includes(a.o)||['torii','pier'].includes(b.o))))list.push(j)}edges.set(i,list)}return {nodes,edges}}
 function entrances(g,gr,i){const a=g[i];if(a?.o!=='shrine')return [];const c=a.complex,arr=[],add=(x,z)=>{if(valid(x,z)){const j=key(x,z);if(gr.nodes.has(j)&&Math.abs(g[j].h-a.h)<=1)arr.push(j)}};for(let x=c.x;x<c.x+c.size;x++)add(x,c.z+c.size);if(arr.length||c.family==='royal')return arr;for(let z=c.z;z<c.z+c.size;z++){add(c.x-1,z);add(c.x+c.size,z)}for(let x=c.x;x<c.x+c.size;x++)add(x,c.z-1);return arr}
@@ -139,4 +164,4 @@ function addFaith(p,n){p.faith=Math.min(MAX_FAITH,p.faith+n)}
 function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 function rewards(player,owner,self,now){resetDay(player,now);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=100,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;return {visitor:10,owner:0}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=100,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const n=Math.min(15,Math.max(0,100-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;return {visitor:20,owner:n}}
-export {STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {day,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
