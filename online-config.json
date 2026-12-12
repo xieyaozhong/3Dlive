@@ -1,5 +1,6 @@
 {
   "enabled": false,
+  "required": true,
   "region": "asia-east1",
   "firebase": {
     "apiKey": "",
