@@ -1,6 +1,6 @@
 
 'use strict';
-const RELEASE=149;
+const RELEASE=150;
 const PREFIX='moriniwa-pwa-';
 const CACHE=PREFIX+'v'+RELEASE;
 const ROOT=new URL('./',self.location.href);
@@ -9,7 +9,7 @@ const ENGINE='https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
 const SHELL=asset('island.html');
 const INDEX=asset('index.html');
 const OFFLINE_HTML='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森庭離線</title><body style="background:#162a29;color:#eee9d9;font:16px system-ui;padding:32px"><h1>森庭 MORINIWA</h1><p>尚未下載完整遊戲。請連線後重新開啟；原本的島嶼存檔不會被刪除。</p><button onclick="location.reload()">重新連線</button></body></html>';
-const core=['index.html','manifest.webmanifest?v=149','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
+const core=['index.html','manifest.webmanifest?v=150','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
 const optional=['city-roster','cityGuard','net','royalGuardian','skyTransit','trade'].map(k=>'portraits/kami-'+k+'.webp.b64?v=135').concat(['sea','water','rice','harvest','mountain','forest','plain'].map(k=>'portraits/kami-'+k+'.webp?v=103'));
 async function fetchTimed(request,ms=9000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:c.signal})}finally{clearTimeout(timer)}}
 async function checkedShell(response){if(!response?.ok)return false;const html=await response.clone().text();return html.includes('name="moriniwa-release" content="'+RELEASE+'"')}
