@@ -160,8 +160,60 @@ function staffView(island,now){
 }
 function collectStaff(island,now){let total=0;for(const i of shrineAnchors(island))for(const r of island.tiles[i].residents||[]){if(!Number.isFinite(r.since))continue;const v=staffPending(r,now),n=Math.floor(v);total+=n;r.carry=v-n;r.lastCollect=now}return total}
 function pickWeighted(list,random){let r=random()*list.reduce((n,[,w])=>n+w,0);for(const [k,w] of list){r-=w;if(r<0)return k}return list[0][0]}
+
+// ---------- Auto placement (自動放置) ----------
+// Places up to `count` blocks of one kind at sensible spots. Same rules as a manual placement; never blocks a
+// route to any shrine or a shrine entrance, and keeps the largest free shrine spot so generation tickets still fit.
+const WALKABLE_OBJECTS=new Set(['flower','firefly','torii','pier']);
+function spotSize(t){for(const size of [4,3,2])for(let z=2;z<=18-size;z++)for(let x=2;x<=18-size;x++){const h=t[key(x,z)].h;if(!h)continue;let ok=true;for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const a=t[key(x+dx,z+dz)];if(a.h!==h||a.t!=='grass'||a.o){ok=false;break}}if(ok&&Array.from({length:size},(_,j)=>t[key(x+j,z+size)]).some(a=>a.h===h&&['','flower','torii'].includes(a.o)&&['grass','path'].includes(a.t)))return size}return 0}
+function autoPlace(island,inventory,tool,count,seed){
+  ensure(Object.hasOwn(items,tool)&&tool!=='grass','這種物塊請手動放置');
+  ensure(Number.isInteger(count)&&count>0&&(inventory[tool]||0)>=count,'物塊不足，請至信仰商店抽取');
+  const g=clone(island),t=g.tiles,inv={...inventory},R=seedRandom(seed);
+  const terrainTool=['raise','path','water','rice'].includes(tool);
+  const blocking=tool==='raise'||tool==='water'||tool==='rice'||(!terrainTool&&!WALKABLE_OBJECTS.has(tool));
+  const anchors=t.flatMap((a,i)=>a.o==='shrine'?[i]:[]),gr=graph(t),entry=new Set(anchors.flatMap(i=>entrances(t,gr,i)));
+  const cheb=(i,j)=>Math.max(Math.abs(i%N-j%N),Math.abs(Math.floor(i/N)-Math.floor(j/N)));
+  const around=(i,r)=>{const out=[],x=i%N,z=Math.floor(i/N);for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++)if((dx||dz)&&valid(x+dx,z+dz))out.push(key(x+dx,z+dz));return out};
+  const side=(i,fn)=>{const x=i%N,z=Math.floor(i/N);let n=0;for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])if(valid(x+dx,z+dz)&&fn(t[key(x+dx,z+dz)]))n++;return n};
+  const eligible=i=>{const a=t[i];if(!a.h||a.o||i===start)return false;if(tool==='torii')return a.t==='path';if(tool==='path')return a.t==='grass';if(entry.has(i))return false;if(tool==='raise')return a.t==='grass'&&a.h<8;return a.t==='grass'};
+  const score=i=>{
+    const a=t[i],j=R()*.6,path=side(i,b=>b.t==='path'),water=side(i,b=>b.h>0&&b.t==='water'),sea=side(i,b=>!b.h),near=nearShrine[i],count=(r,fn)=>around(i,r).filter(k=>fn(t[k])).length;
+    switch(tool){
+      case 'tree':case 'bamboo':return j+count(2,b=>b.o==='tree'||b.o==='bamboo')*.5+(a.h>2?.6:0)-(near<=2?3:0)-path*.3;
+      case 'flower':return j+path*.8+(near<=4?1:0)+water*.3;
+      case 'lamp':case 'jizo':case 'fox':case 'basin':return path?j+2+(near<=4?2:0)-(count(1,b=>b.o===tool)?1.5:0):-1;
+      case 'torii':return j+(near<=5?3-near*.4:0)-(count(2,b=>b.o==='torii')?3:0);
+      case 'rock':return j+count(1,b=>b.h>a.h)*.5+(a.h>2?.5:0);
+      case 'firefly':return j+water+side(i,b=>b.t==='rice')*.6+count(2,b=>b.o==='tree')*.2;
+      case 'pier':return sea?j+2+sea:-1;
+      case 'city':case 'cybercity':case 'shop':case 'cybershop':return j+count(2,b=>['city','cybercity','shop','cybershop'].includes(b.o))*.7+path*.5-(near<=2?2:0);
+      case 'path':return path?j+(path===1?2:.5)+(near<=5?.5:0):-1;
+      case 'water':return j+water*1.5-(path?.5:0)-(near<=2?2:0);
+      case 'rice':return j+side(i,b=>b.t==='rice')*1.2+water*.8-(near<=2?2:0);
+      case 'raise':return j+count(1,b=>b.h>a.h)*.6-(path?1:0)-(near<=2?3:0)+(a.h>2?.4:0);
+    }
+    return j;
+  };
+  const apply=i=>{const a=t[i];if(tool==='raise')a.h++;else if(terrainTool)a.t=tool;else{a.o=tool;if(tool.endsWith('shop'))a.v=i%14}};
+  const start=spawn(t),reach=()=>{const g2=graph(t);if(!g2.nodes.has(start))return false;const d=distances(g2,start);return anchors.every(k=>entrances(t,g2,k).some(j=>d.has(j)))};
+  const nearShrine=t.map((_,i)=>anchors.length?Math.min(...anchors.map(k=>cheb(i,k))):99);
+  const keep=spotSize(t),placed=[];
+  for(let n=0;n<count;n++){
+    const cand=[];for(let i=0;i<t.length;i++)if(eligible(i)){const sc=score(i);if(sc>=0)cand.push([sc,i])}
+    cand.sort((a,b)=>b[0]-a[0]);
+    let done=false;
+    for(const [,i] of cand.slice(0,14)){
+      const before={...t[i]};apply(i);
+      if((blocking&&!reach())||(keep&&spotSize(t)<keep)){t[i]=before;continue}
+      placed.push(i);inv[tool]--;done=true;break;
+    }
+    if(!done)break;
+  }
+  return {island:g,inventory:inv,placed};
+}
 function addFaith(p,n){p.faith=Math.min(MAX_FAITH,p.faith+n)}
 function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 function rewards(player,owner,self,now){resetDay(player,now);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=100,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;return {visitor:10,owner:0}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=100,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const n=Math.min(15,Math.max(0,100-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;return {visitor:20,owner:n}}
-export {day,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {day,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};

@@ -183,6 +183,17 @@ export function handle(db, auth, d, now, rnd) {
       result.kami = { faith: gain, notice: '', seen: p.kamiSeen, limit: OBSERVE_DAILY };
       break;
     }
+    case 'autoPlace': {
+      C.ensure(p.island, '請先生成島嶼');
+      const tool = String(d.tool || ''), have = p.inventory?.[tool] || 0;
+      C.ensure(have > 0, '物塊不足，請至信仰商店抽取');
+      const count = Math.min(have, 10, Number.isInteger(d.count) && d.count > 0 ? d.count : have); // ≤10 per call keeps CPU low; the client chains calls
+      const x = C.autoPlace(p.island, p.inventory, tool, count, seed());
+      C.ensure(x.placed.length > 0, '島上找不到適合放置的位置；可以先清出一些空地');
+      p.island = x.island; p.inventory = x.inventory; p.revision++; invalidateSession(p);
+      result.auto = { tool, placed: x.placed.length, requested: count, tiles: x.placed, left: p.inventory[tool] || 0 };
+      break;
+    }
     case 'request':
       C.ensure(other.uid !== uid, '不能加入自己');
       C.ensure(p.friendIds.length < 40 && other.friendIds.length < 40 && p.outgoing.length < 40 && other.incoming.length < 40, '好友名額已滿');
