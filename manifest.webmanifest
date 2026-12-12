@@ -4,7 +4,7 @@
   "short_name": "森庭",
   "description": "日式微縮造島 · 都市神域 · 好友分身巡禮",
   "lang": "zh-Hant",
-  "start_url": "./island.html?v=145",
+  "start_url": "./island.html?v=146",
   "scope": "./",
   "display": "standalone",
   "background_color": "#152f2c",
@@ -33,7 +33,7 @@
     {
       "name": "進入森庭",
       "short_name": "森庭",
-      "url": "./island.html?v=145",
+      "url": "./island.html?v=146",
       "icons": [
         {
           "src": "./icons/icon-192.png",
