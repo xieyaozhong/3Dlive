@@ -2,9 +2,9 @@
   "id": "./island.html",
   "name": "森庭 MORINIWA",
   "short_name": "森庭",
-  "description": "日式微縮造島 · 神域百景",
+  "description": "日式微縮造島 · 都市神域 · 好友分身巡禮",
   "lang": "zh-Hant",
-  "start_url": "./island.html",
+  "start_url": "./island.html?v=138",
   "scope": "./",
   "display": "standalone",
   "background_color": "#152f2c",
@@ -27,6 +27,19 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "進入森庭",
+      "short_name": "森庭",
+      "url": "./island.html?v=138",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
