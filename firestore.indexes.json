@@ -1,0 +1,20 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "moriniwaPlayers",
+      "fieldPath": "island",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "moriniwaPlayers",
+      "fieldPath": "visits",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "moriniwaPlayers",
+      "fieldPath": "inventory",
+      "indexes": []
+    }
+  ]
+}
