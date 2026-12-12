@@ -1,0 +1,10 @@
+{
+  "enabled": false,
+  "region": "asia-east1",
+  "firebase": {
+    "apiKey": "",
+    "authDomain": "",
+    "projectId": "",
+    "appId": ""
+  }
+}
