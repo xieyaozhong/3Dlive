@@ -1,7 +1,7 @@
 {
-  "enabled": false,
+  "enabled": true,
   "required": true,
-  "api": "",
+  "api": "https://moriniwa.handsomeboy784.workers.dev",
   "firebase": {
     "apiKey": "AIzaSyAR8ybhKLN77qfYcpFh9TL0slzU_hfqkBo",
     "authDomain": "moriniwa-d34e8.firebaseapp.com",
