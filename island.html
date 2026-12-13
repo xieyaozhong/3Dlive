@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="180"><link rel="manifest" href="./manifest.webmanifest?v=180"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="181"><link rel="manifest" href="./manifest.webmanifest?v=181"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
 #autoPanel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #8f9f7855;border-radius:11px;background:#263e34}#autoPanel button,#autoPanel select{font:11px sans-serif;padding:7px 8px;border-radius:8px}#autoPanel select{background:#182f29;color:#e7e6cc;border:1px solid #71826c}#autoStart{background:#d8c59d;color:#26392d;font-weight:bold}#autoProgress{height:4px;flex:1 0 100%;background:#132823;border-radius:6px;overflow:hidden}#autoFill{height:100%;background:#d9bc80;width:0%;transition:width .2s}#tools{grid-template-columns:repeat(6,minmax(0,1fr));max-height:156px;overflow-y:auto;overscroll-behavior:contain}#tools button{min-height:44px}#autoText{font:10px sans-serif;color:#c4d6bd;margin-left:auto}#fireflyToggle.active{background:#d9d9a2;color:#293d2b}@media(min-width:750px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:125px}}@media(max-height:550px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:92px}#autoPanel{padding:4px;margin-bottom:4px}#autoPanel button,#autoPanel select{padding:5px}#message{min-height:0;padding:5px 9px}} 
@@ -194,8 +194,8 @@ button.mail-new{border-color:#ffdf91;color:#ffe9b0}
 .yokai-card{border:1px solid #b9d39a55;background:linear-gradient(135deg,#27423a,#2e2a40);border-radius:14px;padding:13px;margin:10px 0}
 .yokai-card{text-align:center}.yokai-card[data-kind="tengu"]{background:radial-gradient(ellipse at 50% 22%,#714440,#272c3a 78%);border-color:#f0bd8555}.yokai-card canvas{display:block;width:min(220px,100%);height:auto;margin:0 auto}.yokai-card small{color:#d6c9a8}.yokai-result{display:flex;align-items:center;justify-content:center;gap:8px}
 #visitSyncStatus{font:10px/1.35 sans-serif;color:#b8d0ba;flex-basis:100%}#visitSyncStatus:empty{display:none}#visitSync[data-state="error"]{border-color:#d6a57d;color:#f2c69e}
-</style></head><body class="tools-closed"><script>(function(){var q=new URLSearchParams(location.search);if(/\bLine\//i.test(navigator.userAgent||"")&&q.get("openExternalBrowser")!=="1"){q.set("openExternalBrowser","1");location.replace(location.pathname+"?"+q.toString()+location.hash)}})();if(new URLSearchParams(location.search).get("online")==="1")document.body.classList.add("cloud-world");(function(){try{var m=(location.search+location.hash).match(/[?&#](?:friend|c)=([A-Fa-f0-9]{12})/);if(m)localStorage.setItem("moriniwa-invite",JSON.stringify({c:m[1].toUpperCase(),t:Date.now()}))}catch(e){}})();window.__pwaPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwaPrompt=e;document.dispatchEvent(new Event("moriniwa-pwa"))});addEventListener("appinstalled",function(){window.__pwaPrompt=null;window.__pwaDone=true;document.dispatchEvent(new Event("moriniwa-pwa"))});</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=180">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
-<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v180</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v180</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
+</style></head><body class="tools-closed"><script>(function(){var q=new URLSearchParams(location.search);if(/\bLine\//i.test(navigator.userAgent||"")&&q.get("openExternalBrowser")!=="1"){q.set("openExternalBrowser","1");location.replace(location.pathname+"?"+q.toString()+location.hash)}})();if(new URLSearchParams(location.search).get("online")==="1")document.body.classList.add("cloud-world");(function(){try{var m=(location.search+location.hash).match(/[?&#](?:friend|c)=([A-Fa-f0-9]{12})/);if(m)localStorage.setItem("moriniwa-invite",JSON.stringify({c:m[1].toUpperCase(),t:Date.now()}))}catch(e){}})();window.__pwaPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwaPrompt=e;document.dispatchEvent(new Event("moriniwa-pwa"))});addEventListener("appinstalled",function(){window.__pwaPrompt=null;window.__pwaDone=true;document.dispatchEvent(new Event("moriniwa-pwa"))});</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=181">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
+<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v181</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v181</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><button id="kamiNotice" hidden aria-live="polite"></button><button id="wanderNotice" hidden aria-live="polite"></button><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="tools"></div><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="guideDialog" class="action-guide" hidden></div><div id="bookContent" class="bookContent"></div></dialog>
 <script src="./vendor/qrcode-generator.js?v=137"></script><script type="module">
@@ -387,7 +387,7 @@ function normalizePilgrimage(raw,grid){const list=[],seen=new Set();if(!Array.is
 function pilgrimageUpdate(raw,grid,i,replace=-1){const slots=normalizePilgrimage(raw,grid),a=grid[i];if(!Number.isInteger(i)||a?.o!=='shrine'||!Number.isInteger(a.lore?.seed)||typeof a.lore?.name!=='string')return {slots,status:'invalid'};if(slots.some(p=>p.i===i))return {slots,status:'exists'};const ref={i,seed:a.lore.seed,name:a.lore.name};if(slots.length<PILGRIMAGE_LIMIT){slots.push(ref);return {slots,status:'added'}}if(Number.isInteger(replace)&&replace>=0&&replace<slots.length){slots[replace]=ref;return {slots,status:'replaced'}}return {slots,status:'full'}}
 function snapshot(){return JSON.stringify({tiles,season,night,timeOfDay,fireflyEnabled,weatherMode,weatherKind,pilgrimageSlots,bridges})}
 const knownObjects=['','tree','torii','shrine','lamp','flower','jizo','bamboo','basin','saisen','xtree_snow','xtree_pink','xtree_gold','xtree_shrine','xtree_giant','xwreath','xsleigh','xgingerbread','xarch','xglobe','xcandle','xsanta','xpenguin','jfhouse','jflantern','kappaSpring','tenguFan','onsen','yuya','ashiyu','holotree','holoflower','holosign','pine','iris','camellia','komainu','daruma','tanuki','maneki','bonfire','scarecrow','wisteria','zen','windbell','castle','waterwheel','kagura','sakura','maple','hydrangea','bench','ema','well','chochin','bell','stall','pagoda','teahouse','xmastree','snowman','giftbox','candycane','reindeer','fox','firefly','rock','pier','shrine_part','cave','city','cybercity','shop','cybershop','harbor','skyport'];
-function restore(raw){const p=JSON.parse(raw);if(!Array.isArray(p.tiles)||p.tiles.length!==N*N||!p.tiles.every(a=>Number.isInteger(a.h)&&a.h>=0&&a.h<=8&&['grass','water','path','rice'].includes(a.t)&&typeof a.o==='string'))throw Error('存檔格式不符');for(const a of p.tiles)if(!knownObjects.includes(a.o))a.o='';tiles=p.tiles;repairComplexes(tiles);bridges=normalizeBridges(p.bridges,tiles);bridgeFirst=-1;pilgrimageSlots=normalizePilgrimage(p.pilgrimageSlots,tiles);season=['spring','summer','autumn','winter'].includes(p.season)?p.season:'summer';timeOfDay=['day','sunset','night'].includes(p.timeOfDay)?p.timeOfDay:(p.night?'night':'day');night=timeOfDay==='night';fireflyEnabled=p.fireflyEnabled!==false;weatherMode=weatherKeys.includes(p.weatherMode)?p.weatherMode:'auto';weatherKind=weatherMode==='auto'?(weatherKeys.includes(p.weatherKind)?p.weatherKind:'clear'):weatherMode;if(seasonMode!=='fixed')season=autoSeason();$('season').value=seasonMode==='fixed'?season:'auto';dirty=true}
+function restore(raw){const p=JSON.parse(raw);if(!Array.isArray(p.tiles)||p.tiles.length!==N*N||!p.tiles.every(a=>Number.isInteger(a.h)&&a.h>=0&&a.h<=8&&['grass','water','path','rice'].includes(a.t)&&typeof a.o==='string'))throw Error('存檔格式不符');for(const a of p.tiles)if(!knownObjects.includes(a.o))a.o='';tiles=p.tiles;repairComplexes(tiles);bridges=normalizeBridges(p.bridges,tiles);bridgeFirst=-1;pilgrimageSlots=normalizePilgrimage(p.pilgrimageSlots,tiles);season=['spring','summer','autumn','winter'].includes(p.season)?p.season:'summer';timeOfDay=['day','sunset','night'].includes(p.timeOfDay)?p.timeOfDay:(p.night?'night':'day');night=timeOfDay==='night';fireflyEnabled=p.fireflyEnabled!==false;if(!cloudMode||weatherMode==='auto'){weatherMode=weatherKeys.includes(p.weatherMode)?p.weatherMode:'auto';weatherKind=weatherMode==='auto'?(weatherKeys.includes(p.weatherKind)?p.weatherKind:'clear'):weatherMode}if(seasonMode!=='fixed')season=autoSeason();$('season').value=seasonMode==='fixed'?season:'auto';dirty=true}
 starter();try{const raw=cloudMode?null:localStorage.getItem(store);if(raw)restore(raw)}catch(e){saveOK=false}
 function save(){if(!auto){if(removeStandaloneCaves(tiles))dirty=true;const checkedBridges=normalizeBridges(bridges,tiles);if(checkedBridges.length!==bridges.length)dirty=true;bridges=checkedBridges;syncShrines();if(syncResidents())dirty=true;pilgrimageSlots=normalizePilgrimage(pilgrimageSlots,tiles)}if(cloudMode){saveOK=true}else if(visitor)persistVisitorStamps();else try{localStorage.setItem(store,snapshot());saveOK=true}catch(e){saveOK=false}stats()}
 function remember(){if(visitor||cloudMode)return;undo.push(snapshot());if(undo.length>30)undo.shift();$('undo').disabled=false}
@@ -406,8 +406,56 @@ function resetView(){az=.78;el=.62;pan.set(0,homePanY(),0);lastFit=fitZoom();zoo
 new ResizeObserver(resize).observe($('view'));window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);resize();
 const G={box:new T.BoxGeometry(1,1,1),rock:new T.DodecahedronGeometry(1,0),leaf:new T.IcosahedronGeometry(1,0),pine:new T.ConeGeometry(1,1,7),cyl:new T.CylinderGeometry(1,1,1,8),trunk:new T.CylinderGeometry(.62,1,1,7),ball:new T.SphereGeometry(1,8,6)};
 const mats=new Map();function material(c,e=0){let k=c+':'+e;if(!mats.has(k))mats.set(k,new T.MeshStandardMaterial({color:c,roughness:.91,emissive:e?c:0,emissiveIntensity:e}));return mats.get(k)}
+// Keep immutable rest matrices for plants only. The live matrices remain in the
+// original draw batches, so a gust never rebuilds the island or moves a shrine.
+const plantPatches=[],plantBatches=new Set(),windMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const plantFlex={sakura:.195,maple:.22,pine:.145,iris:.46,hydrangea:.24,camellia:.23};
+let currentPlant=null,plantLast=-1,plantsAtRest=true;
+function startPlant(x,y,z,flex){
+ currentPlant={x,y,z,flex,parts:[]};plantPatches.push(currentPlant)
+}
+function endPlant(){currentPlant=null}
+function clearPlants(){
+ plantPatches.length=0;plantBatches.clear();endPlant();plantLast=-1;plantsAtRest=true
+}
+function plantPart(batch,rest){
+ // Store the translation pivot with each cluster, including its leaf tips.
+ currentPlant.parts.push({batch,offset:batch.data.length*16,rest:rest.elements});
+ plantBatches.add(batch)
+}
+function gustAt(x,z,t){
+ const u=t*2.32-x*.91-z*.32;
+ const roll=.5+.5*Math.sin(u+.55*Math.sin(t*.86-z*.57));
+ return .18+.81*roll*roll+.13*Math.sin(u*2.64+t*1.73+z*1.6)+.07*Math.sin(9.1*t-x*2.1)
+}
+function bendPlants(t,strength){
+ const calm=strength<.002;
+ if(calm&&plantsAtRest||!calm&&plantLast>=0&&t-plantLast<1/32)return;
+ plantLast=t;plantsAtRest=calm;
+ const m=windMotion.matches?.28:1;
+ for(const patch of plantPatches){
+  const {x,y,z,parts,flex}=patch;
+  // The gust arrives in sequence across the island. All connected parts
+  // shear by the same amount per unit of height, including stems and buds.
+  const lean=calm?0:gustAt(x,z,t)*flex*strength*m;
+  const dir=.285+.12*Math.sin(t*1.68+z*.46-x*.59);
+  const cy=1/Math.sqrt(1+lean*lean*(1+dir*dir)),sx=lean*cy,sz=sx*dir;
+  for(const part of parts){
+   const a=part.batch.mesh.instanceMatrix.array,b=part.rest,o=part.offset;
+   if(calm){a.set(b,o);continue}
+   for(let j=0;j<16;j+=4){
+    const dy=b[j+1]-(j===12?y:0);
+    a[o+j]=b[j]+sx*dy;
+    a[o+j+1]=b[j+1]+(cy-1)*dy;
+    a[o+j+2]=b[j+2]+sz*dy
+   }
+  }
+ }
+ for(const b of plantBatches)b.mesh.instanceMatrix.needsUpdate=true
+}
+
 const batch=new Map(),object=new T.Object3D();let world=new T.Group();scene.add(world);let birdPerches=[],animalActors=[],animalHits=[],shrineHits=[],residentHits=[],residentActors=[],residentNav=new Map(),captureShrine=null,hits=[],glows=[],falls=[],lanterns=[];
-function add(g,c,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0,e=0){const k=g+'|'+c+'|'+e;if(!batch.has(k))batch.set(k,{g,m:material(c,e),data:[]});object.position.set(x,y,z);object.rotation.set(rx,ry,rz);object.scale.set(sx,sy,sz);object.updateMatrix();if(captureShrine){const geometry=G[g];if(!geometry.boundingBox)geometry.computeBoundingBox();const b=geometry.boundingBox.clone().applyMatrix4(object.matrix);captureShrine.push({g,minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z})}batch.get(k).data.push(object.matrix.clone())}
+function add(g,c,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0,e=0){const k=g+'|'+c+'|'+e;if(!batch.has(k))batch.set(k,{g,m:material(c,e),data:[]});object.position.set(x,y,z);object.rotation.set(rx,ry,rz);object.scale.set(sx,sy,sz);object.updateMatrix();if(captureShrine){const geometry=G[g];if(!geometry.boundingBox)geometry.computeBoundingBox();const b=geometry.boundingBox.clone().applyMatrix4(object.matrix);captureShrine.push({g,minX:b.min.x,maxX:b.max.x,minY:b.min.y,maxY:b.max.y,minZ:b.min.z,maxZ:b.max.z})}const b=batch.get(k),rest=object.matrix.clone();if(currentPlant)plantPart(b,rest);b.data.push(rest)}
 const palettes={spring:{grass:[0x728e65,0x839c6e,0x637f57],leaf:[0xd9b3b3,0xc68d9d,0xe8c8c2],pine:[0x416a55,0x547c61],flower:0xffd7df},summer:{grass:[0x587d51,0x668b57,0x486d48],leaf:[0x55775a,0x71946b,0x365e50],pine:[0x305c50,0x487960],flower:0xf2e4bd},autumn:{grass:[0x93834d,0x827d48,0x6d7549],leaf:[0xc17c43,0xb55b3e,0xdca65b],pine:[0x486951,0x5d7d58],flower:0xf7cf78},winter:{grass:[0xbac6c0,0xd9dfd6,0xa7b6b0],leaf:[0xc9d6ce,0xb2c9c4,0xe0e7e0],pine:[0x577b73,0x8da8a1],flower:0xe1f4ed}};
 const pick=(a,n)=>a[Math.floor(rng(n)*a.length)];
 const glowCanvas=document.createElement('canvas');glowCanvas.width=64;glowCanvas.height=64;const gc=glowCanvas.getContext('2d'),grad=gc.createRadialGradient(32,32,0,32,32,32);grad.addColorStop(0,'rgba(255,226,157,0.85)');grad.addColorStop(.18,'rgba(255,198,106,0.36)');grad.addColorStop(1,'rgba(255,185,80,0)');gc.fillStyle=grad;gc.fillRect(0,0,64,64);const glowTex=new T.CanvasTexture(glowCanvas);
@@ -1183,7 +1231,7 @@ function mAshiyu(x,y,z,n){const P=(g,c,u,v,w,a,b,d,rx=0,ry=0,rz=0,e=0)=>add(g,c,
  for(const sd of [-1,1]){P('box',0x8a6a48,0,.14,sd*.26,.74,.035,.1);for(const u of [-.3,.3])P('box',0x6b4f36,u,.07,sd*.26,.04,.12,.04)}
  for(const u of [-.36,.36])for(const w of [-.32,.32])P('cyl',0x6b4f36,u,.3,w,.022,.56,.022);for(const sd of [-1,1])P('box',0x3a3f44,0,.62,sd*.17,.86,.03,.36,sd*.5,0,0);P('box',0x2a2e32,0,.7,0,.88,.04,.05)}
 Object.assign(extraModels,{onsen:mOnsen,yuya:mYuya,ashiyu:mAshiyu});
-// v180 未來都市: metal plating instead of grass, panelled cliffs, neon torii and posts, hologram plants.
+// v181 未來都市: metal plating instead of grass, panelled cliffs, neon torii and posts, hologram plants.
 function futurePlate(x,z,a,n,X,Y,Z){const P=(c,u,w,sx,sz,e=0,h=.012)=>add('box',c,X+u,Y+.016,Z+w,sx,h,sz,0,0,0,e);
  // Four panels with dark seams, a raised hatch now and then, and light lines along some edges.
  P(0x3c4651,0,0,.82,.012,0,.008);P(0x3c4651,0,0,.012,.82,0,.008);
@@ -1317,7 +1365,7 @@ function seaField(grid,res=SEA_RES,span=SEA_SPAN){const land=seaDistance(grid,'l
 let seaSignature='',seaRich=true;try{seaRich=localStorage.getItem('moriniwa-sea-fx')!=='off'}catch(e){}
 const seaPixels=new Uint8Array(SEA_RES*SEA_RES*4);seaPixels.fill(255);
 const seaTexture=new T.DataTexture(seaPixels,SEA_RES,SEA_RES,T.RGBAFormat,T.UnsignedByteType);seaTexture.minFilter=T.LinearFilter;seaTexture.magFilter=T.LinearFilter;seaTexture.generateMipmaps=false;seaTexture.needsUpdate=true;
-const seaU={uTime:{value:0},uMode:{value:2},uRich:{value:1},uField:{value:seaTexture},uSpan:{value:SEA_SPAN},uMax:{value:SEA_MAX},uDetail:{value:1},uEye:{value:new T.Vector3(.5,.6,.5)},uLight:{value:new T.Vector3(-.5,.75,.3)},uFog:{value:new T.Color(0x223c38)},uFogDensity:{value:.023},uDeep:{value:new T.Color(0x21545b)},uShallow:{value:new T.Color(0x548b83)},uSky:{value:new T.Color(0x738a92)},uGlint:{value:new T.Color(0xc0d6df)},uFoam:{value:new T.Color(0xc4ddd3)},uSunsetStrength:{value:1},uSunsetAnchor:{value:new T.Vector2(0,0)},uCloudShade:{value:0},uHorizonMix:{value:0},uHorizon:{value:new T.Color(0xd6a690)},uWeatherRain:{value:0},uWeatherWind:{value:0}};
+const seaU={uTime:{value:0},uMode:{value:2},uRich:{value:1},uField:{value:seaTexture},uSpan:{value:SEA_SPAN},uMax:{value:SEA_MAX},uDetail:{value:1},uEye:{value:new T.Vector3(.5,.6,.5)},uLight:{value:new T.Vector3(-.5,.75,.3)},uFog:{value:new T.Color(0x223c38)},uFogDensity:{value:.023},uDeep:{value:new T.Color(0x21545b)},uShallow:{value:new T.Color(0x548b83)},uSky:{value:new T.Color(0x738a92)},uGlint:{value:new T.Color(0xc0d6df)},uFoam:{value:new T.Color(0xc4ddd3)},uSunsetStrength:{value:1},uSunsetAnchor:{value:new T.Vector2(0,0)},uCloudShade:{value:0},uHorizonMix:{value:0},uHorizon:{value:new T.Color(0xd6a690)},uWeatherRain:{value:0},uWeatherWind:{value:0},uStorm:{value:0},uFlash:{value:0},uStrike:{value:new T.Vector2()}};
 const waterMat=new T.ShaderMaterial({uniforms:seaU,depthWrite:true,transparent:false,vertexShader:`
 varying vec2 vSea;
 varying float vDepth;
@@ -1325,7 +1373,8 @@ void main(){vec4 world=modelMatrix*vec4(position,1.0);vec4 view=viewMatrix*world
 `,fragmentShader:`
 uniform float uTime,uMode,uRich,uSpan,uMax,uDetail,uFogDensity,uSunsetStrength,uCloudShade;
 uniform vec2 uSunsetAnchor;
-uniform float uHorizonMix,uWeatherRain,uWeatherWind;
+uniform float uHorizonMix,uWeatherRain,uWeatherWind,uStorm,uFlash;
+uniform vec2 uStrike;
 uniform vec3 uHorizon;
 uniform sampler2D uField;
 uniform vec3 uEye,uLight,uFog,uDeep,uShallow,uSky,uGlint,uFoam;
@@ -1384,6 +1433,15 @@ void main(){
  }
  if(uWeatherRain>.01){vec2 rp=p*6.0;vec2 id=floor(rp);float h=fract(sin(dot(id,vec2(127.1,311.7)))*43758.5453);vec2 q=fract(rp)-vec2(.5+.17*sin(h*31.0),.5+.17*cos(h*29.0));float age=fract(t*(1.5+h*.7)+h);float ripple=1.0-smoothstep(.025,.075,abs(length(q)-age*.38));col=mix(col,uFoam,ripple*(1.0-age)*uWeatherRain*.20*(1.0-smoothstep(24.0,64.0,vDepth)));}
  col*=1.0-uCloudShade*.13;
+ if(uWeatherRain>.01){
+   // Cloud cover cools the sea. The flash is brightest near the point of contact.
+   col*=mix(vec3(1.0),vec3(.56,.64,.78),uWeatherRain);
+   col=mix(col,col*vec3(.43,.47,.79)+vec3(.003,.012,.036),uStorm);
+   if(uFlash>.001){
+     vec2 d=vSea-uStrike;
+     col+=vec3(.38,.49,.79)*uFlash*(.11+.72*exp(-.081*dot(d,d)));
+   }
+ }
  float fog=1.0-exp(-uFogDensity*uFogDensity*vDepth*vDepth);
  col=mix(col,uFog,clamp(fog,0.0,.94));
  gl_FragColor=vec4(max(col,vec3(0.0)),1.0);
@@ -1945,18 +2003,18 @@ $('animalToggle').onclick=()=>{animalEnabled=!animalEnabled;try{localStorage.set
 function showAnimals(){closeMore();worship=null;book.replaceChildren();$('bookTitle').textContent='森庭 · 島上生靈';const list=auto?[]:faunaPlan(tiles);const seaBook=node('button','海洋生靈圖鑑','animalBookLink');iconLabel(seaBook,'water','海洋生靈圖鑑');seaBook.onclick=showMarineBook;book.append(seaBook);book.append(node('p',list.length+' 隻小生靈 · '+new Set(list.map(a=>a.kind==='bird'?(a.birdSpecies||'sparrow'):a.kind)).size+' 種動物','sub'));if(!animalEnabled)book.append(node('p','目前小動物顯示已關閉，可由更多選單重新開啟。','disclaimer'));if(!list.length)book.append(node('p','島上尚未出現合適棲地；完成建造後再來看看。'));for(const a of list){const d=a.kind==='bird'?{...fauna.bird,...birdData(a)}:fauna[a.kind],b=node('button',undefined,'animalEntry'),txt=node('div');txt.append(node('strong',a.name+' · '+d.name),node('span',faunaVariant(a).name+(faunaVariant(a).rare?' · 稀有':'')+' · '+(faunaVisible(a.kind,timeOfDay,season,faunaVariant(a))?'活動時段':'休息中')));b.append(iconNode(d.icon),txt);b.onclick=()=>openAnimal(a.id);book.append(b)}const back=node('button','返回神社圖鑑');back.onclick=showBook;book.append(back,node('p','小動物會依棲地出現，不占建造格；地形改變時，牠們的分布可能隨之改變。','disclaimer'));if(!shrineDialog.open)shrineDialog.showModal();book.scrollTop=0;shrineDialog.scrollTop=0}
 function openAnimal(id){const a=faunaPlan(tiles).find(p=>p.id===id);if(!a)return;const d=a.kind==='bird'?{...fauna.bird,...birdData(a)}:fauna[a.kind];book.replaceChildren();$('bookTitle').textContent='生靈小誌';const hero=node('div',undefined,'animalHero'),txt=node('div');txt.append(node('span',d.name,'stamp'),node('h3',a.name));hero.append(iconNode(d.icon),txt);book.append(hero,node('p',d.description));const v=faunaVariant(a);bookField('個體造型',v.name+(v.rare?' · 稀有個體':''));if(kamiActive?.mode==='mimic'&&kamiActive.hostId===id){bookField('神明擬態',kamiActive.kami+' · '+kamiActive.title);book.append(kamiPortraitPanel(kamiActive));appendKamiLink(kamiActive)}const creature=animalActors.find(p=>p.id===id);if(animalTemperaments[a.kind]&&creature){bookField('與人物的關係',creature.trust>.35?'較親近':creature.trust<-.2?'保持警戒':'尚不熟悉');if(creature.lastInteraction)bookField('最近互動',creature.lastInteraction);if(creature.encounter)bookField('目前互動',creature.encounter.a.name+' · '+(dailyLabels[creature.encounter.a.action]||'互動中'))}bookField('棲地',d.habitat);bookField('活動時段',a.kind==='butterfly'&&v.night?'白天、夕陽、夜晚（冬季休眠）':d.hours);if(a.kind==='bird'){const actor=animalActors.find(p=>p.id===id);bookField('目前行為',!actor||!faunaVisible(a.kind,timeOfDay,season,v)?'休息中':actor.birdState==='flying'?(actor.flight?.elapsed/actor.flight?.duration>.84?'準備降落':'曲線飛行中'):actor.perch?.type==='torii'?'停在鳥居上':actor.perch?.type==='roof'?'停在神社屋脊上':actor.birdState==='hover'?'盤旋中':'在地面休息')}if(tiles[a.origin]?.lore)bookField('附近神社',tiles[a.origin].lore.name);const locate=node('button','尋找小動物');locate.disabled=!animalEnabled||!faunaVisible(a.kind,timeOfDay,season,faunaVariant(a));locate.onclick=()=>{const actor=animalActors.find(p=>p.id===id);if(!actor)return;shrineDialog.close();pan.copy(actor.root.position);pan.y+=.12;zoom=Math.max(.63,.52/viewAspect());updateCamera();selectTool('view');message('來到 '+a.name+' 身旁。')};const back=node('button','返回生靈圖鑑');back.onclick=showAnimals;const row=node('div',undefined,'actionsBook');row.append(back,locate);book.append(row);if(!shrineDialog.open)shrineDialog.showModal();book.scrollTop=0;shrineDialog.scrollTop=0}
 $('animalBook').onclick=showAnimals;
-function rebuild(){futureIsland=tiles.some(a=>a.cy);holoActors=[];const bathGraph=onsenTerrainGraph(tiles),bathRoutes=onsenApproachRoutes(tiles,bathGraph),bathCells=new Map(bathRoutes.flatMap(r=>r.cells.map(c=>[c.i,c])));urbanZoneCache=urbanEcology(tiles);airCars=[];cyberActors=[];cityLightCandidates=[];cityLights=[];shopHits=[];clearKamiHostTint();bridgeActors=[];bridgeHits=[];caveSites=[];caveRoofs=[];caveDrops=[];caveLife=[];scene.remove(world);world.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.userData.residentGeometry||o.userData.fallGeometry||o.userData.onmyoGeometry||o.userData.caveGeometry)o.geometry.dispose();if(o.userData.onmyoMaterial)o.material.dispose()});world=new T.Group();scene.add(world);batch.clear();hits=[];shrineHits=[];residentHits=[];residentActors=[];residentNav.clear();birdPerches=[];animalActors=[];animalHits=[];glows=[];falls=[];lanterns=[];const p=palettes[season];for(let z=0;z<N;z++)for(let x=0;x<N;x++){const a=get(x,z),n=key(x,z),X=(x-10)*S,Z=(z-10)*S,Y=a.h*.56;const hit=new T.Mesh(G.box,hitMat);hit.position.set(X,a.u?-.2:a.h?Y: -.19,Z);hit.scale.set(S,.02,S);hit.userData={x,z};world.add(hit);hits.push(hit);if(a.o==='shrine'){const c=complexInfo(a,n),sh=new T.Mesh(G.box,hitMat);sh.position.set((c.x+(c.size-1)/2-10)*S,(a.h?Y:.04)+(c.family==='royal'?1.55:.65),(c.z+(c.size-1)/2-10)*S);sh.scale.set(c.size*S,c.family==='royal'?3.3:c.family&&c.family!=='classic'?2.5:1.4,c.size*S);sh.userData={x,z};world.add(sh);shrineHits.push(sh)}if(!a.h){if(a.o==='pier')pier(X,.04,Z,n);if(a.o==='torii')gate(X,-.18,Z,n,'sea',formOf(a,n,4));if(a.o==='shrine')renderShrineAndNav(n);continue;}
+function rebuild(){clearPlants();futureIsland=tiles.some(a=>a.cy);holoActors=[];const bathGraph=onsenTerrainGraph(tiles),bathRoutes=onsenApproachRoutes(tiles,bathGraph),bathCells=new Map(bathRoutes.flatMap(r=>r.cells.map(c=>[c.i,c])));urbanZoneCache=urbanEcology(tiles);airCars=[];cyberActors=[];cityLightCandidates=[];cityLights=[];shopHits=[];clearKamiHostTint();bridgeActors=[];bridgeHits=[];caveSites=[];caveRoofs=[];caveDrops=[];caveLife=[];scene.remove(world);world.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.userData.residentGeometry||o.userData.fallGeometry||o.userData.onmyoGeometry||o.userData.caveGeometry)o.geometry.dispose();if(o.userData.onmyoMaterial)o.material.dispose()});world=new T.Group();scene.add(world);batch.clear();hits=[];shrineHits=[];residentHits=[];residentActors=[];residentNav.clear();birdPerches=[];animalActors=[];animalHits=[];glows=[];falls=[];lanterns=[];const p=palettes[season];for(let z=0;z<N;z++)for(let x=0;x<N;x++){const a=get(x,z),n=key(x,z),X=(x-10)*S,Z=(z-10)*S,Y=a.h*.56;const hit=new T.Mesh(G.box,hitMat);hit.position.set(X,a.u?-.2:a.h?Y: -.19,Z);hit.scale.set(S,.02,S);hit.userData={x,z};world.add(hit);hits.push(hit);if(a.o==='shrine'){const c=complexInfo(a,n),sh=new T.Mesh(G.box,hitMat);sh.position.set((c.x+(c.size-1)/2-10)*S,(a.h?Y:.04)+(c.family==='royal'?1.55:.65),(c.z+(c.size-1)/2-10)*S);sh.scale.set(c.size*S,c.family==='royal'?3.3:c.family&&c.family!=='classic'?2.5:1.4,c.size*S);sh.userData={x,z};world.add(sh);shrineHits.push(sh)}if(!a.h){if(a.o==='pier')pier(X,.04,Z,n);if(a.o==='torii')gate(X,-.18,Z,n,'sea',formOf(a,n,4));if(a.o==='shrine')renderShrineAndNav(n);continue;}
 if(a.u){underseaTile(x,z,a,n,X,Z);if(a.o==='shrine')renderShrineAndNav(n);continue}if(a.c){cliffLedge(x,z,a,n,X,Y,Z);continue}if(a.b){skyDeck(x,z,a,n,X,Y,Z);continue}const grass=futureIsland?pick(FUT_PLATE,n):a.sc?pick([0x4f4945,0x5a524c,0x46413d],n):pick(p.grass,n);if(a.f)floatingBase(x,z,n,X,Y,Z);else add('box',futureIsland?0x252d37:0x394b45,X,Y/2-.12,Z,S-.014,Y+.24,S-.014);add('box',a.t==='water'?(a.l?0x2a1712:a.hs?0x9fd8d0:futureIsland?0x15435a:0x427b80):a.t==='path'?(futureIsland?0x46515d:0x9c9980):a.t==='rice'?0x7b774c:grass,X,Y-.045,Z,S-.012,.12,S-.012);if(futureIsland&&a.t==='grass')futurePlate(x,z,a,n,X,Y,Z);
 for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const b=get(x+dx,z+dz);if(b.h<a.h&&!b.b){let diff=(a.h-b.h)*.56;if(diff>=1.6&&!a.f&&!futureIsland&&rng(n*3+dx*7+dz*11)>.62){const r0=rng(n+dx*5+dz*9),py=Y-.45-r0*(diff-.9),ox=X+dx*.47,oz=Z+dz*.47;add('trunk',0x5b4536,ox+dx*.08,py+.05,oz+dz*.08,.025,.24,.025,dz*.9,0,-dx*.9);add('pine',pick([0x2f5a3a,0x3b6b45],n+dx),ox+dx*.2,py+.18,oz+dz*.2,.13,.16,.13);add('pine',0x335f40,ox+dx*.2,py+.27,oz+dz*.2,.09,.12,.09)}for(let j=0;j<(a.f&&!b.h?1:Math.min(4,Math.ceil(diff/.42)));j++){let r=n*17+j+dx*3+dz;if(futureIsland){futureWall(X,Y,Z,dx,dz,j,r);continue}add('rock',pick([0x58645b,0x46574e,0x6a7060,0x44554d],r),X+dx*.415+(dz?(rng(r+9)-.5)*.45:0),Y-.22-j*.40,Z+dz*.415+(dx?(rng(r+4)-.5)*.45:0),.17+rng(r)*.14,.25,.23,0,rng(r+3)*4,.13);if(j===0&&rng(r+4)>.45)add('leaf',grass,X+dx*.425,Y-.07,Z+dz*.425,.22,.06,.20)}if(a.t==='water'&&(b.t==='water'||!b.h)){if(a.l)lavaFall(X,Y,Z,diff,dx,dz,b,n);else if(!a.hs)waterfall(X,Y+.01,Z,diff,dx,dz,n,b)}}}
 if(a.t==='water'&&a.l){lavaTile(x,z,X,Y,Z,n);continue}if(a.t==='water'&&a.hs)onsenTile(x,z,X,Y,Z,n);if(a.t==='water'){for(let j=0;j<4;j++)if(futureIsland&&!a.hs)add('box',0x5fe6ff,X+(rng(n+j)-.5)*.62,Y+.022,Z+(rng(n+j+55)-.5)*.65,.13+rng(n+j+44)*.18,.006,.012,0,0,0,.9);else add('box',a.hs?0xd8efe9:0x85b7b2,X+(rng(n+j)-.5)*.62,Y+.021,Z+(rng(n+j+55)-.5)*.65,.13+rng(n+j+44)*.18,.008,.015);if(a.o==='pier')pier(X,Y,Z,n);if(a.o==='torii')gate(X,Y,Z,n,'water',formOf(a,n,4));if(a.o==='shrine')renderShrineAndNav(n);continue}
 if(a.o==='shrine_part')continue;
 if(a.t==='path'){for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const b=get(x+dx,z+dz);if(b.h===a.h-1&&b.h>0&&b.t==='path'&&!b.b){for(let step=0;step<4;step++){const dist=.24+step*.20,top=Y-(step+1)*.14;add('box',futureIsland?0x6b7784:0x989784,X+dx*dist,top-.07,Z+dz*dist,dx?.20:.65,.14,dz?.20:.65)}}}if(!bathCells.has(n))if(futureIsland)futureWalk(x,z,n,X,Y,Z);else for(let j=0;j<3;j++)for(let i=0;i<3;i++){const k=n*13+i+j*3;add('box',pick([0xb4b19a,0xa4a28d,0x92937f,0xbdb39a],k),X+(i-1)*.277,Y+.017,Z+(j-1)*.277,.264,.05,.264,0,(rng(k)-.5)*.075)}}
 if(a.t==='path'&&!futureIsland&&!bathCells.has(n)&&near(x,z,b=>isCyberObject(b.o)||b.complex?.family==='cyber',1)){for(const side of [-1,1]){add('box',0x283845,X+side*.34,Y+.046,Z,.105,.012,.84);add('box',side<0?cyberCyan:cyberPink,X+side*.34,Y+.057,Z,.025,.009,.78,0,0,0,1.25)}}
-if(a.t==='rice'){for(let j=0;j<3;j++)for(let i=0;i<3;i++){const u=X+(i-1)*.25,v=Z+(j-1)*.25;for(let k=0;k<3;k++){let col=season==='winter'?0xb3bdb1:season==='autumn'?0xc5ac5f:0x9da95e;add('box',col,u+(k-1)*.036,Y+.12,v,.024,.24,.025,0,0,(k-1)*.25);add('leaf',0xd4be79,u+(k-1)*.06,Y+.24,v,.028,.062,.028)}}}
-if(a.t==='grass'&&!a.sc&&!futureIsland&&!isCityObject(a.o)&&!bathCells.has(n)){for(let i=0;i<7;i++){let u=X+(rng(n*21+i)-.5)*.78,v=Z+(rng(n*17+i+8)-.5)*.78;add('pine',pick(p.grass,n+i+31),u,Y+.085,v,.026,.16,.026,0,0,(rng(i+n)-.5)*.5)}}
-if(a.o==='tree')tree(X,Y,Z,n,near(x,z,b=>b.o==='shrine',3));
-if(futureIsland&&LIVING_PLANTS.has(a.o))planter(X,Y,Z,n);if(a.o==='flower'||(a.t==='grass'&&!a.sc&&!futureIsland&&!isCityObject(a.o)&&!bathCells.has(n)&&rng(n+7)>.79)){for(let j=0;j<(a.o==='flower'?12:3);j++){const u=X+(rng(n*13+j)-.5)*.73,v=Z+(rng(n*17+j+61)-.5)*.73;add('cyl',0x5b8358,u,Y+.105,v,.013,.21,.013);for(let k=0;k<5;k++){let t=k*Math.PI*2/5;add('leaf',p.flower,u+Math.cos(t)*.035,Y+.21,v+Math.sin(t)*.035,.034,.018,.034)}add('ball',0xe0bc77,u,Y+.225,v,.024,.014,.024)}}
-if(a.o==='lamp')lamp(X,Y,Z,n);if(a.o==='jizo')jizo(X,Y,Z,n);if(a.o==='bamboo')bamboo(X,Y,Z,n);if(a.o==='basin')basin(X,Y,Z,n);if(a.o==='saisen')saisenBox(X,Y,Z,n);extraModels[a.o]?.(X,Y,Z,n);if(a.o==='fox')fox(X,Y,Z,n);if(a.o==='rock')(futureIsland?techPylon:mossRock)(X,Y,Z,n);if(a.o==='firefly')fireflyGrass(X,Y,Z,n);
+if(a.t==='rice'){startPlant(X,Y,Z,.54);for(let j=0;j<3;j++)for(let i=0;i<3;i++){const u=X+(i-1)*.25,v=Z+(j-1)*.25;for(let k=0;k<3;k++){let col=season==='winter'?0xb3bdb1:season==='autumn'?0xc5ac5f:0x9da95e;add('box',col,u+(k-1)*.036,Y+.12,v,.024,.24,.025,0,0,(k-1)*.25);add('leaf',0xd4be79,u+(k-1)*.06,Y+.24,v,.028,.062,.028)}}endPlant()}
+if(a.t==='grass'&&!a.sc&&!futureIsland&&!isCityObject(a.o)&&!bathCells.has(n)){startPlant(X,Y,Z,.72);for(let i=0;i<7;i++){let u=X+(rng(n*21+i)-.5)*.78,v=Z+(rng(n*17+i+8)-.5)*.78;add('pine',pick(p.grass,n+i+31),u,Y+.085,v,.026,.16,.026,0,0,(rng(i+n)-.5)*.5)}endPlant()}
+if(a.o==='tree'){startPlant(X,Y,Z,.19);tree(X,Y,Z,n,near(x,z,b=>b.o==='shrine',3));endPlant()}
+if(futureIsland&&LIVING_PLANTS.has(a.o))planter(X,Y,Z,n);if(a.o==='flower'||(a.t==='grass'&&!a.sc&&!futureIsland&&!isCityObject(a.o)&&!bathCells.has(n)&&rng(n+7)>.79)){startPlant(X,Y,Z,.5);for(let j=0;j<(a.o==='flower'?12:3);j++){const u=X+(rng(n*13+j)-.5)*.73,v=Z+(rng(n*17+j+61)-.5)*.73;add('cyl',0x5b8358,u,Y+.105,v,.013,.21,.013);for(let k=0;k<5;k++){let t=k*Math.PI*2/5;add('leaf',p.flower,u+Math.cos(t)*.035,Y+.21,v+Math.sin(t)*.035,.034,.018,.034)}add('ball',0xe0bc77,u,Y+.225,v,.024,.014,.024)}endPlant()}
+if(a.o==='lamp')lamp(X,Y,Z,n);if(a.o==='jizo')jizo(X,Y,Z,n);if(a.o==='bamboo'){startPlant(X,Y,Z,.34);bamboo(X,Y,Z,n);endPlant()}if(a.o==='basin')basin(X,Y,Z,n);if(a.o==='saisen')saisenBox(X,Y,Z,n);if(plantFlex[a.o])startPlant(X,Y,Z,plantFlex[a.o]);extraModels[a.o]?.(X,Y,Z,n);endPlant();if(a.o==='fox')fox(X,Y,Z,n);if(a.o==='rock')(futureIsland?techPylon:mossRock)(X,Y,Z,n);if(a.o==='firefly')fireflyGrass(X,Y,Z,n);
 if(a.o==='torii'){if(futureIsland)neonTorii(X,Y,Z,n);else gate(X,Y,Z,n,variant(x,z),formOf(a,n,4));if(a.t==='path')lamp(X+.32,Y,Z+.33,n,true)}
 if(isCityObject(a.o)){if(isCyberObject(a.o))renderCyberBuilding(X,Y,Z,n);else renderCityBuilding(X,Y,Z,n);const kind=shopKindAt(tiles,n);if(kind>=0)renderShopfront(X,Y,Z,n,kind,isCyberObject(a.o));}
 if(a.o==='shrine')renderShrineAndNav(n);
@@ -1966,7 +2024,7 @@ if(a.o==='pier')pier(X,Y,Z,n);
 for(const c of bathCells.values())renderOnsenApproach(c,tiles,bathGraph);
 for(let i=0;i<tiles.length;i++)if(tiles[i].o==='shrine'&&Array.isArray(tiles[i].residents))renderResidents(i);
 renderFauna();buildWaterfalls();renderBridges();if(tiles.some(a=>a.f))floatingClouds();renderSeaRail();
-for(const b of batch.values()){const inst=new T.InstancedMesh(G[b.g],b.m,b.data.length);b.data.forEach((m,i)=>inst.setMatrixAt(i,m));inst.instanceMatrix.needsUpdate=true;world.add(inst)}
+for(const b of batch.values()){const inst=new T.InstancedMesh(G[b.g],b.m,b.data.length);b.data.forEach((m,i)=>inst.setMatrixAt(i,m));if(plantBatches.has(b)){b.mesh=inst;inst.instanceMatrix.setUsage(T.DynamicDrawUsage);inst.computeBoundingSphere();inst.boundingSphere.radius+=1}inst.instanceMatrix.needsUpdate=true;world.add(inst)}
 // Warm pools of illumination; limit active lights to keep mobile rendering responsive.
 for(let i=0;i<Math.min(4,lanterns.length);i++){const pos=lanterns[Math.floor(i*lanterns.length/Math.min(4,lanterns.length))];const light=new T.PointLight(0xffc678,timeOfDay==='night'?3.8:timeOfDay==='sunset'?2.1:.45,2.5,1.8);light.position.set(...pos);world.add(light)}
 buildCityLights();renderAirTraffic();renderVessels();renderTrain();renderVolcanoFx();if(visitor)refreshVisitorMarker();updateSeaField();refreshMarine();refreshFireflies();lighting();dirty=false;stats()}
@@ -2158,7 +2216,7 @@ function buildWeatherAudio(ctx,output){const master=ctx.createGain();master.gain
 function weatherMix(w,t,fallDistance=Infinity){const rain=clamp(w.rain||0,0,1),wind=clamp(w.wind||0,0,1),snow=clamp(w.snow||0,0,1),surge=.67+.33*Math.sin(t*.64+Math.sin(t*.17)),gust=.68+.32*Math.sin(t*1.2+Math.sin(t*.39)*1.4);return {sea:(.12+wind*.075)*surge,wind:(.014+wind*.26+snow*.023)*gust,rain:rain*.23,drops:rain*(.10+.08*(1-rain))*(.84+.16*Math.sin(t*3.2)),falls:Number.isFinite(fallDistance)?Math.max(0,1-fallDistance/8)*.14:0,windHz:430+wind*770+gust*90,rainHz:3900+rain*3100}}
 function updateWeatherAudio(){if(!weatherAudio||!musicCtx||musicCtx.state!=='running')return;const t=musicCtx.currentTime,w=weatherCurrent;let d=Infinity;for(const f of falls){d=Math.min(d,Math.hypot(f.x-pan.x,f.z-pan.z))}const mix=weatherMix(w,t,d),a=weatherAudio;for(const k of ['sea','wind','rain','drops','falls'])a[k].g.gain.setTargetAtTime(mix[k],t,.32);a.wind.lp.frequency.setTargetAtTime(mix.windHz,t,.50);a.rain.lp.frequency.setTargetAtTime(mix.rainHz,t,.30);const cd=nearestCaveDistance(),wet=caveCutaway&&cd<2.5&&!sunsetViewActive?Math.max(0,1-cd/2.5):0;a.cavern.g.gain.setTargetAtTime(wet*.10,t,.4);if(wet>.15&&musicPref.weatherEnabled&&t>caveAudioNext){caveAudioNext=t+1.7+Math.random()*3.8;playCaveDrip(t,wet)}}
 function stopThunder(){for(const v of thunderVoices){try{v.stop()}catch(e){}}thunderVoices=[]}
-function playWeatherThunder(){if(!musicPref.enabled||!musicPref.weatherEnabled||!weatherAudio||musicCtx?.state!=='running'||document.hidden)return;const ctx=musicCtx,t=ctx.currentTime+.45+Math.random()*1.8,src=ctx.createBufferSource(),lp=audioFilter(ctx,'lowpass',175,.85),hp=audioFilter(ctx,'highpass',25),gain=ctx.createGain();src.buffer=weatherAudio.noise;src.loop=true;src.connect(hp).connect(lp).connect(gain).connect(weatherAudio.master);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.38,t+.17);gain.gain.exponentialRampToValueAtTime(.075,t+1.05);gain.gain.exponentialRampToValueAtTime(.20,t+1.48);gain.gain.exponentialRampToValueAtTime(.0001,t+4.1);lp.frequency.setValueAtTime(260,t);lp.frequency.exponentialRampToValueAtTime(78,t+3.7);src.start(t,Math.random()*3);src.stop(t+4.2);thunderVoices.push(src);src.onended=()=>{thunderVoices=thunderVoices.filter(v=>v!==src);src.disconnect();hp.disconnect();lp.disconnect();gain.disconnect()}}
+function playWeatherThunder(distance=12){if(!musicPref.enabled||!musicPref.weatherEnabled||!weatherAudio||musicCtx?.state!=='running'||document.hidden)return;const ctx=musicCtx,t=ctx.currentTime+clamp(.22+distance*.042,.32,1.6),src=ctx.createBufferSource(),lp=audioFilter(ctx,'lowpass',175,.85),hp=audioFilter(ctx,'highpass',25),gain=ctx.createGain();src.buffer=weatherAudio.noise;src.loop=true;src.connect(hp).connect(lp).connect(gain).connect(weatherAudio.master);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.42,t+.035);gain.gain.exponentialRampToValueAtTime(.18,t+.14);gain.gain.exponentialRampToValueAtTime(.32,t+.26);gain.gain.exponentialRampToValueAtTime(.075,t+1.05);gain.gain.exponentialRampToValueAtTime(.20,t+1.48);gain.gain.exponentialRampToValueAtTime(.0001,t+4.1);lp.frequency.setValueAtTime(1250,t);lp.frequency.exponentialRampToValueAtTime(254,t+.21);lp.frequency.exponentialRampToValueAtTime(78,t+3.7);src.start(t,Math.random()*3);src.stop(t+4.2);thunderVoices.push(src);src.onended=()=>{thunderVoices=thunderVoices.filter(v=>v!==src);src.disconnect();hp.disconnect();lp.disconnect();gain.disconnect()}}
 function playMusicNote(bus,m,t,dur,amp,kind){if(!Number.isFinite(m)||!musicCtx||dur<=0||amp<=0)return;const ctx=musicCtx; t=Math.max(ctx.currentTime+.006,t);const f=musicHz(m),voice=ctx.createGain(),end=t+dur;voice.gain.setValueAtTime(.0001,t);const attack=kind==='pad'?.58:kind==='flute'?.16:kind==='bell'?.015:.008;const peak=t+Math.min(attack,dur*.30);voice.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),peak);
  if(kind==='koto'||kind==='bell'){voice.gain.exponentialRampToValueAtTime(Math.max(.00015,amp*.28),t+dur*.38)}else if(kind==='flute'){voice.gain.exponentialRampToValueAtTime(Math.max(.00015,amp*.70),t+dur*.70)}
  voice.gain.exponentialRampToValueAtTime(.0001,end);voice.connect(bus);
@@ -3237,7 +3295,7 @@ const weatherCatalog={
 };
 const weatherWeights={spring:[30,18,24,9,3,10,0,6],summer:[30,13,13,17,16,5,0,6],autumn:[34,16,14,8,3,11,0,14],winter:[24,24,7,3,0,14,23,5]};
 function pickWeather(season,previous,random=Math.random){const weights=weatherWeights[season]||weatherWeights.summer,total=weatherKeys.reduce((n,k,i)=>n+(k===previous?0:weights[i]),0);let v=random()*total;for(let i=0;i<weatherKeys.length;i++){const k=weatherKeys[i],w=k===previous?0:weights[i];if(w>0){v-=w;if(v<0)return k}}return weatherKeys.find((k,i)=>k!==previous&&weights[i]>0)||'clear'}
-const weatherCurrent={...weatherCatalog[weatherKind]};let weatherLast=0,weatherClock=0,weatherNext=50+Math.random()*65,weatherSeen='',weatherLightBackup=null,weatherFlash=0,weatherFlashWait=8+Math.random()*13,weatherWindTravel=0;
+const weatherCurrent={...weatherCatalog[weatherKind]};let weatherLast=0,weatherClock=0,weatherNext=50+Math.random()*65,weatherSeen='',weatherLightBackup=null,weatherFlash=0,weatherFlashWait=3+Math.random()*3,weatherWindTravel=0;
 
  // One chance per genuine rain episode. A short cloudy interval can precede the sunbreak.
  function newRainbowState(){return {wet:0,wasRain:false,pending:0,age:0,duration:0,dual:false,alpha:0}}
@@ -3280,13 +3338,13 @@ const weatherCurrent={...weatherCatalog[weatherKind]};let weatherLast=0,weatherC
  if(visible){rainbowMesh.position.set(-Math.sin(az)*4.4,4.9,-Math.cos(az)*4.4);rainbowMesh.rotation.set(0,az,0)}
  if(rainbowLabel!==visible){rainbowLabel=visible;weatherUI()}}
 
-function weatherUI(){const select=$('weatherSelect');select.value=weatherMode;$('weatherStatus').textContent=weatherCatalog[weatherKind].name+(weatherMode==='auto'?' · 自動':' · 固定')+(rainbowLabel?(rainbowState.dual?' · 雙虹':' · 雨後彩虹'):'');weatherSeen=weatherMode+':'+weatherKind}
+function weatherUI(){const select=$('weatherSelect');select.value=weatherMode;$('weatherStatus').textContent=weatherCatalog[weatherKind].name+(weatherMode==='auto'?' · 自動':' · 固定')+(thunderGuest?.root.visible?' · 雷神現身':'')+(rainbowLabel?(rainbowState.dual?' · 雙虹':' · 雨後彩虹'):'');weatherSeen=weatherMode+':'+weatherKind}
 $('weatherSelect').onchange=()=>{const v=$('weatherSelect').value;if(v!=='auto'&&!weatherKeys.includes(v))return;weatherMode=v;if(v!=='auto')weatherKind=v;weatherNext=50+Math.random()*65;weatherUI();save();message(v==='auto'?'天氣將依季節自然變化。':'目前天氣：'+weatherCatalog[v].name+'，正在平滑轉換。')};
 const weatherRoot=new T.Group();scene.add(weatherRoot);
 const WX_RAIN=900,WX_SNOW=350,WX_LEAF=105,wxRainArray=new Float32Array(WX_RAIN*6),wxSnowArray=new Float32Array(WX_SNOW*3),wxLeafArray=new Float32Array(WX_LEAF*3);
 const wxRainGeo=new T.BufferGeometry(),wxSnowGeo=new T.BufferGeometry(),wxLeafGeo=new T.BufferGeometry();
 wxRainGeo.setAttribute('position',new T.BufferAttribute(wxRainArray,3).setUsage(T.DynamicDrawUsage));wxSnowGeo.setAttribute('position',new T.BufferAttribute(wxSnowArray,3).setUsage(T.DynamicDrawUsage));wxLeafGeo.setAttribute('position',new T.BufferAttribute(wxLeafArray,3).setUsage(T.DynamicDrawUsage));
-const wxRainMat=new T.LineBasicMaterial({color:0xc0d9e2,transparent:true,opacity:0,depthWrite:false});
+const wxRainMat=new T.LineBasicMaterial({color:0xc9e6ff,transparent:true,opacity:0,depthWrite:false});
 const wxRain=new T.LineSegments(wxRainGeo,wxRainMat);wxRain.frustumCulled=false;wxRain.renderOrder=8;weatherRoot.add(wxRain);
 function weatherPointMaterial(color,leaf=false){return new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uAlpha:{value:0},uTint:{value:new T.Color(color)},uSize:{value:4},uLeaf:{value:leaf?1:0}},vertexShader:`
  uniform float uSize;void main(){vec4 p=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*p;gl_PointSize=uSize;}
@@ -3297,32 +3355,384 @@ function weatherPointMaterial(color,leaf=false){return new T.ShaderMaterial({tra
  }`})}
 const wxSnowMat=weatherPointMaterial(0xf3f5ef),wxLeafMat=weatherPointMaterial(0xc4b777,true),wxSnow=new T.Points(wxSnowGeo,wxSnowMat),wxLeaves=new T.Points(wxLeafGeo,wxLeafMat);
 for(const o of [wxSnow,wxLeaves]){o.frustumCulled=false;o.renderOrder=8;weatherRoot.add(o)}
+// Low drifting streaks and rain rings reuse the same buffers for all weathers.
+const gustCount=10,gustSteps=20,gustGeo=new T.BufferGeometry();
+const gustPosition=new T.BufferAttribute(new Float32Array(gustCount*gustSteps*6),3).setUsage(T.DynamicDrawUsage);
+const gustColor=new T.BufferAttribute(new Float32Array(gustCount*gustSteps*6),3);
+gustGeo.setAttribute('position',gustPosition);gustGeo.setAttribute('color',gustColor);
+const gustLines=new T.LineSegments(gustGeo,new T.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));
+gustLines.frustumCulled=false;gustLines.renderOrder=7;weatherRoot.add(gustLines);
+for(let i=0;i<gustColor.count;i++){
+ const u=(Math.floor(i/2)%gustSteps+i%2)/gustSteps,a=Math.sin(Math.PI*u);
+ gustColor.setXYZ(i,.67*a,.9*a,a)
+}
+const rainRings=new T.InstancedMesh(new T.RingGeometry(.9,1,18),new T.MeshBasicMaterial({color:0xb7e3ff,transparent:true,opacity:.28,depthWrite:false,side:T.DoubleSide}),86);
+rainRings.frustumCulled=false;rainRings.renderOrder=6;weatherRoot.add(rainRings);
+const rainDrop=new T.Object3D();rainDrop.rotation.x=-Math.PI/2;
+const windLeaves=new T.InstancedMesh(new T.OctahedronGeometry(1),new T.MeshBasicMaterial({transparent:true,opacity:.84,depthWrite:false}),WX_LEAF);
+windLeaves.frustumCulled=false;windLeaves.renderOrder=8;weatherRoot.add(windLeaves);
+const leafDummy=new T.Object3D(),leafTint=new T.Color();
+let leafSeason='';
+function weatherDetails(w,wind,cx,cz){
+ const t=weatherClock,rich=skyRich&&!windMotion.matches;
+ const count=rich?Math.floor(w.rain*86):0;
+ let shown=0;
+ for(let i=0;i<count;i++){
+  const cycle=t*1.7+rng(i+12),n=i*603+Math.floor(cycle)*197,u=cycle%1;
+  const x=cx+16*(rng(n+17)-.5),z=cz+16*(rng(n+91)-.5),tx=Math.round(x/S+10),tz=Math.round(z/S+10);
+  const a=valid(tx,tz)?tiles[key(tx,tz)]:null;
+  if(a?.o||a?.b)continue;
+  const r=(.022+.119*u)*(.73+rng(i)*.57);
+  rainDrop.position.set(x,(a?.h?a.h*.56+.043:-.10)+.008*Math.sin(i+t),z);
+  rainDrop.scale.set(r,r,1);rainDrop.updateMatrix();rainRings.setMatrixAt(shown++,rainDrop.matrix)
+ }
+ rainRings.count=shown;rainRings.visible=shown>0;
+ if(shown){rainRings.material.opacity=.23*w.rain+.14*weatherFlash;rainRings.instanceMatrix.needsUpdate=true}
+ const flow=wind*(1-w.rain*.8);
+ gustLines.visible=rich&&flow>.02;
+ if(gustLines.visible){
+  gustLines.material.opacity=.31*flow;
+  for(let i=0;i<gustCount;i++){
+   const phase=(weatherWindTravel*(.23+rng(i)*.13)+rng(i*77+31))%1;
+   const x=cx-13+phase*26,z=cz-12+rng(i+301)*18+phase*7;
+   const y=2.1+rng(i+22)*2.8+.38*Math.sin(t*1.5+i);
+   const size=.68+.65*rng(i+554),curl=i%3===0;
+   for(let j=0;j<=gustSteps;j++){
+    const u=j/gustSteps,idx=(i*gustSteps+j)*2;
+    const turn=(u-.64)*Math.PI*4.4;
+    const dx=size*(u*3.4+(curl?.38*Math.sin(turn):0));
+    const dy=size*(.13*Math.sin(7*u+i+t)+(curl?.24*Math.cos(turn):0));
+    if(j>0)gustPosition.setXYZ(idx-1,x+dx,y+dy,z+.28*dx);
+    if(j<gustSteps)gustPosition.setXYZ(idx,x+dx,y+dy,z+.28*dx)
+   }
+  }
+  gustPosition.needsUpdate=true
+ }
+ const num=rich&&!futureIsland?Math.floor(flow*WX_LEAF):0;
+ windLeaves.visible=num>0;windLeaves.count=num;
+ if(num){
+  if(leafSeason!==season){
+   leafSeason=season;
+   const colors=season==='autumn'?[0xfbb544,0xe3772f,0xec5941]:season==='spring'?[0xffeced,0xffbace,0xa6cb6c]:season==='winter'?[0xcac68c,0xafd0ab,0xd8d5bf]:[0xb6cf58,0x7fbc68,0xe0d576];
+   for(let i=0;i<WX_LEAF;i++)windLeaves.setColorAt(i,leafTint.set(colors[i%3]));
+   windLeaves.instanceColor.needsUpdate=true
+  }
+  for(let i=0;i<num;i++){
+   const phase=(weatherWindTravel*(.24+.1*rng(i*3+22))+rng(i*37+5))%1;
+   const x=cx-13+phase*26,z=cz-12+17*rng(i+432)+phase*7+.25*Math.sin(t*2+i);
+   const h=1.45+rng(i*41+9)*4.6+.47*Math.sin(i+t*2.87)+.24*Math.cos(6*t+i);
+   const scale=.55+.63*rng(i+757);
+   leafDummy.position.set(x,h,z);leafDummy.rotation.set(t*3.6+i,-.29+.7*Math.cos(i+t*3),.57*Math.sin(i+t*4));
+   leafDummy.scale.set(.087*scale,.031*scale,.009*scale);leafDummy.updateMatrix();windLeaves.setMatrixAt(i,leafDummy.matrix)
+  }
+  windLeaves.material.opacity=.86*flow;windLeaves.instanceMatrix.needsUpdate=true
+ }
+}
+
 const weatherTint=new T.Color(),weatherFogColor=new T.Color(),weatherCloudColor=new T.Color(),weatherBg=new T.Color(),weatherStorm=new T.Color(),weatherIce=new T.Color(0xd4e3e6);
-const wxStormDay=new T.Color(0x758b92),wxStormDusk=new T.Color(0x786e7e),wxStormNight=new T.Color(0x263941);
+const wxStormDay=new T.Color(0x455a7c),wxStormDusk=new T.Color(0x786e7e),wxStormNight=new T.Color(0x263941);
 const wxBaseDay=new T.Color(0xa9c8d5),wxBaseDusk=new T.Color(0xd6a690),wxBaseNight=new T.Color(0x223c38);
 const wxFogDay=new T.Color(0xb4c4c4),wxFogNight=new T.Color(0x53656b),wxWhite=new T.Color(0xf1f5f1),wxGray=new T.Color(0x82919b),wxDark=new T.Color(0x4c616b);
-const wxBoltGeo=new T.BufferGeometry(),wxBoltArray=new Float32Array(9*6);wxBoltGeo.setAttribute('position',new T.BufferAttribute(wxBoltArray,3));const wxBoltMat=new T.LineBasicMaterial({color:0xd0deeb,transparent:true,opacity:0,depthWrite:false}),wxBolt=new T.LineSegments(wxBoltGeo,wxBoltMat);wxBolt.frustumCulled=false;wxBolt.visible=false;weatherRoot.add(wxBolt);
+// A weather apparition, independent of shrine records, omens and rewards.
+function makeThunderGuest(){
+ const root=new T.Group(),studio=figureStudio(),{M,shape,cord}=studio;
+ const joint=(parent,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
+ const body=joint(root,0,.38),head=joint(body,0,.294,.032),drums=joint(body,0,.213,-.154),cloud=joint(root,0,.073,.091);
+ const hands=[],streamers=[],sides=[-1,1],tau=2*Math.PI;
+ const skin=0xdc5845,red=0xa62c2b,ink=0x201938,hair=0xe5e9ff,purple=0x593597,blue=0x32305e,ivory=0xfff1d7,gold=0xffbd45,light=0xffeb80;
+ const orb=(p,c,x,y,z,w,h=w,d=w,rz=0)=>M(p,'ball',c,x,y,z,w,h,d,rz);
+ const dot=(p,c,x,y,z,w)=>M(p,'dot',c,x,y,z,w,w,w,0,.22);
+ const path=(p,c,r,...pts)=>cord(p,c,r,pts,Math.max(5,pts.length*2));
+ // Blue storm cloud with rolled edges and a luminous rim.
+ for(let j=-4;j<=4;j++){
+  const a=j*.115,y=.042*Math.cos(j*4)+.019*Math.abs(j),r=.126-.009*Math.abs(j);
+  orb(cloud,j%2?0x474572:0x34355e,a,y,-.066,r*1.57,r,r);
+  orb(cloud,j%2?0x8d8cbf:0x706fa9,a*.93,y+.052,.018,r*1.16,r*.82,r);
+  if(j%2){
+   const curl=[];
+   for(let q=0;q<14;q++){const u=q*.51,rad=.071-q*.0044;curl.push([a*.93+rad*Math.cos(u),y+.052+rad*Math.sin(u),r+.019])}
+   cord(cloud,0xb9c8ff,.008,curl,20)
+  }
+ }
+ // A black-and-gold hoop carrying seven red lacquer drums.
+ M(drums,new T.TorusGeometry(.442,.016,7,48),gold,0,0,0,1,1,1);
+ M(drums,new T.TorusGeometry(.41,.007,6,48),ink,0,0,0,1,1,1);
+ for(let i=-3;i<=3;i++){
+  const a=i*.705,p=joint(drums,Math.sin(a)*.44,Math.cos(a)*.44,0);
+  p.rotation.y=.34*Math.sin(a);p.rotation.z=-a;
+  const drum=(c,r,z,d)=>M(p,'cyl',c,0,0,z,r,d,r,0,.10,Math.PI/2);
+  drum(red,.116,0,.126);drum(gold,.124,-.064,.014);drum(ink,.126,.061,.022);
+  drum(gold,.116,.074,.012);drum(ivory,.101,.084,.01);
+  for(let j=0;j<12;j++){
+   const u=j*tau/12;dot(p,ink,.109*Math.sin(u),.109*Math.cos(u),.081,.007)
+  }
+  for(let j=0;j<3;j++){
+   const u=j*tau/3,swirl=joint(p);swirl.rotation.z=u;
+   M(swirl,'leaf',blue,0,.046,.091,.027,.026,.007);
+   path(swirl,blue,.009,[.013,.063,.093],[.047,.052,.093],[.068,.024,.093],[.07,-.013,.093])
+  }
+ }
+ // Bent legs, tiger-pattern wrap, drum cords and wind-blown sashes.
+ for(const s of sides){
+  orb(body,skin,s*.109,-.135,.005,.088,.123,.08,-s*.51);
+  orb(body,ink,s*.117,-.181,.023,.076,.055,.072);
+  M(body,'cyl',gold,s*.118,-.174,.023,.081,.022,.08);
+  const silk=joint(body,s*.105,.032,-.092);streamers.push(silk);
+  shape(silk,purple,[[-.235,.004,.004,s*.405,-.051],[-.216,.023,.017,s*.363,-.073],[-.189,.068,.026,s*.282,-.08],
+   [-.142,.069,.027,s*.246,-.068],[-.053,.068,.025,s*.205,-.057],[.019,.072,.021,s*.126,-.039],[.06,.031,.012,s*.012,0]],14);
+  path(silk,0xc988ee,.008,[s*.39,-.232,-.034],[s*.30,-.198,-.045],[s*.26,-.12,-.038],[s*.2,-.02,-.024],[s*.04,.058,0])
+ }
+ shape(body,skin,[[-.097,.139,.112],[0,.139,.107],[.1,.2,.131],[.158,.192,.117],[.202,.08,.076]],22);
+ shape(body,gold,[[-.137,.212,.152],[-.106,.199,.143],[-.018,.149,.117]],24,8);
+ for(let j=-3;j<=3;j++)M(body,'gem',ink,j*.052,-.091,.15-j*j*.006,.024,.054,.009,j*.16);
+ M(body,'cyl',purple,0,-.006,0,.171,.068,.13);
+ M(body,'cyl',light,0,.02,0,.174,.011,.133);
+ M(body,'gem',gold,0,-.006,.135,.046,.047,.023);
+ for(let i=-4;i<=4;i++)dot(body,i%2?gold:blue,i*.034,.083+.0038*i*i,.14-i*i*.004,.022);
+ // White mane, a pair of striped horns, fierce brows and two little fangs.
+ orb(head,0x9a95c5,0,.031,-.049,.231,.204,.169);
+ shape(head,skin,[[-.169,.026,.029,0,.045],[-.152,.091,.071,0,.038],[-.106,.149,.12,0,.023],[-.039,.172,.15,0,.01],[.052,.183,.153],[.137,.133,.115],[.17,.055,.059]],24);
+ for(let i=-5;i<=5;i++){
+  const a=i*.39,x=Math.sin(a),y=Math.cos(a);
+  orb(head,i%2?hair:0xc3c4e7,x*.194,y*.166+.035,-.007,.076,.097,.09,-a);
+  orb(head,hair,x*.173,y*.175+.012,.046,.063,.082,.071,-a)
+ }
+ for(const s of sides){
+  shape(head,gold,[[.098,.051,.046,s*.124,.035],[.168,.046,.041,s*.14,.063],[.202,.031,.026,s*.165,.067],[.243,.019,.016,s*.177,.068],[.283,.002,.002,s*.167,.061]],12);
+  M(head,'ring',ink,s*.15,.174,.066,.045,.04,.041,0,0,Math.PI/2);
+  M(head,'leaf',hair,s*.066,.097,.128,.087,.047,.046,-s*.32);
+  M(head,'leaf',ivory,s*.071,-.025,.151,.046,.026,.01,s*.28);
+  orb(head,ink,s*.065,-.023,.161,.024,.027,.009);
+  dot(head,light,s*.066,-.029,.168,.013);dot(head,ivory,s*.062-.006,-.012,.174,.007);
+  path(head,ink,.011,[s*.019,-.009,.166],[s*.067,.016,.16],[s*.116,.027,.126],[s*.139,.043,.098]);
+  path(head,ivory,.005,[s*.113,-.062,.127],[s*.138,-.046,.111],[s*.153,-.032,.073]);
+  M(head,'ring',gold,s*.174,-.085,.072,.028,.039,.034);
+  M(head,'pine',ivory,s*.041,-.092,.145,.012,.038,.011,Math.PI);
+  // Free shoulder pivots carry both drumsticks through the alternating beat.
+  const arm=joint(body,s*.167,.122,.018);hands.push(arm);
+  orb(arm,skin,s*.046,0,0,.106,.079,.086);
+  orb(arm,skin,s*.146,.024,.032,.084,.071,.078);
+  M(arm,'cyl',blue,s*.139,.021,.046,.081,.054,.079,s*1.85);
+  M(arm,'cyl',gold,s*.161,.028,.045,.082,.012,.081,s*1.85);
+  orb(arm,skin,s*.202,.046,.067,.061,.059,.064);
+  const baton=joint(arm,s*.201,.049,.083);baton.rotation.z=-s*.24;
+  M(baton,'cyl',0x603236,0,.093,0,.016,.357,.016);
+  M(baton,'cyl',gold,0,.204,0,.021,.08,.021);
+  orb(baton,ivory,0,.268,0,.042,.061,.043);
+  dot(baton,gold,0,-.086,0,.023)
+ }
+ path(head,0x681e2e,.009,[-.061,-.079,.139],[0,-.103,.145],[.061,-.079,.139]);
+ orb(head,0xc33f36,0,-.054,.163,.016,.011,.014);
+ M(head,'gem',light,0,.048,.166,.016,.03,.01,0,.33);
+ studio.bake();
+ const paint=new T.MeshStandardMaterial({vertexColors:true,roughness:.65,transparent:true,fog:false,emissive:0x2e1c49,emissiveIntensity:.47});
+ root.traverse(o=>{if(o.isMesh){o.material=paint;o.renderOrder=5}});
+ const aura=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:0x9372ff,opacity:.7,transparent:true,depthWrite:false,fog:false,blending:T.AdditiveBlending}));
+ aura.scale.setScalar(2.16);aura.position.set(0,.59,-.31);root.add(aura);
+ const arcs=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xffed9a,transparent:true,fog:false,depthWrite:false,blending:T.AdditiveBlending}));
+ const points=new T.BufferAttribute(new Float32Array(2*12*6),3).setUsage(T.DynamicDrawUsage);
+ arcs.geometry.setAttribute('position',points);arcs.frustumCulled=false;arcs.renderOrder=6;body.add(arcs);
+ root.visible=false;weatherRoot.add(root);
+ // One reusable character. Never allocate new geometry for later sightings.
+ return {root,body,head,hands,streamers,drums,cloud,arcs,points,aura,paint,age:0}
+}
+function poseThunderGuest(g,t,alpha,reduced){
+ const {body,head,cloud,hands,drums,streamers,points,paint,aura,arcs}=g;
+ const motion=reduced?.15:1;
+ body.position.y=.38+.038*Math.sin(2.2*t)*motion;
+ body.rotation.y=.12*Math.sin(1.68*t)*motion;head.rotation.y=-.07+.136*Math.sin(t*2)*motion;
+ cloud.rotation.y=.14*Math.sin(t*1.9)*motion;drums.rotation.z=.10*Math.sin(1.7*t)*motion;
+ const beat=Math.cos(t*5.4);
+ for(let i=0;i<2;i++){
+  const s=i?1:-1,stroke=motion*(i?beat:-beat);
+  hands[i].rotation.set(-.23+stroke*.38,-s*.09,s*(.13+stroke*.62));
+  streamers[i].rotation.z=s*.24*Math.sin(3*t+i)*motion;
+  let x=s*.31,y=.12;
+  for(let j=0;j<12;j++){
+   const u=(j+1)/12,k=(i*12+j)*2;
+   points.setXYZ(k,x,y,.13);
+   x=s*(.31+.18*u+.09*(rng(Math.floor(t*11)+j*67+i)-.5));y=.12-.43*u;
+   points.setXYZ(k+1,x,y,.13)
+  }
+ }
+ points.needsUpdate=true;arcs.visible=!reduced;arcs.material.opacity=alpha*(.4+.55*beat*beat);
+ paint.opacity=alpha;paint.depthWrite=alpha>.44;paint.emissiveIntensity=.4+.35*beat*beat*motion;
+ aura.material.opacity=(.59+.14*beat*motion)*alpha
+}
+
+// Discharge ribbons have a white core, cool corona and short ground afterglow.
+// Align their vertical plane to the view, then leave the contact point in the world.
+const stormIce=new T.Color(0xd0d6ff),stormRay=new T.Raycaster(),wxBolt=new T.Group();
+weatherRoot.add(wxBolt);wxBolt.visible=false;
+const boltPlane=new T.Group();wxBolt.add(boltPlane);
+const strokeGeo=new T.BufferGeometry(),strokePos=new T.BufferAttribute(new Float32Array(200*6*3),3).setUsage(T.DynamicDrawUsage);
+const strokeEdge=new T.BufferAttribute(new Float32Array(200*6*2),2).setUsage(T.DynamicDrawUsage);
+strokeGeo.setAttribute('position',strokePos);strokeGeo.setAttribute('uv',strokeEdge);
+const strokeMat=new T.ShaderMaterial({
+ transparent:true,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,
+ uniforms:{alpha:{value:0},tint:{value:new T.Color(0x958aff)}},
+ vertexShader:`varying vec2 edge;
+ void main(){edge=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+ fragmentShader:`uniform float alpha;uniform vec3 tint;varying vec2 edge;
+ void main(){
+  float d=abs(edge.x),hot=1.0-smoothstep(.022,.107,d);
+  float a=hot+.79*exp(-d*5.7);
+  gl_FragColor=vec4(mix(tint,vec3(1.0),hot),alpha*a*edge.y);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+ }`
+});
+strokeMat.forceSinglePass=true;
+const strokeMesh=new T.Mesh(strokeGeo,strokeMat);
+strokeMesh.frustumCulled=false;strokeMesh.renderOrder=10;boltPlane.add(strokeMesh);
+function stormGlow(color){
+ const s=new T.Sprite(new T.SpriteMaterial({map:glowTex,color,transparent:true,fog:false,depthWrite:false,blending:T.AdditiveBlending}));
+ s.renderOrder=9;boltPlane.add(s);return s
+}
+const groundGlow=stormGlow(0x998aff),haloGlow=stormGlow(0x8e90ff);
+const shockRing=new T.Mesh(new T.RingGeometry(.955,1,54),new T.MeshBasicMaterial({color:0xbcefff,transparent:true,fog:false,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}));
+shockRing.rotation.x=-Math.PI/2;shockRing.position.y=.054;shockRing.renderOrder=9;wxBolt.add(shockRing);
+let strikeAge=0,stormStarted=false,thunderGuest=null,guestReady=0;
+const RAIJIN_CHANCE=.20,guestFacing=new T.Quaternion(),guestTilt=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),.08);
+function strikeSite(lens){
+ const x=(Math.random()-.5)*.89,y=-.13-Math.random()*.24;
+ stormRay.setFromCamera({x,y},lens);
+ const ray=stormRay.ray,point=new T.Vector3();
+ // Find terrain below the selected visible point without intersecting game hit meshes.
+ const slope=Math.max(.01,-ray.direction.y);
+ for(let h=8;h>=-.28;h-=.08){
+  if(h>=ray.origin.y)continue;
+  ray.at((ray.origin.y-h)/slope,point);
+  if(h<=terrainWeatherFloor(point.x,point.z,tiles)+.06)break
+ }
+ const depth=Math.max(1,point.clone().applyMatrix4(lens.matrixWorldInverse).z*-1);
+ const half=lens.isOrthographicCamera?lens.top:depth*Math.tan(lens.fov*Math.PI/360);
+ return {point,half,span:half*Math.min(1,viewAspect()),y,depth}
+}
+function traceLightning(width,height,rich){
+ let cursor=0;
+ function vertex(x,y,s,v){
+  strokePos.setXYZ(cursor,x,y,0);strokeEdge.setXY(cursor++,s,v)
+ }
+ function ribbon(x,y,u,v,w,r,power){
+  const len=Math.max(.0001,Math.hypot(u-x,v-y)),a=(y-v)/len,b=(u-x)/len;
+  vertex(x+a*w,y+b*w,1,power);vertex(x-a*w,y-b*w,-1,power);vertex(u+a*r,v+b*r,1,power);
+  vertex(u+a*r,v+b*r,1,power);vertex(x-a*w,y-b*w,-1,power);vertex(u-a*r,v-b*r,-1,power)
+ }
+ const knot=()=>Math.random()-.5;
+ function branch(x,y,s,length,weight,split){
+  for(let j=0;j<7;j++){
+   const u=x+s*length*(.103+knot()*.19),v=y-length*(.077+knot()*.18);
+   const r=weight*(1-j/8);
+   ribbon(x,y,u,v,r,r*.81,.84-j*.075);
+   if(j===3&&split)branch(x,y,-s,length*.47,r*.86,false);
+   x=u;y=v
+  }
+ }
+ const n=27,thick=width*.047,skew=knot()*.44;
+ let x=0,y=0,r=thick*.61;
+ for(let j=1;j<=n;j++){
+  const t=j/n;
+  const u=width*(t*skew+.082*Math.sin(14*t)+.061*Math.sin(31*t)+knot()*.117),v=height*t;
+  const w=thick*(.86+.34*knot()+.23*t);
+  ribbon(x,y,u,v,r,w,1);
+  if(j%3===1&&j>2&&j<25&&(rich||j%2===0)){
+   branch(u,v,j%2?1:-1,width*(.21+Math.random()*.39),w*.53,rich&&j%2===1)
+  }
+  x=u;y=v;r=w
+ }
+ if(rich)for(let i=0;i<10;i++){
+  const a=i*Math.PI*.2,d=width*(.048+Math.random()*.14);
+  ribbon(0,.012,Math.cos(a)*d,Math.abs(Math.sin(a)*d),.017*width,.001*width,.78)
+ }
+ strokeGeo.setDrawRange(0,cursor);strokePos.needsUpdate=true;strokeEdge.needsUpdate=true
+}
+function makeWeatherBolt(){
+ const lens=viewCamera(),site=strikeSite(lens),{point,half,span,y}=site;
+ wxBolt.position.copy(point);boltPlane.quaternion.copy(lens.quaternion);
+ const rare=weatherClock>=guestReady&&!kamiActive&&!auto&&!shrineDialog.open&&Math.random()<RAIJIN_CHANCE;
+ strikeAge=0;wxBolt.visible=true;
+ const height=half*(1.21-y);
+ traceLightning(span,height,skyRich&&!windMotion.matches);
+ strokeMat.uniforms.tint.value.setHex(rare?0xffae31:0x897dff);
+ groundGlow.material.color.setHex(rare?0xffb03d:0x8a9bff);
+ groundGlow.scale.set(span*.62,span*.51,1);groundGlow.position.set(0,.026,.05);
+ haloGlow.position.set(0,height*.76,0);haloGlow.scale.set(span*.86,span*.94,1);
+ shockRing.userData.radius=span*.18;
+ if(rare){
+  const g=thunderGuest??=makeThunderGuest();
+  g.age=0;guestReady=weatherClock+42;
+  g.root.visible=true;g.root.scale.setScalar(Math.min(half*.52,span*.76));
+  // The apparition rides above the strike, angled towards the active camera.
+  g.root.position.set(0,half*(.15-y),Math.min(site.depth*.12,half*.19)).applyQuaternion(lens.quaternion).add(point);
+  g.root.quaternion.copy(lens.quaternion).multiply(guestTilt);weatherUI()
+ }
+ playWeatherThunder(Math.hypot(point.x-pan.x,point.z-pan.z)+4)
+}
+function animateStorm(dt,w){
+ if(weatherKind!=='thunder'){
+  if(stormStarted){
+   stopThunder();wxBolt.visible=false;weatherFlash=0;stormStarted=false;
+   if(thunderGuest?.root.visible){thunderGuest.root.visible=false;weatherUI()}
+  }
+  return
+ }
+ if(!stormStarted){stormStarted=true;weatherFlashWait=2.7+Math.random()*2.7}
+ if(w.storm>.62){
+  weatherFlashWait-=dt;
+  if(weatherFlashWait<=0){makeWeatherBolt();weatherFlashWait=9+Math.random()*9}
+ }
+ const quiet=windMotion.matches;
+ if(wxBolt.visible){
+  strikeAge+=dt;
+  const u=strikeAge;
+  const a=quiet?.48*skySmooth(u/.29)*(1-skySmooth((u-.37)/.93)):Math.min(1,Math.exp(-Math.max(0,u-.18)*4.6));
+  weatherFlash=quiet?0:.74*skySmooth(u/.095)*Math.exp(-Math.max(0,u-.13)*3.9);
+  strokeMat.uniforms.alpha.value=a;groundGlow.material.opacity=a;haloGlow.material.opacity=a*.73;
+  shockRing.visible=!quiet&&skyRich;
+  shockRing.scale.setScalar(shockRing.userData.radius*skySmooth(u/1.11));
+  shockRing.material.opacity=.79*Math.max(0,1-u/.93);
+  if(u>1.34){wxBolt.visible=false;weatherFlash=0}
+ }
+ if(thunderGuest?.root.visible){
+  const g=thunderGuest;
+  g.age+=dt;
+  if(g.age>=9.4){g.root.visible=false;weatherUI();return}
+  guestFacing.copy(viewCamera().quaternion).multiply(guestTilt);
+  g.root.quaternion.rotateTowards(guestFacing,dt*2.7);
+  const alpha=skySmooth((g.age-.13)/.84)*skySmooth((9.4-g.age)/1.35);
+  poseThunderGuest(g,g.age,alpha,quiet)
+ }
+}
+
 function terrainWeatherFloor(x,z,grid){const tx=Math.round(x/S+10),tz=Math.round(z/S+10);if(!valid(tx,tz))return -.18;const a=grid[key(tx,tz)];if(!a||!a.h)return a?.o==='shrine'?1.4:-.18;if(a.o==='cybercity'||a.o==='cybershop')return a.h*.56+(a.o==='cybershop'?2:cyberFloors(key(tx,tz)))*.23+.12;if(a.o==='shop')return a.h*.56+.78;if(a.o==='shrine'||a.o==='shrine_part'){const i=a.o==='shrine'?key(tx,tz):a.owner,c=grid[i]?.complex;if(c?.family==='royal')return a.h*.56+royalHeight(c.size*S)*1.8;if(isCaveFamily(c?.family))return a.h*.56+caveHeight(c.size*S)+.27+.09*(c.size-1)}return a.h*.56+(a.o==='shrine'||a.o==='shrine_part'?1.35:a.o==='tree'?1.1:a.o==='torii'?.8:a.o?.length?.16:.035)}
-function wxParticle(i,t,kind,wind,centerX,centerZ,grid){const isRain=kind==='rain',leaf=kind==='leaf',speed=isRain?7.4+rng(i*11+78)*4.3:leaf?.55+rng(i*17+41)*.48:.43+rng(i*17+41)*.45,span=29,wrap=(x,m)=>((x%m)+m)%m,seed=rng(i*113+7),phase=wrap(t*speed/12+seed,1),x=centerX+wrap(rng(i*67+17)*span+t*(wind*(isRain?1.8:leaf?2.4:1.1))+(isRain?0:Math.sin(t*.8+i)*.45),span)-span*.5,z=centerZ+wrap(rng(i*19+55)*span+t*wind*.55,span)-span*.5,floor=terrainWeatherFloor(x,z,grid),y=floor+(1-phase)*12;return {x,y,z,floor,dx:wind*(isRain?.28:.10),length:isRain?.17+rng(i*73+19)*.22:.02}}
-function makeWeatherBolt(){const angle=rng(Math.floor(weatherClock*177)+5)*Math.PI*2,far=19+rng(Math.floor(weatherClock*41)+8)*10,x=Math.cos(angle)*far,z=Math.sin(angle)*far;let px=x,py=12,pz=z;for(let i=0;i<9;i++){const ny=12-(i+1)*1.32,nx=x+(rng(i*41+Math.floor(weatherClock*100))-.5)*1.4,nz=z+(rng(i*37+Math.floor(weatherClock*83))-.5)*.9;wxBoltArray.set([px,py,pz,nx,ny,nz],i*6);px=nx;py=ny;pz=nz}wxBoltGeo.attributes.position.needsUpdate=true}
+function wxParticle(i,t,kind,wind,centerX,centerZ,grid){const isRain=kind==='rain',leaf=kind==='leaf',speed=isRain?7.4+rng(i*11+78)*4.3:leaf?.55+rng(i*17+41)*.48:.43+rng(i*17+41)*.45,span=29,wrap=(x,m)=>((x%m)+m)%m,seed=rng(i*113+7),phase=wrap(t*speed/12+seed,1),x=centerX+wrap(rng(i*67+17)*span+weatherWindTravel/.58*(isRain?2.3:leaf?5.5:1.1)+(isRain?0:Math.sin(t*.8+i)*.45),span)-span*.5,z=centerZ+wrap(rng(i*19+55)*span+weatherWindTravel/.58*(isRain?.65:leaf?1.55:.31),span)-span*.5,floor=terrainWeatherFloor(x,z,grid),y=floor+(1-phase)*12;return {x,y,z,floor,dx:wind*(isRain?.092:.10),length:isRain?.17+rng(i*73+19)*.22:.02}}
 function restoreWeatherLighting(){if(!weatherLightBackup)return;const b=weatherLightBackup;scene.background=b.bg;scene.fog.color.copy(b.fog);scene.fog.density=b.density;sun.intensity=b.sun;hemi.intensity=b.hemi;rim.intensity=b.rim;sun.color.copy(b.sunColor);seaU.uFog.value.copy(b.seaFog);seaU.uFogDensity.value=b.seaDensity;fallU.uFog.value.copy(b.fallFog);fallU.uFogDensity.value=b.fallDensity;seaU.uHorizon.value.copy(b.horizon);seaU.uSunsetStrength.value=b.sunsetStrength;seaU.uCloudShade.value=b.cloudShade;weatherLightBackup=null}
 function applyWeatherLighting(w){const dusk=timeOfDay==='sunset',night=timeOfDay==='night',base=scene.background;weatherLightBackup={bg:base,fog:scene.fog.color.clone(),density:scene.fog.density,sun:sun.intensity,hemi:hemi.intensity,rim:rim.intensity,sunColor:sun.color.clone(),seaFog:seaU.uFog.value.clone(),seaDensity:seaU.uFogDensity.value,fallFog:fallU.uFog.value.clone(),fallDensity:fallU.uFogDensity.value,horizon:seaU.uHorizon.value.clone(),sunsetStrength:seaU.uSunsetStrength.value,cloudShade:seaU.uCloudShade.value};
  const cloud=w.cloud,veil=skySmooth(w.dim*1.42),storm=night?wxStormNight:dusk?wxStormDusk:wxStormDay,baseColor=night?wxBaseNight:dusk?wxBaseDusk:wxBaseDay,fogMix=clamp((w.fog-.023)/.077,0,1);
- weatherTint.copy(storm).lerp(weatherIce,w.snow*.23);weatherFogColor.copy(scene.fog.color).lerp(night?wxFogNight:wxFogDay,fogMix*.78).lerp(weatherTint,veil*.22);
+ weatherTint.copy(storm).lerp(weatherIce,w.snow*.23);weatherFogColor.copy(scene.fog.color).lerp(night?wxFogNight:wxFogDay,fogMix*.78).lerp(weatherTint,veil*.22+.54*w.storm);
  if(w.dim>.015){weatherBg.copy(dusk?seaU.uHorizon.value:base?.isColor?base:baseColor).lerp(weatherTint,veil*.83).lerp(weatherFogColor,fogMix*.36);scene.background=weatherBg}
- scene.fog.color.copy(weatherFogColor);scene.fog.density=w.fog;seaU.uFog.value.copy(weatherFogColor);seaU.uFogDensity.value=w.fog;fallU.uFog.value.copy(weatherFogColor);fallU.uFogDensity.value=w.fog;seaU.uHorizon.value.copy(scene.background?.isColor?scene.background:weatherLightBackup.horizon);seaU.uSunsetStrength.value*=1-cloud*.79;seaU.uCloudShade.value=Math.max(seaU.uCloudShade.value,cloud*.68);seaU.uWeatherRain.value=w.rain;seaU.uWeatherWind.value=w.wind;
- sun.intensity=sun.intensity*(1-w.dim*.77)+weatherFlash*.28;hemi.intensity*=1-w.dim*.23;rim.intensity*=1-w.dim*.22;sun.color.lerp(wxWhite,w.dim*.55);
+ if(weatherFlash>0){weatherFogColor.lerp(stormIce,.23*weatherFlash);if(scene.background===weatherBg)weatherBg.lerp(stormIce,.32*weatherFlash)}
+ scene.fog.color.copy(weatherFogColor);
+ // Exp2 fog depends on camera depth, including the orthographic camera's offset.
+ const weatherDepth=sunsetViewActive?Math.hypot(sunsetLens.position.x-skyAnchor.x,sunsetLens.position.z-skyAnchor.y):camera.position.distanceTo(pan);
+ const density=(.008+.15*Math.max(0,w.fog-.023)+.011*skySmooth((w.fog-.072)/.028))*Math.min(1,38/Math.max(1,weatherDepth));
+ scene.fog.density=density;seaU.uFog.value.copy(weatherFogColor);seaU.uFogDensity.value=density;fallU.uFog.value.copy(weatherFogColor);fallU.uFogDensity.value=density;seaU.uHorizon.value.copy(scene.background?.isColor?scene.background:weatherLightBackup.horizon);seaU.uSunsetStrength.value*=1-cloud*.79;seaU.uCloudShade.value=Math.max(seaU.uCloudShade.value,cloud*.68);seaU.uWeatherRain.value=w.rain;seaU.uWeatherWind.value=w.wind;seaU.uStorm.value=w.storm;seaU.uFlash.value=weatherFlash;seaU.uStrike.value.set(wxBolt.position.x,wxBolt.position.z);
+ sun.intensity=sun.intensity*(1-w.dim*.77)+weatherFlash*1.42;hemi.intensity=hemi.intensity*(1-w.dim*.23)+weatherFlash*.53;rim.intensity=rim.intensity*(1-w.dim*.22)+weatherFlash*.92;sun.color.lerp(wxWhite,w.dim*.55).lerp(stormIce,weatherFlash*.68);
  if(cloud>.54){for(const b of skyBeams)b.o.visible=false;skySun.visible=skySun.visible&&cloud<.90}
  weatherCloudColor.copy(wxWhite).lerp(wxGray,cloud*.60).lerp(wxDark,w.storm*.6);for(const c of skyClouds){c.o.position.x=((c.o.position.x+weatherWindTravel+25)%50+50)%50-25;if(skyRich&&cloud>.42){c.o.visible=true;c.mat.opacity=(night?.32:.82)*cloud;c.mat.color.copy(weatherCloudColor)}}
 }
 function animateWeather(t){const dt=weatherLast?Math.min(.08,Math.max(0,t-weatherLast)):0;weatherLast=t;if(document.hidden)return;weatherClock+=dt;
  if(weatherMode==='auto'&&!auto&&!shrineDialog.open){weatherNext-=dt;if(weatherNext<=0){weatherKind=pickWeather(season,weatherKind);weatherNext=65+Math.random()*85;save();message('天氣變換 · '+weatherCatalog[weatherKind].name)}}
  if(weatherSeen!==weatherMode+':'+weatherKind)weatherUI();const target=weatherCatalog[weatherKind],a=1-Math.exp(-dt*1.4);for(const k of ['cloud','rain','snow','wind','fog','dim','storm'])weatherCurrent[k]+=(target[k]-weatherCurrent[k])*a;const w=weatherCurrent;weatherWindTravel+=dt*w.wind*.58;
- if(w.storm>.55){weatherFlashWait-=dt;if(weatherFlashWait<=0){weatherFlash=1;weatherFlashWait=12+Math.random()*22;makeWeatherBolt();playWeatherThunder()}}else weatherFlashWait=8+Math.random()*13;weatherFlash=Math.max(0,weatherFlash-dt*1.9);wxBolt.visible=weatherFlash>.10&&w.storm>.5;wxBoltMat.opacity=weatherFlash*.48;
+ const wind=skySmooth(clamp((w.wind-.54)/.46,0,1));
+ bendPlants(weatherClock,wind);
+ animateStorm(dt,w);
  applyWeatherLighting(w);animateRainbow(dt,w);
  const lens=viewCamera(),cx=sunsetViewActive?lens.position.x*.64:pan.x,cz=sunsetViewActive?lens.position.z*.64:pan.z;
- const nRain=Math.min(WX_RAIN,Math.floor(WX_RAIN*w.rain)),nSnow=Math.min(WX_SNOW,Math.floor(WX_SNOW*w.snow)),nLeaves=Math.floor(WX_LEAF*Math.max(0,(w.wind-.60)/.40)*(1-w.rain)*(1-w.snow));wxRain.visible=nRain>0;wxSnow.visible=nSnow>0;wxLeaves.visible=nLeaves>0;wxRainMat.opacity=.30+.19*w.rain;wxRainGeo.setDrawRange(0,nRain*2);
- if(nRain){const pos=wxRainGeo.attributes.position;for(let i=0;i<nRain;i++){const p=wxParticle(i,weatherClock,'rain',w.wind,cx,cz,tiles);pos.setXYZ(i*2,p.x,p.y,p.z);pos.setXYZ(i*2+1,p.x-p.dx,Math.max(p.floor,p.y-p.length),p.z-p.dx*.30)}pos.needsUpdate=true}
+ weatherDetails(w,wind,cx,cz);
+ const nRain=Math.min(WX_RAIN,Math.floor(WX_RAIN*w.rain)),nSnow=Math.min(WX_SNOW,Math.floor(WX_SNOW*w.snow)),nLeaves=futureIsland?0:Math.floor((windMotion.matches?12:42)*wind*(1-w.rain)*(1-w.snow));wxRain.visible=nRain>0;wxSnow.visible=nSnow>0;wxLeaves.visible=nLeaves>0;wxRainMat.opacity=.21+.20*w.rain+.22*weatherFlash;wxRainGeo.setDrawRange(0,nRain*2);
+ if(nRain){const pos=wxRainGeo.attributes.position;for(let i=0;i<nRain;i++){const p=wxParticle(i,weatherClock,'rain',w.wind,cx,cz,tiles);pos.setXYZ(i*2,p.x,p.y,p.z);pos.setXYZ(i*2+1,p.x+p.dx,Math.max(p.floor,p.y-p.length),p.z+p.dx*.28)}pos.needsUpdate=true}
  for(const [mesh,geo,mat,count,kind] of [[wxSnow,wxSnowGeo,wxSnowMat,nSnow,'snow'],[wxLeaves,wxLeafGeo,wxLeafMat,nLeaves,'leaf']]){geo.setDrawRange(0,count);mat.uniforms.uAlpha.value=kind==='snow'?w.snow*.86:w.wind*.66;mat.uniforms.uSize.value=clamp((kind==='snow'?5.0:4.0)*(sunsetViewActive?.85:Math.sqrt(9/Math.max(zoom,1))),2,8);if(count){const pos=geo.attributes.position;for(let i=0;i<count;i++){const p=wxParticle(i,weatherClock,kind,w.wind,cx,cz,tiles);pos.setXYZ(i,p.x,p.y,p.z)}pos.needsUpdate=true}}
 }
 
@@ -4250,7 +4660,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=180;
+ const MORINIWA_RELEASE=181;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -4859,7 +5269,7 @@ async function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=180')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=181')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -4867,7 +5277,7 @@ async function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=180'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const call=async force=>{try{return await fetch(api,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+await user.getIdToken(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw Error('無法連線到森庭伺服器，請檢查網路後重試')}};let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;$('cloudGoogle').onclick=async()=>{const app=inAppBrowser();if(app){cloudInAppGate(app);return}try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){const c=e?.code||'';cloudGate(c==='auth/popup-blocked'?'瀏覽器擋住了登入視窗，請允許彈出視窗後再按一次。':c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'登入視窗已關閉，可以再按一次登入。':c==='auth/network-request-failed'?'網路連線失敗，請確認網路後再試。':'登入未完成（'+(c||e.message)+'）。請用 Chrome 或 Safari 開啟遊戲後再試。')}};U.onAuthStateChanged(auth,async user=>{if(!user){cloudPlayer=null;cloudSession=null;if(inAppBrowser()){cloudInAppGate(inAppBrowser());return}cloudGate(cloudRequired?'請使用 Google 帳號登入後進入森庭。每個帳號擁有一座永久雲端島嶼。':'使用 Google 帳號登入，建立永久雲端島嶼。');return}cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap');await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;if(home.player?.dressLeft)out.island=await finishGoldDress(out.island,home.player.dressLeft);cloudGate('',false);if(out.island){applyCloudIsland(out.island);setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}})}catch(e){cloudGate(e.message||'雲端連線失敗');$('cloudGoogle').disabled=true}}
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=181'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const call=async force=>{try{return await fetch(api,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+await user.getIdToken(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw Error('無法連線到森庭伺服器，請檢查網路後重試')}};let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;$('cloudGoogle').onclick=async()=>{const app=inAppBrowser();if(app){cloudInAppGate(app);return}try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){const c=e?.code||'';cloudGate(c==='auth/popup-blocked'?'瀏覽器擋住了登入視窗，請允許彈出視窗後再按一次。':c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'登入視窗已關閉，可以再按一次登入。':c==='auth/network-request-failed'?'網路連線失敗，請確認網路後再試。':'登入未完成（'+(c||e.message)+'）。請用 Chrome 或 Safari 開啟遊戲後再試。')}};U.onAuthStateChanged(auth,async user=>{if(!user){cloudPlayer=null;cloudSession=null;if(inAppBrowser()){cloudInAppGate(inAppBrowser());return}cloudGate(cloudRequired?'請使用 Google 帳號登入後進入森庭。每個帳號擁有一座永久雲端島嶼。':'使用 Google 帳號登入，建立永久雲端島嶼。');return}cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap');await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;if(home.player?.dressLeft)out.island=await finishGoldDress(out.island,home.player.dressLeft);cloudGate('',false);if(out.island){applyCloudIsland(out.island);setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}})}catch(e){cloudGate(e.message||'雲端連線失敗');$('cloudGoogle').disabled=true}}
 
 function animate(now){requestAnimationFrame(animate);restoreWeatherLighting();autoStep(now);if(dirty)rebuild();const t=now*.001;animateSea(t);animateSky(t);animateWeather(t);animateFlies(t);animateResidents(t);animateFauna(t);animateKami(t);animateWaterfalls(t);animateMarine(t);animateCaves(t);animateBridges(t);animateCyber(t);animateHolo(t);animateAirTraffic(t);animateVessels(t);animateTrain(t);animateVolcano(t);animateVisitor(t);animateGuests(t);animateWanderer(t);animateYokai(t);animateSunsetFlare(t);audioFrameWatch();renderer.render(scene,viewCamera());renderResidentSpeech()}
 for(const [id,k,label] of [['undo','undo','復原'],['fireflyToggle','firefly','螢火蟲'],['shot','camera','截圖'],['record','video','錄影'],['fit','fit','重設取景'],['reset','reset','新島'],['shrineBook','book','神社圖鑑'],['animalBook','rabbit','島上生靈'],['marineBook','water','海洋生靈'],['kamiBook','stamp','神明顯現錄'],['autoStop','stop','停止'],['more','more','']])iconLabel($(id),k,label);$('more').setAttribute('aria-label','更多功能');iconLabel($('toolToggle'),'plus','建造工具');animalSettings();seaSettings();fallSettings();kamiSettings();marineSettings();skySettings();weatherUI();caveSettings();autoUI('待命');repairComplexes(tiles);syncShrines();syncResidents();rebuild();save();$('load').hidden=true;requestAnimationFrame(animate);loadFriendHash();initMoriniwaPWA();initCloud();
