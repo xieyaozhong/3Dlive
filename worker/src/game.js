@@ -2,6 +2,7 @@
 // `db` is synchronous (Durable Object SQLite); all writes are buffered and committed at the end,
 // so a failed check never leaves a half-applied action.
 import * as C from './core.js';
+import * as L from './ledger.js';
 
 export class GameError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -20,6 +21,7 @@ function publicPlayer(p, now) {
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), dressLeft: (p.dressPlan || []).length,
+    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p),
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -76,7 +78,7 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
+    if (existing) { migrate(existing, now); /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -118,7 +120,7 @@ export function handle(db, auth, d, now, rnd) {
   switch (action) {
     case 'generate':
       C.ensure(!p.island, '每個帳號僅可免費生成一次');
-      p.island = C.makeIsland(seed(), d.theme); p.revision++; p.terrainGift = 0;
+      p.island = C.makeIsland(seed(), d.theme); p.revision++; p.terrainGift = 0; L.resetLedger(p);
       C.normalizeStaff(p.island, now);
       if (rnd.int(0, 100) < 55) result.bonusStaff = C.addStaff(p.island, ['miko', 'miko', 'negi', 'monk'][rnd.int(0, 4)], seed(), now);
       if (rnd.int(0, 100) < 60) {
@@ -142,12 +144,14 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(p.island && p.tickets > 0, '需要神社生成券');
       const x = C.expandIsland(p.island, seed());
       p.island = x.island; p.tickets--; p.revision++; result.shrine = x.shrine; result.family = x.family; invalidateSession(p);
+      L.recordShrine(p, x.shrine); // bought with a ticket, so it can be stored later
       break;
     }
     case 'place': {
       C.ensure(p.island, '請先生成島嶼');
-      const x = C.place(p.island, p.inventory, d.tool, d.i);
+      const before = p.island.tiles, x = C.place(p.island, p.inventory, d.tool, d.i);
       p.island = x.island; p.inventory = x.inventory; p.revision++; invalidateSession(p);
+      if (d.tool !== 'erase') L.recordPlacement(p, before, d.tool, [d.i]);
       break;
     }
     case 'hire': {
@@ -200,6 +204,21 @@ export function handle(db, auth, d, now, rnd) {
       result.hired = C.addStaff(p.island, w.role, seed(), now); p.wanderer = null;
       break;
     }
+    case 'recycle':
+      Object.assign(result, L.recycle(p, d));
+      break;
+    case 'reclaim': {
+      const x = L.reclaim(p, d);
+      if (!x.replayed) { p.revision++; invalidateSession(p); }
+      Object.assign(result, x);
+      break;
+    }
+    case 'placeStoredShrine': {
+      const x = L.placeStored(p, d);
+      if (!x.replayed) { p.revision++; invalidateSession(p); }
+      Object.assign(result, x);
+      break;
+    }
     case 'wanderLeave': {
       if (p.wanderer && p.wanderer.id === d.id) p.wanderer = null;
       break;
@@ -230,9 +249,10 @@ export function handle(db, auth, d, now, rnd) {
       const tool = String(d.tool || ''), have = p.inventory?.[tool] || 0;
       C.ensure(have > 0, '物塊不足，請至信仰商店抽取');
       const count = Math.min(have, 10, Number.isInteger(d.count) && d.count > 0 ? d.count : have); // ≤10 per call keeps CPU low; the client chains calls
-      const x = C.autoPlace(p.island, p.inventory, tool, count, seed());
+      const before = p.island.tiles, x = C.autoPlace(p.island, p.inventory, tool, count, seed());
       C.ensure(x.placed.length > 0, '島上找不到適合放置的位置；可以先清出一些空地');
       p.island = x.island; p.inventory = x.inventory; p.revision++; invalidateSession(p);
+      L.recordPlacement(p, before, tool, x.placed);
       result.auto = { tool, placed: x.placed.length, requested: count, tiles: x.placed, left: p.inventory[tool] || 0 };
       break;
     }
@@ -245,7 +265,7 @@ export function handle(db, auth, d, now, rnd) {
       C.normalizeStaff(isl, now); isl.pets = (old.pets || []).slice(0, C.PET_CAP);
       let refunded = 0;
       for (const r of staff) { const at = C.freeShrine(isl); if (at >= 0) isl.tiles[at].residents.push(r); else { refunded++; p.shards.staff += C.STAFF_SHARDS; } }
-      p.island = isl; p[kind]--; p.revision++; invalidateSession(p);
+      p.island = isl; p[kind]--; p.revision++; invalidateSession(p); L.resetLedger(p);
       p.dressPlan = kind === 'gold' ? C.goldDressPlan(isl) : null;
       const main = isl.tiles.find(a => a.o === 'shrine');
       result.regen = { kind, family: main?.complex?.family, size: main?.complex?.size, moved: staff.length - refunded, refunded, pets: isl.pets.length, terrain: isl.terrain, dressLeft: (p.dressPlan || []).length };
@@ -333,6 +353,7 @@ export function handle(db, auth, d, now, rnd) {
     default:
       throw new GameError('invalid-argument', '未知操作');
   }
+  L.syncLedger(p);
   write(p);
   commit();
   return { ...state(p), ...result };

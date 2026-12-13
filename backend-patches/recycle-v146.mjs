@@ -1,3 +1,4 @@
+// Integrated in v152: see worker/src/ledger.js (recycle). Kept for reference only; not deployed.
 // v146 recycling transaction helper. Integrate ONLY in the authenticated Worker transaction.
 // Do not deploy as an independent public endpoint. The caller must authenticate and lock the
 // player's authoritative record, check home/visitor state, persist next player plus receipt atomically.

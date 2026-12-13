@@ -1,0 +1,173 @@
+// Bag returns (v152): recycling blocks for faith, taking placed blocks back into the bag, and storing added shrines.
+//
+// Only what the player paid for can come back: blocks placed from the bag (place / autoPlace) and shrines added with
+// a generation ticket (expand). Free things never do: the generated island, the first shrine, gold decorations,
+// city districts. Every placement records the cell before and after it; any later change to that cell (erase,
+// another block on top, a district) drops the record, so nothing can be returned twice or minted.
+import * as C from './core.js';
+
+const LEN = C.N * C.N, LAYERS = 8, STORE_CAP = 40, RECEIPTS = 40;
+export const RECYCLE_RATES = Object.freeze({
+  raise: 1, path: 1, grass: 1, water: 1, rice: 1, tree: 1, bamboo: 1, flower: 1, lamp: 2, rock: 1, torii: 2,
+  basin: 2, jizo: 2, fox: 2, firefly: 2, pier: 2, city: 3, cybercity: 5, shop: 3, cybershop: 5, saisen: 3,
+});
+
+const stable = x => x === null || typeof x !== 'object' ? JSON.stringify(x)
+  : Array.isArray(x) ? '[' + x.map(stable).join(',') + ']'
+    : '{' + Object.keys(x).filter(k => x[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(x[k])).join(',') + '}';
+const same = (a, b) => stable(a) === stable(b);
+const copy = x => JSON.parse(JSON.stringify(x));
+const cellIndex = i => Number.isInteger(i) && i >= 0 && i < LEN;
+const capacity = a => Math.min(5, (a.complex?.size || 1) + 1);
+const isStaff = r => Number.isFinite(r?.since);
+
+export function ledger(p) {
+  if (!p.prov || p.prov.v !== 1) p.prov = { v: 1, paid: {}, shrines: {} };
+  return p.prov;
+}
+export function resetLedger(p) { p.prov = { v: 1, paid: {}, shrines: {} }; }
+
+// Forget every record the island no longer matches. Only recorded cells are compared, so this is cheap.
+export function syncLedger(p) {
+  if (!p.island) { if (p.prov) resetLedger(p); return; }
+  const l = ledger(p), t = p.island.tiles;
+  for (const k of Object.keys(l.paid)) {
+    const s = l.paid[k];
+    if (!Array.isArray(s) || !s.length || !same(s[s.length - 1].after, t[k])) delete l.paid[k];
+  }
+  for (const k of Object.keys(l.shrines)) {
+    const r = l.shrines[k], i = Number(k), a = t[i];
+    if (a?.o !== 'shrine' || a.lore?.seed !== r.seed || !same(a.complex, r.complex) ||
+      r.ids.some(j => j !== i && (t[j]?.o !== 'shrine_part' || t[j].owner !== i))) delete l.shrines[k];
+  }
+}
+
+// A successful place / autoPlace from the bag. `before` is the tile list from before the action.
+export function recordPlacement(p, before, tool, indices) {
+  const l = ledger(p), t = p.island.tiles, count = new Map();
+  for (const i of indices) count.set(i, (count.get(i) || 0) + 1);
+  for (const [i, n] of count) {
+    let cur = copy(before[i]);
+    const old = l.paid[i], stack = Array.isArray(old) && old.length && same(old[old.length - 1].after, cur) ? old : [];
+    // autoPlace may raise the same cell more than once; every raise is its own layer. Other tools touch a cell once.
+    const steps = tool === 'raise' ? n : 1;
+    for (let k = 0; k < steps; k++) {
+      const next = k === steps - 1 ? copy(t[i]) : { ...cur, h: cur.h + 1 };
+      stack.push({ tool, before: cur, after: next }); cur = next;
+    }
+    l.paid[i] = stack.slice(-LAYERS);
+  }
+}
+
+// A shrine created by spending a generation ticket.
+export function recordShrine(p, root) {
+  const a = p.island.tiles[root], c = a?.complex;
+  if (a?.o !== 'shrine' || !c) return;
+  const ids = [];
+  for (let dz = 0; dz < c.size; dz++) for (let dx = 0; dx < c.size; dx++) ids.push(C.key(c.x + dx, c.z + dz));
+  ledger(p).shrines[root] = { seed: a.lore?.seed, complex: copy(c), ids };
+}
+
+export function reclaimView(p) {
+  const l = ledger(p);
+  return {
+    reclaimVersion: 1,
+    reclaimableCells: Object.keys(l.paid).map(Number),
+    reclaimableShrines: Object.keys(l.shrines).map(Number),
+    storedShrines: (p.storedShrines || []).map(s => ({ id: s.id, name: s.root.lore?.name || '神社', family: s.root.complex?.family || 'classic', size: s.size })),
+  };
+}
+
+// Each request carries a one-time id. A retry of the same request gets the first answer back instead of a second payout.
+function previous(p, id, action, matches) {
+  C.ensure(typeof id === 'string' && /^[A-Za-z0-9-]{12,80}$/.test(id), '交易識別碼不符');
+  const r = (p.receipts || []).find(x => x.requestId === id);
+  if (!r) return null;
+  C.ensure(r.action === action && matches(r), '交易識別碼已使用');
+  return r;
+}
+const keep = (p, r) => { p.receipts = [r, ...(p.receipts || [])].slice(0, RECEIPTS); return r; };
+
+export function recycle(p, d) {
+  C.ensure(p.island, '請先生成神社');
+  const tool = String(d.tool || ''), count = d.count;
+  C.ensure(Object.hasOwn(RECYCLE_RATES, tool) && Number.isSafeInteger(count) && count > 0 && count <= 100000, '回收參數不符');
+  const old = previous(p, d.requestId, 'recycle', r => r.tool === tool && r.count === count);
+  if (old) return { recycle: old, replayed: true };
+  const have = p.inventory?.[tool] || 0;
+  C.ensure(have >= count, '背包數量不足');
+  const faith = count * RECYCLE_RATES[tool];
+  p.inventory = { ...p.inventory, [tool]: have - count }; p.faith += faith;
+  return { recycle: keep(p, { action: 'recycle', requestId: d.requestId, tool, count, faith }) };
+}
+
+export function reclaim(p, d) {
+  C.ensure(p.island && !p.session, '請先回到自己的島嶼');
+  const i = d.i; C.ensure(cellIndex(i), '地格不符');
+  const old = previous(p, d.requestId, 'reclaim', r => r.i === i);
+  if (old) return { reclaim: old, replayed: true };
+  const l = ledger(p), g = C.clone(p.island), t = g.tiles, a = t[i];
+  const root = a.o === 'shrine' ? i : a.o === 'shrine_part' && cellIndex(a.owner) ? a.owner : -1;
+  let res;
+  if (root >= 0) {
+    const rec = l.shrines[root];
+    C.ensure(rec, '初始神社或來源未確認的神社不能收回');
+    const stored = p.storedShrines || [];
+    C.ensure(stored.length < STORE_CAP, '收納神社已達上限（' + STORE_CAP + ' 座）');
+    const r0 = t[root], c = r0.complex, staff = (r0.residents || []).filter(isStaff);
+    // Staff move to the other shrines with room (keeping their proficiency); if they don't fit, the shrine stays.
+    r0.residents = [];
+    for (const s of staff) {
+      let best = -1, room = 0;
+      for (const j of C.shrineAnchors(g)) {
+        if (j === root) continue;
+        const free = capacity(t[j]) - (t[j].residents || []).length;
+        if (free > room) { room = free; best = j; }
+      }
+      C.ensure(best >= 0, '其他神社沒有空位安置這裡的神職，暫時不能收納');
+      t[best].residents.push(s);
+    }
+    const entry = { id: d.requestId, root: { ...copy(r0), residents: [] }, size: c.size, offsetX: root % C.N - c.x, offsetZ: Math.floor(root / C.N) - c.z };
+    for (const j of rec.ids) { t[j] = { h: t[j].h, t: 'grass', o: '' }; delete l.paid[j]; }
+    delete l.shrines[root];
+    p.storedShrines = [...stored, entry];
+    res = { kind: 'shrine', name: r0.lore?.name || '神社', quantity: 1, storedId: entry.id, movedStaff: staff.length };
+  } else {
+    const s = l.paid[i];
+    C.ensure(Array.isArray(s) && s.length && same(s[s.length - 1].after, a), '初始生成或來源未確認的物塊不能收回，請用清除工具');
+    const top = s[s.length - 1];
+    t[i] = copy(top.before);
+    C.ensure(C.allShrinesReachable(t), '收回後會封閉神社參道');
+    p.inventory = { ...p.inventory, [top.tool]: (p.inventory?.[top.tool] || 0) + 1 };
+    if (s.length > 1) l.paid[i] = s.slice(0, -1); else delete l.paid[i];
+    res = { kind: 'item', tool: top.tool, quantity: 1 };
+  }
+  p.island = g;
+  return { reclaim: keep(p, { action: 'reclaim', requestId: d.requestId, i, ...res }) };
+}
+
+// Put a stored shrine back. `i` is the top-left cell of its footprint; no generation ticket is spent.
+export function placeStored(p, d) {
+  C.ensure(p.island && !p.session, '請先回到自己的島嶼');
+  const i = d.i; C.ensure(cellIndex(i), '地格不符');
+  const old = previous(p, d.requestId, 'placeStoredShrine', r => r.i === i && r.storedId === d.storedId);
+  if (old) return { placedShrine: old, replayed: true };
+  const list = p.storedShrines || [], k = list.findIndex(s => s.id === d.storedId);
+  C.ensure(k >= 0, '背包裡沒有這座神社');
+  const s = list[k], size = s.size, x = i % C.N, z = Math.floor(i / C.N);
+  C.ensure(x >= 1 && z >= 1 && x + size <= C.N - 1 && z + size <= C.N - 1, '空間不足，請離海岸遠一點');
+  const g = C.clone(p.island), t = g.tiles, h = t[i].h, ids = [];
+  for (let dz = 0; dz < size; dz++) for (let dx = 0; dx < size; dx++) ids.push(C.key(x + dx, z + dz));
+  C.ensure(h > 0 && ids.every(j => t[j].h === h && t[j].t === 'grass' && !t[j].o), '需要 ' + size + '×' + size + ' 同樣高度、沒有建築的草地（不能壓在參道上）');
+  const root = C.key(x + s.offsetX, z + s.offsetZ);
+  C.ensure(ids.includes(root), '神社位置不符');
+  for (const j of ids) t[j] = j === root
+    ? { ...copy(s.root), h, t: 'grass', o: 'shrine', complex: { ...s.root.complex, size, x, z }, residents: [] }
+    : { h, t: 'grass', o: 'shrine_part', owner: root };
+  C.ensure(C.allShrinesReachable(t), '神社要放在從登島點走得到、也不會擋住其他神社參道的位置');
+  p.island = g; p.storedShrines = list.filter((_, j) => j !== k);
+  const l = ledger(p);
+  for (const j of ids) delete l.paid[j];
+  recordShrine(p, root);
+  return { placedShrine: keep(p, { action: 'placeStoredShrine', requestId: d.requestId, i, storedId: s.id, kind: 'shrine', name: s.root.lore?.name || '神社', quantity: 1 }) };
+}

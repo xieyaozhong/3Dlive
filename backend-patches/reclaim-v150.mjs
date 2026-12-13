@@ -1,3 +1,4 @@
+// Integrated in v152: see worker/src/ledger.js (reclaim / placeStored). Kept for reference only; not deployed.
 // v150: authoritative reclaim helper. Integrate into existing authenticated Worker.
 // All functions are pure except the server-provided validate hook. Persist the returned player,
 // island, private provenance ledger, staff changes and idempotency receipt in ONE transaction.

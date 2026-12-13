@@ -1,3 +1,5 @@
+> 已整合（v152）：伺服器實作在 `worker/src/ledger.js`，規則說明見 `CLOUD-SETUP.md`。這個資料夾只留作參考，不會被部署。
+
 # v150 Worker 整合說明（尚未部署）
 現有 Cloudflare Worker 原始碼與交易實作不在本儲存庫，故此處是供整合的交易核心，不是可直接替換既有 Worker 的完整服務。
 
