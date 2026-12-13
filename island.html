@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="167"><link rel="manifest" href="./manifest.webmanifest?v=157"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="168"><link rel="manifest" href="./manifest.webmanifest?v=168"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
 #autoPanel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #8f9f7855;border-radius:11px;background:#263e34}#autoPanel button,#autoPanel select{font:11px sans-serif;padding:7px 8px;border-radius:8px}#autoPanel select{background:#182f29;color:#e7e6cc;border:1px solid #71826c}#autoStart{background:#d8c59d;color:#26392d;font-weight:bold}#autoProgress{height:4px;flex:1 0 100%;background:#132823;border-radius:6px;overflow:hidden}#autoFill{height:100%;background:#d9bc80;width:0%;transition:width .2s}#tools{grid-template-columns:repeat(6,minmax(0,1fr));max-height:156px;overflow-y:auto;overscroll-behavior:contain}#tools button{min-height:44px}#autoText{font:10px sans-serif;color:#c4d6bd;margin-left:auto}#fireflyToggle.active{background:#d9d9a2;color:#293d2b}@media(min-width:750px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:125px}}@media(max-height:550px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:92px}#autoPanel{padding:4px;margin-bottom:4px}#autoPanel button,#autoPanel select{padding:5px}#message{min-height:0;padding:5px 9px}} 
@@ -137,7 +137,7 @@ body:not(.cloud-world) #tools [data-tool="reclaim"],#tools [data-tool="storedShr
 @media(prefers-reduced-motion:reduce){.gacha-sky,.gacha-burst,.gacha-flash{display:none}.gacha-stage[data-phase=reveal] .gacha-card{animation:none;opacity:1;transform:none}.gacha-mini{transition:none}}
 
 .wear-preview{display:grid;place-items:center;margin:4px 0 8px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#3a5a4c,#16281f 72%);border:1px solid #c9b27a44}
-.wear-preview canvas{width:220px;height:220px}
+.wear-preview canvas{display:block;width:min(264px,100%);height:auto;aspect-ratio:1;touch-action:pan-y;cursor:grab;outline-offset:2px}.wear-preview canvas:active{cursor:grabbing}.wear-preview small{color:#e2d5b1;font-size:12px;letter-spacing:.1em;padding:0 0 9px}
 .wear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 .wear-grid button{display:flex;align-items:center;gap:5px;font-size:12px;padding:7px 8px;justify-content:flex-start}
 .wear-grid button.active{background:#dec79c;color:#22382d;border-color:#ffdf91}
@@ -176,8 +176,8 @@ button.mail-new{border-color:#ffdf91;color:#ffe9b0}
 #yokaiNotice[hidden]{display:none}
 .yokai-card{border:1px solid #b9d39a55;background:linear-gradient(135deg,#27423a,#2e2a40);border-radius:14px;padding:13px;margin:10px 0}
 .yokai-card canvas{display:block;width:200px;height:200px;margin:0 auto}
-</style></head><body class="tools-closed"><script>(function(){var q=new URLSearchParams(location.search);if(/\bLine\//i.test(navigator.userAgent||"")&&q.get("openExternalBrowser")!=="1"){q.set("openExternalBrowser","1");location.replace(location.pathname+"?"+q.toString()+location.hash)}})();if(new URLSearchParams(location.search).get("online")==="1")document.body.classList.add("cloud-world");(function(){try{var m=(location.search+location.hash).match(/[?&#](?:friend|c)=([A-Fa-f0-9]{12})/);if(m)localStorage.setItem("moriniwa-invite",JSON.stringify({c:m[1].toUpperCase(),t:Date.now()}))}catch(e){}})();window.__pwaPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwaPrompt=e;document.dispatchEvent(new Event("moriniwa-pwa"))});addEventListener("appinstalled",function(){window.__pwaPrompt=null;window.__pwaDone=true;document.dispatchEvent(new Event("moriniwa-pwa"))});</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=167">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
-<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v167</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v167</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
+</style></head><body class="tools-closed"><script>(function(){var q=new URLSearchParams(location.search);if(/\bLine\//i.test(navigator.userAgent||"")&&q.get("openExternalBrowser")!=="1"){q.set("openExternalBrowser","1");location.replace(location.pathname+"?"+q.toString()+location.hash)}})();if(new URLSearchParams(location.search).get("online")==="1")document.body.classList.add("cloud-world");(function(){try{var m=(location.search+location.hash).match(/[?&#](?:friend|c)=([A-Fa-f0-9]{12})/);if(m)localStorage.setItem("moriniwa-invite",JSON.stringify({c:m[1].toUpperCase(),t:Date.now()}))}catch(e){}})();window.__pwaPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwaPrompt=e;document.dispatchEvent(new Event("moriniwa-pwa"))});addEventListener("appinstalled",function(){window.__pwaPrompt=null;window.__pwaDone=true;document.dispatchEvent(new Event("moriniwa-pwa"))});</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=168">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
+<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v168</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v168</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><button id="kamiNotice" hidden aria-live="polite"></button><button id="wanderNotice" hidden aria-live="polite"></button><button id="yokaiNotice" hidden aria-live="polite"></button><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="tools"></div><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="guideDialog" class="action-guide" hidden></div><div id="bookContent" class="bookContent"></div></dialog>
 <script src="./vendor/qrcode-generator.js?v=137"></script><script type="module">
@@ -967,13 +967,43 @@ for(let j=0;j<nodes.length;j++){const n=nodes[j];for(const [dx,dz] of [[1,0],[-1
 return {nodes,cx,cz,w,y,wet,family,ground}}
 function residentRoute(graph,start,seed){const nodes=graph.nodes;if(!nodes[start])return [];const queue=[start],prev=new Map([[start,-1]]),distance=new Map([[start,0]]);for(let n=0;n<queue.length;n++){const k=queue[n],d=distance.get(k);if(d>=18)continue;for(const j of nodes[k].neighbors)if(!prev.has(j)){prev.set(j,k);distance.set(j,d+1);queue.push(j)}}const candidates=queue.filter(j=>distance.get(j)>=3),pool=candidates.length?candidates:queue.filter(j=>j!==start);if(!pool.length)return [];const target=pool[Math.floor(rng(seed)*pool.length)],route=[];for(let j=target;j!==start;j=prev.get(j))route.push(j);return route.reverse()}
 const residentGeo={almsBowl:new T.LatheGeometry([[0,-.55],[.55,-.55],[.82,-.35],[1,.12],[1,.45],[.88,.45],[.87,.10],[.68,-.25],[0,-.38]].map(p=>new T.Vector2(...p)),16),ring:new T.TorusGeometry(1,.16,5,14),face:new T.SphereGeometry(1,16,12),smooth:new T.SphereGeometry(1,12,8),robe:new T.CylinderGeometry(.67,1,1,12),band:new T.CylinderGeometry(1,1,1,12)};
+
+// Shared moulds for the islanders. Radial profiles run from the hem to the crown.
+function residentProfile(profile,segments=12,pleats=0){
+ const vertices=[],indices=[];
+ for(let row=0;row<profile.length;row++){
+  const [y,r,shift=0,ripple=0]=profile[row];
+  for(let j=0;j<segments;j++){
+   const angle=2*Math.PI*j/segments, radius=r*(1+ripple*Math.cos(angle*pleats));
+   vertices.push(radius*Math.sin(angle),y,shift+radius*Math.cos(angle));
+   if(!row)continue;
+   const a=(row-1)*segments+j,b=(row-1)*segments+(j+1)%segments;
+   indices.push(a,b,a+segments,b,b+segments,a+segments);
+  }
+ }
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+ geo.setIndex(indices);geo.computeVertexNormals();return geo;
+}
+Object.assign(residentGeo,{
+ bead:new T.SphereGeometry(1,7,4),
+ smile:new T.TorusGeometry(1,.19,5,9,1.74).rotateZ(-Math.PI/2-.87),
+ lock:residentProfile([[-1,.01,.24],[-.70,.61,.27],[-.21,.95,.21],[.35,1,.05],[.80,.71,-.08],[1,.01,-.1]],9),
+ jacket:residentProfile([[0,.01],[.02,.91],[.32,.94],[.69,1],[.87,.91],[1,.52],[1,.01]]),
+ sleeve:residentProfile([[-1,.01],[-.99,.92],[-.89,1],[-.48,.93],[-.13,.78],[.06,.69],[.2,.38],[.21,.01]]),
+ hakama:residentProfile([[-1,.01],[-.98,.96,0,.075],[-.89,1,0,.08],[-.28,.89,0,.064],[.03,.83,0,.02],[.05,.01]],24,8),
+ cap:residentProfile([[0,.01],[0,1],[.33,.85],[.9,.65,-.22],[1,.48,-.27],[1,.01,-.27]])
+});
 const residentPaint=new T.MeshStandardMaterial({vertexColors:true,roughness:.87});
 let residentLastTick=0;
 // Bake each articulated group to one colored mesh: fine details without one draw call per hair strand.
 function bakeResidentPart(group,parts){if(!parts.length)return;const pos=[],norm=[],color=[],v=new T.Vector3(),n=new T.Vector3(),normalMatrix=new T.Matrix3();for(const p of parts){const geo=residentGeo[p.geo]||G[p.geo],a=geo.attributes.position,b=geo.attributes.normal,idx=geo.index,transform=new T.Matrix4().compose(new T.Vector3(...p.pos),new T.Quaternion().setFromEuler(new T.Euler(...p.rot)),new T.Vector3(...p.scale)),col=new T.Color(p.col);normalMatrix.getNormalMatrix(transform);for(let j=0;j<(idx?idx.count:a.count);j++){const k=idx?idx.getX(j):j;v.fromBufferAttribute(a,k).applyMatrix4(transform);n.fromBufferAttribute(b,k).applyMatrix3(normalMatrix).normalize();pos.push(v.x,v.y,v.z);norm.push(n.x,n.y,n.z);color.push(col.r,col.g,col.b)}}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new T.Float32BufferAttribute(norm,3));geo.setAttribute('color',new T.Float32BufferAttribute(color,3));geo.computeBoundingSphere();const mesh=new T.Mesh(geo,residentPaint);mesh.userData.residentGeometry=true;group.add(mesh)}
 
 function buildHeldEquipment(M,hand,kind,side=1){const x=side*.014,y=-.099,z=.019;
- const P=(geo,col,px,py,pz,sx,sy,sz,rx=0,ry=0,rz=0)=>M(geo,col,x+px,y+py,z+pz,sx,sy,sz,rx,ry,rz,hand);
+ // Tilt tall props about the grip so they clear the larger head.
+ const tilt=side*(kind==='staff'?.45:['sakaki','bell','gohei','fan'].includes(kind)?.31:0);
+ const ct=Math.cos(tilt),st=Math.sin(tilt);
+ const P=(geo,col,px,py,pz,sx,sy,sz,rx=0,ry=0,rz=0)=>M(geo,col,x+px*ct+py*st,y+py*ct-px*st,z+pz,sx,sy,sz,rx,ry,rz-tilt,hand);
  const gold=0xd8b574,wood=0x78543a,paper=0xf2ead6,red=0xaf4937;
  if(kind==='bowl'){P('almsBowl',0x424a48,0,.019,.040,.059,.052,.059);P('ring',0xb2a488,0,.042,.040,.055,.055,.055,Math.PI/2);P('band',0x353b38,0,-.013,.040,.034,.010,.034)}
  else if(kind==='staff'){P('band',wood,0,.030,.020,.009,.35,.009);P('band',gold,0,-.138,.020,.013,.030,.013);P('band',gold,0,.198,.020,.012,.036,.012);P('ring',gold,0,.245,.020,.040,.055,.016);for(const d of [-1,1])for(let j=0;j<2;j++)P('ring',gold,d*.031,.217-j*.023,.025,.012,.018,.008,0,d*.25)}
@@ -994,21 +1024,123 @@ const fallbackX=x+(j%2?-.30:.30)*w,fallbackZ=z+w*.40,fallbackY=graph.ground(fall
 g.position.set(point?.x??fallbackX,point?.y??fallbackY,point?.z??fallbackZ);if(point)reserved.push(point);g.scale.setScalar(scale);g.rotation.y=(rng(k+2)-.5)*.8;world.add(g);
 function M(geo,col,px,py,pz,sx,sy,sz,rx=0,ry=0,rz=0,parent=g){if(!parts.has(parent))parts.set(parent,[]);parts.get(parent).push({geo,col,pos:[px,py,pz],scale:[sx,sy,sz],rot:[rx,ry,rz]})}
 function joint(px,py,pz,parent=g){const q=new T.Group();q.position.set(px,py,pz);parent.add(q);return q}
-const skin=pick([0xe8c8a8,0xd8b18e,0xf0d0ae],k+7),hair=pick([0x272b28,0x44392f,0x61625b],k+11),hairHi=pick([0x42433b,0x675447,0x77776b],k+11),top=monk?0x766b52:onmyoji?0xe9e4d6:miko?0xf1eddf:pick([0xe8e4d1,0xdce3d5,0xcbdad3],k+15),shade=monk?0x504b3e:miko?0xd8d6c9:0xb7c6bb,lower=monk?0x605645:onmyoji?school.robe:miko?pick([0xa83c33,0xc25240,0x963b3a],k+13):p.role==='guji'?pick([0x626e91,0x455c72,0x80738f],k+13):pick([0x77937e,0x638681,0x788d9d],k+13),trim=monk?0xa78b55:onmyoji?school.trim:miko?0x8f352d:0x495c60;
-const torso=joint(0,.154,0),headJoint=joint(0,.304,.001),hairJoint=joint(0,-.017,-.047,headJoint),arms=[],legs=[];
-M('face',skin,0,.007,.009,.058,.068,.054,0,0,0,headJoint);M('smooth',skin,0,-.053,.006,.025,.028,.024,0,0,0,headJoint);if(!monk){M('smooth',hair,0,.034,-.010,.063,.050,.055,0,0,0,headJoint);M('smooth',hair,0,.011,-.037,.058,.049,.035,0,0,0,headJoint)}
-for(const side of [-1,1]){M('smooth',skin,side*.055,-.001,.003,.010,.016,.009,0,0,0,headJoint);if(!monk)M('smooth',hair,side*.049,.012,.008,.018,.046,.030,0,0,-side*.13,headJoint);M('smooth',0xf2e9dc,side*.022,.007,.058,.015,.009,.004,0,0,0,headJoint);M('smooth',0x4a4238,side*.020,.007,.062,.007,.009,.003,0,0,0,headJoint);M('smooth',0x302f2a,side*.020,.007,.064,.004,.006,.002,0,0,0,headJoint);M('smooth',0xf8f1d7,side*.019,.010,.066,.002,.002,.001,0,0,0,headJoint);M('box',hair,side*.022,.024,.058,.024,.003,.004,0,0,side*.06,headJoint);M('smooth',miko?0xd7a08a:0xc8a18b,side*.033,-.012,.052,.013,.006,.002,0,0,0,headJoint)}
-M('smooth',skin,0,-.008,.062,.009,.014,.012,0,0,0,headJoint);M('smooth',0x9b6b5e,0,-.027,.055,.013,.003,.003,0,0,0,headJoint);
-if(!monk)for(let h=0;h<7;h++){const u=(h-3)*.014;M('smooth',h%3?hair:hairHi,u,.036-Math.abs(u)*.25,.039-Math.abs(u)*.22,.014,.024+Math.abs(u)*.2,.020,0,0,-u*5,headJoint)}
-if(miko){if(info.hair===0){M('smooth',hair,0,-.048,-.012,.032,.085,.026,0,0,0,hairJoint);M('smooth',hairHi,-.010,-.065,-.032,.010,.068,.005,0,0,.08,hairJoint);M('box',0xb74939,0,.003,-.021,.043,.012,.014,0,0,0,hairJoint);for(const side of [-1,1])M('box',0xbd5943,side*.020,-.020,-.025,.014,.042,.004,0,0,side*.28,hairJoint)}else if(info.hair===1){M('smooth',hair,0,.064,-.020,.042,.027,.030,0,0,0,headJoint);M('box',0xd7b16f,.044,.040,.003,.027,.008,.007,0,0,-.3,headJoint);M('smooth',0xe5cc95,.056,.045,.006,.007,.007,.007,0,0,0,headJoint)}else{for(let h=0;h<5;h++)M('smooth',h===1?hairHi:hair,(h-2)*.018,-.036,-.002,.019,.069,.017,0,0,(h-2)*.045,hairJoint)}for(const side of [-1,1])M('smooth',0xe9d9b7,side*.047,.028,-.002,.005,.006,.005,0,0,0,headJoint)}
-else if(monk){M('smooth',0xbda587,0,.042,-.008,.057,.028,.051,0,0,0,headJoint)}
-else if(onmyoji){M('band',0x293137,0,.057,-.005,.062,.025,.055,0,0,0,headJoint);M('robe',0x25313c,0,.109,-.018,.044,.108,.039,.22,0,0,headJoint);M('box',school.trim,0,.063,.047,.096,.008,.009,0,0,0,headJoint);M('smooth',school.trim,0,.084,.042,.009,.013,.006,0,0,0,headJoint);for(const side of [-1,1])M('smooth',hair,side*.038,-.039,-.012,.021,.052,.026,0,0,side*.13,hairJoint)}
-else{M('band',0x272e2b,0,.057,-.005,.054,.025,.048,0,0,0,headJoint);M('robe',0x2b302e,0,.090,-.010,.039,p.role==='guji'?.074:.044,.036,.12,0,0,headJoint);M('box',0x55574a,0,.052,.035,.080,.006,.010,0,0,0,headJoint);if(p.role==='guji'&&info.age>53){M('smooth',hairHi,-.039,-.021,.025,.012,.018,.010,0,0,0,headJoint);M('smooth',hairHi,.039,-.021,.025,.012,.018,.010,0,0,0,headJoint)}}
-M('robe',top,0,.063,0,.058,.119,.043,Math.PI,0,0,torso);M('box',shade,-.025,.082,.040,.020,.073,.009,0,0,.40,torso);M('box',monk?0xc0a16c:0xf9f2e0,.025,.082,.046,monk?.040:.020,.073,.008,0,0,-.40,torso);if(monk)M('box',0xb09256,-.021,.050,.050,.053,.105,.012,0,0,.40,torso);M('band',lower,0,.001,0,.068,.027,.050,0,0,0,torso);M('box',trim,0,.002,.051,.072,.015,.012,0,0,0,torso);M('box',lower,0,.009,-.048,.078,.027,.019,0,0,0,torso);
-for(const side of [-1,1]){const arm=joint(side*.057,.256,0),leg=joint(side*.033,.149,0);arms.push(arm);legs.push(leg);arm.rotation.z=side*.16;
-M('robe',top,side*.014,-.044,0,.038,.092,.045,.09,0,0,arm);M('box',shade,side*.019,-.083,0,.064,.018,.077,0,0,0,arm);M('box',top,side*.018,-.060,.023,.057,.061,.027,0,0,0,arm);M('smooth',skin,side*.014,-.099,.009,.017,.023,.016,0,0,0,arm);
-M('robe',lower,0,-.061,0,.039,.126,.046,0,0,0,leg);for(let pl=-2;pl<=2;pl++)M('box',pl%2?trim:lower,pl*.011,-.062,.043-Math.abs(pl)*.004,.005,.113,.004,0,0,-pl*.035,leg);M('box',trim,0,-.119,0,.072,.011,.080,0,0,0,leg);M('smooth',0xece6d3,0,-.130,.019,.026,.012,.046,0,0,0,leg);M('box',0x423d34,0,-.142,.023,.051,.009,.084,0,0,0,leg);M('box',miko?0xb04e3d:0x727b6a,0,-.125,.036,.047,.005,.011,0,0,0,leg)}
-if(onmyoji){for(const side of [-1,1]){M('box',school.robe,side*.048,.038,.042,.040,.132,.015,0,0,-side*.13,torso);M('box',school.trim,side*.064,.038,.052,.007,.118,.009,0,0,-side*.13,torso);M('box',school.robe,side*.058,.021,-.045,.045,.146,.018,0,0,side*.17,torso);M('box',school.trim,side*.023,-.072,.043,.052,.018,.013,0,0,0,arms[side===-1?0:1]);for(let j=0;j<3;j++)M('box',0xf3e5c5,side*.064,-.045-j*.014,.059,.014,.024,.006,0,0,side*.12,torso)}M('box',0xc9a772,0,.011,.068,.052,.041,.012,0,0,0,torso);}
+
+const skin=pick([0xffceb0,0xe8ae89,0xffd7b7],k+7),hair=pick([0x272437,0x49302e,0x555060],k+11),hairHi=pick([0x433b55,0x70443a,0x787388],k+11);
+const top=monk?0x6c5849:onmyoji?0xf8f0dc:miko?0xfff4e6:pick([0xefe9d7,0xe0ede2,0xd4e6ed],k+15),shade=monk?0x453832:miko?0xb32439:onmyoji?school.robe:0x586785;
+const lower=monk?0x514039:onmyoji?school.robe:miko?pick([0xb92236,0xce3937,0x9f1a36],k+13):p.role==='guji'?pick([0x52619b,0x3d507e,0x795689],k+13):pick([0x408478,0x327786,0x547797],k+13);
+const trim=monk?0xcf9f4b:onmyoji?school.trim:miko?0x961c37:0x3e4159,gold=0xe7b557,ivory=0xfff4db,red=0xc1293b,ink=0x211929;
+const torso=joint(0,.154,0),headJoint=joint(0,.312,.001),hairJoint=joint(0,-.017,-.064,headJoint),arms=[],legs=[];
+// A single baked head includes the inset irises, curved lip and individual locks.
+const H=(geo,col,x,y,z,w,h,d,rz=0,ry=0,rx=0)=>M(geo,col,x,y,z,w,h,d,rx,ry,rz,headJoint);
+H('face',skin,0,.007,.007,.083,.081,.076);
+H('band',skin,0,-.070,0,.027,.034,.026);
+for(const side of [-1,1]){
+ H('ball',skin,side*.078,-.006,.002,.014,.020,.014);
+ H('bead',0xdd8872,side*.084,-.006,.012,.006,.011,.004);
+ const x=side*.029,y=monk?.002:0,a=side*.33;
+ H('ball',ink,x,y,.078,.013,.016,.005,0,a);
+ H('bead',miko?0x965148:0x875738,x+side*.001,y-.003,.081,.0105,.011,.003,0,a);
+ H('ball',0x221728,x+side*.0015,y+.002,.082,.0098,.011,.0033,0,a);
+ H('bead',0xffffff,x-.0025,y+.006,.0852,.0036,.0038,.002,0,a);
+ H('bead',0xffdfac,x+.005,y-.006,.084,.0017,.0016,.0012,0,a);
+ H('bead',hair,side*.030,.026,.073,.013,monk?.0035:.0026,.003,-side*.12,a);
+ H('ball',miko?0xf18783:0xe28a79,side*.047,-.018,.0615,.014,.0055,.0023,0,side*.58,.35);
+}
+H('bead',0xf3ab8b,0,-.013,.081,.0047,.0043,.0039);
+H('smile',0x8d413d,0,-.019,.078,.012,.009,.008,0,0,.40);
+if(!monk){
+ H('face',hair,0,miko?.035:.021,-.009,.089,miko?.061:.052,.086);
+ H('smooth',hair,0,.003,-.035,.084,.075,.054);
+ for(const s of [-1,1]){
+  H('lock',hair,s*.073,.008,.035,.016,miko?.064:onmyoji?.057:p.role==='guji'?.036:.045,.030,-s*.09,s*.55);
+  H('lock',hairHi,s*.074,.023,.049,.006,.029,.010,-s*.14,s*.55);
+ }
+ for(let j=-2;j<=2;j++){
+  const x=j*.025-.004;
+  H('lock',hair,x,.050-Math.abs(x)*.09,.062-x*x*5,.024,(miko?.030:p.role==='guji'?.018:.023)+(j%2?.004:0),.018,(p.role==='negi'?-.33:.34)-x*8,x*11,-.29);
+  if(miko)H('bead',hairHi,x+.003,.054-Math.abs(x)*.1,.082-x*x*5,.005,.008,.002,.38-x*8,x*11,-.29);
+ }
+}
+if(miko){
+ if(info.hair===0){
+  M('lock',hair,0,-.056,-.023,.038,.097,.027,-.10,0,0,hairJoint);
+  for(const s of [-1,1]){
+   M('ball',red,s*.023,-.009,-.046,.026,.014,.009,0,0,s*.32,hairJoint);
+   M('lock',red,s*.018,-.041,-.049,.010,.038,.006,0,0,s*.34,hairJoint);
+  }
+  M('bead',gold,0,-.01,-.055,.010,.010,.005,0,0,0,hairJoint);
+ }else if(info.hair===1){
+  H('smooth',hair,0,.086,-.035,.044,.037,.041);
+  H('band',red,0,.077,-.035,.045,.013,.041);
+  H('band',gold,.033,.088,-.027,.003,.067,.003,-1.10);
+  H('ball',red,.065,.105,-.027,.010,.010,.010);
+ }else{
+  for(let j=-2;j<=2;j++)M('lock',hair,j*.025,-.041,.006+j*j*.005,.027,.091,.025,-.16,0,j*.07,hairJoint);
+ }
+ // Plum blossom and a tiny hanging bell.
+ for(let j=0;j<5;j++){
+  const a=j*2*Math.PI/5;
+  H('bead',j%2?0xfc655e:red,.071+.012*Math.sin(a),.035+.012*Math.cos(a),.063-.008*Math.sin(a),.009,.010,.006,-a,.59);
+ }
+ H('ball',gold,.074,.035,.068,.006,.006,.005);
+ H('band',gold,.083,.008,.052,.0018,.035,.0018);
+ H('bead',gold,.083,-.011,.052,.005,.006,.005);
+}else if(!monk){
+ const high=p.role==='guji',cloth=onmyoji?0x20233a:0x232337;
+ H('band',cloth,0,.064,-.003,.091,.030,.086);
+ H('band',onmyoji?school.trim:high?gold:0x666079,0,.062,-.003,.092,.005,.087);
+ H('cap',cloth,0,.074,-.004,.067,onmyoji?.096:high?.079:.051,.060);
+ H('bead',onmyoji?school.trim:gold,0,.063,.085,.008,.011,.005);
+ if(onmyoji)for(const s of [-1,1])M('lock',hair,s*.044,-.038,.002,.022,.062,.023,-.18,0,s*.13,hairJoint);
+ if(high&&info.age>53)for(const s of [-1,1])H('lock',0x9c9695,s*.073,-.011,.046,.012,.029,.018,-s*.13,s*.56);
+}
+const robePart=(geo,col,x,y,z,w,h,d,rz=0,ry=0,rx=0)=>M(geo,col,x,y,z,w,h,d,rx,ry,rz,torso);
+robePart('jacket',top,0,.004,0,.063,.106,.050);
+for(const s of [-1,1]){
+ robePart('box',shade,s*.015,.066,.046,.020,.083,.010,-s*.55,s*.19);
+ robePart('box',ivory,s*.018,.065,.051,.014,.085,.007,-s*.55,s*.19);
+}
+if(monk){
+ robePart('box',trim,-.014,.055,.055,.048,.106,.012,.40);
+ for(let j=-4;j<=4;j++)robePart('bead',0x48272a,j*.010,.053+j*j*.002,.063,.0065,.0065,.0065);
+}else if(onmyoji){
+ for(const s of [-1,1]){
+  robePart('box',school.robe,s*.043,.045,.050,.029,.120,.010,-s*.14,s*.28);
+  robePart('box',school.trim,s*.050,.045,.054,.005,.118,.007,-s*.14,s*.28);
+  robePart('box',school.robe,s*.044,.030,-.047,.033,.135,.013,s*.1);
+ }
+}
+robePart('band',lower,0,.009,0,.068,.034,.055);
+robePart('band',trim,0,.010,0,.069,.009,.056);
+robePart('band',gold,0,.012,0,.0695,.003,.0565);
+for(const s of [-1,1])robePart('ball',lower,s*.023,.011,-.054,.030,.018,.013,s*.24);
+robePart('bead',gold,0,.011,.058,.012,.011,.007);
+if(miko||onmyoji)for(const s of [-1,1])robePart('lock',onmyoji?school.trim:ivory,s*.011,-.010,.057,.004,.022,.003,s*.40);
+for(const side of [-1,1]){
+ const arm=joint(side*.057,.256,0),leg=joint(side*.033,.149,0);
+ arms.push(arm);legs.push(leg);arm.rotation.z=side*.16;
+ M('sleeve',top,side*.012,0,0,.042,.095,.048,.08,0,0,arm);
+ M('band',shade,side*.012,-.084,-.0067,.043,.010,.049,.08,0,0,arm);
+ M('band',onmyoji?school.trim:monk?gold:ivory,side*.012,-.080,-.0064,.0435,.0035,.0495,.08,0,0,arm);
+ // Sleeve insignia follow each forearm during dances and blessings.
+ if(miko){
+  for(let j=0;j<5;j++){
+   const a=j*2*Math.PI/5;
+   M('bead',red,side*.012-.007*Math.sin(a),-.053+.007*Math.cos(a),.041,.004,.006,.002,-.10,0,a,arm);
+  }
+  M('bead',gold,side*.012,-.053,.043,.004,.004,.002,0,0,0,arm);
+ }else if(!monk){
+  M('box',shade,side*.012,-.052,.041,.016,.016,.003,-.10,0,.785,arm);
+  M('box',onmyoji?school.trim:gold,side*.012,-.052,.043,.009,.009,.003,-.10,0,.785,arm);
+ }
+ M('ball',skin,side*.014,-.099,.010,.018,.022,.018,0,0,0,arm);
+ M('bead',skin,side*.005,-.098,.023,.008,.012,.008,0,0,0,arm);
+ M('hakama',lower,0,0,0,.042,.125,.052,0,0,0,leg);
+ M('band',trim,0,-.121,0,.044,.006,.054,0,0,0,leg);
+ M('ball',ivory,0,-.130,.017,.029,.015,.047,0,0,0,leg);
+ M('band',0x4e332f,0,-.143,.019,.031,.011,.047,0,0,0,leg);
+ for(const s of [-1,1])M('bead',miko?red:0x69534d,s*.012,-.127,.047,.005,.009,.020,0,-s*.68,0,leg);
+}
 buildHeldEquipment(M,arms[equipment.hand],equipment.key,equipment.hand===0?-1:1);if(equipment.secondary)buildHeldEquipment(M,arms[1-equipment.hand],equipment.secondary,equipment.hand===0?1:-1);
 for(const [group,segments] of parts)bakeResidentPart(group,segments);
 const hit=new T.Mesh(G.box,hitMat);hit.position.set(g.position.x,g.position.y+.21*scale,g.position.z);hit.scale.set(.20*scale,.53*scale,.20*scale);hit.userData={x:i%N,z:Math.floor(i/N),residentId:p.id};world.add(hit);residentHits.push(hit);
@@ -1063,7 +1195,7 @@ const route=(miko||onmyoji||monk||p.role==='negi')&&idx>=0?residentRoute(graph,i
 function animateResidents(t){const dt=residentLastTick?Math.min(.05,Math.max(0,t-residentLastTick)):0;residentLastTick=t;updateDaily(t,dt);for(const a of residentActors){let walking=false;if(a.fall&&t-a.fall.t0>=a.fall.dur){a.g.rotation.x=0;a.fall=null}if(!a.fall&&(a.walkingRole||a.encounter)&&a.node>=0&&!kamiPossesses(a)&&!a.ritualAge&&(!a.action||['animalApproach','animalRetreat'].includes(a.action))){a.wait=Math.max(0,a.wait-dt);if(a.wait===0){if(!a.route.length&&!a.encounter){a.route=residentRoute(a.graph,a.node,a.seed+78+(++a.trip)*23);if(!a.route.length)a.wait=3}
 const dest=a.graph.nodes[a.route[0]];if(dest){const dx=dest.x-a.g.position.x,dz=dest.z-a.g.position.z,d=Math.hypot(dx,dz),move=Math.min(d,a.speed*(a.encounter?.phase==='retreat'?1.7:1)*dt);if(d>0.0001){const target=Math.atan2(dx,dz),diff=Math.atan2(Math.sin(target-a.g.rotation.y),Math.cos(target-a.g.rotation.y));a.g.rotation.y+=diff*Math.min(1,dt*7);a.g.position.x+=dx/d*move;a.g.position.z+=dz/d*move;a.baseY+=(dest.y-a.baseY)*Math.min(1,dt*9);walking=move>0}
 if(d<=move+.002){a.g.position.x=dest.x;a.g.position.z=dest.z;a.baseY=dest.y;a.node=a.route.shift();if(!a.encounter&&a.route.length&&Math.random()<tripChance()*.6){a.fall={t0:t,dur:1.8};a.g.rotation.order='YXZ'}if(!a.route.length)a.wait=2+rng(a.seed+a.trip*8+19)*4}}}}
-if(walking)a.stride+=dt*10;const swing=walking?Math.sin(a.stride):0,bob=walking?Math.abs(Math.sin(a.stride))*.011:Math.sin(t*1.7+a.phase)*.0025;a.moving=walking;a.g.position.y=a.baseY+bob;a.torso.rotation.z=walking?swing*.025:Math.sin(t+a.phase)*.012;a.headJoint.rotation.y=walking?Math.sin(a.stride*.5)*.036:Math.sin(t*.55+a.phase)*.13;a.headJoint.rotation.x=walking?-.025:Math.sin(t*.65+a.phase)*.025;a.hairJoint.rotation.x=walking?swing*.075:Math.sin(t*1.1+a.phase)*.022;for(let j=0;j<2;j++){const side=j===0?-1:1;a.arms[j].rotation.x=side*swing*.22;a.arms[j].rotation.z=side*(.16+Math.abs(swing)*.035);const pose=heldArmPose(a.equipment,j,swing);if(pose){a.arms[j].rotation.x=pose.x;a.arms[j].rotation.z=pose.z}a.legs[j].rotation.x=-side*swing*.29;a.legs[j].position.y=.149+(walking?Math.max(0,side*swing)*.007:0)}poseDaily(a,t);poseAnimalMeeting(a);if(a.fall){const e=t-a.fall.t0;a.g.rotation.x=tripAngle(e);const arm=e<1.05?-1.4*tripSmooth(e/.3):-1.4*(1-tripSmooth((e-1.05)/.5));for(let j=0;j<2;j++){a.arms[j].rotation.x=arm;a.legs[j].rotation.x=0}}if(a.onmyoji)animateOnmyo(a,t,dt);a.hit.position.set(a.g.position.x,a.g.position.y+.21*a.g.scale.x,a.g.position.z)}}
+if(walking)a.stride+=dt*10;const swing=walking?Math.sin(a.stride):0,bob=walking?Math.abs(Math.sin(a.stride))*.011:Math.sin(t*1.7+a.phase)*.0025;a.moving=walking;a.g.position.y=a.baseY+bob;a.torso.rotation.z=walking?swing*.025:Math.sin(t+a.phase)*.012;a.headJoint.rotation.y=walking?Math.sin(a.stride*.5)*.036:Math.sin(t*.55+a.phase)*.13;a.headJoint.rotation.x=walking?-.025:Math.sin(t*.65+a.phase)*.025;a.hairJoint.rotation.x=walking?swing*.075:Math.sin(t*1.1+a.phase)*.022;for(let j=0;j<2;j++){const side=j===0?-1:1;a.arms[j].rotation.x=side*swing*.22;a.arms[j].rotation.z=side*(.16+Math.abs(swing)*.035);const pose=heldArmPose(a.equipment,j,swing);if(pose){a.arms[j].rotation.x=pose.x;a.arms[j].rotation.z=pose.z}a.legs[j].rotation.x=-side*swing*.29;a.legs[j].position.y=.149+(walking?Math.max(0,side*swing)*.007:0)}poseDaily(a,t);poseAnimalMeeting(a);if(a.fall){const e=t-a.fall.t0;a.g.rotation.x=tripAngle(e);a.g.position.y+=.053*a.g.scale.x*Math.pow(Math.sin(a.g.rotation.x),8);const arm=e<1.05?-1.4*tripSmooth(e/.3):-1.4*(1-tripSmooth((e-1.05)/.5));for(let j=0;j<2;j++){a.arms[j].rotation.x=arm;a.legs[j].rotation.x=0}}if(a.onmyoji)animateOnmyo(a,t,dt);a.hit.position.set(a.g.position.x,a.g.position.y+.21*a.g.scale.x,a.g.position.z)}}
 // Living fauna are deterministically associated with the saved terrain, not stored as buildings.
 const fauna={
 fox:{name:'白狐',names:['白露','銀尾','小稻','雪丸'],habitat:'稻荷神社、草地',description:'毛色如雪，尾巴蓬鬆，喜歡在安靜的參道旁徘徊。',hours:'夕陽、夜晚較活躍',icon:'fox'},
@@ -2017,7 +2149,7 @@ $('returnIslandView').onclick=()=>{leaveSunsetView();closeMore();message('已返
  function tripChance(){return .035*(['drizzle','rain','thunder','snow'].includes(weatherKind)?2.6:1)*(night?1.3:1)}
  const tripSmooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  function tripAngle(e){return e<.18?.5*tripSmooth(e/.18):e<.42?.5+.95*tripSmooth((e-.18)/.24):e<1.05?1.45+Math.sin(e*18)*.012:1.45*(1-tripSmooth((e-1.05)/.6))}
- function tripPose(av,f,t){const e=t-f.t0;if(e>=f.dur){av.body.rotation.x=0;av.body.position.y=0;av.arms.forEach(m=>m.rotation.x=0);av.legs.forEach(l=>l.rotation.x=0);return false}av.body.rotation.x=tripAngle(e);av.body.position.y=0;const arm=e<1.05?-1.5*tripSmooth(e/.3):-1.5*(1-tripSmooth((e-1.05)/.5));av.arms.forEach(m=>m.rotation.x=arm);av.legs.forEach((l,k)=>l.rotation.x=e<.42?(k?.6:-.3)*tripSmooth(e/.3):e<1.05?(k?.25:-.1):0);return true}
+ function tripPose(av,f,t){const e=t-f.t0;if(e>=f.dur){av.body.rotation.x=0;av.body.position.y=0;av.arms.forEach(m=>m.rotation.x=0);av.legs.forEach(l=>l.rotation.x=0);return false}av.body.rotation.x=tripAngle(e);av.body.position.y=av.neck?.088*Math.pow(Math.sin(av.body.rotation.x),8):0;const arm=e<1.05?-1.5*tripSmooth(e/.3):-1.5*(1-tripSmooth((e-1.05)/.5));av.arms.forEach(m=>m.rotation.x=arm);av.legs.forEach((l,k)=>l.rotation.x=e<.42?(k?.6:-.3)*tripSmooth(e/.3):e<1.05?(k?.25:-.1):0);return true}
 function animateSky(t){const dt=skyLast?Math.min(.08,Math.max(0,t-skyLast)):0;skyLast=t;if(document.hidden)return;skyClock+=dt;const realNow=syncRealTime(),q=skyClock,mode=timeOfDay,isDay=mode==='day',isDusk=mode==='sunset';
  if(mode!==skyLastMode){if(isDusk)beginSunset(false);else{if(skyLastMode==='sunset')endSunset();skyLastMode=mode}if(isDay){sunbeamClock=0;sunbeamLength=0;sunbeamWait=6+Math.random()*11}}
  let state=isDusk?sunsetState(sunsetElapsed):null;
@@ -2379,84 +2511,646 @@ const WEAR={w_hair_long:{slot:'hair',name:'黑長直'},w_hair_twin:{slot:'hair',
 const WEAR_SETS=[{id:'traveler',name:'旅人套裝',items:['w_hat_straw','w_body_yukata','w_hand_umbrella'],desc:'拜訪好友時分身走得更快'},{id:'festival',name:'祭典套裝',items:['w_hat_fox','w_body_happi','w_hand_lantern'],desc:'在好友的神社參拜時信仰值 +5'},{id:'miko',name:'巫女套裝',items:['w_hat_flower','w_body_miko','w_hand_suzu'],desc:'觀察神明顯現時信仰值 +4'},{id:'priest',name:'神職套裝',items:['w_hat_eboshi','w_body_kariginu','w_hand_gohei'],desc:'每次參拜（自己或好友的神社）信仰值 +5'},{id:'samurai',name:'武士套裝',items:['w_hat_kabuto','w_body_samurai','w_hand_katana'],desc:'每日參拜信仰上限 +20（100 → 120）'},{id:'gold',name:'金襴套裝',items:['w_hat_crown','w_body_gold','w_hand_fan'],desc:'收取神職信仰時多 15%'},{id:'princess',name:'公主套裝',items:['w_hat_tiara','w_body_princess','w_hand_scepter'],desc:'抽取御神籤便宜 10%（30 → 27，十連 300 → 270）'},{id:'student',name:'學生套裝',items:['w_hat_ribbon','w_body_sailor','w_hand_bag'],desc:'參拜自己的神社信仰值 +8'},{id:'maid',name:'女僕套裝',items:['w_hat_maid','w_body_maid','w_hand_tray'],desc:'回收物塊多得 25% 信仰值'},{id:'witch',name:'魔女套裝',items:['w_hat_witch','w_body_witch','w_hand_broom'],desc:'神明顯現的機率提高 50%'},{id:'idol',name:'偶像套裝',items:['w_hat_star','w_body_idol','w_hand_mic'],desc:'在好友神社參拜 +3；好友來你的神社參拜時你也 +3'},{id:'xmas',name:'聖誕套裝',items:['w_hat_santa','w_body_xsweater','w_hand_candycane'],desc:'好友來你的神社參拜時，你多得 5 信仰值（聖誕抽取限定）'}];
 const wearIcon=k=>({hair:'wearHair',head:'wearHead',body:'wearBody',hand:'wearHand'})[WEAR[k]?.slot]||'stamp';
 const itemName=k=>cloudItemNames[k]||WEAR[k]?.name||k,itemIcon=k=>types[k]?.[1]||(WEAR[k]?wearIcon(k):'stamp');
-const OUTFITS={w_body_yukata:{coat:0x3d5a8a,legs:0x3d5a8a,belt:0xc8402f,dots:0xe8eef6,pack:true},w_body_happi:{coat:0xc8402f,legs:0x2a2a2a,belt:0x2a2a2a,collar:0xf4f1ea},w_body_miko:{coat:0xf4f1ea,legs:0xc0322a,belt:0xc0322a},w_body_kariginu:{coat:0xdfe6d0,legs:0x6a4a8a,belt:0x6a4a8a,wide:true},w_body_samurai:{coat:0x3a3a44,legs:0x3a3a44,belt:0x8a2a24,plates:0x8a2a24},w_body_gold:{coat:0xd9b45a,legs:0xd9b45a,belt:0x8a1f2a,dots:0xf6e7b0},w_body_xsweater:{coat:0xc0322a,legs:0x2a3a5a,belt:0xc0322a,stripes:[0xf4f1ea,0x2f7a4a]},w_body_sailor:{coat:0xf4f4f0,legs:0xeac7a4,belt:0x26315c,socks:0x22232c,skirt:[0x26315c,.17,.13,.155],cuff:0x26315c},w_body_gakuran:{coat:0x17181d,legs:0x17181d,belt:0x17181d,dots:0xd9b45a},w_body_hoodie:{coat:0x8aa6b8,legs:0x3b5a86,belt:0x8aa6b8},w_body_dress:{coat:0xf6dc78,sleeve:0xeac7a4,legs:0xeac7a4,belt:0xf8f6ee,skirt:[0xf6dc78,.16,.15,.175],dots:0xf8f6ee},w_body_blazer:{coat:0x2b3757,legs:0xeac7a4,belt:0x2b3757,socks:0x2b3757,skirt:[0x8a3a42,.17,.13,.155]},w_body_maid:{coat:0x1e1e26,legs:0xeeeeee,belt:0xf4f4f4,skirt:[0x1e1e26,.165,.14,.175],cuff:0xf4f4f4,puff:0x1e1e26},w_body_qipao:{coat:0xc0283a,legs:0xeac7a4,belt:0xd9b45a,skirt:[0xc0283a,.12,.2,.1],dots:0xe9c25a},w_body_suit:{coat:0x3a3d45,legs:0x3a3d45,belt:0x2a2c33},w_body_hakama:{coat:0xe8a0b8,legs:0x4a2e22,belt:0x6a1f2e,skirt:[0x6a1f2e,.14,.21,.16],wide:true,stripes:[0xf6eef2,0xf6eef2]},w_body_witch:{coat:0x2a1f3a,legs:0x222222,belt:0x7b4bb0,skirt:[0x2a1f3a,.16,.15,.18]},w_body_princess:{coat:0xf2a6c4,legs:0xf2a6c4,belt:0xe9c25a,skirt:[0xf2a6c4,.13,.25,.27],puff:0xf8d2e2},w_body_idol:{coat:0xf7f7fb,sleeve:0xf06c9b,legs:0xeac7a4,belt:0xf06c9b,socks:0xf7f7fb,skirt:[0xf06c9b,.17,.11,.165],puff:0xf7f7fb}};
- let visitorAvatar=null,visitorMarker=null,visitorLast=0;
- // v161 hairstyles, hats, clothes and props. Each returns true when it drew the piece.
- function avatarHair(M,b,k){const H={w_hair_long:0x1e1a1c,w_hair_twin:0x3a2a22,w_hair_pony:0x2c2224,w_hair_bob:0x5a3a28,w_hair_spiky:0x3a2a1a,w_hair_bun:0x2a1e1a,w_hair_hime:0x141214,w_hair_curly:0x7a4a2a,w_hair_topknot:0x1e1a1a,w_hair_pinktwin:0xf08cb8,w_hair_drill:0xe8c25a,w_hair_silver:0xdfe4ee},c=H[k]??0x263333,e=k==='w_hair_silver'?.12:k==='w_hair_drill'?.08:0,shell=()=>M(b,'ball',c,0,.5,-.022,.088,.093,.075,0,e),cap=()=>(shell(),M(b,'leaf',c,0,.538,-.012,.094,.074,.088,0,e)),bangs=(w=.15)=>M(b,'box',c,0,.565,.056,w,.036,.032,0,e),back=(lo=.3)=>{const h=.56-lo;M(b,'box',c,0,lo+h/2,-.056,.17,h,.045,0,e)},locks=(lo=.4)=>{for(const s of [-1,1])M(b,'box',c,s*.083,(lo+.55)/2,.005,.026,.55-lo,.07,0,e)},tails=(col,len=.15,tie=0xd6322a)=>{for(const s of [-1,1]){M(b,'ball',tie,s*.085,.56,-.03,.018,.018,.018);M(b,'leaf',col,s*.125,.5-len/2,-.035,.045,len,.045,s*.18,e)}};
-  if(k==='w_hair_long'){cap();back(.28);locks(.38);M(b,'box',c,.02,.565,.056,.14,.03,.03,-.18)}
-  else if(k==='w_hair_twin'){cap();bangs();tails(c)}
-  else if(k==='w_hair_pinktwin'){cap();bangs();tails(c,.2,0xf6f2ea)}
-  else if(k==='w_hair_pony'){cap();bangs(.14);M(b,'ball',0x3a6fb8,0,.585,-.075,.018,.018,.018);M(b,'leaf',c,0,.47,-.12,.045,.15,.045,0,0,.35)}
-  else if(k==='w_hair_bob'){M(b,'ball',c,0,.512,-.03,.1,.09,.086);bangs(.16);for(const x of [-1,1])M(b,'box',c,x*.085,.465,.01,.03,.09,.06)}
-  else if(k==='w_hair_spiky'){cap();for(let j=0;j<7;j++){const a=j/7*Math.PI*2;M(b,'pine',c,Math.cos(a)*.05,.59,Math.sin(a)*.045-.01,.03,.08,.03,-Math.cos(a)*.6,0,Math.sin(a)*.6)}M(b,'pine',c,0,.62,0,.03,.08,.03)}
-  else if(k==='w_hair_bun'){cap();bangs(.14);M(b,'ball',c,0,.62,-.035,.045,.042,.045);M(b,'cyl',0xd9b45a,.03,.625,-.035,.005,.11,.005,1.1)}
-  else if(k==='w_hair_hime'){cap();back(.27);bangs(.16);for(const s of [-1,1])M(b,'box',c,s*.08,.475,.035,.026,.15,.035)}
-  else if(k==='w_hair_curly'){cap();bangs(.13);for(let j=0;j<9;j++){const a=-Math.PI*.15+j/8*Math.PI*1.3,y=.48-(j%3)*.05;M(b,'ball',c,Math.cos(a+Math.PI/2)*.09,y,-Math.abs(Math.sin(a+Math.PI/2))*.05-.02,.035,.035,.035)}}
-  else if(k==='w_hair_topknot'){shell();M(b,'leaf',c,0,.52,-.02,.092,.06,.086);M(b,'cyl',c,0,.6,.0,.016,.09,.016,0,0,1.25);M(b,'ball',0xf6f2ea,0,.6,-.035,.018,.012,.018)}
-  else if(k==='w_hair_drill'){cap();bangs();M(b,'leaf',0xd6322a,0,.59,-.06,.05,.02,.02);for(const s of [-1,1])for(let j=0;j<5;j++)M(b,'ball',c,s*(.1+j*.004),.47-j*.045,-.01,.036-j*.004,.03,.036-j*.004,0,e)}
-  else if(k==='w_hair_silver'){cap();back(.2);locks(.32);bangs(.14)}
-  else M(b,'leaf',c,0,.535,-.018,.09,.07,.082)}
- function avatarHat(M,b,k){
-  if(k==='w_hat_ribbon'){for(const s of [-1,1])M(b,'leaf',0xd8344a,s*.05,.6,-.04,.045,.032,.016,s*.25);M(b,'ball',0xb0223a,0,.6,-.04,.016,.016,.016)}
-  else if(k==='w_hat_beret'){M(b,'ball',0x8a2a3a,.012,.585,-.006,.105,.036,.1,.2);M(b,'cyl',0x8a2a3a,.02,.625,0,.008,.02,.008,.2)}
-  else if(k==='w_hat_cap'){M(b,'cyl',0x1d1d24,0,.588,0,.092,.05,.092);M(b,'box',0x101014,0,.566,.08,.13,.012,.06);M(b,'cyl',0xd9b45a,0,.6,.09,.012,.004,.012,0,.2,Math.PI/2)}
-  else if(k==='w_hat_catears'){M(b,'box',0x2a2226,0,.6,-.01,.13,.012,.02);for(const s of [-1,1]){M(b,'pine',0x2a2226,s*.055,.635,-.01,.032,.065,.02,-s*.3);M(b,'pine',0xf2a7c0,s*.055,.63,.002,.018,.04,.006,-s*.3)}}
-  else if(k==='w_hat_maid'){M(b,'box',0xf8f8f8,0,.59,.02,.15,.03,.025,0,0,-.3);for(let j=0;j<5;j++)M(b,'ball',0xf8f8f8,(j-2)*.03,.61,.015,.016,.016,.012)}
-  else if(k==='w_hat_star'){M(b,'leaf',0xffd84a,.06,.57,.045,.026,.026,.01,.3,.4);M(b,'leaf',0xf28cc0,.075,.54,.05,.016,.016,.008,.3,.4)}
-  else if(k==='w_hat_witch'){M(b,'cyl',0x2a1f3a,0,.575,0,.17,.01,.17);M(b,'pine',0x2a1f3a,0,.69,-.025,.085,.21,.085,0,0,-.28);M(b,'cyl',0x7b4bb0,0,.6,0,.087,.022,.087);M(b,'box',0xd9b45a,0,.6,.085,.018,.018,.006,0,.2)}
-  else if(k==='w_hat_tiara'){for(let j=0;j<5;j++){const a=Math.PI*(.25+j*.125);M(b,'pine',0xe9d6a0,Math.cos(a)*.085,.585+(j===2?.012:0),Math.sin(a)*.06,.012,j===2?.05:.032,.012,0,.3)}M(b,'ball',0xf06c9b,0,.6,.065,.014,.016,.01,0,.5);M(b,'cyl',0xe9d6a0,0,.57,.0,.09,.008,.09,0,.25)}
-  else return false;return true}
- function avatarBody(M,b,k){
-  if(k==='w_body_sailor'){M(b,'box',0x26315c,0,.42,-.07,.2,.1,.03);for(const s of [-1,1])M(b,'box',0x26315c,s*.035,.415,.078,.028,.1,.012,s*.5);M(b,'leaf',0xd6322a,0,.37,.088,.03,.025,.012);for(const s of [-1,1])M(b,'box',0xd6322a,s*.012,.33,.09,.012,.05,.006,s*.2)}
-  else if(k==='w_body_gakuran'){M(b,'cyl',0x17181d,0,.452,0,.07,.03,.06)}
-  else if(k==='w_body_hoodie'){M(b,'ball',0x7a94a6,0,.47,-.085,.095,.075,.05);M(b,'box',0x7a94a6,0,.25,.083,.12,.06,.01);for(const s of [-1,1])M(b,'box',0xf4f4f4,s*.025,.38,.088,.005,.06,.004)}
-  else if(k==='w_body_dress'){M(b,'box',0xf8f6ee,0,.25,.0,.19,.02,.15)}
-  else if(k==='w_body_blazer'){M(b,'box',0xf4f4f4,0,.4,.08,.05,.08,.01);M(b,'box',0xc0283a,0,.37,.087,.018,.08,.008);M(b,'ball',0xd9b45a,-.05,.38,.083,.01,.01,.004,0,.3)}
-  else if(k==='w_body_maid'){M(b,'box',0xf8f8f8,0,.19,.118,.12,.17,.01);M(b,'box',0xf8f8f8,0,.33,.085,.09,.08,.01);M(b,'cyl',0xf8f8f8,0,.098,0,.178,.02,.152);M(b,'box',0xf8f8f8,0,.425,.03,.11,.02,.07);M(b,'leaf',0xd6322a,0,.405,.07,.022,.016,.01)}
-  else if(k==='w_body_qipao'){M(b,'cyl',0xd9b45a,0,.455,0,.06,.025,.055);M(b,'box',0xd9b45a,.03,.41,.078,.008,.07,.006,-.8)}
-  else if(k==='w_body_suit'){M(b,'box',0xf4f4f4,0,.4,.078,.05,.09,.01);M(b,'box',0x7a1f2a,0,.37,.085,.018,.09,.008);for(const s of [-1,1])M(b,'box',0x2a2c33,s*.035,.39,.08,.022,.11,.008,s*.35)}
-  else if(k==='w_body_witch'){M(b,'box',0x1a1426,0,.3,-.09,.21,.32,.02);M(b,'ball',0xd9b45a,0,.43,.075,.014,.014,.008,0,.3);M(b,'cyl',0x7b4bb0,0,.095,0,.183,.012,.158)}
-  else if(k==='w_body_princess'){M(b,'trunk',0xf8c8da,0,.2,0,.2,.12,.17);M(b,'cyl',0xe9c25a,0,.012,0,.272,.012,.234,0,.15);for(let j=0;j<5;j++){const a=Math.PI*(.15+j*.175);M(b,'leaf',0xf06c9b,Math.cos(a)*.24,.07,Math.sin(a)*.2,.025,.018,.012)}M(b,'leaf',0xf06c9b,0,.4,.08,.035,.022,.01)}
-  else if(k==='w_body_idol'){M(b,'cyl',0xf7f7fb,0,.115,0,.17,.03,.145);M(b,'leaf',0xf06c9b,0,.39,.085,.045,.03,.012);for(let j=0;j<4;j++)M(b,'leaf',0xffe27a,((j%2)*2-1)*.08,.2+j*.06,.07,.01,.01,.004,0,.6)}
-  else if(k==='w_body_hakama'){M(b,'leaf',0xe8a0b8,0,.23,.11,.012,.012,.004)}}
- function avatarHand(M,h,k){
-  if(k==='w_hand_bag'){M(h,'cyl',0x2a1d18,0,-.17,.02,.004,.05,.004);M(h,'box',0x4a3020,0,-.23,.02,.13,.09,.045);M(h,'box',0xd9b45a,0,-.23,.044,.02,.02,.004)}
-  else if(k==='w_hand_bouquet'){M(h,'pine',0xf4efe4,0,-.14,.06,.035,.09,.035,0,0,Math.PI);for(let j=0;j<5;j++)M(h,'ball',[0xf28cc0,0xffd84a,0xe8584a,0xf6f2ea,0xb07ad8][j],((j%3)-1)*.02,-.08+(j>2?.015:0),.06+(j%2?.015:-.01),.02,.02,.02)}
-  else if(k==='w_hand_tray'){M(h,'cyl',0xc8ccd2,0,-.14,.1,.085,.008,.085,0,.1);M(h,'cyl',0xf8f8f8,.03,-.12,.11,.018,.025,.018);M(h,'ball',0xf8f8f8,-.03,-.115,.09,.025,.025,.025);M(h,'cyl',0x8a4a2a,.03,-.106,.11,.015,.004,.015)}
-  else if(k==='w_hand_mic'){M(h,'cyl',0x2a2a30,0,-.12,.05,.01,.08,.01,0,0,-.4);M(h,'ball',0xd0d4da,0,-.075,.07,.022,.024,.022,0,.15);M(h,'cyl',0xf06c9b,0,-.095,.062,.012,.006,.012,0,.3,-.4)}
-  else if(k==='w_hand_broom'){M(h,'cyl',0x6b4a33,0,-.12,.04,.007,.5,.007,.5);M(h,'pine',0xd2b06a,.13,-.34,.04,.04,.1,.04,.5)}
-  else if(k==='w_hand_scepter'){M(h,'cyl',0xe9c25a,0,-.08,.05,.007,.24,.007,0,.2);M(h,'ball',0xf06c9b,0,.06,.05,.024,.026,.018,0,.5);for(let j=0;j<4;j++){const a=j/4*Math.PI*2;M(h,'pine',0xe9c25a,Math.cos(a)*.022,.085,.05+Math.sin(a)*.016,.008,.02,.008,0,.3)}}
-  else return false;return true}
- function buildAvatar(color,look={}){look=look||{};const root=new T.Group(),body=new T.Group(),legs=[],arms=[],dark=0x263333,skin=0xeac7a4,fit=OUTFITS[look.body]||{},coat=fit.coat??color,legC=fit.legs??dark,sleeve=fit.sleeve??coat;root.add(body);const M=(parent,g,c,x,y,z,sx,sy,sz,rz=0,e=0,rx=0)=>{const m=new T.Mesh(G[g],material(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.z=rz;m.rotation.x=rx;parent.add(m);return m};
- M(body,'leaf',coat,0,.29,0,.12,.17,.085);M(body,'box',fit.belt??0xd9caa0,0,.23,.012,.18,.045,.15);M(body,'ball',skin,0,.49,0,.083,.095,.078);if(look.hair)avatarHair(M,body,look.hair);else M(body,'leaf',dark,0,.535,-.018,.09,.07,.082);if(fit.skirt){const [c,y,h,r]=fit.skirt;M(body,'trunk',c,0,y,0,r,h,r*.86)}avatarBody(M,body,look.body);
- if(fit.collar)for(const s of [-1,1])M(body,'box',fit.collar,s*.03,.33,.075,.025,.16,.012,s*.35);
- if(fit.dots)for(let k=0;k<6;k++)M(body,'ball',fit.dots,((k%3)-1)*.05,.27+Math.floor(k/3)*.08,.08,.012,.012,.006);
- if(fit.plates)for(let k=0;k<3;k++)M(body,'box',fit.plates,0,.27+k*.045,.07,.17,.012,.04);
- if(fit.stripes)for(let k=0;k<2;k++)M(body,'box',fit.stripes[k],0,.31+k*.06,.075,.18,.018,.03);
- const head=look.head;
- if(!head){if(!look.hair){M(body,'box',dark,0,.555,0,.15,.035,.15);M(body,'cyl',0xd6ba72,0,.58,0,.105,.018,.105)}}
- else if(avatarHat(M,body,head)){}
- else if(head==='w_hat_straw'){M(body,'pine',0xd2b06a,0,.6,0,.19,.08,.19);M(body,'cyl',0x8a6a3a,0,.565,0,.07,.01,.07)}
- else if(head==='w_hat_flower'){for(let k=0;k<3;k++)M(body,'ball',[0xf2a7c0,0xf6f2ea,0xe8687f][k],.05+k*.018,.57-k*.012,-.02,.022,.022,.022);M(body,'box',0xd9b45a,.045,.56,-.03,.006,.006,.06)}
- else if(head==='w_hat_fox'){M(body,'ball',0xf6f2ea,.06,.52,.04,.05,.055,.02,.5);for(const s of [-1,1])M(body,'box',0xd6322a,.06+s*.014,.53,.062,.01,.025,.004,.5);M(body,'pine',0xf6f2ea,.08,.58,.03,.014,.03,.01,-.3)}
- else if(head==='w_hat_eboshi'){M(body,'box',0x1f1f1f,0,.64,-.01,.08,.15,.1,0,0,-.18)}
- else if(head==='w_hat_kabuto'){M(body,'ball',0x2f3138,0,.56,0,.1,.07,.1);M(body,'pine',0x3a3c44,0,.53,-.01,.15,.07,.15);for(const s of [-1,1])M(body,'box',0xd9b45a,s*.035,.64,.07,.012,.09,.008,-s*.5,.3)}
- else if(head==='w_hat_crown'){M(body,'cyl',0xd9b45a,0,.585,0,.075,.035,.075,0,.25);for(let k=0;k<5;k++){const a=k/5*Math.PI*2;M(body,'pine',0xe9c25a,Math.cos(a)*.065,.625,Math.sin(a)*.065,.014,.04,.014,0,.25)}M(body,'ball',0xd6322a,0,.59,.075,.012,.012,.006)}
- else if(head==='w_hat_santa'){M(body,'pine',0xc0322a,0,.65,-.02,.085,.15,.085,0,0,-.35);M(body,'cyl',0xf6f2ea,0,.575,0,.088,.025,.088);M(body,'ball',0xf6f2ea,0,.7,-.07,.022,.022,.022)}
- for(const side of [-1,1]){M(body,'ball',dark,side*.030,.495,.066,.011,.014,.008);const leg=new T.Group();leg.position.set(side*.048,.20,0);body.add(leg);M(leg,'box',legC,0,-.072,0,.062,.15,.066);if(fit.socks)M(leg,'box',fit.socks,0,-.118,0,.066,.06,.07);M(leg,'box',0x68513b,0,-.157,.025,.073,.035,.105);legs.push(leg);const arm=new T.Group();arm.position.set(side*.12,.36,0);body.add(arm);M(arm,'box',sleeve,0,-.07,0,fit.wide?.1:.073,.15,fit.wide?.1:.075,side*.1);if(fit.puff)M(arm,'ball',fit.puff,0,-.01,0,.052,.045,.052);if(fit.cuff)M(arm,'box',fit.cuff,0,-.128,0,.08,.022,.08);if(fit.plates)M(arm,'box',fit.plates,0,-.005,0,.09,.03,.09);M(arm,'ball',skin,0,-.15,.01,.032,.035,.032);arms.push(arm)}
- const hand=arms[1],item=look.hand;
- if(avatarHand(M,hand,item)){}
- else if(item==='w_hand_fan')M(hand,'pine',0xd84a3a,0,-.15,.06,.06,.06,.008,0,0,-1.2);
- else if(item==='w_hand_umbrella'){M(hand,'cyl',0x6b4a33,.02,.12,.03,.008,.56,.008);M(hand,'pine',0xc8402f,.02,.42,.03,.22,.085,.22);M(hand,'cyl',0xf6f2ea,.02,.383,.03,.21,.006,.21)}
- else if(item==='w_hand_gohei'){M(hand,'cyl',0xd9c79a,0,-.06,.06,.007,.26,.007,0,0,.5);for(let k=0;k<3;k++)M(hand,'box',0xf6f2ea,(k%2?.012:-.012),.03+k*.03,.12+k*.012,.018,.03,.004,k%2?.4:-.4)}
- else if(item==='w_hand_suzu'){M(hand,'cyl',0x8a6040,0,-.15,.05,.008,.1,.008,0,0,.6);for(let k=0;k<5;k++)M(hand,'ball',0xd9b45a,(k-2)*.012,-.09+Math.abs(k-2)*-.008,.09,.012,.012,.012,0,.3);for(let k=0;k<3;k++)M(hand,'box',[0xd6322a,0x2f7a4a,0x3a6fb8][k],(k-1)*.012,-.2,.05,.006,.08,.003)}
- else if(item==='w_hand_lantern'){M(hand,'cyl',0x6b4a33,0,-.15,.07,.006,.16,.006,0,0,.9);M(hand,'ball',0xd8452f,0,-.2,.15,.03,.04,.03,0,.7);M(hand,'cyl',0x2a1d18,0,-.165,.15,.02,.006,.02)}
- else if(item==='w_hand_katana'){M(hand,'box',0x2a2a2a,0,-.08,.1,.012,.28,.02,0,0,.9);M(hand,'cyl',0xd9b45a,0,-.14,.04,.022,.006,.022,0,0,.9);M(hand,'box',0xdfe4e8,0,.0,.17,.008,.16,.016,0,0,.9)}
- else if(item==='w_hand_candycane'){for(let k=0;k<5;k++)M(hand,'cyl',k%2?0xf5f5f5:0xd6322a,0,-.22+k*.05,.03,.012,.05,.012);for(let k=0;k<4;k++){const a=k/3*Math.PI;M(hand,'ball',k%2?0xf5f5f5:0xd6322a,0,.03+Math.sin(a)*.035,.03+(.035-.035*Math.cos(a)),.014,.014,.014)}}
- if(!look.body||fit.pack)M(body,'box',0x99704a,0,.30,-.105,.15,.18,.075);const ring=new T.Mesh(new T.TorusGeometry(.20,.011,6,32),new T.MeshBasicMaterial({color:0xffdb83,transparent:true,opacity:.85,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.015;root.add(ring);
- root.userData.visitorRing=ring;return {root,body,legs,arms}}
+let visitorAvatar=null,visitorMarker=null,visitorLast=0;
+// Miniature figures. Keep one indexed, vertex-painted mesh per moving joint.
+// Coordinates are in island units. +Z is the front, with the feet at y=0.
+const figureShapes=(()=>{
+ const soft=new T.BoxGeometry(1,1,1,4,4,4),p=soft.attributes.position,n=soft.attributes.normal;
+ const v=new T.Vector3(),q=new T.Vector3();
+ for(let i=0;i<p.count;i++){
+  v.fromBufferAttribute(p,i);q.copy(v).clampScalar(-.34,.34);
+  v.sub(q).normalize();n.setXYZ(i,v.x,v.y,v.z);v.multiplyScalar(.16).add(q);p.setXYZ(i,v.x,v.y,v.z)
+ }
+ return {box:G.box,soft,ball:new T.SphereGeometry(1,14,10),leaf:new T.SphereGeometry(1,10,7),
+  dot:new T.SphereGeometry(1,8,5),gem:new T.OctahedronGeometry(1),pine:new T.ConeGeometry(1,1,14),
+  cyl:new T.CylinderGeometry(1,1,1,16),trunk:new T.CylinderGeometry(.62,1,1,16),
+  ring:new T.TorusGeometry(1,.12,6,20)}
+})();
+const figurePaint=new T.MeshStandardMaterial({vertexColors:true,roughness:.76});
+function figureStudio(){
+ const batches=new Map(),v=new T.Vector3(),n=new T.Vector3(),mat=new T.Matrix4(),normal=new T.Matrix3(),
+  rgb=new T.Color(),quat=new T.Quaternion(),angle=new T.Euler(),at=new T.Vector3(),size=new T.Vector3();
+ function M(parent,g,c,x,y,z,sx,sy,sz,rz=0,light=0,rx=0,ry=0){
+  const geo=typeof g==='string'?figureShapes[g]:g;
+  if(!batches.has(parent))batches.set(parent,{pos:[],nor:[],col:[],idx:[]});
+  const {pos,nor,col,idx}=batches.get(parent),base=pos.length/3,a=geo.attributes.position,b=geo.attributes.normal;
+  mat.compose(at.set(x,y,z),quat.setFromEuler(angle.set(rx,ry,rz)),size.set(sx,sy,sz));normal.getNormalMatrix(mat);
+  rgb.set(c).multiplyScalar(1+light);
+  for(let i=0;i<a.count;i++){
+   v.fromBufferAttribute(a,i).applyMatrix4(mat);n.fromBufferAttribute(b,i).applyMatrix3(normal).normalize();
+   const tint=geo.userData.tints?.[i]??1;
+   pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);col.push(rgb.r*tint,rgb.g*tint,rgb.b*tint)
+  }
+  const indices=geo.index?.array;
+  if(indices)for(let i=0;i<indices.length;i++)idx.push(base+indices[i]);
+  else for(let i=0;i<a.count;i++)idx.push(base+i)
+ }
+ // Rows run from hem to neckline: y, horizontal radii, centre x/z, paint value.
+ // Closed oval sections with optional pressed folds are also used for tapered locks.
+ function shape(parent,c,rows,count=16,pleats=0){
+  const geo=new T.BufferGeometry(),a=[],idx=[],tints=[];
+  for(const [j,[y,w,d,x=0,z=0,tint=1]] of rows.entries()){
+   for(let i=0;i<count;i++){
+    const u=i*2*Math.PI/count,f=pleats?Math.cos(pleats*u):0,r=1+f*.053;
+    a.push(x+Math.sin(u)*w*r,y,z+Math.cos(u)*d*r);tints.push(tint*(1+f*.11));
+    const k=j*count+i,l=j*count+(i+1)%count;
+    if(j)idx.push(k-count,l-count,k,k,l-count,l)
+   }
+  }
+  // Separate caps keep their flat normals off the rounded sides.
+  for(const j of [0,rows.length-1]){
+   const base=a.length/3;
+   for(let i=0;i<count;i++){
+    const k=j*count+i;a.push(a[k*3],a[k*3+1],a[k*3+2]);tints.push(tints[k])
+   }
+   for(let i=1;i<count-1;i++)if(j)idx.push(base,base+i,base+i+1);else idx.push(base,base+i+1,base+i)
+  }
+  geo.setAttribute('position',new T.Float32BufferAttribute(a,3));geo.setIndex(idx);geo.computeVertexNormals();geo.userData.tints=tints;
+  M(parent,geo,c,0,0,0,1,1,1)
+ }
+ function cord(parent,c,r,points,segments=8){
+  const path=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));
+  M(parent,new T.TubeGeometry(path,segments,r,6,false),c,0,0,0,1,1,1)
+ }
+ function bake(){
+  const geometries=[];
+  for(const [parent,data] of batches){
+   const geo=new T.BufferGeometry();
+   for(const [name,key] of [['position','pos'],['normal','nor'],['color','col']])geo.setAttribute(name,new T.Float32BufferAttribute(data[key],3));
+   geo.setIndex(data.idx);geo.computeBoundingSphere();geometries.push(geo);
+   parent.add(new T.Mesh(geo,figurePaint))
+  }
+  batches.clear();return geometries
+ }
+ return {M,shape,cord,bake}
+}
+function figureFace({M,shape,cord},head,eyes,skin,hair){
+ shape(head,skin,[
+  [.389,.009,.012,0,.031,.83],[.395,.048,.046,0,.027,.94],[.407,.078,.075,0,.021],
+  [.429,.102,.094,0,.015],[.455,.117,.106,0,.011],[.485,.122,.111,0,.008],
+  [.511,.121,.112,0,.007],[.55,.115,.105,0,.004,.95],[.586,.098,.094,0,0,.87],
+  [.615,.063,.065,0,0,.82],[.63,.022,.025]
+ ],32);
+ for(const s of [-1,1]){
+  if(!['w_hair_bob','w_hair_long','w_hair_hime','w_hair_silver'].includes(hair)){
+   M(head,'ball',skin,s*.12,.473,0,.017,.024,.017);
+   M(head,'leaf',0xe89b83,s*.128,.473,.011,.009,.014,.006)
+  }
+  // Wrap the colour and highlights around the cheek rather than placing them on a plane.
+  const yaw=s*.335;
+  M(head,'ball',0xf59389,s*.071,.462,.097,.022,.0095,.004,0,0,.17,s*.57);
+  for(let i=-1;i<=1;i++)M(head,'dot',0xffb2a1,s*(.071+.007*i),.463,.1015-i*.0044,.0014,.004,.0015,-.34);
+  M(eyes,'ball',0xfff6dd,s*.046,-.001,.109,.0235,.029,.006,0,.2,0,yaw);
+  M(eyes,'ball',0x302231,s*.045,.001,.113,.0193,.029,.008,s*.04,0,0,yaw);
+  M(eyes,'leaf',0x90503b,s*.045,-.009,.117,.014,.016,.004,0,0,0,yaw);
+  M(eyes,'leaf',0x321e26,s*.045,.004,.119,.013,.0185,.004,0,0,0,yaw);
+  M(eyes,'dot',0xffca79,s*.045,-.018,.121,.008,.004,.002,0,.2,0,yaw);
+  M(eyes,'leaf',0xffffff,s*.045-.006,.012,.124+s*.002,.0066,.0074,.003,0,.7);
+  M(eyes,'dot',0xfff8e4,s*.045+.007,-.009,.122-s*.002,.0034,.0034,.002,0,.5);
+  cord(eyes,0x321f28,.0034,[[s*.025,.016,.117],[s*.039,.027,.114],[s*.058,.025,.106],[s*.069,.02,.099],[s*.076,.022,.094]]);
+  cord(head,0x583934,.0031,[[s*.028,.54,.112],[s*.046,.548,.104],[s*.065,.543,.095]]);
+ }
+ M(head,'leaf',0xf5af88,0,.466,.116,.0065,.005,.005);
+ cord(head,0x863e3d,.0028,[[-.016,.444,.113],[-.009,.439,.114],[0,.438,.114],[.009,.439,.114],[.016,.444,.113]]);
+}
+function figureHair({M,shape,cord},b,hair,k,hat){
+ const shades={long:0x292432,twin:0x54302b,pony:0x392832,bob:0x80432c,spiky:0x633723,bun:0x422a28,hime:0x211c2b,curly:0x9a562e,topknot:0x30232a,pinktwin:0xef7eac,drill:0xe8ad44,silver:0xd1d6ed};
+ const style=(k||'').slice(7),c=shades[style]??0x283440,
+  hi=new T.Color(c).multiplyScalar(1.42),lo=new T.Color(c).multiplyScalar(.67),
+  covered=['traveler','w_hat_beret','w_hat_straw','w_hat_cap','w_hat_santa','w_hat_eboshi','w_hat_witch','w_hat_kabuto','w_hat_crown'].includes(hat),
+  long=['long','hime','silver'].includes(style),twin=style==='twin'||style==='pinktwin';
+ // Back of the head, continuous crown, temples and a swept fringe.
+ M(b,'ball',lo,0,.512,-.046,.134,.133,.099);
+ shape(b,c,[[.503,.13,.072,0,-.035,.68],[.544,.137,.12,0,-.011,.85],[.575,.134,.13,0,-.009],[.607,.121,.117,0,-.009,1.12],[.635,.093,.09,0,-.009,1.13],[.652,.057,.055,0,-.009],[.661,.012,.014,0,-.009]],28);
+ for(const s of [-1,1]){
+  const end=style==='bob'?.407:style==='hime'?.428:long?.363:.447;
+  shape(b,c,[[end,.005,.011,s*.105,.052,.62],[end+.026,.016,.023,s*.115,.048,.85],[.51,.022,.04,s*.118,.032],[.557,.027,.049,s*.106,.029,1.1],[.601,.03,.046,s*.084,.027],[.626,.022,.026,s*.067,.019]],12);
+  if(style==='bob'||long)shape(b,c,[[end-.024,.012,.022,s*.098,-.021,.65],[end,.028,.053,s*.108,-.019],[.481,.031,.067,s*.109,-.017,1.1],[.55,.037,.069,s*.097,-.018],[.61,.036,.058,s*.077,-.018]],14);
+ }
+ const straight=style==='hime'||style==='bob'||twin;
+ for(let i=-3;i<=3;i++){
+  const u=i/3,x=u*.096,slide=straight?0:(i<1?-.018:.014),z=.119-.043*u*u;
+  const tip=(straight?.538:.527)+.009*Math.abs(i%2)+.01*(1-Math.abs(u))+(straight?0:i===1?.022:0);
+  shape(b,i%2?c:hi,[[tip,straight?.014:.002,.004,x+slide,z-.003,.7],[tip+.012,.019,.009,x+slide*.63,z,.91],
+   [.576,.027,.015,x,z-.004,1.07],[.606,.027,.015,x*.84,z*.84,1.06],[.631,.022,.012,x*.55,z*.55],[.65,.014,.01,x*.27,z*.23,.9]],10)
+ }
+ if(long||style==='bob'){
+  const bottom=style==='bob'?.375:style==='silver'?.157:.24;
+  for(let i=-2;i<=2;i++){
+   const u=i/2,x=u*.09,z=-.139+.039*u*u,y=bottom+.018*Math.abs(i%2);
+   shape(hair,i%2?lo:c,[[y,.012,.004,x*1.18,z-.012,.65],[y+.021,.034,.014,x*1.13,z-.015,.79],[.428,.042,.029,x*1.03,z,1.02],[.509,.042,.034,x,z+.024,1.09],[.575,.032,.025,x*.94,z+.039]],12)
+  }
+ }
+ if(twin||style==='drill'||style==='curly')for(const s of [-1,1]){
+  const bow=style==='pinktwin'?0xfff1ce:0xd24248;
+  if(style!=='curly'){
+   M(b,'leaf',bow,s*.125,.553,-.047,.025,.029,.029);
+   M(b,'dot',0xf6c768,s*.135,.552,-.021,.011,.011,.009)
+  }
+  if(twin){
+   const y=style==='pinktwin'?.218:.303;
+   shape(hair,c,[[y,.002,.006,s*.176,-.087,.72],[y+.04,.028,.023,s*.187,-.086,.82],[.406,.039,.035,s*.173,-.074],[.482,.044,.044,s*.169,-.066,1.04],[.538,.035,.035,s*.156,-.056,1.16],[.57,.011,.014,s*.139,-.052]],16);
+   cord(hair,hi,.003,[[s*.165,.54,-.025],[s*.173,.48,-.023],[s*.18,.405,-.04],[s*.194,y+.043,-.064]])
+  }else{
+   const drill=style==='drill';
+   for(let j=0;j<(drill?1:3);j++){
+    const pts=[];
+    for(let i=0;i<=30;i++){
+     const a=i*.68+j,r=(1-i/42)*(drill?.033:.025);
+     pts.push([s*((drill?.155:.122-j*.022)+Math.cos(a)*r),.55-i*(drill?.008:.006)-j*.013,(drill?-.02:.017-j*.058)+Math.sin(a)*r])
+    }
+    cord(hair,j===1?lo:c,drill?.019:.016,pts,44)
+   }
+  }
+ }
+ if(style==='spiky'&&!covered)for(let i=0;i<10;i++){
+  const a=i*Math.PI/5,x=Math.sin(a),z=Math.cos(a);
+  shape(b,i%2?c:hi,[[.566,.038,.039,x*.09,z*.084],[.614,.034,.036,x*.091,z*.081],[.662+(i%2)*.019,.002,.002,x*.116-.018,z*.099-.016]],9)
+ }
+ if(style==='bun'||style==='topknot'||style==='pony'){
+  const pony=style==='pony',knot=style==='topknot',y=covered?.516:pony?.59:.646,z=covered?-.147:pony?-.112:-.069;
+  M(b,'ball',knot?0xf7e6c4:0xcb4652,0,y,z,.044,.023,.042);
+  M(b,'ball',c,0,y+(covered?0:.025),z-.021,knot?.037:.061,knot?.034:.054,knot?.079:.054);
+  if(pony)shape(hair,c,[[.287,.003,.004,.036,-.195],[.34,.041,.026,.011,-.196,.86],[.468,.058,.038,0,-.18],[y,.04,.034,0,z-.036],[y+.023,.023,.023,0,z]],16);
+  if(!pony&&!knot){
+   M(b,'cyl',0xffcf7a,.029,y+.02,z-.025,.004,.142,.004,-1.07);
+   M(b,'dot',0xed6152,.094,y+.055,z-.025,.012,.012,.012)
+  }
+ }
+}
+
+function avatarHat(M,b,k){
+ const P=(...args)=>M(b,...args),sides=[-1,1],tau=Math.PI*2;
+ const gold=0xeab765,honey=0xffdb88,ivory=0xfff5e1,red=0xbf3549,jade=0x23635f,ink=0x292538;
+ const bead=(c,x,y,z,r,e=0)=>P('ball',c,x,y,z,r,r,r,0,e);
+ const band=(c,y,r,h,z=-.005)=>P('cyl',c,0,y,z,r,h,r);
+ const flower=(c,x,y,z,r)=>{
+  for(let i=0;i<5;i++){const a=i*tau/5;P('leaf',c,x+Math.sin(a)*r*.54,y+Math.cos(a)*r*.54,z,r*.34,r*.55,r*.25,-a)}
+  bead(honey,x,y,z+r*.25,r*.29,.15)
+ };
+ const star=(c,x,y,z,r,a=0)=>{
+  for(let i=0;i<5;i++){const t=i*tau/5+a;P('pine',c,x+Math.sin(t)*r*.56,y+Math.cos(t)*r*.56,z,r*.32,r*.9,r*.24,-t,.16)}
+  P('ball',c,x,y,z,r*.47,r*.47,r*.28,0,.16)
+ };
+ if(k==='traveler'){
+  // Pale bamboo travelling hat, with a jade sash and a single plum blossom.
+  band(0x915c36,.600,.158,.011);band(0xeabb70,.606,.163,.010);
+  P('pine',0xf4cf86,0,.653,-.005,.161,.093,.161);
+  P('trunk',jade,0,.639,-.005,.138,.029,.138);
+  P('trunk',0x5ea38a,0,.636,-.005,.144,.028,.144);
+  P('ball',0xb57943,0,.694,-.005,.023,.009,.023);
+  P('leaf',0x33735e,.109,.655,.062,.014,.041,.009,-.86);
+  P('leaf',0x91b85c,.079,.668,.063,.013,.033,.008,-.30);
+  flower(ivory,.085,.637,.090,.024);
+  bead(0xe77744,.113,.633,.072,.009)
+ }else if(k==='w_hat_straw'){
+  band(0x8c5835,.588,.198,.011);band(0xda9e56,.594,.201,.007);
+  P('pine',0xeec078,0,.651,-.005,.2,.12,.2);
+  for(let i=0;i<7;i++)P('soft',0xd8a05d,.1*Math.sin(i*tau/7),.652,.1*Math.cos(i*tau/7)-.005,.005,.23,.004,Math.atan2(.2,.12),0,0,i*tau/7-Math.PI/2);
+  P('trunk',0x975037,0,.700,-.005,.039,.018,.039);
+  band(0xc94332,.711,.025,.009);
+  P('cyl',0x8f322a,.179,.559,.06,.003,.063,.003);
+  bead(honey,.179,.535,.06,.009,.12);
+  P('trunk',0xb83132,.179,.513,.06,.012,.035,.012)
+ }else if(k==='w_hat_ribbon'){
+  for(const s of sides){
+   P('soft',0xa92242,s*.040,.634,.048,.038,.093,.017,s*.60);
+   P('leaf',red,s*.054,.684,.031,.060,.039,.025,s*.34);
+   P('leaf',0xeb5163,s*.069,.687,.040,.044,.045,.020,s*.20);
+   P('leaf',0xb42140,s*.047,.679,.058,.035,.010,.005,s*.21);
+   P('leaf',0xfe8085,s*.071,.715,.051,.023,.004,.004,s*.2)
+  }
+  P('soft',0xda324b,0,.676,.051,.049,.053,.040);
+  P('gem',honey,0,.676,.074,.012,.016,.007,0,.13)
+ }else if(k==='w_hat_beret'){
+  band(0x622338,.611,.127,.023);band(0xc25160,.616,.13,.006);
+  P('ball',0x952a4c,.014,.652,-.010,.156,.058,.147,-.14);
+  P('ball',0xba3658,.012,.666,-.010,.151,.053,.143,-.14);
+  P('cyl',0x832444,.021,.717,-.011,.010,.024,.010,-.18);
+  P('leaf',0x496056,-.089,.661,.103,.011,.034,.006,.51);
+  P('leaf',0x729578,-.063,.654,.124,.010,.026,.006,-.36);
+  P('gem',gold,-.075,.635,.120,.018,.020,.010,0,.15);
+  bead(ivory,-.075,.635,.127,.008)
+ }else if(k==='w_hat_cap'){
+  band(0x252738,.632,.135,.067);
+  P('ball',0x37394c,0,.666,-.005,.154,.028,.152);
+  band(0x161a29,.612,.138,.029);band(gold,.623,.139,.004);
+  P('ball',0x121521,0,.595,.108,.112,.012,.071,0,0,.13);
+  P('ball',0x373547,0,.603,.113,.110,.007,.065,0,0,.13);
+  for(const s of sides)bead(gold,s*.113,.611,.076,.009);
+  P('ring',gold,0,.639,.133,.021,.021,.022,0,.14);
+  P('gem',honey,0,.639,.134,.013,.017,.008,0,.14)
+ }else if(k==='w_hat_catears'){
+  P('ball',ink,0,.649,.002,.097,.019,.017);
+  for(const s of sides){
+   P('pine',ink,s*.091,.675,.002,.063,.102,.038,-s*.34);
+   P('pine',0xf39ba2,s*.091,.670,.017,.040,.071,.028,-s*.34);
+   P('leaf',0xffcfbf,s*.088,.645,.042,.021,.008,.005,s*.1);
+   P('leaf',ink,s*.085,.625,.011,.055,.022,.036,-s*.32)
+  }
+  P('ring',red,.126,.612,.036,.012,.021,.012);
+  bead(gold,.129,.589,.044,.015,.12);
+  P('soft',0x753d32,.129,.588,.059,.017,.003,.003)
+ }else if(k==='w_hat_maid'){
+  for(let i=-4;i<=4;i++){
+   const a=i*.262,x=Math.sin(a),y=Math.cos(a);
+   P('leaf',i%2?0xf4e7d8:0xfffbf2,.134*x,.526+.134*y,.035,.029,.043,.017,-a);
+   P('leaf',ink,.122*x,.526+.122*y,.055,.022,.009,.009,-a)
+  }
+  for(const s of sides){
+   P('leaf',red,s*.108,.581,.070,.014,.031,.012,-s*.49);
+   bead(gold,s*.108,.581,.082,.008,.1)
+  }
+ }else if(k==='w_hat_star'){
+  P('soft',0xcd698b,.084,.586,.091,.022,.093,.036,.58);
+  star(0xffcb48,.080,.605,.115,.045,.27);
+  star(0xff83ac,.115,.563,.092,.026,-.17);
+  bead(ivory,.074,.612,.126,.006,.2);
+  bead(0xb3f6ee,.055,.573,.124,.009,.12)
+ }else if(k==='w_hat_witch'){
+  P('ball',0x231c39,0,.606,-.004,.213,.019,.194);
+  P('ball',0x654280,0,.613,-.004,.211,.014,.192);
+  P('ball',0x3a2b53,0,.620,-.004,.205,.014,.184);
+  P('trunk',0x35274f,-.006,.665,-.004,.120,.108,.119,.11);
+  P('pine',0x35274f,-.038,.747,-.004,.073,.134,.072,.43);
+  P('ball',0x35274f,-.058,.772,-.004,.038,.029,.034,.35);
+  P('pine',0x35274f,-.104,.778,-.004,.015,.069,.015,1.65);
+  band(0x914baf,.639,.115,.033);band(gold,.628,.117,.005);
+  P('ring',gold,0,.642,.114,.030,.027,.036,0,.12);
+  P('gem',0x81e4d7,0,.642,.117,.016,.022,.012,0,.25);
+  P('cyl',gold,-.134,.756,-.004,.002,.046,.002);
+  star(honey,-.134,.724,-.004,.022)
+ }else if(k==='w_hat_tiara'){
+  band(gold,.626,.111,.011);band(honey,.622,.114,.005);
+  for(let i=-2;i<=2;i++){
+   const x=.106*Math.sin(i*.51),z=.106*Math.cos(i*.51)-.005,h=.069-Math.abs(i)*.016;
+   P('pine',honey,x,.626+h/2,z,.025,h,.014,0,.15);
+   bead(ivory,x,.626+h,z,.008,.18);
+   P('gem',i===0?0xe7477a:0xffa4b8,x,.627+.34*h,z+.010,.012,.31*h,.009,0,.18)
+  }
+  bead(ivory,-.003,.655,.118,.004,.3)
+ }else if(k==='w_hat_flower'){
+  P('cyl',gold,.112,.601,.064,.005,.150,.005,-.69);
+  P('leaf',jade,.126,.623,.067,.015,.043,.012,-.83);
+  for(const i of [0,1]){
+   const x=.131+i*.017,y=.534-i*.024;
+   P('cyl',gold,x,(.596+y)*.5,.066,.0025,.596-y,.0025);
+   bead(honey,x,y,.066,.008,.12);
+   P('leaf',i?red:0xf5818a,x,y-.022,.066,.008,.018,.007)
+  }
+  flower(ivory,.129,.593,.073,.029);
+  flower(0xe45262,.086,.610,.091,.038)
+ }else if(k==='w_hat_fox'){
+  // The mask is worn at the temple so both eyes stay visible.
+  const mask=(g,c,x,y,z,w,h,d,a=0)=>P(g,c,.110+.93*x+.37*y,.581-.37*x+.93*y,.095+z,w,h,d,a-.38);
+  mask('ball',0xc43932,0,0,-.010,.060,.063,.018);
+  mask('ball',ivory,0,0,0,.057,.061,.025);
+  for(const s of sides){
+   mask('pine',ivory,s*.039,.055,0,.022,.063,.016,-s*.26);
+   mask('pine',red,s*.039,.055,.009,.012,.040,.011,-s*.26);
+   mask('leaf',0x522731,s*.024,.001,.023,.016,.005,.004,s*.31);
+   mask('leaf',red,s*.024,.020,.022,.012,.004,.004,-s*.46);
+   mask('leaf',red,s*.034,-.013,.019,.012,.003,.004,s*.38)
+  }
+  mask('gem',red,0,.033,.021,.007,.013,.004);
+  mask('ball',ivory,0,-.029,.015,.026,.025,.014);
+  mask('ball',ink,0,-.023,.030,.008,.005,.005);
+  P('cyl',red,.158,.531,.088,.003,.067,.003);
+  bead(gold,.158,.503,.088,.009,.1);
+  P('trunk',red,.158,.481,.088,.011,.032,.011)
+ }else if(k==='w_hat_eboshi'){
+  band(ink,.615,.128,.033);
+  P('trunk',0x292635,0,.702,-.025,.112,.182,.104,0,0,-.21);
+  P('ball',0x292635,0,.782,-.042,.066,.036,.060,0,0,-.21);
+  P('soft',0x423d50,0,.709,.047,.009,.168,.007,0,0,-.391);
+  band(0x494052,.623,.130,.009);
+  band(gold,.603,.129,.004);
+  P('ring',gold,0,.623,.126,.019,.019,.015);
+  P('gem',honey,0,.623,.126,.010,.015,.007,0,.10);
+  for(const s of sides)P('soft',0x554355,s*.044,.567,-.122,.027,.125,.011,s*.17,0,.20)
+ }else if(k==='w_hat_kabuto'){
+  P('ball',0x2a3042,0,.613,-.011,.150,.096,.152);
+  P('ball',0x171b2b,0,.594,.077,.175,.018,.110);
+  P('ball',0x495067,0,.603,.071,.173,.016,.108);
+  band(gold,.709,.026,.013);
+  for(const s of sides){
+   for(let i=0;i<3;i++){
+    P('soft',i%2?0x363850:0x25293d,s*(.138+.009*i),.565-.026*i,-.027,.043,.039,.202,s*.3);
+    bead(i?0xbe4938:gold,s*(.138+.009*i),.566-.026*i,.074,.008)
+   }
+   P('leaf',gold,s*.047,.657,.141,.015,.069,.011,-s*.92);
+   P('pine',honey,s*.100,.725,.141,.018,.101,.013,-s*.32)
+  }
+  P('ring',gold,0,.639,.149,.025,.025,.032,0,.18);
+  P('gem',red,0,.639,.149,.021,.028,.014,0,.12)
+ }else if(k==='w_hat_crown'){
+  band(0xc58739,.650,.106,.050);band(honey,.629,.110,.012);band(honey,.671,.109,.010);
+  P('ball',red,0,.671,-.005,.099,.036,.099);
+  for(let i=0;i<6;i++){
+   const x=Math.sin(i*tau/6),z=Math.cos(i*tau/6);
+   P('pine',gold,.095*x,.699,.095*z-.005,.039,.065,.039,0,.1);
+   bead(honey,.095*x,.733,.095*z-.005,.010,.13);
+   P('gem',i%2?0x69d3bc:0xe74959,.107*x,.650,.107*z-.005,.014,.017,.014,0,.17)
+  }
+ }else if(k==='w_hat_santa'){
+  P('trunk',0xc32b3e,.013,.668,-.006,.119,.110,.119,-.24);
+  P('ball',0xc32b3e,.048,.715,-.006,.076,.051,.074,-.28);
+  P('ball',0xc32b3e,.092,.703,-.006,.068,.038,.053,-.47);
+  P('pine',0xc32b3e,.131,.685,-.006,.034,.089,.034,-2.25);
+  P('ball',ivory,0,.609,-.006,.145,.028,.145);
+  for(let i=0;i<12;i++)P('ball',i%2?ivory:0xfffbf5,.115*Math.sin(i*tau/12),.611,.115*Math.cos(i*tau/12)-.006,.040,.030,.034);
+  bead(ivory,.161,.652,-.006,.038);
+  for(const s of sides)P('leaf',jade,-.066+s*.017,.644,.123,.012,.030,.009,-s*.62);
+  bead(0xe43445,-.066,.625,.130,.014)
+ }else return false;
+ return true
+}
+
+// Main cloth, trousers or skirt, sash, trim, hem height, hem width.
+const figureFabrics={
+ yukata:[0x34517c,0x375282,0xbb3741,0xffdea2,.065,.123],
+ happi:[0xbf4035,0x2a3343,0x263144,0xffeab8],
+ miko:[0xfff7e3,0xbf3542,0x9d273a,0xe45044,.063,.14],
+ kariginu:[0xdfe6da,0x605284,0x645183,0xd6aa68,.068,.141],
+ samurai:[0x384053,0x2e2e40,0x9e3835,0xffcb73],
+ gold:[0xe2ac48,0xdf9939,0x9c2940,0xffebac,.06,.131],
+ xsweater:[0xb6293d,0x2c425c,0x237061,0xfff9ee],
+ sailor:[0xfff8ea,0x263961,0x263961,0xc93449,.124,.14],
+ gakuran:[0x242839,0x202132,0x232736,0xf2c057],
+ hoodie:[0x90b5ce,0x344c72,0x6086a5,0xfaf2e4],
+ dress:[0xffde78,0xf7c653,0xfff5e3,0xffffff,.103,.151],
+ blazer:[0x2f4064,0x933a4a,0x253553,0xe2b25e,.12,.14],
+ maid:[0x272639,0x272639,0xfff8ee,0xd6374e,.094,.155],
+ qipao:[0xb42d43,0xc53144,0xf5c46a,0xffdf85,.085,.115],
+ suit:[0x424659,0x343848,0x272d3c,0x8d2636],
+ hakama:[0xeb9eb8,0x752b43,0x783248,0xffdfbb,.064,.142],
+ witch:[0x392946,0x34253e,0x8050a9,0xffcd6a,.098,.15],
+ princess:[0xf296b6,0xf89cba,0xdb9949,0xffe5ac,.035,.187],
+ idol:[0xfffbf8,0xe85387,0xee5f94,0xffcb47,.126,.152]
+};
+function dressFigure({M,shape,cord},body,arms,legs,color,skin,look){
+ const k=(look.body||'').slice(7),[coat,lower,belt,trim,hem,w]=figureFabrics[k]||[color,0x293a4d,0xe0a755,0xffe7ab],
+  cream=0xfff5e2,gold=0xfac868,ink=0x29273b,red=0xc83544,
+  robe=['yukata','gold','miko','kariginu','happi','hakama'].includes(k),
+  wide=['miko','kariginu','hakama','yukata','gold'].includes(k),
+  pleats=['miko','kariginu','sailor','hakama','blazer','idol'].includes(k),
+  puff=['princess','maid','idol','dress'].includes(k),pack=!k||k==='yukata';
+ const P=(...args)=>M(body,...args);
+ const band=(c,y,h,x=.094,z=.076)=>P('cyl',c,0,y,0,x,h,z);
+ function bow(c,x,y,z,r,centre=gold){
+  for(const s of [-1,1]){
+   P('leaf',c,x+s*r*.55,y+r*.09,z,r*.58,r*.41,r*.24,s*.29);
+   P('soft',c,x+s*r*.28,y-r*.49,z-.003,r*.34,r*.9,r*.18,s*.34)
+  }
+  P('leaf',centre,x,y,z+r*.16,r*.28,r*.26,r*.22)
+ }
+ function bloom(c,x,y,z,r){
+  for(let j=0;j<5;j++){
+   const a=j*1.25664;
+   P('dot',c,x+Math.sin(a)*r*.55,y+Math.cos(a)*r*.55,z,r*.31,r*.53,r*.22,-a)
+  }
+  P('dot',gold,x,y,z+.003,r*.27,r*.27,r*.25)
+ }
+ // Tailored shoulder, waist and back. Keep the collar below the chin.
+ P('cyl',skin,0,.385,0,.038,.06,.037);
+ shape(body,coat,[[.19,.094,.073,0,0,.86],[.203,.099,.077],[.25,.086,.067,0,0,.91],
+  [.309,.096,.078],[.348,.102,.073],[.366,.09,.063],[.38,.051,.045,0,0,.9],[.384,.035,.034,0,0,.87]],24);
+ if(hem){
+  const d=w*.81,n=pleats?40:28,fold=pleats?10:0;
+  shape(body,lower,[[hem,w*.97,d*.98,0,0,.7],[hem+.008,w,d],[hem+.03,w*.97,d*.966],[.193,.109,.087],[.236,.089,.07,0,0,.72]],n,fold);
+  const edge=k==='maid'||k==='idol'||k==='sailor'?cream:k==='witch'?belt:k==='blazer'?0x652637:trim;
+  shape(body,edge,[[hem+.007,w*1.009,d*1.009],[hem+(k==='maid'||k==='idol'?.019:.013),w,d]],n,fold);
+  if(k==='princess'||k==='idol'){
+   shape(body,k==='idol'?cream:0xffc8d7,[[hem+.044,w*.966,d*.968],[.215,.105,.085],[.232,.092,.071]],28);
+   for(let i=-2;i<=2;i++)P('gem',trim,Math.sin(i*.56)*w*.95,hem+.053,Math.cos(i*.56)*d*.96,.009,.014,.006)
+  }
+  if(k==='maid'){
+   shape(body,cream,[[.113,.078,.021,0,.113],[.127,.096,.031,0,.103],[.186,.079,.024,0,.08],[.217,.052,.018,0,.068]],20);
+   for(let j=-3;j<=3;j++)P('leaf',cream,j*.023,.115,.129-j*j*.0018,.017,.012,.009)
+  }
+  if(['yukata','gold','dress','qipao','hakama'].includes(k)){
+   const flower=k==='qipao'?0xffc076:k==='hakama'?0xffc3c9:cream;
+   bloom(flower,-.053,hem+.05,d*.89,.018);bloom(flower,-.023,hem+.073,d*.88,.011);
+   bloom(flower,.067,hem+.033,d*.84,.012)
+  }
+ }
+ if(robe||!k){
+  P('leaf',cream,0,.353,.054,.042,.024,.016);
+  for(const s of [-1,1]){
+   const collar=k==='happi'?belt:k==='gold'?0x903444:k==='miko'?red:cream;
+   const end=k==='happi'?s*.041:-s*.034;
+   cord(body,collar,.011,[[s*.05,.371,.049],[s*.039,.348,.067],[s*(k==='happi'?.039:.016),.317,.078],[end,.264,.066]]);
+   if(wide||!k)cord(body,k==='miko'?cream:trim,.004,[[s*.058,.37,.042],[s*.048,.344,.068],[s*.022,.313,.082],[end+.008,.264,.073]])
+  }
+  if(k==='happi')P('ring',cream,0,.302,-.081,.041,.041,.049)
+ }else if(k==='suit'||k==='blazer'||k==='sailor'||k==='maid'){
+  P('soft',cream,0,.324,.068,.076,.084,.027);
+  const collar=k==='sailor'?lower:k==='maid'?cream:k==='blazer'?0x1a2946:0x282d3b;
+  for(const s of [-1,1]){
+   P('soft',collar,s*.036,.336,.072,.035,.098,.023,-s*.72);
+   if(k==='sailor')P('soft',cream,s*.043,.335,.085,.005,.084,.005,-s*.72)
+  }
+  if(k==='sailor')P('soft',lower,0,.342,-.066,.163,.079,.026);
+  if(k==='sailor'||k==='maid')bow(red,0,.313,.092,k==='maid'?.026:.036);
+  else {
+   P('soft',red,0,.314,.087,.021,.081,.009);
+   P('gem',red,0,.352,.087,.017,.016,.013);
+   P('dot',gold,-.049,.302,.072,.007,.007,.006)
+  }
+ }else if(k==='hoodie'){
+  P('ball',belt,0,.354,-.072,.092,.061,.055);
+  P('soft',belt,0,.255,.068,.115,.047,.02);
+  for(const s of [-1,1]){
+   cord(body,trim,.003,[[s*.035,.359,.064],[s*.028,.341,.081],[s*.026,.298,.08]]);
+   P('dot',ink,s*.026,.297,.081,.004,.006,.004)
+  }
+ }else if(k==='samurai'){
+  for(let i=0;i<4;i++){
+   P('soft',i%2?ink:coat,0,.267+i*.026,.064,.165,.031,.038);
+   for(const s of [-1,1])P('dot',gold,s*.064,.267+i*.026,.083,.005,.005,.004)
+  }
+  P('ring',gold,0,.319,.086,.02,.02,.027);P('gem',red,0,.319,.087,.012,.015,.007)
+ }else if(k==='gakuran'||k==='qipao'){
+  band(k==='qipao'?belt:ink,.374,.023,.057,.055);
+  if(k==='qipao')cord(body,trim,.004,[[0,.367,.063],[.02,.342,.077],[.052,.324,.061],[.068,.29,.055]]);
+  for(let i=0;i<4;i++)P('dot',gold,k==='qipao'?.049:0,.35-i*.032,.078-(k==='qipao'?.011:0),.007,.007,.005)
+ }else if(k==='xsweater'){
+  for(const y of [.268,.341])band(cream,y,.012,.099,.079);
+  for(let i=-2;i<=2;i++)P('gem',i%2?belt:cream,i*.031,.303,.081-.005*i*i,.014,.022,.007)
+ }else if(puff||k==='witch'){
+  for(const s of [-1,1])P('leaf',k==='witch'?belt:cream,s*.033,.35,.063,.041,.022,.018,s*.44);
+  bow(k==='dress'?cream:k==='princess'?0xd64478:belt,0,.324,.084,.036);
+  if(k==='witch')P('gem',0x6ce0bf,0,.324,.098,.009,.014,.006)
+ }
+ if(!['suit','gakuran','hoodie','qipao','blazer'].includes(k)){
+  band(belt,.236,.041,.098,.081);
+  band(k==='xsweater'?cream:trim,.237,.006,.099,.082);
+  if(robe||!k||k==='witch')P('gem',gold,0,.237,.085,.014,.013,.006);
+  if(k==='miko'||k==='hakama')bow(belt,.017,.235,.089,.032);
+  if(puff||wide)bow(belt,0,.241,-.085,.054)
+ }
+ if(pack){
+  for(const s of [-1,1])cord(body,0x8b5338,.009,[[s*.066,.27,-.076],[s*.081,.363,-.035],[s*.078,.363,.025],[s*.072,.326,.055],[s*.062,.258,.054]]);
+  P('soft',0x83482e,0,.289,-.101,.144,.147,.069);
+  P('soft',0xc58b53,0,.321,-.131,.147,.067,.031);
+  P('soft',0x74422b,0,.289,-.148,.027,.051,.009);
+  P('soft',gold,0,.295,-.155,.024,.017,.008)
+ }
+ for(let i=0;i<2;i++){
+  const side=i?1:-1,arm=arms[i],leg=legs[i],sleeve=k==='idol'?belt:coat,boot=k==='witch'||k==='hakama'||k==='samurai',
+   shoe=robe?0x673e2c:k==='princess'||k==='idol'?belt:0x362937;
+  const cuff=wide?.057:.036;
+  shape(arm,sleeve,[[-.134,cuff,.046,0,0,.83],[-.120,cuff+.002,wide?.059:.044],[-.067,.039,.043],[-.008,.041,.041],[.018,.032,.034],[.026,.014,.016]],14);
+  if(puff)M(arm,'ball',k==='princess'?0xffcbd8:coat,0,-.016,0,.051,.05,.052);
+  M(arm,'cyl',robe||k==='sailor'||k==='hoodie'?belt:k==='gakuran'||k==='suit'?ink:cream,0,-.123,0,cuff+.003,.019,wide?.061:.047);
+  if(wide||k==='sailor'||!k)M(arm,'cyl',trim,0,-.124,0,cuff+.004,.004,wide?.062:.048);
+  if(k==='samurai')for(let j=0;j<3;j++)M(arm,'soft',j%2?ink:belt,side*.009,-.026*j,0,.096,.024,.107,side*.1);
+  M(arm,'ball',skin,0,-.148,.012,.029,.032,.031);
+  M(arm,'leaf',skin,-side*.017,-.145,.036,.013,.019,.013,-side*.41);
+  if(hem)M(leg,'cyl',skin,0,-.067,0,.03,.15,.031);
+  else shape(leg,lower,[[-.158,.032,.034],[-.148,.036,.039],[-.139,.035,.037],[-.069,.034,.035],[-.024,.041,.043],[.018,.041,.042]],14);
+  const sock=boot?shoe:k==='sailor'||k==='blazer'?ink:cream;
+  if(hem||boot)M(leg,'cyl',sock,0,-.121,0,.032,boot||k==='idol'||k==='sailor'||k==='blazer'?.113:.069,.034);
+  M(leg,'ball',shoe,0,-.168,.018,.04,.03,.06);
+  M(leg,'leaf',0x251e29,0,-.184,.018,.041,.014,.06);
+  M(leg,'soft',robe?red:boot?0xa0653e:trim,0,-.153,.046,.067,.011,.017,0,0,.22)
+ }
+}
+
+function figureProp({M,cord},hand,item){
+ const P=(...args)=>M(hand,...args),gold=0xf5c765,red=0xc73841,wood=0x804735,white=0xfff5e0,ink=0x302439;
+ const rod=(c,y,h,r=.007)=>P('cyl',c,0,y,0,r,h,r);
+ const bead=(c,x,y,z,r)=>P('leaf',c,x,y,z,r,r,r);
+ switch(item){
+ case 'w_hand_bag':
+  P('ring',wood,0,-.029,0,.038,.032,.052);
+  P('soft',0x5e392c,0,-.092,0,.127,.091,.046);
+  P('soft',0x90563a,0,-.076,.022,.13,.051,.015);
+  for(const s of [-1,1])P('soft',gold,s*.033,-.097,.032,.015,.012,.008);
+  break;
+ case 'w_hand_bouquet':
+  P('pine',white,0,.036,0,.045,.115,.045,0,0,Math.PI);
+  for(let i=0;i<6;i++){
+   const a=1.257*i,x=i?Math.sin(a)*.035:0,z=i?Math.cos(a)*.035:0;
+   bead([white,red,0xffc141,0xf08390,0xbe8aca,0xffadb2][i],x,i?.103:.126,z,.024);
+   bead(gold,x,.121,z+.009,.007)
+  }
+  break;
+ case 'w_hand_tray':
+  P('cyl',gold,0,.016,.057,.086,.009,.086);
+  P('cyl',white,0,.022,.057,.082,.006,.082);
+  P('cyl',white,.032,.046,.067,.022,.042,.022);
+  P('cyl',wood,.032,.068,.067,.018,.003,.018);
+  P('ring',white,.054,.047,.067,.012,.014,.012);
+  bead(white,-.03,.052,.052,.031);bead(gold,-.03,.085,.052,.008);
+  P('ring',white,-.056,.056,.052,.016,.019,.022);
+  P('pine',white,-.005,.062,.052,.014,.049,.01,-.7);break;
+ case 'w_hand_mic':
+  rod(ink,.026,.106,.012);rod(0xf57293,.065,.013,.014);
+  bead(0xdbe1eb,0,.097,0,.027);rod(ink,.097,.006,.027);break;
+ case 'w_hand_broom':
+  rod(wood,.017,.346);P('trunk',0xefbd70,0,-.14,0,.037,.098,.035);
+  for(let j=-2;j<=2;j++)P('leaf',j%2?0xf6d492:0xb8804c,j*.012,-.146,.021,.009,.047,.01,j*.063);
+  rod(red,-.108,.016,.027);break;
+ case 'w_hand_scepter':
+  rod(gold,.054,.243);bead(gold,0,-.067,0,.012);
+  P('ring',gold,0,.168,0,.044,.045,.075);
+  P('gem',0xef6393,0,.168,.005,.03,.039,.022,0,.25);
+  for(const s of [-1,1])P('leaf',white,s*.044,.172,0,.013,.035,.007,-s*.65);
+  bead(white,0,.218,0,.011);break;
+ case 'w_hand_fan':
+  rod(wood,.018,.072);
+  for(let j=-5;j<=5;j++){
+   const a=j*.175,x=Math.sin(a),y=Math.cos(a);
+   P('box',wood,x*.063,y*.063,0,.004,.126,.005,-a);
+   P('box',j%2?red:0xe45542,x*.107,y*.107,.006,.025,.072,.007,-a);
+   P('box',gold,x*.14,y*.14,.012,.027,.006,.004,-a)
+  }
+  break;
+ case 'w_hand_umbrella':
+  rod(wood,.252,.61);rod(gold,-.042,.015,.011);
+  P('pine',red,0,.564,0,.225,.111,.225);rod(0x972537,.511,.013,.226);
+  rod(gold,.616,.02,.015);
+  for(let i=0;i<12;i++){
+   const a=i*Math.PI/6,x=Math.sin(a)*.222,z=Math.cos(a)*.222;
+   cord(hand,0xf19d70,.0022,[[0,.62,0],[x*.5,.566,z*.5],[x,.512,z]],3);
+   bead(gold,x,.503,z,.006)
+  }
+  break;
+ case 'w_hand_gohei':
+  rod(0xd9b382,.074,.26);
+  for(const s of [-1,1])for(let j=0;j<4;j++)P('box',white,s*(.014+j*.011),.18-j*.024,0,.026,.04,.007,s*(j%2?.59:-.59));
+  break;
+ case 'w_hand_suzu':
+  rod(wood,.04,.16);
+  for(let j=0;j<3;j++)for(let i=0;i<4-j;i++){
+   const a=i*6.28/(4-j),r=.031-j*.009;
+   bead(gold,Math.sin(a)*r,.089+j*.025,Math.cos(a)*r,.014)
+  }
+  bead(gold,0,.164,0,.011);
+  for(let j=-1;j<=1;j++)P('soft',[red,0x427c67,0x53579c][j+1],j*.012,-.068,0,.012,.093,.006,j*.16);
+  break;
+ case 'w_hand_lantern':
+  P('ring',wood,0,-.021,0,.033,.026,.04);
+  P('ball',0xe44b33,0,-.09,0,.05,.056,.05,0,.43);
+  for(const s of [-1,1])rod(ink,-.09+s*.051,.011,.03);
+  for(let j=-2;j<=2;j++)rod(0xad3023,-.09+j*.016,.003,.051-j*j*.002);
+  P('gem',gold,0,-.088,.051,.015,.022,.005);break;
+ case 'w_hand_katana':
+  P('box',0x2a2a2a,0,.07,.07,.012,.28,.02,0,0,.9);
+  P('cyl',0xd9b45a,0,.01,.01,.022,.006,.022,0,0,.9);
+  P('box',0xdfe4e8,0,.15,.14,.008,.16,.016,0,0,.9);break;
+ case 'w_hand_candycane':
+  for(let i=0;i<10;i++)rod(i%2?white:red,-.087+i*.025,.025,.013);
+  for(let i=0;i<10;i++){const a=i*Math.PI/9;bead(i%3?white:red,.036-.036*Math.cos(a),.15+.036*Math.sin(a),0,.014)}
+ }
+}
+function buildAvatar(color,look){
+ look=look||{};
+ const studio=figureStudio(),root=new T.Group(),skin=0xffc9a2;
+ const joint=(p,x=0,y=0,z=0)=>{const q=new T.Group();p.add(q);q.position.set(x,y,z);return q};
+ const body=joint(root),neck=joint(body,0,.395),head=joint(neck,0,-.395),
+  eyes=joint(head,0,.498),tail=joint(head,0,.53,-.07),hair=joint(tail,0,-.53,.07);
+ const arms=[-1,1].map(s=>joint(body,.101*s,.346)),legs=[-1,1].map(s=>joint(body,.043*s,.197)),
+  grip=joint(arms[1],0,-.148,.029),item=look.hand,hat=look.head||(!look.hair?'traveler':null);
+ figureFace(studio,head,eyes,skin,look.hair);
+ figureHair(studio,head,hair,look.hair,hat);
+ avatarHat(studio.M,head,hat);
+ dressFigure(studio,body,arms,legs,color,skin,look);
+ figureProp(studio,grip,item);
+ const geos=studio.bake(),ring=new T.Mesh(new T.TorusGeometry(.219,.009,6,36),new T.MeshBasicMaterial({color:0xffdb83,transparent:true,opacity:.85,depthWrite:false}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=.015;root.add(ring);root.userData.visitorRing=ring;
+ const av={root,body,arms,legs,neck,eyes,tail,grip,item,phase:Math.random()*3.5,
+  longHem:['w_body_princess','w_body_miko','w_body_hakama','w_body_kariginu','w_body_yukata','w_body_gold'].includes(look.body),
+  dispose(){for(const geo of geos)geo.dispose();ring.geometry.dispose();ring.material.dispose()}};
+ poseFigure(av,0);av.eyes.scale.y=1;return av
+}
+function poseFigure(a,t,swing=0,mode='idle'){
+ const phase=t+a.phase,idle=Math.sin(phase*1.8),wave=mode==='wave',pray=mode==='pray',
+  held=a.item,parasol=held==='w_hand_umbrella',tray=held==='w_hand_tray';
+ a.body.position.y=.002+.003*idle+.008*Math.abs(swing);
+ a.body.rotation.z=.015*swing+.009*idle;
+ a.neck.rotation.set(pray?.20:-.037+.019*idle,.085*Math.sin(phase*.85)-.033*swing,.026*Math.sin(phase*1.16));
+ a.eyes.scale.y=.065+.935*Math.min(1,Math.abs((phase%3.8)-2.3)*9);
+ a.tail.rotation.x=-.028-.03*idle-.053*swing;
+ for(let i=0;i<2;i++){
+  const s=i?1:-1,arm=a.arms[i],leg=a.legs[i];
+  leg.rotation.x=s*swing*(a.longHem?.28:.46);
+  leg.position.y=.197+.012*Math.max(0,s*swing);
+  arm.rotation.z=s*(.218+.025*idle+.045*Math.abs(swing));
+  arm.rotation.x=-s*swing*.37-.074+.044*idle;
+  if(pray){arm.rotation.x=-1.12;arm.rotation.z=-s*.44}
+  if(i&&held){
+   arm.rotation.x=(tray?-.87:parasol?-.23:-.41)+swing*.065+.025*idle;
+   arm.rotation.z=parasol?.77:tray?.26:.32;
+   a.grip.quaternion.copy(arm.quaternion).invert();
+   a.grip.rotateZ(held==='w_hand_broom'?-.5:parasol?-.054:tray||held==='w_hand_lantern'||held==='w_hand_bag'?0:-.25)
+  }else if(i&&wave){arm.rotation.x=-2.36+.23*Math.sin(t*6);arm.rotation.z=1.01+.18*Math.cos(t*6)}
+ }
+}
+
  function makeVisitorAvatar(){const av=buildAvatar(friendColors[friendProfile().color],cloudMode?cloudPlayer?.look:null);scene.add(av.root);visitorAvatar=av;return av}
- function clearVisitorModels(){if(visitorAvatar){scene.remove(visitorAvatar.root);const ring=visitorAvatar.root.userData.visitorRing;ring.geometry.dispose();ring.material.dispose();visitorAvatar=null}if(visitorMarker){scene.remove(visitorMarker);visitorMarker.traverse(o=>{if(o.userData.visitOwned){o.geometry.dispose();o.material.dispose()}});visitorMarker=null}}
+ function clearVisitorModels(){if(visitorAvatar){scene.remove(visitorAvatar.root);visitorAvatar.dispose();visitorAvatar=null}if(visitorMarker){scene.remove(visitorMarker);visitorMarker.traverse(o=>{if(o.userData.visitOwned){o.geometry.dispose();o.material.dispose()}});visitorMarker=null}}
  function refreshVisitorMarker(){if(visitorMarker){scene.remove(visitorMarker);visitorMarker.traverse(o=>{if(o.userData.visitOwned){o.geometry.dispose();o.material.dispose()}});visitorMarker=null}if(!visitor||visitor.target<0)return;const choices=visitorApproaches(tiles,visitor.graph,visitor.target).filter(i=>visitorRoute(visitor.graph,visitor.at,i)!==null);if(!choices.length)return;const root=new T.Group();for(const i of choices){const n=visitor.graph.nodes.get(i),m=new T.Mesh(new T.TorusGeometry(.29,.018,6,36),new T.MeshBasicMaterial({color:0xffd66c,transparent:true,opacity:.95,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(n.x,n.y+.025,n.z);m.userData.visitOwned=true;root.add(m)}scene.add(root);visitorMarker=root}
  function visitorCanWorship(i){return !!visitor&&visitor.target===i&&visitor.steps>0&&!visitor.route.length&&!visitor.segment&&visitorApproaches(tiles,visitor.graph,i).includes(visitor.at)}
  function updateVisitorHUD(){const el=$('visitHUD');el.hidden=!visitor;if(!visitor)return;const a=tiles[visitor.target],ready=visitorCanWorship(visitor.target);$('visitOwner').textContent=visitor.name+' 的島嶼 · '+friendProfile().name;$('visitTarget').textContent=a?.lore?(ready?'已抵達 · ':'目標 · ')+a.lore.name:'點擊地面移動，選擇一座神社';$('visitPray').disabled=!ready}
@@ -2473,7 +3167,7 @@ const OUTFITS={w_body_yukata:{coat:0x3d5a8a,legs:0x3d5a8a,belt:0xc8402f,dots:0xe
  function visitorDirection(dx,dy,source){if(!visitor||shrineDialog.open)return;visitor.route=[];visitorHeld={dx,dy,source};visitorTapIntent={dx,dy};visitorSteerNext=0;document.querySelectorAll('[data-vdir]').forEach(b=>b.classList.toggle('vdir-pressed',b.dataset.vdir===dx+','+dy));updateVisitorHUD()}
  function visitorReleaseDirection(source,cancel=false){if(visitorHeld?.source!==source)return;visitorHeld=null;if(cancel)visitorTapIntent=null;document.querySelectorAll('.vdir-pressed').forEach(b=>b.classList.remove('vdir-pressed'))}
  function visitorDrive(t){if(!visitor||visitor.segment||visitor.route.length||t<visitorSteerNext)return;const input=visitorTapIntent||visitorHeld;if(!input)return;visitorTapIntent=null;const e=viewCamera().matrixWorld.elements,dir=visitorScreenVector(input.dx,input.dy,e[0],e[2],e[8],e[10]);const r=visitorSteerStep(visitor.graph,visitor.at,dir,visitorSteer);visitorSteer=r.state;if(r.next!==null){visitor.route=[r.next];updateVisitorHUD()}else{visitorSteerNext=t+.28;message('前方有障礙，請改走其他方向。')}}
- function animateVisitor(t){const dt=visitorLast?Math.min(.06,Math.max(0,t-visitorLast)):0;visitorLast=t;if(!visitor||!visitorAvatar)return;const v=visitor,a=visitorAvatar;if(shrineDialog.open){if(visitorHeld||visitorTapIntent)visitorStopInput();return}visitorDrive(t);if(v.trip){if(tripPose(a,v.trip,t)){if(v.follow){const pos=a.root.position;pan.x+=(pos.x-pan.x)*Math.min(1,dt*5);pan.z+=(pos.z-pan.z)*Math.min(1,dt*5);updateCamera(true)}return}v.trip=null}if(!v.segment&&v.route.length){const to=v.route.shift();v.segment={from:v.at,to,p:0}}const seg=v.segment;if(seg){const from=v.graph.nodes.get(seg.from),to=v.graph.nodes.get(seg.to);seg.p=Math.min(1,seg.p+dt*2.15*(cloudMode&&cloudPlayer?.set==='traveler'?1.4:1));const q=seg.p;a.root.position.set(from.x+(to.x-from.x)*q,from.y+(to.y-from.y)*q,from.z+(to.z-from.z)*q);a.root.rotation.y=Math.atan2(to.x-from.x,to.z-from.z);a.legs.forEach((g,j)=>g.rotation.x=Math.sin(t*11+j*Math.PI)*.53);a.arms.forEach((g,j)=>g.rotation.x=Math.sin(t*11+(1-j)*Math.PI)*.35);a.body.position.y=.015*Math.abs(Math.sin(t*11));if(q===1){v.at=seg.to;v.steps++;v.segment=null;updateVisitorHUD();if(v.route.length&&t-(v.lastTrip??-99)>25&&Math.random()<tripChance()){v.trip={t0:t,dur:1.65};v.lastTrip=t;message(['哎呀！絆了一跤，拍拍灰塵再出發。','腳下一滑，跌了一跤…','差點撲倒在參道上，還好沒事。'][Math.floor(Math.random()*3)])}if(guideTask()?.id==='friendWorship')guideSchedule();if(visitorCanWorship(v.target))message('已走到神社前，點擊「參拜」開始。')}}else{a.legs.forEach(g=>g.rotation.x=0);a.arms.forEach(g=>g.rotation.x=0);a.body.position.y=0}if(v.follow){const pos=a.root.position;pan.x+=(pos.x-pan.x)*Math.min(1,dt*5);pan.z+=(pos.z-pan.z)*Math.min(1,dt*5);pan.y+=(pos.y+.7-pan.y)*Math.min(1,dt*5);updateCamera(true)}}
+ function animateVisitor(t){const dt=visitorLast?Math.min(.06,Math.max(0,t-visitorLast)):0;visitorLast=t;if(!visitor||!visitorAvatar)return;const v=visitor,a=visitorAvatar;if(shrineDialog.open){if(visitorHeld||visitorTapIntent)visitorStopInput();return}visitorDrive(t);if(v.trip){if(tripPose(a,v.trip,t)){if(v.follow){const pos=a.root.position;pan.x+=(pos.x-pan.x)*Math.min(1,dt*5);pan.z+=(pos.z-pan.z)*Math.min(1,dt*5);updateCamera(true)}return}v.trip=null}if(!v.segment&&v.route.length){const to=v.route.shift();v.segment={from:v.at,to,p:0}}const seg=v.segment;if(seg){const from=v.graph.nodes.get(seg.from),to=v.graph.nodes.get(seg.to);seg.p=Math.min(1,seg.p+dt*2.15*(cloudMode&&cloudPlayer?.set==='traveler'?1.4:1));const q=seg.p;a.root.position.set(from.x+(to.x-from.x)*q,from.y+(to.y-from.y)*q,from.z+(to.z-from.z)*q);a.root.rotation.y=Math.atan2(to.x-from.x,to.z-from.z);poseFigure(a,t,Math.sin(t*11));if(q===1){v.at=seg.to;v.steps++;v.segment=null;updateVisitorHUD();if(v.route.length&&t-(v.lastTrip??-99)>25&&Math.random()<tripChance()){v.trip={t0:t,dur:1.65};v.lastTrip=t;message(['哎呀！絆了一跤，拍拍灰塵再出發。','腳下一滑，跌了一跤…','差點撲倒在參道上，還好沒事。'][Math.floor(Math.random()*3)])}if(guideTask()?.id==='friendWorship')guideSchedule();if(visitorCanWorship(v.target))message('已走到神社前，點擊「參拜」開始。')}}else{poseFigure(a,t)}if(v.follow){const pos=a.root.position;pan.x+=(pos.x-pan.x)*Math.min(1,dt*5);pan.z+=(pos.z-pan.z)*Math.min(1,dt*5);pan.y+=(pos.y+.7-pan.y)*Math.min(1,dt*5);updateCamera(true)}}
  function leaveFriendVisit(localOnly=false){visitorStopInput();if(cloudMode&&!localOnly){cloudReturnHome();return}if(!visitor)return;persistVisitorStamps();if(kamiActive)finishKami();worship=null;clearVisitorModels();visitor=null;const saved=homeVisitBackup;homeVisitBackup=null;document.body.classList.remove('visiting');if(saved){restore(saved.raw);undo=saved.undo;$('undo').disabled=!undo.length;selectTool('view');resetView();save()}updateVisitorHUD();if(shrineDialog.open)shrineDialog.close();if(location.hash.startsWith('#visit='))history.replaceState(null,'',location.pathname+location.search);message('已返回自己的島嶼，原本的存檔保留。')}
  function enterFriendVisit(p,token,serverSpawn=null){visitorStopInput();const graph=visitorGraph(p.island.tiles,p.island.bridges),at=Number.isInteger(serverSpawn)&&graph.nodes.has(serverSpawn)?serverSpawn:visitorSpawn(p.island.tiles,graph);if(at<0)throw Error('此島尚無可步行抵達的神社入口，請島主先建造參道。');if(visitor)persistVisitorStamps();if(auto)stopAuto(false);if(kamiActive)finishKami();worship=null;if(!visitor){save();homeVisitBackup={raw:snapshot(),undo:undo.slice()}}clearVisitorModels();visitor={id:p.id,name:p.name,graph,at,target:-1,route:[],segment:null,follow:true,steps:0};restore(JSON.stringify(p.island));syncShrines();syncResidents();restoreVisitorStamps();document.body.classList.remove('clean');document.body.classList.add('visiting');selectTool('view');setToolOpen(false);const n=graph.nodes.get(at),a=makeVisitorAvatar();a.root.position.set(n.x,n.y,n.z);pan.set(n.x,n.y+.7,n.z);zoom=Math.max(2.8,2.5/viewAspect());updateCamera();rememberFriend(p,token);if(shrineDialog.open)shrineDialog.close();updateVisitorHUD();dirty=true;const reachable=tiles.map((a,i)=>a.o==='shrine'?i:-1).filter(i=>i>=0&&visitorApproaches(tiles,graph,i).some(j=>visitorRoute(graph,at,j)!==null));if(reachable.length)visitorSelectShrine(reachable[0]);message('已到 '+p.name+' 的島嶼。點擊地面或按住方向鍵（依畫面方向），親自走到金色參拜點。')}
  async function openFriendToken(raw){if(visitorBusy)return;visitorBusy=true;try{if(String(raw).includes('#visitpart=')){visitorBusy=false;await receiveVisitQR(String(raw).split('#visitpart=').pop().split('&')[0]);return}const token=friendToken(raw),p=await decodeFriend(token);enterFriendVisit(p,token)}catch(e){message(e.message||'好友連結無法讀取');if(shrineDialog.open)book.prepend(node('p',e.message||'好友連結無法讀取','disclaimer'))}finally{visitorBusy=false}}
@@ -2496,7 +3190,7 @@ const OUTFITS={w_body_yukata:{coat:0x3d5a8a,legs:0x3d5a8a,belt:0xc8402f,dots:0xe
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=167;
+ const MORINIWA_RELEASE=168;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -2628,9 +3322,70 @@ const OUTFITS={w_body_yukata:{coat:0x3d5a8a,legs:0x3d5a8a,belt:0xc8402f,dots:0xe
  const cloudPetNames={cat:'神社貓',rabbit:'野兔',fox:'白狐',deer:'小鹿',bird:'麻雀',butterfly:'蝴蝶',frog:'青蛙',koi:'錦鯉'};
  async function wearItem(slot,item){try{const r=await cloudRequest('wear',{slot,item});showCloudShop('wardrobe');const st=WEAR_SETS.find(x=>x.id===r.set);message(item?'換上了'+WEAR[item].name+(st?' · '+st.name+'啟動：'+st.desc:''):slot==='hair'?'換回預設髮型':'脫下了'+({head:'頭飾',body:'服裝',hand:'手持道具'})[slot])}catch(e){cloudError(e)}}
  let wearPrev=null;
- function stopWearPreview(){const st=wearPrev;if(!st)return;wearPrev=null;st.run=false;cancelAnimationFrame(st.raf);const ring=st.av.root.userData.visitorRing;ring.geometry.dispose();ring.material.dispose();st.r.dispose();st.r.forceContextLoss?.()}
- // A small turntable of your own avatar in the wardrobe; it stops as soon as the panel changes.
- function startWearPreview(cv,look){stopWearPreview();try{const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(1);r.setSize(220,220,false);r.outputColorSpace=T.SRGBColorSpace;const sc=new T.Scene();sc.add(new T.HemisphereLight(0xfff6e8,0x3f5a4c,2.2));const dl=new T.DirectionalLight(0xffffff,2);dl.position.set(1,2,2);sc.add(dl);const cam=new T.PerspectiveCamera(30,1,.01,10);cam.position.set(0,.46,1.5);cam.lookAt(0,.34,0);const av=buildAvatar(friendColors[friendProfile().color],look);av.root.userData.visitorRing.visible=false;sc.add(av.root);const st={r,av,run:true,raf:0};const loop=t=>{if(!st.run)return;if(!cv.isConnected){if(wearPrev===st)stopWearPreview();return}av.root.rotation.y=t*.0007;av.arms.forEach((g,j)=>g.rotation.x=Math.sin(t*.003+j*Math.PI)*.12);r.render(sc,cam);st.raf=requestAnimationFrame(loop)};st.raf=requestAnimationFrame(loop);wearPrev=st}catch(e){cv.replaceWith(node('p','這台裝置無法顯示預覽。','sub'))}}
+function figureLights(sc){
+ sc.add(new T.HemisphereLight(0xfff4e8,0xf3d6d8,1.86));
+ const key=new T.DirectionalLight(0xfff2dc,1.86),fill=new T.DirectionalLight(0xd4eaff,1.05),rim=new T.DirectionalLight(0xffedbd,2.3);
+ key.position.set(-3,5,4);fill.position.set(4,2,3);rim.position.set(2,3,-4);sc.add(key,fill,rim)
+}
+function figureCamera(av){
+ // Fit a full turn, including the canopy of the umbrella and the highest headwear.
+ av.root.updateMatrixWorld(true);
+ const p=new T.Vector3(),pitch=.105;
+ let top=0,radius=0;
+ av.body.traverse(m=>{
+  if(!m.isMesh)return;
+  const a=m.geometry.attributes.position;
+  for(let i=0;i<a.count;i++){
+   p.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);
+   const r=Math.hypot(p.x,p.z);radius=Math.max(radius,r);top=Math.max(top,p.y*Math.cos(pitch)+r*Math.sin(pitch))
+  }
+ });
+ const half=Math.max(radius+.037,top*.5+.058),target=top*.5-.006;
+ const cam=new T.OrthographicCamera(-half,half,half,-half,.01,10);
+ cam.position.set(0,target+2*Math.sin(pitch),2*Math.cos(pitch));cam.lookAt(0,target,0);return cam
+}
+function stopWearPreview(){
+ const st=wearPrev;if(!st)return;wearPrev=null;st.run=false;cancelAnimationFrame(st.raf);
+ st.events.abort();st.av.dispose();st.r.dispose();st.r.forceContextLoss?.()
+}
+function startWearPreview(cv,look){
+ stopWearPreview();
+ let r,av;
+ try{
+  r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  r.setPixelRatio(2);r.setSize(264,264,false);r.outputColorSpace=T.SRGBColorSpace;
+  const sc=new T.Scene();figureLights(sc);
+  av=buildAvatar(friendColors[friendProfile().color],look);av.root.userData.visitorRing.visible=false;sc.add(av.root);
+  const cam=figureCamera(av),events=new AbortController(),options={signal:events.signal};
+  const st=wearPrev={r,av,run:true,raf:0,events},reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let yaw=-.21,last=0,resume=performance.now()+2100,drag=null;
+  cv.tabIndex=0;cv.setAttribute('aria-label','人物預覽，可拖曳或用左右方向鍵旋轉');
+  cv.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary)return;
+   cv.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,yaw}
+  },options);
+  cv.addEventListener('pointermove',e=>{
+   if(drag?.id===e.pointerId)yaw=drag.yaw+(e.clientX-drag.x)*.021
+  },options);
+  cv.addEventListener('lostpointercapture',()=>{drag=null;resume=performance.now()+4200},options);
+  cv.addEventListener('keydown',e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();yaw+=(e.key==='ArrowLeft'?-1:1)*.28;resume=performance.now()+4200}
+  },options);
+  const loop=t=>{
+   if(!st.run)return;
+   if(!cv.isConnected){if(wearPrev===st)stopWearPreview();return}
+   if(!drag&&!reduced&&t>resume)yaw+=Math.min(60,t-last)*.00047;
+   last=t;av.root.rotation.y=yaw;
+   if(!reduced)poseFigure(av,t*.001);
+   r.render(sc,cam);st.raf=requestAnimationFrame(loop)
+  };
+  st.raf=requestAnimationFrame(loop)
+ }catch(e){
+  if(wearPrev)stopWearPreview();else{av?.dispose();r?.dispose();r?.forceContextLoss?.()}
+  cv.replaceWith(node('p','這台裝置無法顯示預覽。','sub'))
+ }
+}
+
  // ---- Mailbox (v159): letters from the admins, sometimes with faith or generation tickets attached.
  const MAIL_GIFT={faith:['信仰值','offering'],tickets:['生成券','ticket'],silver:['白銀生成券','ticket'],gold:['黃金生成券','ticket']};
  const giftText=g=>[...Object.entries(g||{}).filter(([k,v])=>v>0&&MAIL_GIFT[k]).map(([k,v])=>MAIL_GIFT[k][0]+' ×'+v),...Object.entries(g?.items||{}).map(([k,v])=>itemName(k)+' ×'+v)].join('、');
@@ -2699,7 +3454,7 @@ const OUTFITS={w_body_yukata:{coat:0x3d5a8a,legs:0x3d5a8a,belt:0xc8402f,dots:0xe
  function yokaiPreview(cv,kind){try{const gl=document.createElement('canvas');gl.width=400;gl.height=400;const r=new T.WebGLRenderer({canvas:gl,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(400,400,false);r.outputColorSpace=T.SRGBColorSpace;const sc=new T.Scene();sc.add(new T.HemisphereLight(0xfff6e8,0x3f5a4c,2.2));const dl=new T.DirectionalLight(0xffffff,2);dl.position.set(1,2,2);sc.add(dl);const cam=new T.PerspectiveCamera(30,1,.01,10);cam.position.set(.35,.5,1.35);cam.lookAt(0,.33,0);const av=buildYokai(kind);av.root.rotation.y=.35;sc.add(av.root);r.render(sc,cam);cv.getContext('2d').drawImage(gl,0,0,400,400);r.dispose();r.forceContextLoss?.()}catch(e){cv.remove()}}
  function showYokai(){const y=yokai;if(!y||y.leaving||!cloudPlayer||visitor)return;const info=YOKAI_INFO[y.d.kind],left=Math.max(1,Math.round((y.until-Date.now())/60000));cloudPanel(info.name+'來訪');const card=node('div',undefined,'yokai-card'),cv=document.createElement('canvas');cv.width=400;cv.height=400;card.append(cv,node('h3',info.name+'從'+info.from+'來拜訪你的神社'),node('p',pick(info.lines,Math.floor(Math.random()*99))));book.append(card,node('p','打個招呼，牠會回送一點信仰值，有時還有'+(y.d.kind==='tengu'?'山裡':'水邊')+'的物塊。大約 '+left+' 分鐘後就會離開；一天最多來 3 次。','small'),cloudAction('向'+info.name+'打招呼',async()=>{const r=await cloudRequest('yokaiGreet',{id:y.d.id});const g=r.yokaiGift,gift=g.item?'和 '+(cloudItemNames[g.item]||g.item)+' ×'+g.count:'';book.replaceChildren(node('div',info.name+'很高興！','stamp'),node('p','回送你 '+g.faith+' 信仰值'+gift+(g.item?'（已放進背包）':'')+'。這是你第 '+g.met+' 次遇見'+info.name+'。'));book.append(cloudAction('好',()=>shrineDialog.close()));message(info.name+'回送你 '+g.faith+' 信仰值'+gift);yokaiLeave('')}),cloudAction('下次再說',()=>shrineDialog.close()));requestAnimationFrame(()=>yokaiPreview(cv,y.d.kind))}
  let shopTab='gacha';
- function showCloudShop(tab){if(typeof tab==='string')shopTab=tab;if(!cloudPlayer){cloudGate('請先登入 Google 帳號');return}if(!cloudPlayer.generated){showCloudGenerate();return}cloudPanel('信仰商店');const p=cloudPlayer,away=!!visitor,sh=p.shards||{staff:0,pet:0};p.staff=p.staff||[];p.pets=p.pets||[];p.pendingFaith=p.pendingFaith||0;if(p.staffSlots===undefined)p.staffSlots=true;const wallet=node('div',undefined,'shop-wallet');wallet.append(node('div',p.faith+' 信仰值','cloud-balance'),node('span','生成券 '+p.tickets+' 張','stamp'));book.append(wallet);if(away)book.append(node('p','拜訪好友時無法使用商店，請先回到自己的島嶼。','disclaimer'));const tabs=node('div',undefined,'shop-tabs');if(shopTab==='event'&&!p.event)shopTab='gacha';for(const [k,l] of [...(p.event?[['event',p.event.name]]:[]),['gacha','抽取'],['staff','神職'+(p.pendingFaith?' +'+p.pendingFaith:'')],['pets','生靈'],['ticket','生成券'],['bag','背包'],['wardrobe','衣櫥']]){const b=node('button',l);b.dataset.guideTab=k;b.classList.toggle('active',k===shopTab);b.onclick=()=>showCloudShop(k);tabs.append(b)}book.append(tabs);const sec=(title,...kids)=>{const el=node('div',undefined,'shop-section');if(title)el.append(node('h4',title));el.append(...kids);book.append(el);return el};const row=(icon,title,sub,btn)=>{const r=node('div',undefined,'shop-row'),t=node('div');t.append(node('strong',title),node('span',sub));r.append(iconNode(icon),t);if(btn)r.append(btn);return r};if(shopTab==='event'){const ev=p.event,end=new Date(ev.until-1),days=Math.max(1,Math.ceil((ev.until-Date.now())/864e5)),box=node('div',undefined,'shop-event'),odds=node('div',undefined,'event-odds');for(const x of ev.pool){const sp=node('span');sp.append(iconNode(itemIcon(x.item)),document.createTextNode(itemName(x.item)+' '+x.chance+'% ×'+x.quantity));odds.append(sp)}box.append(node('h4',ev.name+' · 限定物塊'),node('p','活動期間才抽得到的 '+ev.pool.length+' 種聖誕限定物塊，其中有 6 款聖誕樹。放上島的限定物塊會永久保留。活動到 '+(end.getMonth()+1)+'/'+end.getDate()+' 為止（還有 '+days+' 天）。','small'),odds,cloudAction('聖誕抽一次 · '+drawCost(1)+' 信仰值',()=>cloudDrawAnimated(1,'event'),p.faith<drawCost(1)||away),cloudAction('聖誕十連 · '+drawCost(10)+' 信仰值（必得稀有以上）',()=>cloudDrawAnimated(10,'event'),p.faith<drawCost(10)||away));book.append(box);const treeNote={xmastree:'經典綠色聖誕樹，彩球與金色星星',xtree_snow:'雪白枝葉配冰藍燈球，像落滿了雪',xtree_pink:'粉櫻色的樹，白色與金色裝飾',xtree_gold:'金色彩球與螺旋金緞帶',xtree_shrine:'掛著紅燈籠與籤紙、頂端是金鈴的和風款',xtree_giant:'一點五倍高的大樹，樹下堆滿禮物'};const shopSec=sec('聖誕樹款式 · 直接購買');for(const [item,price] of Object.entries(ev.buy||{}))shopSec.append(row(types[item]?.[1]||'xmastree',cloudItemNames[item]||item,(treeNote[item]||'')+' · 持有 '+(p.inventory?.[item]||0),cloudAction(price+' 信仰值',async()=>{await cloudRequest('eventBuy',{item});showCloudShop('event');message((cloudItemNames[item]||item)+' 已放入背包，可以到背包按「自動放置」，或用建造工具擺放。')},p.faith<price||away)))}else if(shopTab==='wardrobe'){const w=new Set(p.wardrobe||[]),look=p.look||{},active=WEAR_SETS.find(x=>x.id===p.set),prev=node('div',undefined,'wear-preview'),cv=document.createElement('canvas');cv.width=440;cv.height=440;prev.append(cv);book.append(prev);startWearPreview(cv,look);book.append(node('p',active?'套裝效果啟動中：'+active.name+' · '+active.desc:'穿齊同一套的頭飾、服裝與手持道具，就會啟動套裝效果。',active?'stamp':'sub'));for(const [slot,label] of [['hair','髮型'],['head','頭飾'],['body','服裝'],['hand','手持道具']]){const g=node('div',undefined,'wear-grid'),none=node('button',slot==='hair'?'預設':'不穿');none.classList.toggle('active',!look[slot]);none.disabled=away||!look[slot];none.onclick=()=>wearItem(slot,null);g.append(none);for(const [k,info] of Object.entries(WEAR)){if(info.slot!==slot)continue;const b=node('button');b.append(iconNode(wearIcon(k)),document.createTextNode(info.name));b.disabled=!w.has(k)||away;b.classList.toggle('active',look[slot]===k);b.classList.toggle('locked',!w.has(k));b.onclick=()=>wearItem(slot,k);g.append(b)}sec(label+' · 已有 '+Object.keys(WEAR).filter(k=>WEAR[k].slot===slot&&w.has(k)).length+' 件',g)}const sets=sec('套裝效果');for(const st of WEAR_SETS){const have=st.items.filter(k=>w.has(k)).length;sets.append(row('wearSet',st.name+(p.set===st.id?' · 啟動中':''),st.desc+'　'+st.items.map(k=>(w.has(k)?'✓':'·')+WEAR[k].name).join('、'),cloudAction(have===3?(p.set===st.id?'已穿上':'一鍵穿上'):'收集 '+have+'/3',async()=>{for(const k of st.items){await cloudRequest('wear',{slot:WEAR[k].slot,item:k});await new Promise(r=>setTimeout(r,220))}showCloudShop('wardrobe');message('換上了'+st.name+'：'+st.desc)},have<3||p.set===st.id||away)))}book.append(node('p','衣物會在一般抽取與聖誕抽取中出現。拜訪好友時，大家會看到你的打扮。','sub'))}else if(shopTab==='gacha'){sec('抽取御神籤',node('p','普通 60%（物塊 3 個）・稀有 22%（物塊 2 個）・生靈碎片 10%・神職碎片 5%・極稀有 3%（物塊 1 個）。每一級都有機會改成分身的髮型或衣物（普通 20%、稀有 28%、極稀有 36%），重複的衣物會換成信仰值。','small'),cloudAction('抽一次 · '+drawCost(1)+' 信仰值',()=>cloudDrawAnimated(1),p.faith<drawCost(1)||away),cloudAction('十連抽 · '+drawCost(10)+' 信仰值（必得稀有以上）',()=>cloudDrawAnimated(10),p.faith<drawCost(10)||away),node('p','神職碎片 '+sh.staff+'/5 · 生靈碎片 '+sh.pet+'/3','stamp'));book.append(node('p','參拜自己的神社 +10；拜訪好友神社 +20；好友來參拜你 +15。每日上限 100，每位好友每日一次。神明顯現時點擊觀察 +8（參拜後顯現 +12），每日 6 次。神職人員另外產出信仰。','sub'))}else if(shopTab==='staff'){const mine=sec('我的神職 · '+p.staff.length+' 位');if(!p.staff.length)mine.append(node('p','還沒有神職人員。招募後她們會駐守神社，待得越久熟練度越高、產出的信仰也越多。','small'));for(const m of p.staff){const lvl=m.nextLevelHours?Math.min(100,Math.round(100*m.hours/m.nextLevelHours)):100,r=row('prayer',m.name+' · '+m.roleName+' Lv'+m.level,m.shrine+' · 駐社 '+m.hours+' 小時 · 每小時 '+m.perHour+' · 待收 '+m.pending+(m.full?'（已滿）':'')),bar=node('div',undefined,'lv-bar'),fill=document.createElement('i');fill.style.width=lvl+'%';bar.append(fill);r.querySelector('div').append(bar);mine.append(r)}if(p.staff.length)mine.append(cloudAction('收取信仰值 +'+p.pendingFaith,async()=>{const r=await cloudRequest('collect');if(r.island)applyCloudIsland(r.island);showCloudShop('staff');message('神職們獻上 '+r.collected+' 信仰值')},p.pendingFaith<1||away),node('p','累積上限 24 小時，記得每天回來收取。熟練度：Lv2 6 小時・Lv3 24 小時・Lv4 3 天・Lv5 7 天。','small'));const hire=sec('招募神職');hire.append(node('p','神社頁面不能直接邀請神職了。除了在這裡招募，遊方神職偶爾也會路過你的島（每天最多一次，停留約 3 分鐘），點擊對方就能免費招募。','small'));if(!p.staffSlots)hire.append(node('p','神社人手已滿。每座神社可容納「邊長＋1」位神職，用生成券增建神社後可再招募。','disclaimer'));for(const [k,[name,price,rate,desc]] of Object.entries(cloudStaffInfo))hire.append(row('prayer',name+' · '+price+' 信仰',desc+' · 基礎每小時 '+rate,cloudAction('招募',async()=>{if(!confirm('花費 '+price+' 信仰值招募'+name+'？'))return;const r=await cloudRequest('hire',{role:k});applyCloudIsland(r.island);showCloudShop('staff');message(name+' '+r.hired.name+' 加入了 '+r.hired.shrine)},p.faith<price||!p.staffSlots||away)));hire.append(row('bell','神職碎片 '+sh.staff+'/5','抽御神籤有機會獲得，集滿 5 片隨機招募一位',cloudAction('兌換',async()=>{const r=await cloudRequest('redeem',{type:'staff'});applyCloudIsland(r.island);showCloudShop('staff');message((cloudStaffInfo[r.hired.role]?.[0]||'神職')+' '+r.hired.name+' 應碎片之緣而來')},sh.staff<5||!p.staffSlots||away)))}else if(shopTab==='pets'){const mine=sec('我的小動物 · '+p.pets.length+'/12');if(!p.pets.length)mine.append(node('p','島上還沒有小動物。牠們不產出信仰，只是很可愛。','small'));else{const g=node('div',undefined,'pet-grid');for(const a of p.pets){const b=node('button');b.append(iconNode(a.kind),document.createTextNode(a.name+' · '+(cloudPetNames[a.kind]||a.kind)));b.onclick=()=>{shrineDialog.close();showAnimals()};g.append(b)}mine.append(g)}const shop=sec('領養 · 每隻 80 信仰',node('p','錦鯉需要水池、青蛙喜歡水邊或稻田，沒有合適棲地時牠們會先躲起來。','small'));const g=node('div',undefined,'pet-grid');for(const [k,name] of Object.entries(cloudPetNames)){const b=cloudAction('',async()=>{const r=await cloudRequest('adopt',{kind:k});applyCloudIsland(r.island);showCloudShop('pets');message(name+'「'+r.adopted.name+'」住進了島上')},p.faith<80||p.pets.length>=12||away);b.replaceChildren(iconNode(k),document.createTextNode(name));g.append(b)}shop.append(g);shop.append(row('rabbit','生靈碎片 '+sh.pet+'/3','抽御神籤有機會獲得，集滿 3 片隨機領養一隻',cloudAction('兌換',async()=>{const r=await cloudRequest('redeem',{type:'pet'});applyCloudIsland(r.island);showCloudShop('pets');message((cloudPetNames[r.adopted.kind]||'小動物')+'「'+r.adopted.name+'」應碎片之緣而來')},sh.pet<3||p.pets.length>=12||away)))}else if(shopTab==='ticket'){sec('神社生成券',node('p','兩種用法：在島上空地追加一座隨機神社（原有神社保留，偶爾降臨稀有的王都、都市或未來都市神社），或重置島嶼，從頭重新生成一座全新的初始島嶼。','small'),cloudAction('購買生成券 · 120 信仰值',async()=>{await cloudRequest('buyTicket');showCloudShop('ticket')},p.faith<120||away),cloudAction('重置島嶼（用 1 張重新生成）',async()=>showRegenPicker('normal'),p.tickets<1||away),cloudAction('追加神社（用 1 張）',async()=>{const r=await cloudRequest('expand');applyCloudIsland(r.island);shrineDialog.close();const f=shrineFamilies[r.family]?.name||'新神社';message(['royal','urban','cyber'].includes(r.family)?'稀有降臨！'+f+'與專屬街區出現在島上。':f+'已生成，原有神社保留。')},p.tickets<1||away));sec('白銀生成券 · '+(p.silver||0)+' 張',node('p','生成一座更大的島嶼，地勢更豐富，神社也更稀有（水鏡、竹影、雪見、權現、幻光，偶爾還有王都或都市），可能是 4×4 大神社。神職、小動物與物塊背包會保留。','small'),cloudAction('使用白銀生成券',async()=>showRegenPicker('silver'),!(p.silver>0)||away));sec('黃金生成券 · '+(p.gold||0)+' 張',node('p','生成最大的島嶼，參道、河流與高地最完整，降臨 4×4 最稀有的神社（皇城御社、都會大神社、賽博神宮、金彩權現、幻光神社、水鏡神社），並布置好燈籠、賽錢箱、手水舍與林木。','small'),cloudAction('使用黃金生成券',async()=>showRegenPicker('gold'),!(p.gold>0)||away))}else{const rates=cloudRecycleRates(),n=bulkOrder.reduce((sum,k)=>sum+(p.inventory?.[k]||0),0);const bag=sec('我的物塊背包',node('p','一鍵嘗試放置所有可自動放置物塊；伺服器挑選位置，未放置的物塊仍保留。草地仍需手動鋪設。','small'),cloudAction('一鍵全部放置 · '+n+' 個',cloudPlaceAllBag,away||n<1||cloudBulkActive));bag.append(cloudAction('收回島上物塊至背包',cloudSelectReclaim,away||!cloudCanReclaim()),node('p',cloudCanReclaim()?'只有後續消耗庫存放置的物塊及追加神社可收回。初始地形只能清除，不退還物塊。':'收回背包與神社收納尚待伺服器啟用；目前不可修改庫存。','small'));const stored=sec('收納神社 · '+cloudStoredShrines().length+' 座');if(!cloudStoredShrines().length)stored.append(node('p','追加神社收回後會保留名稱、種類與規模，可從此處重新放置。','sub'));for(const item of cloudStoredShrines())stored.append(row('shrine',String(item.name||'神社'),String(item.size)+'×'+String(item.size)+' · '+(shrineFamilies[item.family]?.name||'神社'),cloudAction('重新放置',()=>cloudChooseStoredShrine(item.id),away||!cloudCanReclaim())));if(!rates)bag.append(node('p','物塊回收：等待伺服器交易功能啟用，以下回收價為預定值。尚不可扣除物塊或發放信仰。','disclaimer'));let any=false;for(const [k,v] of Object.entries(p.inventory||{})){if(!(v>0)||!Object.hasOwn(cloudItemNames,k))continue;any=true;const item=row(types[k]?.[1]||'stamp',cloudItemNames[k]+' × '+v,'回收 '+(rates?.[k]||plannedRecycleRates[k]||0)+' 信仰／個'+(k==='grass'?' · 手動鋪設':''));const actions=node('div',undefined,'bag-actions');if(k!=='grass')actions.append(cloudAction('自動放置',async()=>{shrineDialog.close();selectTool(k);await cloudAutoPlace(k,v)},away||cloudBulkActive));actions.append(cloudAction('回收',()=>showCloudRecycle(k),away||cloudBulkActive||!rates?.[k]));item.append(actions);bag.append(item)}if(!any)bag.append(node('p','背包是空的，可以到「抽取」分頁抽御神籤。','sub'))}book.append(node('p','只使用遊戲內的免費信仰值，沒有真實金錢交易。','disclaimer'));if(!away){guideEvent('shop');if(['bag','staff','ticket'].includes(shopTab))guideEvent(shopTab)}}
+ function showCloudShop(tab){if(typeof tab==='string')shopTab=tab;if(!cloudPlayer){cloudGate('請先登入 Google 帳號');return}if(!cloudPlayer.generated){showCloudGenerate();return}cloudPanel('信仰商店');const p=cloudPlayer,away=!!visitor,sh=p.shards||{staff:0,pet:0};p.staff=p.staff||[];p.pets=p.pets||[];p.pendingFaith=p.pendingFaith||0;if(p.staffSlots===undefined)p.staffSlots=true;const wallet=node('div',undefined,'shop-wallet');wallet.append(node('div',p.faith+' 信仰值','cloud-balance'),node('span','生成券 '+p.tickets+' 張','stamp'));book.append(wallet);if(away)book.append(node('p','拜訪好友時無法使用商店，請先回到自己的島嶼。','disclaimer'));const tabs=node('div',undefined,'shop-tabs');if(shopTab==='event'&&!p.event)shopTab='gacha';for(const [k,l] of [...(p.event?[['event',p.event.name]]:[]),['gacha','抽取'],['staff','神職'+(p.pendingFaith?' +'+p.pendingFaith:'')],['pets','生靈'],['ticket','生成券'],['bag','背包'],['wardrobe','衣櫥']]){const b=node('button',l);b.dataset.guideTab=k;b.classList.toggle('active',k===shopTab);b.onclick=()=>showCloudShop(k);tabs.append(b)}book.append(tabs);const sec=(title,...kids)=>{const el=node('div',undefined,'shop-section');if(title)el.append(node('h4',title));el.append(...kids);book.append(el);return el};const row=(icon,title,sub,btn)=>{const r=node('div',undefined,'shop-row'),t=node('div');t.append(node('strong',title),node('span',sub));r.append(iconNode(icon),t);if(btn)r.append(btn);return r};if(shopTab==='event'){const ev=p.event,end=new Date(ev.until-1),days=Math.max(1,Math.ceil((ev.until-Date.now())/864e5)),box=node('div',undefined,'shop-event'),odds=node('div',undefined,'event-odds');for(const x of ev.pool){const sp=node('span');sp.append(iconNode(itemIcon(x.item)),document.createTextNode(itemName(x.item)+' '+x.chance+'% ×'+x.quantity));odds.append(sp)}box.append(node('h4',ev.name+' · 限定物塊'),node('p','活動期間才抽得到的 '+ev.pool.length+' 種聖誕限定物塊，其中有 6 款聖誕樹。放上島的限定物塊會永久保留。活動到 '+(end.getMonth()+1)+'/'+end.getDate()+' 為止（還有 '+days+' 天）。','small'),odds,cloudAction('聖誕抽一次 · '+drawCost(1)+' 信仰值',()=>cloudDrawAnimated(1,'event'),p.faith<drawCost(1)||away),cloudAction('聖誕十連 · '+drawCost(10)+' 信仰值（必得稀有以上）',()=>cloudDrawAnimated(10,'event'),p.faith<drawCost(10)||away));book.append(box);const treeNote={xmastree:'經典綠色聖誕樹，彩球與金色星星',xtree_snow:'雪白枝葉配冰藍燈球，像落滿了雪',xtree_pink:'粉櫻色的樹，白色與金色裝飾',xtree_gold:'金色彩球與螺旋金緞帶',xtree_shrine:'掛著紅燈籠與籤紙、頂端是金鈴的和風款',xtree_giant:'一點五倍高的大樹，樹下堆滿禮物'};const shopSec=sec('聖誕樹款式 · 直接購買');for(const [item,price] of Object.entries(ev.buy||{}))shopSec.append(row(types[item]?.[1]||'xmastree',cloudItemNames[item]||item,(treeNote[item]||'')+' · 持有 '+(p.inventory?.[item]||0),cloudAction(price+' 信仰值',async()=>{await cloudRequest('eventBuy',{item});showCloudShop('event');message((cloudItemNames[item]||item)+' 已放入背包，可以到背包按「自動放置」，或用建造工具擺放。')},p.faith<price||away)))}else if(shopTab==='wardrobe'){const w=new Set(p.wardrobe||[]),look=p.look||{},active=WEAR_SETS.find(x=>x.id===p.set),prev=node('div',undefined,'wear-preview'),cv=document.createElement('canvas');cv.width=528;cv.height=528;prev.append(cv,node('small','左右拖曳旋轉人物'));book.append(prev);startWearPreview(cv,look);book.append(node('p',active?'套裝效果啟動中：'+active.name+' · '+active.desc:'穿齊同一套的頭飾、服裝與手持道具，就會啟動套裝效果。',active?'stamp':'sub'));for(const [slot,label] of [['hair','髮型'],['head','頭飾'],['body','服裝'],['hand','手持道具']]){const g=node('div',undefined,'wear-grid'),none=node('button',slot==='hair'?'預設':'不穿');none.classList.toggle('active',!look[slot]);none.disabled=away||!look[slot];none.onclick=()=>wearItem(slot,null);g.append(none);for(const [k,info] of Object.entries(WEAR)){if(info.slot!==slot)continue;const b=node('button');b.append(iconNode(wearIcon(k)),document.createTextNode(info.name));b.disabled=!w.has(k)||away;b.classList.toggle('active',look[slot]===k);b.classList.toggle('locked',!w.has(k));b.onclick=()=>wearItem(slot,k);g.append(b)}sec(label+' · 已有 '+Object.keys(WEAR).filter(k=>WEAR[k].slot===slot&&w.has(k)).length+' 件',g)}const sets=sec('套裝效果');for(const st of WEAR_SETS){const have=st.items.filter(k=>w.has(k)).length;sets.append(row('wearSet',st.name+(p.set===st.id?' · 啟動中':''),st.desc+'　'+st.items.map(k=>(w.has(k)?'✓':'·')+WEAR[k].name).join('、'),cloudAction(have===3?(p.set===st.id?'已穿上':'一鍵穿上'):'收集 '+have+'/3',async()=>{for(const k of st.items){await cloudRequest('wear',{slot:WEAR[k].slot,item:k});await new Promise(r=>setTimeout(r,220))}showCloudShop('wardrobe');message('換上了'+st.name+'：'+st.desc)},have<3||p.set===st.id||away)))}book.append(node('p','衣物會在一般抽取與聖誕抽取中出現。拜訪好友時，大家會看到你的打扮。','sub'))}else if(shopTab==='gacha'){sec('抽取御神籤',node('p','普通 60%（物塊 3 個）・稀有 22%（物塊 2 個）・生靈碎片 10%・神職碎片 5%・極稀有 3%（物塊 1 個）。每一級都有機會改成分身的髮型或衣物（普通 20%、稀有 28%、極稀有 36%），重複的衣物會換成信仰值。','small'),cloudAction('抽一次 · '+drawCost(1)+' 信仰值',()=>cloudDrawAnimated(1),p.faith<drawCost(1)||away),cloudAction('十連抽 · '+drawCost(10)+' 信仰值（必得稀有以上）',()=>cloudDrawAnimated(10),p.faith<drawCost(10)||away),node('p','神職碎片 '+sh.staff+'/5 · 生靈碎片 '+sh.pet+'/3','stamp'));book.append(node('p','參拜自己的神社 +10；拜訪好友神社 +20；好友來參拜你 +15。每日上限 100，每位好友每日一次。神明顯現時點擊觀察 +8（參拜後顯現 +12），每日 6 次。神職人員另外產出信仰。','sub'))}else if(shopTab==='staff'){const mine=sec('我的神職 · '+p.staff.length+' 位');if(!p.staff.length)mine.append(node('p','還沒有神職人員。招募後她們會駐守神社，待得越久熟練度越高、產出的信仰也越多。','small'));for(const m of p.staff){const lvl=m.nextLevelHours?Math.min(100,Math.round(100*m.hours/m.nextLevelHours)):100,r=row('prayer',m.name+' · '+m.roleName+' Lv'+m.level,m.shrine+' · 駐社 '+m.hours+' 小時 · 每小時 '+m.perHour+' · 待收 '+m.pending+(m.full?'（已滿）':'')),bar=node('div',undefined,'lv-bar'),fill=document.createElement('i');fill.style.width=lvl+'%';bar.append(fill);r.querySelector('div').append(bar);mine.append(r)}if(p.staff.length)mine.append(cloudAction('收取信仰值 +'+p.pendingFaith,async()=>{const r=await cloudRequest('collect');if(r.island)applyCloudIsland(r.island);showCloudShop('staff');message('神職們獻上 '+r.collected+' 信仰值')},p.pendingFaith<1||away),node('p','累積上限 24 小時，記得每天回來收取。熟練度：Lv2 6 小時・Lv3 24 小時・Lv4 3 天・Lv5 7 天。','small'));const hire=sec('招募神職');hire.append(node('p','神社頁面不能直接邀請神職了。除了在這裡招募，遊方神職偶爾也會路過你的島（每天最多一次，停留約 3 分鐘），點擊對方就能免費招募。','small'));if(!p.staffSlots)hire.append(node('p','神社人手已滿。每座神社可容納「邊長＋1」位神職，用生成券增建神社後可再招募。','disclaimer'));for(const [k,[name,price,rate,desc]] of Object.entries(cloudStaffInfo))hire.append(row('prayer',name+' · '+price+' 信仰',desc+' · 基礎每小時 '+rate,cloudAction('招募',async()=>{if(!confirm('花費 '+price+' 信仰值招募'+name+'？'))return;const r=await cloudRequest('hire',{role:k});applyCloudIsland(r.island);showCloudShop('staff');message(name+' '+r.hired.name+' 加入了 '+r.hired.shrine)},p.faith<price||!p.staffSlots||away)));hire.append(row('bell','神職碎片 '+sh.staff+'/5','抽御神籤有機會獲得，集滿 5 片隨機招募一位',cloudAction('兌換',async()=>{const r=await cloudRequest('redeem',{type:'staff'});applyCloudIsland(r.island);showCloudShop('staff');message((cloudStaffInfo[r.hired.role]?.[0]||'神職')+' '+r.hired.name+' 應碎片之緣而來')},sh.staff<5||!p.staffSlots||away)))}else if(shopTab==='pets'){const mine=sec('我的小動物 · '+p.pets.length+'/12');if(!p.pets.length)mine.append(node('p','島上還沒有小動物。牠們不產出信仰，只是很可愛。','small'));else{const g=node('div',undefined,'pet-grid');for(const a of p.pets){const b=node('button');b.append(iconNode(a.kind),document.createTextNode(a.name+' · '+(cloudPetNames[a.kind]||a.kind)));b.onclick=()=>{shrineDialog.close();showAnimals()};g.append(b)}mine.append(g)}const shop=sec('領養 · 每隻 80 信仰',node('p','錦鯉需要水池、青蛙喜歡水邊或稻田，沒有合適棲地時牠們會先躲起來。','small'));const g=node('div',undefined,'pet-grid');for(const [k,name] of Object.entries(cloudPetNames)){const b=cloudAction('',async()=>{const r=await cloudRequest('adopt',{kind:k});applyCloudIsland(r.island);showCloudShop('pets');message(name+'「'+r.adopted.name+'」住進了島上')},p.faith<80||p.pets.length>=12||away);b.replaceChildren(iconNode(k),document.createTextNode(name));g.append(b)}shop.append(g);shop.append(row('rabbit','生靈碎片 '+sh.pet+'/3','抽御神籤有機會獲得，集滿 3 片隨機領養一隻',cloudAction('兌換',async()=>{const r=await cloudRequest('redeem',{type:'pet'});applyCloudIsland(r.island);showCloudShop('pets');message((cloudPetNames[r.adopted.kind]||'小動物')+'「'+r.adopted.name+'」應碎片之緣而來')},sh.pet<3||p.pets.length>=12||away)))}else if(shopTab==='ticket'){sec('神社生成券',node('p','兩種用法：在島上空地追加一座隨機神社（原有神社保留，偶爾降臨稀有的王都、都市或未來都市神社），或重置島嶼，從頭重新生成一座全新的初始島嶼。','small'),cloudAction('購買生成券 · 120 信仰值',async()=>{await cloudRequest('buyTicket');showCloudShop('ticket')},p.faith<120||away),cloudAction('重置島嶼（用 1 張重新生成）',async()=>showRegenPicker('normal'),p.tickets<1||away),cloudAction('追加神社（用 1 張）',async()=>{const r=await cloudRequest('expand');applyCloudIsland(r.island);shrineDialog.close();const f=shrineFamilies[r.family]?.name||'新神社';message(['royal','urban','cyber'].includes(r.family)?'稀有降臨！'+f+'與專屬街區出現在島上。':f+'已生成，原有神社保留。')},p.tickets<1||away));sec('白銀生成券 · '+(p.silver||0)+' 張',node('p','生成一座更大的島嶼，地勢更豐富，神社也更稀有（水鏡、竹影、雪見、權現、幻光，偶爾還有王都或都市），可能是 4×4 大神社。神職、小動物與物塊背包會保留。','small'),cloudAction('使用白銀生成券',async()=>showRegenPicker('silver'),!(p.silver>0)||away));sec('黃金生成券 · '+(p.gold||0)+' 張',node('p','生成最大的島嶼，參道、河流與高地最完整，降臨 4×4 最稀有的神社（皇城御社、都會大神社、賽博神宮、金彩權現、幻光神社、水鏡神社），並布置好燈籠、賽錢箱、手水舍與林木。','small'),cloudAction('使用黃金生成券',async()=>showRegenPicker('gold'),!(p.gold>0)||away))}else{const rates=cloudRecycleRates(),n=bulkOrder.reduce((sum,k)=>sum+(p.inventory?.[k]||0),0);const bag=sec('我的物塊背包',node('p','一鍵嘗試放置所有可自動放置物塊；伺服器挑選位置，未放置的物塊仍保留。草地仍需手動鋪設。','small'),cloudAction('一鍵全部放置 · '+n+' 個',cloudPlaceAllBag,away||n<1||cloudBulkActive));bag.append(cloudAction('收回島上物塊至背包',cloudSelectReclaim,away||!cloudCanReclaim()),node('p',cloudCanReclaim()?'只有後續消耗庫存放置的物塊及追加神社可收回。初始地形只能清除，不退還物塊。':'收回背包與神社收納尚待伺服器啟用；目前不可修改庫存。','small'));const stored=sec('收納神社 · '+cloudStoredShrines().length+' 座');if(!cloudStoredShrines().length)stored.append(node('p','追加神社收回後會保留名稱、種類與規模，可從此處重新放置。','sub'));for(const item of cloudStoredShrines())stored.append(row('shrine',String(item.name||'神社'),String(item.size)+'×'+String(item.size)+' · '+(shrineFamilies[item.family]?.name||'神社'),cloudAction('重新放置',()=>cloudChooseStoredShrine(item.id),away||!cloudCanReclaim())));if(!rates)bag.append(node('p','物塊回收：等待伺服器交易功能啟用，以下回收價為預定值。尚不可扣除物塊或發放信仰。','disclaimer'));let any=false;for(const [k,v] of Object.entries(p.inventory||{})){if(!(v>0)||!Object.hasOwn(cloudItemNames,k))continue;any=true;const item=row(types[k]?.[1]||'stamp',cloudItemNames[k]+' × '+v,'回收 '+(rates?.[k]||plannedRecycleRates[k]||0)+' 信仰／個'+(k==='grass'?' · 手動鋪設':''));const actions=node('div',undefined,'bag-actions');if(k!=='grass')actions.append(cloudAction('自動放置',async()=>{shrineDialog.close();selectTool(k);await cloudAutoPlace(k,v)},away||cloudBulkActive));actions.append(cloudAction('回收',()=>showCloudRecycle(k),away||cloudBulkActive||!rates?.[k]));item.append(actions);bag.append(item)}if(!any)bag.append(node('p','背包是空的，可以到「抽取」分頁抽御神籤。','sub'))}book.append(node('p','只使用遊戲內的免費信仰值，沒有真實金錢交易。','disclaimer'));if(!away){guideEvent('shop');if(['bag','staff','ticket'].includes(shopTab))guideEvent(shopTab)}}
  function showRegenPicker(kind){const gold=kind==='gold',name={normal:'生成券 · 重置島嶼',silver:'白銀生成券',gold:'黃金生成券'}[kind];cloudPanel(name);book.append(node('p',{normal:'選擇地貌，從頭重新生成一座全新的初始島嶼。',silver:'選擇地貌，白銀之力會生成一座更大的島嶼與更稀有的神社。',gold:'選擇地貌，黃金之力會降臨最大的島嶼與最稀有的 4×4 神社。'}[kind],'sub'),node('p','注意：目前的島嶼會被完全取代，已放置的物塊、追加的神社和自訂籤詩都會消失。神職、小動物與背包裡的物塊會保留。','disclaimer'));for(const [id,label] of [['random','隨機命運'],['forest','森林神域'],['mountain','山岳神域'],['rice','稻月水鄉'],['jiufen','九份山城']])book.append(cloudAction(label,async()=>{if(!confirm('確定使用'+{normal:'生成券',silver:'白銀生成券',gold:'黃金生成券'}[kind]+'，以「'+label+'」重新生成整座島嶼？目前的島嶼會被取代。'))return;await cloudRegen(kind,id)}));book.append(cloudAction('返回商店',async()=>showCloudShop('ticket')))}
  async function finishGoldDress(island,left){while(left>0){message('黃金之力正在布置島嶼…');await new Promise(res=>setTimeout(res,230));const d=await cloudRequest('goldDress');island=d.island;left=d.dressLeft}return island}
  async function cloudRegen(kind,theme){if(cloudRegenerating||cloudWorshipStarting)return;cloudRegenerating=true;try{const r=await cloudRequest('regen',{kind,theme});shrineDialog.close();cloudGate('',false);const keep=wanderer&&{...wanderer.d,left:wanderer.until-Date.now()};dropWanderer();dropYokai();const island=await finishGoldDress(r.island,r.regen.dressLeft||0);await playCloudBuild(island);if(keep&&keep.left>5000)spawnWanderer(keep,true);const fam=shrineFamilies[r.regen.family]?.name||'新神社';message((kind==='gold'?'黃金降臨！'+fam+'（4×4）':kind==='silver'?'白銀之島完成了 · '+fam+'（'+r.regen.size+'×'+r.regen.size+'）':'島嶼已重新生成 · '+fam)+(r.regen.moved?' · '+r.regen.moved+' 位神職已搬家':'')+(r.regen.refunded?' · '+r.regen.refunded+' 位神職改為碎片':''))}finally{cloudRegenerating=false}}
@@ -2716,27 +3471,27 @@ const OUTFITS={w_body_yukata:{coat:0x3d5a8a,legs:0x3d5a8a,belt:0xc8402f,dots:0xe
  let wanderer=null,wanderPending=false;const wanderColors={monk:0x8a6a3c,miko:0xc8323a,negi:0x5f86b5,onmyoji:0x2f3f6e,guji:0x7b4aa0};
  function wanderRoute(){const gr=visitorGraph(tiles,bridges),sp=visitorSpawn(tiles,gr);if(sp<0)return null;const owner=new Map();for(let i=0;i<tiles.length;i++)if(tiles[i].o==='shrine')for(const j of visitorApproaches(tiles,gr,i))if(!owner.has(j))owner.set(j,i);const prev=new Map([[sp,-1]]),q=[sp];let end=sp;for(let k=0;k<q.length;k++){const i=q[k];if(owner.has(i)){end=i;break}for(const j of gr.edges.get(i)||[])if(!prev.has(j)){prev.set(j,i);q.push(j)}}const path=[];for(let i=end;i!==-1;i=prev.get(i))path.unshift(gr.nodes.get(i));const si=owner.get(end);let face=null;if(Number.isInteger(si)){const c=complexInfo(tiles[si],si),n=gr.nodes.get(end);face=Math.atan2((c.x+(c.size-1)/2-10)*S-n.x,(c.z+(c.size-1)/2-10)*S-n.z)}return {path,face}}
  function wanderTag(){const c=document.createElement('canvas');c.width=192;c.height=76;const g=c.getContext('2d');g.fillStyle='rgba(255,224,138,.96)';g.beginPath();if(g.roundRect)g.roundRect(4,4,184,54,22);else g.rect(4,4,184,54);g.fill();g.beginPath();g.moveTo(82,57);g.lineTo(96,73);g.lineTo(110,57);g.fill();g.fillStyle='#4a2c10';g.font='bold 31px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('可招募',96,32);const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;const sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false,transparent:true,fog:false,toneMapped:false}));sp.scale.set(1.3,.515,1);sp.renderOrder=20;return sp}
- function dropWanderer(){const w=wanderer;if(!w)return;clearTimeout(w.timer);if(w.av){scene.remove(w.av.root);const ring=w.av.root.userData.visitorRing;ring.geometry.dispose();ring.material.dispose();w.tag.material.map.dispose();w.tag.material.dispose()}wanderer=null;updateWanderNotice()}
+ function dropWanderer(){const w=wanderer;if(!w)return;clearTimeout(w.timer);if(w.av){scene.remove(w.av.root);w.av.dispose();w.tag.material.map.dispose();w.tag.material.dispose()}wanderer=null;updateWanderNotice()}
  function spawnWanderer(v,quiet){const route=wanderRoute(),w={d:v,until:Date.now()+v.left,path:route?.path||[],face:route?.face??null,seg:0,u:0,av:null,hit:null,tag:null,last:null};if(w.path.length){const av=buildAvatar(wanderColors[v.role]||0x8a6a3c);av.root.userData.visitorRing.material.color.set(0xffd36a);const n=w.path[0];av.root.position.set(n.x,n.y,n.z);const hit=new T.Mesh(G.box,hitMat);hit.scale.set(.36,.8,.36);hit.position.y=.38;hit.userData={wanderer:true};av.root.add(hit);const tag=wanderTag();tag.position.y=1.02;av.root.add(tag);scene.add(av.root);w.av=av;w.hit=hit;w.tag=tag}w.timer=setTimeout(()=>{if(wanderer===w){dropWanderer();message(wanderName(v)+'繼續踏上旅途了。')}},v.left);wanderer=w;updateWanderNotice();if(!quiet)message('一位'+wanderName(v)+'來到島上！點擊對方或下方的提示就能招募。')}
  function wanderName(d){return /^遊方/.test(d.roleName)?d.roleName:'遊方的'+d.roleName}
  function showWandererData(v){if(!v){dropWanderer();return}if(wanderer?.d.id===v.id)return;dropWanderer();spawnWanderer(v)}
  function updateWanderNotice(){const el=$('wanderNotice');el.hidden=!wanderer;if(wanderer){iconLabel(el,'bell',wanderName(wanderer.d)+'路過島上　點我招募');el.onclick=showWanderer}}
- function animateWanderer(t){const w=wanderer;if(!w?.av)return;const dt=Math.min(.25,w.last===null?0:t-w.last);w.last=t;const a=w.av;if(w.trip){if(tripPose(a,w.trip,t)){w.tag.position.y=1.02;return}w.trip=null}if(w.seg<w.path.length-1){const P=w.path[w.seg],Q=w.path[w.seg+1];w.u+=dt*.42/Math.max(.05,Math.hypot(Q.x-P.x,Q.z-P.z));if(w.u>=1){w.seg++;w.u=0;if(w.seg<w.path.length-1&&Math.random()<tripChance())w.trip={t0:t,dur:1.65}}const A=w.path[w.seg],B=w.path[Math.min(w.seg+1,w.path.length-1)],u=w.u;a.root.position.set(A.x+(B.x-A.x)*u,A.y+(B.y-A.y)*u,A.z+(B.z-A.z)*u);if(B!==A)a.root.rotation.y=Math.atan2(B.x-A.x,B.z-A.z);const sw=Math.sin(t*8)*.5;a.legs.forEach((l,k)=>{l.rotation.x=k?sw:-sw});a.arms.forEach((m,k)=>{m.rotation.x=k?-sw*.6:sw*.6})}else{a.legs.forEach(l=>{l.rotation.x=0});if(w.face!==null)a.root.rotation.y=w.face;a.arms.forEach((m,k)=>{m.rotation.x=k?-2.5+Math.sin(t*6)*.35:0});a.body.position.y=.012*Math.sin(t*2)}w.tag.position.y=1.02+.04*Math.sin(t*3)}
+ function animateWanderer(t){const w=wanderer;if(!w?.av)return;const dt=Math.min(.25,w.last===null?0:t-w.last);w.last=t;const a=w.av;if(w.trip){if(tripPose(a,w.trip,t)){w.tag.position.y=1.02;return}w.trip=null}if(w.seg<w.path.length-1){const P=w.path[w.seg],Q=w.path[w.seg+1];w.u+=dt*.42/Math.max(.05,Math.hypot(Q.x-P.x,Q.z-P.z));if(w.u>=1){w.seg++;w.u=0;if(w.seg<w.path.length-1&&Math.random()<tripChance())w.trip={t0:t,dur:1.65}}const A=w.path[w.seg],B=w.path[Math.min(w.seg+1,w.path.length-1)],u=w.u;a.root.position.set(A.x+(B.x-A.x)*u,A.y+(B.y-A.y)*u,A.z+(B.z-A.z)*u);if(B!==A)a.root.rotation.y=Math.atan2(B.x-A.x,B.z-A.z);poseFigure(a,t,Math.sin(t*8))}else{if(w.face!==null)a.root.rotation.y=w.face;poseFigure(a,t,0,'wave')}w.tag.position.y=1.02+.04*Math.sin(t*3)}
  function showWanderer(){const w=wanderer;if(!w||!cloudPlayer||visitor)return;const d=w.d,left=Math.max(1,Math.round((w.until-Date.now())/60000));cloudPanel('遊方神職來訪');book.append(node('span','機緣招募','stamp'),node('h3',wanderName(d)),node('p','一位'+d.roleName+'正雲遊經過你的島，看起來願意留在你的神社修行。','sub'),node('p','機緣招募不需要信仰值。留下後從熟練度 Lv1 開始，待得越久產出的信仰越多。大約 '+left+' 分鐘後就會離開。','small'),cloudAction('請這位'+d.roleName+'留下',async()=>{try{const r=await cloudRequest('recruit',{id:d.id});applyCloudIsland(r.island);dropWanderer();shrineDialog.close();message(r.hired.name+'（'+d.roleName+'）留在了 '+r.hired.shrine+'，開始累積熟練度。')}catch(e){if(/離開/.test(String(e?.message)))dropWanderer();throw e}}),cloudAction('婉拒',async()=>{cloudApi({action:'wanderLeave',id:d.id}).catch(()=>{});dropWanderer();shrineDialog.close();message(wanderName(d)+'向你行禮後，繼續踏上旅途。')}))}
  async function pollWanderer(){if(!cloudMode||!cloudApi||!cloudPlayer?.generated||visitor||wanderPending||document.hidden||cloudBuilding)return;wanderPending=true;try{const out=await cloudApi({action:'wander'});if(!visitor&&out.data&&Object.hasOwn(out.data,'wanderer'))showWandererData(out.data.wanderer);if(!visitor&&out.data&&Object.hasOwn(out.data,'yokai'))showYokaiData(out.data.yokai)}catch(e){}finally{wanderPending=false}}
  let cloudGuests=null,guestPending=false;const guestAvatars=new Map();
  const guestColor=uid=>friendColors[[...String(uid)].reduce((n,c)=>n+c.charCodeAt(0),0)%friendColors.length];
- function dropGuest(uid){const g=guestAvatars.get(uid);if(!g)return;scene.remove(g.av.root);const ring=g.av.root.userData.visitorRing;ring.geometry.dispose();ring.material.dispose();guestAvatars.delete(uid)}
+ function dropGuest(uid){const g=guestAvatars.get(uid);if(!g)return;scene.remove(g.av.root);g.av.dispose();guestAvatars.delete(uid)}
  function clearGuestAvatars(){for(const uid of [...guestAvatars.keys()])dropGuest(uid)}
  function guestSpot(e,gr){let n=Number.isInteger(e.tile)?gr.nodes.get(e.tile):null;if(!n){const sp=visitorSpawn(tiles,gr);n=sp>=0?gr.nodes.get(sp):null}return n}
  function renderGuests(){if(!cloudMode||visitor||!cloudGuests||!cloudPlayer?.generated){clearGuestAvatars();return}const present=new Map(cloudGuests.present.map(e=>[e.uid,e]));for(const uid of [...guestAvatars.keys()])if(!present.has(uid))dropGuest(uid);if(!present.size)return;const gr=visitorGraph(tiles,bridges);for(const e of present.values()){const n=guestSpot(e,gr);if(!n)continue;let g=guestAvatars.get(e.uid);if(g&&g.lookKey!==JSON.stringify(e.look||{})){dropGuest(e.uid);g=null}if(!g){const av=buildAvatar(guestColor(e.uid),e.look);av.root.userData.visitorRing.material.color.set(0x9fd3ff);av.root.position.set(n.x,n.y,n.z);av.root.userData.guest=e.uid;scene.add(av.root);g={av,from:{x:n.x,y:n.y,z:n.z},to:{x:n.x,y:n.y,z:n.z},p:1,e,lookKey:JSON.stringify(e.look||{})};guestAvatars.set(e.uid,g)}else{const r=g.av.root.position;g.from={x:r.x,y:r.y,z:r.z};g.to={x:n.x,y:n.y,z:n.z};g.p=Math.hypot(r.x-n.x,r.z-n.z)<.01?1:0;g.e=e}g.face=null;if(Number.isInteger(e.shrine)&&tiles[e.shrine]?.o==='shrine'&&e.kind!=='arrive'){const c=complexInfo(tiles[e.shrine],e.shrine);g.face=Math.atan2((c.x+(c.size-1)/2-10)*S-n.x,(c.z+(c.size-1)/2-10)*S-n.z)}}}
- function animateGuests(t){if(!guestAvatars.size)return;for(const g of guestAvatars.values()){const a=g.av;if(g.trip){if(tripPose(a,g.trip,t))continue;g.trip=null}if(g.p<1){g.p=Math.min(1,g.p+.012);if(g.p===1&&Math.random()<tripChance()*1.5)g.trip={t0:t,dur:1.65};const q=g.p;a.root.position.set(g.from.x+(g.to.x-g.from.x)*q,g.from.y+(g.to.y-g.from.y)*q,g.from.z+(g.to.z-g.from.z)*q);a.root.rotation.y=Math.atan2(g.to.x-g.from.x,g.to.z-g.from.z);const sw=Math.sin(t*9)*.55;a.legs.forEach((l,k)=>{l.rotation.x=k?sw:-sw});a.arms.forEach((m,k)=>{m.rotation.x=k?-sw*.6:sw*.6})}else{a.legs.forEach(l=>{l.rotation.x=0});if(g.face!==null)a.root.rotation.y=g.face;const praying=g.e.kind==='pray';a.arms.forEach(m=>{m.rotation.x=praying?-1.15:0});a.body.position.y=.012*Math.sin(t*2+g.to.x*3)}}}
+ function animateGuests(t){if(!guestAvatars.size)return;for(const g of guestAvatars.values()){const a=g.av;if(g.trip){if(tripPose(a,g.trip,t))continue;g.trip=null}if(g.p<1){g.p=Math.min(1,g.p+.012);if(g.p===1&&Math.random()<tripChance()*1.5)g.trip={t0:t,dur:1.65};const q=g.p;a.root.position.set(g.from.x+(g.to.x-g.from.x)*q,g.from.y+(g.to.y-g.from.y)*q,g.from.z+(g.to.z-g.from.z)*q);a.root.rotation.y=Math.atan2(g.to.x-g.from.x,g.to.z-g.from.z);poseFigure(a,t,Math.sin(t*9))}else{if(g.face!==null)a.root.rotation.y=g.face;poseFigure(a,t,0,g.e.kind==='pray'?'pray':'idle')}}}
  function guestBadge(){const b=$('friendsQuick');b.querySelector('.dock-badge')?.remove();const here=cloudGuests?.present?.length||0,n=cloudPlayer?.guestsNew||0;if(here||n)b.append(node('span',here?here+' 在島上':String(n),'dock-badge'))}
  async function pollGuests(first){if(!cloudMode||!cloudApi||!cloudPlayer?.generated||visitor||guestPending||document.hidden)return;guestPending=true;try{const out=await cloudApi({action:'guests'}),g=out.data?.guests;if(!g||visitor)return;const before=new Set((cloudGuests?.present||[]).map(e=>e.uid));cloudGuests=g;if(out.data.player)cloudPlayer.guestsNew=out.data.player.guestsNew;guestBadge();renderGuests();if(first){if(g.present.length)message(g.present.map(e=>e.name).join('、')+' 正在你的島上！');else if(g.unseen)message('你不在的時候，有 '+g.unseen+' 位好友來拜訪過，點「好友」看看。')}else for(const e of g.present)if(!before.has(e.uid))message(e.name+' 來到你的島上了'+(e.kind==='pray'?'，正在參拜':''))}catch(e){}finally{guestPending=false}}
  function guestLogSection(gv){const box=node('div',undefined,'friend-entry');box.append(node('h3','來訪的好友'));if(!gv){box.append(node('p','暫時無法讀取來訪紀錄。','sub'));return box}if(gv.present.length)box.append(node('p','正在你的島上：'+gv.present.map(e=>e.name+(e.kind==='pray'?'（參拜中）':'')).join('、'),'stamp'));const ago=t=>{const m=Math.round((gv.now-t)/60000);return m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'},kinds={arrive:'來到島上',pray:'正在參拜',prayed:'參拜了',leave:'離開了'};for(const e of gv.log.slice(0,12))box.append(node('p',ago(e.t)+' · '+e.name+' '+(kinds[e.kind]||'')+(e.shrineName&&(e.kind==='prayed'||e.kind==='pray')?' '+e.shrineName:'')+(e.kind==='prayed'&&e.faith?'（你 +'+e.faith+' 信仰）':''),'sub'));if(!gv.log.length)box.append(node('p','還沒有好友來拜訪。分享好友代碼，邀請朋友來參拜吧。','sub'));return box}
  async function showCloudFriends(){if(!cloudPlayer){cloudGate('請先登入 Google 帳號');return}cloudPanel('雲端好友神社');book.append(node('p','載入好友中…','sub'));try{const out=await cloudRequest('friends');let gv=null;try{gv=(await cloudApi({action:'guests',seen:true})).data?.guests||null;if(gv){cloudGuests=gv;cloudPlayer.guestsNew=0;guestBadge();renderGuests()}}catch(e){}cloudPanel('雲端好友神社');if(!visitor)book.append(guestLogSection(gv));const p=out.player,people=new Map(out.people.map(x=>[x.uid,x]));const invite=node('div',undefined,'friend-entry'),url=inviteUrl(p.code,true),qr=node('div',undefined,'invite-qr-box'),input=document.createElement('input');input.className='friend-input';input.value=pendingInvite()&&pendingInvite()!==p.code?pendingInvite():'';input.placeholder='輸入 12 碼好友代碼';input.maxLength=12;invite.append(node('h3','我的好友代碼'),node('p',p.code,'cloud-balance'));if(navigator.share)invite.append(cloudAction('分享邀請（LINE 等）',async()=>{try{await navigator.share({title:'森庭好友邀請',text:(p.name||'好友')+' 邀請你來森庭當神社好友',url})}catch(e){}}));invite.append(cloudAction('複製邀請連結',async()=>{try{await navigator.clipboard.writeText(url);message('已複製邀請連結')}catch(e){const ta=document.createElement('textarea');ta.className='friend-input';ta.value=url;invite.append(ta);ta.select()}}),cloudAction('顯示邀請 QR Code',async()=>{qr.replaceChildren();const canvas=document.createElement('canvas');canvas.className='invite-qr-canvas';renderVisitQR(canvas,inviteUrl(p.code,false));qr.append(canvas,cloudAction('儲存 QR Code',async()=>{const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='森庭-好友邀請.png';a.click()}));guideEvent('qr')}),qr,node('h4','加入好友'),cloudAction('掃描 QR Code 加好友',async()=>showQrScanner()),input,cloudAction('送出好友申請',async()=>{await cloudRequest('request',{code:input.value});history.replaceState(null,'',location.pathname+location.search);showCloudFriends()}));book.append(invite,node('h4','收到的好友申請'));for(const uid of p.incoming){const a=people.get(uid);if(!a)continue;const card=node('div',undefined,'friend-entry');card.append(node('h3',a.name),cloudAction('接受好友',async()=>{await cloudRequest('accept',{uid});showCloudFriends()}),cloudAction('拒絕',async()=>{await cloudRequest('decline',{uid});showCloudFriends()}));book.append(card)}if(!p.incoming.length)book.append(node('p','目前沒有新申請','sub'));if(p.outgoing.length)book.append(node('p','等待回覆：'+p.outgoing.map(uid=>people.get(uid)?.name||'旅人').join('、'),'sub'));book.append(node('h4','我的好友 · '+p.friendIds.length+'/40'));for(const uid of p.friendIds){const a=people.get(uid);if(!a)continue;const card=node('div',undefined,'friend-entry');card.append(node('h3',a.name),cloudAction(a.generated?'傳送至好友神社':'好友尚未生成島嶼',async()=>{const r=await cloudRequest('visit',{uid});const v=r.visit;clearGuestAvatars();dropWanderer();dropYokai();cloudGuests=null;cloudPets=Array.isArray(v.island.pets)?v.island.pets:[];const gr=visitorGraph(v.island.tiles,v.island.bridges);if(!gr.nodes.has(v.at))throw Error('參道版本不一致，請更新遊戲');cloudSession=v.session;enterFriendVisit({id:v.uid,name:v.name,island:v.island},'',v.at);guideEvent('visit');message('已傳送至 '+v.name+' 的島嶼，走到入口後即可參拜。')},!a.generated||!p.generated));book.append(card)}if(visitor)book.append(cloudAction('返回自己的島嶼',cloudReturnHome));book.append(cloudAction('信仰商店',showCloudShop),node('h4','雲端參拜紀錄'));for(const v of p.visits.slice(0,15))book.append(node('p',v.name+' · '+v.shrine+' · +'+v.faith+' 信仰','sub'));book.append(node('p','拜訪時讀取好友最新島嶼；本版尚未提供其他玩家分身的即時位置同步。','disclaimer'));guideEvent('friends')}catch(e){cloudError(e)}}
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=167')}
+ async function cloudLogout(){if(cloudBusy)return;cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=168')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -2744,7 +3499,7 @@ const OUTFITS={w_body_yukata:{coat:0x3d5a8a,legs:0x3d5a8a,belt:0xc8402f,dots:0xe
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=167'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),25000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const call=async force=>{try{return await fetch(api,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+await user.getIdToken(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw Error('無法連線到森庭伺服器，請檢查網路後重試')}};let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){}if(!r.ok)throw Error(body?.error||'伺服器暫時無法處理，請稍後重試');return {data:body}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;$('cloudGoogle').onclick=async()=>{const app=inAppBrowser();if(app){cloudInAppGate(app);return}try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){const c=e?.code||'';cloudGate(c==='auth/popup-blocked'?'瀏覽器擋住了登入視窗，請允許彈出視窗後再按一次。':c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'登入視窗已關閉，可以再按一次登入。':c==='auth/network-request-failed'?'網路連線失敗，請確認網路後再試。':'登入未完成（'+(c||e.message)+'）。請用 Chrome 或 Safari 開啟遊戲後再試。')}};U.onAuthStateChanged(auth,async user=>{if(!user){cloudPlayer=null;cloudSession=null;if(inAppBrowser()){cloudInAppGate(inAppBrowser());return}cloudGate(cloudRequired?'請使用 Google 帳號登入後進入森庭。每個帳號擁有一座永久雲端島嶼。':'使用 Google 帳號登入，建立永久雲端島嶼。');return}cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap');await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;if(home.player?.dressLeft)out.island=await finishGoldDress(out.island,home.player.dressLeft);cloudGate('',false);if(out.island){applyCloudIsland(out.island);setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}})}catch(e){cloudGate(e.message||'雲端連線失敗');$('cloudGoogle').disabled=true}}
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=168'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),25000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const call=async force=>{try{return await fetch(api,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+await user.getIdToken(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw Error('無法連線到森庭伺服器，請檢查網路後重試')}};let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){}if(!r.ok)throw Error(body?.error||'伺服器暫時無法處理，請稍後重試');return {data:body}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;$('cloudGoogle').onclick=async()=>{const app=inAppBrowser();if(app){cloudInAppGate(app);return}try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){const c=e?.code||'';cloudGate(c==='auth/popup-blocked'?'瀏覽器擋住了登入視窗，請允許彈出視窗後再按一次。':c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'登入視窗已關閉，可以再按一次登入。':c==='auth/network-request-failed'?'網路連線失敗，請確認網路後再試。':'登入未完成（'+(c||e.message)+'）。請用 Chrome 或 Safari 開啟遊戲後再試。')}};U.onAuthStateChanged(auth,async user=>{if(!user){cloudPlayer=null;cloudSession=null;if(inAppBrowser()){cloudInAppGate(inAppBrowser());return}cloudGate(cloudRequired?'請使用 Google 帳號登入後進入森庭。每個帳號擁有一座永久雲端島嶼。':'使用 Google 帳號登入，建立永久雲端島嶼。');return}cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap');await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;if(home.player?.dressLeft)out.island=await finishGoldDress(out.island,home.player.dressLeft);cloudGate('',false);if(out.island){applyCloudIsland(out.island);setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}})}catch(e){cloudGate(e.message||'雲端連線失敗');$('cloudGoogle').disabled=true}}
 
 function animate(now){requestAnimationFrame(animate);restoreWeatherLighting();autoStep(now);if(dirty)rebuild();const t=now*.001;animateSea(t);animateSky(t);animateWeather(t);animateFlies(t);animateResidents(t);animateFauna(t);animateKami(t);animateWaterfalls(t);animateMarine(t);animateCaves(t);animateBridges(t);animateCyber(t);animateAirTraffic(t);animateVisitor(t);animateGuests(t);animateWanderer(t);animateYokai(t);animateSunsetFlare(t);audioFrameWatch();renderer.render(scene,viewCamera());renderResidentSpeech()}
 for(const [id,k,label] of [['undo','undo','復原'],['fireflyToggle','firefly','螢火蟲'],['shot','camera','截圖'],['record','video','錄影'],['fit','fit','重設取景'],['reset','reset','新島'],['shrineBook','book','神社圖鑑'],['animalBook','rabbit','島上生靈'],['marineBook','water','海洋生靈'],['kamiBook','stamp','神明顯現錄'],['autoStop','stop','停止'],['more','more','']])iconLabel($(id),k,label);$('more').setAttribute('aria-label','更多功能');iconLabel($('toolToggle'),'plus','建造工具');animalSettings();seaSettings();fallSettings();kamiSettings();marineSettings();skySettings();weatherUI();caveSettings();autoUI('待命');repairComplexes(tiles);syncShrines();syncResidents();rebuild();save();$('load').hidden=true;requestAnimationFrame(animate);loadFriendHash();initMoriniwaPWA();initCloud();
