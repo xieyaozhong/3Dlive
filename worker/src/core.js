@@ -5,6 +5,8 @@ const items={raise:'升地',path:'石板路',grass:'草地',water:'水池',rice:
 const pools=[{weight:70,items:['raise','raise','path','path','grass','water','rice','flower','tree','rock','lamp','bamboo','sakura','maple','hydrangea','pine','iris','camellia']},{weight:25,items:['torii','basin','jizo','fox','firefly','pier','shop','saisen','bench','ema','well','chochin','bell','stall','komainu','daruma','tanuki','maneki','bonfire','scarecrow','wisteria','zen','windbell','jflantern','jfhouse']},{weight:5,items:['city','cybercity','cybershop','pagoda','teahouse','castle','waterwheel','kagura']}];
 // Visitor keepsakes are placeable, but are outside the lottery and event pools.
 Object.assign(items,{kappaSpring:'河童湧泉',tenguFan:'天狗羽扇台'});
+// Hot-spring scenery (v178): drawn from the shop and set out around hot springs, above all on volcano islands.
+Object.assign(items,{onsen:'露天溫泉',yuya:'湯屋',ashiyu:'足湯'});pools[1].items.push('onsen','ashiyu');pools[2].items.push('yuya');
 // Limited events: their own draw, a direct buy and a one-time gift while the event runs. Items placed stay forever.
 const EVENTS=[{id:'xmas2026',name:'聖誕祭',from:Date.UTC(2026,11,12,16),to:Date.UTC(2026,11,31,16),pool:[['candycane',12,3,'普通'],['giftbox',12,3,'普通'],['xcandle',11,3,'普通'],['xwreath',11,2,'普通'],['snowman',7,2,'稀有'],['reindeer',5,1,'稀有'],['w_hat_santa',3,1,'稀有'],['w_body_xsweater',3,1,'稀有'],['w_hand_candycane',2,1,'稀有'],['xpenguin',6,1,'稀有'],['xarch',5,1,'稀有'],['xglobe',4,1,'稀有'],['xgingerbread',4,1,'稀有'],['xtree_snow',3,1,'稀有'],['xtree_pink',2,1,'稀有'],['xmastree',3,1,'極稀有'],['xtree_gold',2,1,'極稀有'],['xtree_shrine',1.5,1,'極稀有'],['xsleigh',1.5,1,'極稀有'],['xsanta',1,1,'極稀有'],['xtree_giant',1,1,'極稀有']],buy:{xmastree:200,xtree_snow:240,xtree_pink:240,xtree_gold:320,xtree_shrine:320,xtree_giant:480},gift:{xmastree:1,giftbox:3}}];
 const XTREES=new Set(['xmastree','xtree_snow','xtree_pink','xtree_gold','xtree_shrine','xtree_giant']);
@@ -147,11 +149,25 @@ function buildPeaksIsland(seed,tierName='normal'){
   for(const b of bases){const r=route([landing],i=>i===b,(i,j)=>owner[j]>=0||g[j].b||g[j].c||!g[j].h||g[j].h!==G?Infinity:1+wob[j]);if(!r)return null;for(const i of r)g[i].t='path'}
   g[landing].o='pier';
   for(let i=0;i<441;i++){const a=g[i];if(!a.h||a.o||a.t!=='grass'||a.b||a.c||foot.has(i))continue;const r=R();if(owner[i]>=0){if(r<.3)a.o='pine';else if(r<.38)a.o='rock';else if(r<.42)a.o='maple'}else{if(r<.34)a.o=['tree','pine','bamboo','maple'][Math.floor(R()*4)];else if(r<.4)a.o='rock';else if(r<.46)a.o='flower'}}
+  if(R()<.3)onsenScenery(g,R,1+Math.floor(R()*2),i=>foot.has(i)||owner[i]>=0);
   const island={tiles:g,bridges:[],season:weighted([['autumn',3],['spring',2],['summer',2],['winter',1]],R),timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'peaks',theme:'peaks',tier:tierName};
   const sp=spawn(g);if(sp<0||!allShrinesReachable(g))return null;const d=distances(graph(g),sp);
   if(!g.every((a,i)=>!(a.b||a.c)||d.has(i)))return null;for(let k=0;k<peaks.length;k++)if(!peakSet(k).some(i=>d.has(i)))return null;
   try{expandIsland(island,seed^0x2545f491,'land')}catch(e){return null}
   return island;
+}
+// Hot-spring scenery: a bathhouse by a spring and the road, open-air baths around the springs, a footbath by a path.
+function onsenScenery(g,R,n,blocked=()=>false){
+  const natural=new Set(['','tree','pine','rock','flower','maple','bamboo','sakura']),free=i=>{const a=g[i];return a.h>0&&a.t==='grass'&&natural.has(a.o)&&!a.f&&!a.b&&!a.c&&!a.u&&!a.sc&&!blocked(i)};
+  const nbr=(i,r)=>{const out=[],x=i%N,z=Math.floor(i/N);for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++)if((dx||dz)&&valid(x+dx,z+dz))out.push(key(x+dx,z+dz));return out};
+  const spring=i=>nbr(i,2).some(j=>g[j].hs),byPath=i=>NB.some(([dx,dz])=>{const x=i%N+dx,z=Math.floor(i/N)+dz;return valid(x,z)&&g[key(x,z)].t==='path'&&!g[key(x,z)].u});
+  let placed=0;const put=(o,score)=>{const list=[];for(let i=0;i<441;i++)if(free(i)){const sc=score(i);if(sc>-1)list.push([sc+R()*.8,i])}list.sort((a,b)=>b[0]-a[0]);
+    for(const [,i] of list.slice(0,12)){const old={...g[i]};g[i].o=o;delete g[i].v;if(allShrinesReachable(g)){placed++;return true}g[i]=old}return false};
+  const hasSpring=g.some(a=>a.hs);
+  if(hasSpring||n>=3)put('yuya',i=>byPath(i)?(spring(i)?3:1)+nbr(i,1).filter(j=>g[j].o==='onsen').length:-2);
+  for(let k=0;k<n;k++)put('onsen',i=>(spring(i)?3:0)+nbr(i,2).filter(j=>['onsen','yuya'].includes(g[j].o)).length*.9-nbr(i,1).filter(j=>g[j].o==='onsen').length*1.5+(g[i].h>=4?.5:0));
+  if(n>=2)put('ashiyu',i=>byPath(i)?1+(spring(i)?1.5:0)+nbr(i,2).filter(j=>['onsen','yuya'].includes(g[j].o)).length*.6:-2);
+  return placed;
 }
 // ---------- Sea features (v170) ----------
 // 海底神社: a 2×2 or 3×3 hall on the sea floor in open water, reached by a glass tunnel from the shore.
@@ -313,7 +329,7 @@ function buildIsland(seed,theme,tierName='normal',safe=false){
   // A stream running downhill to the sea, and a pond.
   const dry=i=>main(i)&&!foot.has(i)&&!isPath(i)&&!g[i].o&&!near(i);
   for(let flow=0,flows=volcano?(tierName==='gold'?3:2):1;flow<flows;flow++)if(volcano||!safe&&R()<T.river+(theme==='mountain'?.2:0)){const src=(volcano?[...Array(441).keys()].filter(i=>crater(i)&&dry(i)):inner(3).filter(dry)).sort((a,b)=>g[b].h-g[a].h).slice(0,6);if(src.length){let cur=src[Math.floor(R()*src.length)];const seen=new Set();for(let n=0;n<28;n++){seen.add(cur);if(!isPath(cur)){g[cur].t='water';if(volcano){g[cur].l=1;g[cur].o='';delete g[cur].v}}const x=cur%N,z=Math.floor(cur/N);let next=-1,best=Infinity,sea=false;for(const [dx,dz] of NB){if(!valid(x+dx,z+dz)){sea=true;continue}const j=key(x+dx,z+dz);if(!g[j].h){sea=true;continue}if(seen.has(j)||foot.has(j)||apron.includes(j)||g[j].o==='pier')continue;const v=g[j].h+R()*.6+(isPath(j)?.4:0);if(v<best){best=v;next=j}}if(sea||next<0)break;if(!isPath(next))g[next].h=Math.min(g[next].h,g[cur].h);cur=next}}}
-  if(!safe&&R()<T.pond+(theme==='rice'?.35:0)){const c=inner(3).filter(dry);if(c.length){const p=c[Math.floor(R()*c.length)],px=p%N,pz=Math.floor(p/N),r=1.1+R()*.9,cells=[];for(let i=0;i<441;i++){if(!dry(i))continue;if(Math.hypot(i%N-px,Math.floor(i/N)-pz)<=r)cells.push(i)}const lvl=Math.min(...cells.map(i=>g[i].h));for(const i of cells){g[i].t='water';g[i].h=lvl;if(volcano)g[i].hs=1}}}
+  for(let pk=0,pn=volcano?2:1;pk<pn;pk++)if(!safe&&(volcano||R()<T.pond+(theme==='rice'?.35:0))){const spring=volcano||(theme==='mountain'||theme==='jiufen')&&R()<.3,c=inner(3).filter(dry);if(c.length){const p=c[Math.floor(R()*c.length)],px=p%N,pz=Math.floor(p/N),r=1.1+R()*.9,cells=[];for(let i=0;i<441;i++){if(!dry(i))continue;if(Math.hypot(i%N-px,Math.floor(i/N)-pz)<=r)cells.push(i)}const lvl=Math.min(...cells.map(i=>g[i].h));for(const i of cells){g[i].t='water';g[i].h=lvl;if(spring)g[i].hs=1}}}
   if(volcano){for(let i=0;i<441;i++)if(crater(i)&&dry(i)){g[i].t='water';g[i].l=1}for(let i=0;i<441;i++){const a=g[i];if(!main(i)||a.t!=='grass')continue;const x=i%N,z=Math.floor(i/N);if(a.h>=6||NB.some(([dx,dz])=>valid(x+dx,z+dz)&&g[key(x+dx,z+dz)].l))a.sc=1}}
   if(feature==='caldera'){const cells=[];for(let i=0;i<441;i++)if(dry(i)&&Math.hypot(i%N-fx0,Math.floor(i/N)-fz0)<1.75)cells.push(i);if(cells.length>=2){const lvl=Math.min(...cells.map(i=>g[i].h));for(const i of cells){g[i].t='water';g[i].h=lvl}}}
   if(feature==='canyon')for(let i=0;i<441;i++)if(dry(i)&&segD(i%N,Math.floor(i/N))<.75)g[i].t='water';
@@ -334,6 +350,7 @@ function buildIsland(seed,theme,tierName='normal',safe=false){
   if(city){cityStreets(g,fam,R,i=>main(i)&&!foot.has(i)&&!near(i));harbor(g,{x:site.x,z:site.z,size},fam)}
   const season=weighted(volcano?[['autumn',2],['winter',2],['summer',3]]:theme==='jiufen'?[['autumn',3],['winter',2],['summer',3]]:theme==='mountain'?[['autumn',6],['winter',1.5],['summer',2.5]]:theme==='rice'?[['spring',3],['summer',5],['autumn',2]]:[['spring',3.5],['summer',4],['autumn',2.5]],R);
   if(volcano&&!safe&&!g.some(a=>a.l))return null;
+  {const n=volcano?3+Math.floor(R()*3):g.some(a=>a.hs)?1+Math.floor(R()*2):['mountain','jiufen'].includes(theme)?(R()<.22?1:0):(R()<.06?1:0);if(!safe&&n)onsenScenery(g,R,n,i=>foot.has(i)||near(i))}
   const landCells=g.filter(a=>a.h).length,watery=SEA_SHAPES.has(shape)||landCells<180;
   // Every generation gives exactly one main shrine; more (an undersea one included) only come from tickets.
   if(!safe&&watery&&R()<.6)seaRail(g,R);
@@ -496,6 +513,9 @@ function autoPlace(island,inventory,tool,count,seed,opts={}){
       case 'jflantern':return path?j+1.5+count(1,b=>b.o==='jfhouse'||b.o==='teahouse')*.9-(count(1,b=>b.o==='jflantern')?1.5:0):-1;
       case 'chochin':return path?j+2+(near<=5?1:0)-(count(1,b=>b.o==='chochin')?1.5:0):-1;
       case 'kappaSpring':return j+water*2+sea+path*.8-(near<=1?1:0);
+      case 'onsen':return j+count(2,b=>b.hs||['onsen','yuya','ashiyu'].includes(b.o))*.9+(a.h>3?.4:0)+path*.3-(near<=1?2:0);
+      case 'yuya':return path?j+2+count(2,b=>b.hs||b.o==='onsen')*1.2-(count(3,b=>b.o==='yuya')?3:0)-(near<=1?2:0):-1;
+      case 'ashiyu':return path?j+1.8+count(2,b=>b.hs||b.o==='onsen'||b.o==='yuya')*.8-(count(2,b=>b.o==='ashiyu')?2:0):-1;
       case 'tenguFan':return j+path*1.3+Math.min(a.h,5)*.45+(near<=4?1:0);
       case 'well':return j+water*.8+path*.8-(count(4,b=>b.o==='well')?3:0)-(near<=1?2:0);
       case 'stall':return path?j+1.5+count(2,b=>b.o==='stall')*.8-(near<=1?2:0):-1;
@@ -570,4 +590,4 @@ function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 // fx / hostFx: wardrobe set effects of the worshipper and of the shrine's owner. Set bonuses do not count toward the daily cap.
 function rewards(player,owner,self,now,fx={},hostFx={}){resetDay(player,now);const cap=100+(fx.cap||0);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=cap,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;const bonus=(fx.worship||0)+(fx.self||0);addFaith(player,bonus);return {visitor:10+bonus,owner:0,bonus}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=cap,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const bonus=(fx.worship||0)+(fx.visit||0);addFaith(player,bonus);const n=Math.min(15,Math.max(0,100+(hostFx.cap||0)-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;const hostBonus=hostFx.host||0;addFaith(owner,hostBonus);return {visitor:20+bonus,owner:n+hostBonus,bonus,hostBonus}}
-export {buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
