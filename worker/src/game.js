@@ -24,6 +24,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p),
+    drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (W.effects(p).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy })(C.activeEvent(now)),
   };
 }
@@ -40,7 +41,7 @@ function kamiReset(p, now) { const d = C.day(now); if (p.kamiDay !== d) { p.kami
 function grantOmen(p, island, owner, i, trigger, now, rnd, chance = OMEN_CHANCE[trigger]) {
   kamiReset(p, now);
   if (p.omen && !p.omen.observed && now < p.omen.expires) return null; // one at a time
-  if (p.kamiGranted >= OMEN_DAILY || rnd.int(0, 100) >= chance) return null;
+  if (p.kamiGranted >= OMEN_DAILY || rnd.int(0, 100) >= chance * (W.effects(p).omen || 1)) return null;
   p.kamiGranted++;
   p.omen = { id: rnd.hex(8), i, owner, seed: island.tiles[i].lore?.seed ?? 0, trigger, started: now, expires: now + OMEN_TTL, observed: false };
   return { id: p.omen.id, i, trigger, reward: OMEN_REWARD[trigger] };
@@ -141,7 +142,7 @@ export function handle(db, auth, d, now, rnd) {
       break;
     case 'draw': case 'eventDraw': {
       // One draw, or ten at once; ten always hold at least one rare-or-better result.
-      const n = d.count === 10 ? 10 : 1, cost = C.COST_DRAW * n, ev = action === 'eventDraw' ? C.activeEvent(now) : null;
+      const n = d.count === 10 ? 10 : 1, cost = Math.round(C.COST_DRAW * n * (1 - (W.effects(p).drawDiscount || 0))), ev = action === 'eventDraw' ? C.activeEvent(now) : null;
       C.ensure(action === 'draw' || ev, '限定活動已經結束');
       C.ensure(p.island && p.faith >= cost, '需要 ' + cost + ' 信仰值');
       const random = () => rnd.int(0, 1000000) / 1000000, list = [];
@@ -245,9 +246,12 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure((p.visits || []).length > 0, '完成第一次參拜後才能領取新手指引獎勵');
       p.faith = Math.min(C.MAX_FAITH ?? 1000000, p.faith + GUIDE_REWARD); p.guideReward = now; result.guideReward = GUIDE_REWARD;
       break;
-    case 'recycle':
+    case 'recycle': {
       Object.assign(result, L.recycle(p, d));
+      const extra = W.effects(p).recycle; // maid set; the ledger keeps the base amount
+      if (extra && !result.replayed) { const b = Math.floor(result.recycle.faith * extra); p.faith += b; result.recycleBonus = b; }
       break;
+    }
     case 'reclaim': {
       const x = L.reclaim(p, d);
       if (!x.replayed) { p.revision++; invalidateSession(p); }
