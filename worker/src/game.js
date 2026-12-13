@@ -13,13 +13,48 @@ export class GameError extends Error {
 const uidOk = s => typeof s === 'string' && s.length > 0 && s.length <= 128 && !s.includes('/');
 const starterInventory = { raise: 8, path: 12, grass: 5, tree: 3, flower: 5, lamp: 2 };
 
+// Reuse the established shard odds for first arrivals. A ticket improves the
+// relative weight of the rarer roles, never the levels of staff being moved.
+const START_STAFF_CHANCE = 55;
+const STAFF_POOLS = {
+  normal: C.STAFF_SHARD_ROLES,
+  silver: [['miko', 34], ['negi', 25], ['monk', 12], ['onmyoji', 17], ['guji', 12]],
+  gold:   [['miko', 28], ['negi', 23], ['monk', 9],  ['onmyoji', 22], ['guji', 18]],
+};
+function residentRoles(island) {
+  return new Set(C.shrineAnchors(island).flatMap(i => island.tiles[i].residents.map(r => r.role)));
+}
+function staffPool(kind, roles, lastVisit) {
+  return STAFF_POOLS[kind].filter(([role]) => role !== lastVisit && !(roles.size === 1 && roles.has(role)));
+}
+function rollStaff(pool, rnd) {
+  const total = pool.reduce((sum, [, weight]) => sum + weight, 0);
+  let roll = rnd.int(0, total);
+  for (const [role, weight] of pool) {
+    if (roll < weight) return role;
+    roll -= weight;
+  }
+  throw new Error('Invalid staff weights');
+}
+// Use the same filtered weights for the picker and the actual server roll.
+function staffPreview(generated, staff) {
+  const roles = new Set(staff.map(r => r.role));
+  if (roles.size >= 2) return null;
+  const pools = { normal: staffPool('normal', roles) };
+  if (generated) {
+    pools.silver = staffPool('silver', roles);
+    pools.gold = staffPool('gold', roles);
+  }
+  return { chance: generated ? 100 : START_STAFF_CHANCE, pools };
+}
+
 function publicPlayer(p, now) {
   const staff = C.staffView(p.island, now);
   return {
     uid: p.uid, name: p.name, code: p.code, faith: p.faith, tickets: p.tickets, inventory: p.inventory,
     generated: !!p.island, revision: p.revision, friendIds: p.friendIds, incoming: p.incoming,
     outgoing: p.outgoing, visits: p.visits || [],
-    staff, pendingFaith: staff.reduce((n, r) => n + r.pending, 0), shards: p.shards || { staff: 0, pet: 0 },
+    staff, staffPreview: staffPreview(!!p.island, staff), pendingFaith: staff.reduce((n, r) => n + r.pending, 0), shards: p.shards || { staff: 0, pet: 0 },
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
@@ -35,7 +70,6 @@ const OMEN_REWARD = { ambient: 8, visit: 12 }, OMEN_CHANCE = { ambient: 30, visi
 // client asks every ~minute; the server rolls at most once per WANDER_CHECK, at most WANDER_DAILY times a day,
 // and only while a shrine has room. Recruiting the wanderer is free but must happen before it leaves.
 const WANDER_CHECK = 50000, WANDER_TTL = 180000, WANDER_DAILY = 1, WANDER_CHANCE = 6;
-const WANDER_ROLES = [['monk', 34], ['miko', 30], ['negi', 18], ['onmyoji', 12], ['guji', 6]];
 // Silent encounters. Only a timely greeting on the owner's island consumes a roll.
 // Rolled on the same once-a-minute check as wandering staff, at most YOKAI_DAILY visits a day.
 const YOKAI_CHECK = 45000, YOKAI_TTL = 240000, YOKAI_DAILY = 3, YOKAI_CHANCE = 9;
@@ -131,6 +165,8 @@ export function handle(db, auth, d, now, rnd) {
   }
 
   const p = migrate(read(uid), now);
+  // Include a visit already in progress when upgrading from an older release.
+  if (p.wanderer) p.lastWanderRole = p.wanderer.role;
   delete p._migrated;
   if (Number.isInteger(d.client) && d.client > 0 && d.client < 100000) p.client = d.client; // which page version the player runs (admin diagnostics)
   let other = null;
@@ -153,7 +189,9 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(!p.island, '每個帳號僅可免費生成一次');
       p.island = C.makeIsland(seed(), d.theme, 'normal', !!d._testSky); p.revision++; p.terrainGift = 0; L.resetLedger(p);
       C.normalizeStaff(p.island, now);
-      if (rnd.int(0, 100) < 55) result.bonusStaff = C.addStaff(p.island, ['miko', 'miko', 'negi', 'monk'][rnd.int(0, 4)], seed(), now);
+      if (rnd.int(0, 100) < START_STAFF_CHANCE) {
+        result.bonusStaff = C.addStaff(p.island, rollStaff(STAFF_POOLS.normal, rnd), seed(), now);
+      }
       if (rnd.int(0, 100) < 60) {
         const fam = p.island.tiles.find(a => a.o === 'shrine')?.complex?.family;
         const kinds = { mountain: ['deer', 'fox', 'bird'], inari: ['fox', 'frog', 'rabbit'] }[fam] || ['cat', 'rabbit', 'bird'];
@@ -277,7 +315,12 @@ export function handle(db, auth, d, now, rnd) {
       if (p.wanderer && now >= p.wanderer.until) p.wanderer = null;
       if (!p.wanderer && p.island && !p.session && C.freeShrine(p.island) >= 0 && p.wanderCount < WANDER_DAILY && now - (p.wanderAsked || 0) >= WANDER_CHECK) {
         p.wanderAsked = now;
-        if (rnd.int(0, 100) < (d._testWanderChance ?? WANDER_CHANCE)) { p.wanderCount++; p.wanderer = { id: rnd.hex(8), role: C.pickWeighted(WANDER_ROLES, () => rnd.int(0, 1000000) / 1000000), until: now + WANDER_TTL }; }
+        if (rnd.int(0, 100) < (d._testWanderChance ?? WANDER_CHANCE)) {
+          const role = rollStaff(staffPool('normal', residentRoles(p.island), p.lastWanderRole), rnd);
+          p.wanderCount++;
+          p.lastWanderRole = role;
+          p.wanderer = { id: rnd.hex(8), role, until: now + WANDER_TTL };
+        }
       }
       if (p.yokai && now >= p.yokai.until) p.yokai = null;
       if (p.yokaiDay !== today) { p.yokaiDay = today; p.yokaiCount = 0; }
@@ -379,6 +422,12 @@ export function handle(db, auth, d, now, rnd) {
       C.normalizeStaff(isl, now); isl.pets = (old.pets || []).slice(0, C.PET_CAP);
       let refunded = 0;
       for (const r of staff) { const at = C.freeShrine(isl); if (at >= 0) isl.tiles[at].residents.push(r); else { refunded++; p.shards.staff += C.STAFF_SHARDS; } }
+      // Move established staff first. Only supplement empty or single-role
+      // islands, and never displace a resident or pay shards for a new roll.
+      const roles = residentRoles(isl);
+      if (roles.size < 2 && C.freeShrine(isl) >= 0) {
+        result.bonusStaff = C.addStaff(isl, rollStaff(staffPool(kind, roles), rnd), seed(), now);
+      }
       p.island = isl; p[field]--; p.revision++; invalidateSession(p); L.resetLedger(p);
       p.dressPlan = kind === 'gold' ? C.goldDressPlan(isl) : null;
       const main = isl.tiles.find(a => a.o === 'shrine');
