@@ -12,6 +12,10 @@ export const RECYCLE_RATES = Object.freeze({
   basin: 2, jizo: 2, fox: 2, firefly: 2, pier: 2, city: 3, cybercity: 5, shop: 3, cybershop: 5, saisen: 3,
   sakura: 1, maple: 1, hydrangea: 1, bench: 2, ema: 2, well: 2, chochin: 2, bell: 2, stall: 3, pagoda: 5, teahouse: 5,
   xmastree: 5, snowman: 2, giftbox: 1, candycane: 1, reindeer: 3,
+  pine: 1, iris: 1, camellia: 1, komainu: 2, daruma: 2, tanuki: 2, maneki: 2, bonfire: 2, scarecrow: 2, wisteria: 2, zen: 2, windbell: 2,
+  castle: 5, waterwheel: 5, kagura: 5,
+  xtree_snow: 5, xtree_pink: 5, xtree_gold: 5, xtree_shrine: 5, xtree_giant: 5, xwreath: 1, xsleigh: 5, xgingerbread: 3, xarch: 3,
+  xglobe: 3, xcandle: 1, xsanta: 5, xpenguin: 3,
 });
 
 const stable = x => x === null || typeof x !== 'object' ? JSON.stringify(x)
