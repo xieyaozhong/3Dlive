@@ -43,7 +43,7 @@ export class World extends DurableObject {
         const where = "WHERE json_extract(data, '$.name') LIKE ? ESCAPE '\\' OR json_extract(data, '$.code') LIKE ? ESCAPE '\\'";
         const rows = this.sql.exec(`SELECT uid, json_extract(data, '$.name') AS name, json_extract(data, '$.code') AS code, json_extract(data, '$.faith') AS faith,
           json_extract(data, '$.tickets') AS tickets, json_extract(data, '$.silver') AS silver, json_extract(data, '$.gold') AS gold,
-          json_extract(data, '$.lastAction') AS last, json_type(data, '$.island') = 'object' AS generated FROM players ${where} ORDER BY last DESC LIMIT ?`, like, like, limit).toArray();
+          json_extract(data, '$.lastAction') AS last, json_extract(data, '$.client') AS client, json_type(data, '$.island') = 'object' AS generated FROM players ${where} ORDER BY last DESC LIMIT ?`, like, like, limit).toArray();
         const total = one(`SELECT COUNT(*) AS n FROM players ${where}`, like, like).n;
         return { rows: rows.map(r => ({ ...r, generated: !!r.generated, silver: r.silver || 0, gold: r.gold || 0, last: r.last || 0 })), total };
       },
@@ -86,7 +86,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 162, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 163, configured: !!env.FIREBASE_PROJECT_ID });
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 

@@ -115,6 +115,7 @@ export function handle(db, auth, d, now, rnd) {
 
   const p = migrate(read(uid), now);
   delete p._migrated;
+  if (Number.isInteger(d.client) && d.client > 0 && d.client < 100000) p.client = d.client; // which page version the player runs (admin diagnostics)
   let other = null;
   if (action === 'request') {
     const code = String(d.code || '').trim().toUpperCase();

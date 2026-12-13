@@ -36,6 +36,12 @@ export function handleAdmin(db, auth, d, now, rnd, extra = {}) {
   switch (action) {
     case 'adminOverview': return { admin: overview(db, d.q) };
     case 'adminPlayers': return { admin: players(db, d.q) };
+    // One player's account and their newest letters, to check that a letter arrived.
+    case 'adminInspect': {
+      const p = typeof d.uid === 'string' && db.get(d.uid);
+      if (!p) fail('找不到這位玩家');
+      return { inspect: { uid: p.uid, name: p.name, code: p.code, faith: p.faith, tickets: p.tickets || 0, silver: p.silver || 0, gold: p.gold || 0, client: p.client || 0, last: p.lastAction || 0, letters: M.letters(p, db).slice(0, 20).map(M.view) } };
+    }
     case 'adminSend': {
       const letter = M.cleanLetter(d), id = 'm' + rnd.hex(8);
       let to, toName, count;

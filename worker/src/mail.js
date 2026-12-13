@@ -2,7 +2,7 @@
 // Since v162 attachments are credited the moment the admin sends them ("granted"); the letter just tells the player.
 // Letters to one player live on the player. Letters to everyone are stored once (meta "broadcasts") and reach every
 // player who already had an account when the letter was sent; p.mailState remembers which of those were read or claimed.
-export const GIFT_LIMITS = { faith: 100000, tickets: 20, silver: 10, gold: 10 };
+export const GIFT_LIMITS = { faith: 1000000, tickets: 100, silver: 100, gold: 100 };
 export const GIFT_NAMES = { faith: '信仰值', tickets: '生成券', silver: '白銀生成券', gold: '黃金生成券' };
 const KEEP = 40, HARD_KEEP = 80, BROADCAST_KEEP = 40, TITLE_MAX = 40, BODY_MAX = 800;
 const fail = msg => { throw Object.assign(new Error(msg), { code: 'failed-precondition' }); };
@@ -17,11 +17,13 @@ export function cleanGift(g) {
   return out;
 }
 export function cleanLetter(d) {
-  const title = String(d?.title || '').trim(), body = String(d?.body || '').replace(/\r\n?/g, '\n').trim();
-  if (!title) fail('請輸入信件標題');
+  const body = String(d?.body || '').replace(/\r\n?/g, '\n').trim(), gift = cleanGift(d?.gift);
+  // A grant with no title is still sent (v163): it gets a default title instead of being refused.
+  const title = String(d?.title || '').trim() || (Object.keys(gift).length ? '森庭管理員送來的禮物' : body ? '森庭管理員的來信' : '');
+  if (!title) fail('請輸入標題、內文或附件');
   if ([...title].length > TITLE_MAX) fail('標題最多 ' + TITLE_MAX + ' 個字');
   if ([...body].length > BODY_MAX) fail('內文最多 ' + BODY_MAX + ' 個字');
-  return { title, body, gift: cleanGift(d?.gift) };
+  return { title, body, gift };
 }
 
 export const broadcasts = db => (db.getMeta ? db.getMeta('broadcasts') : null) || [];
