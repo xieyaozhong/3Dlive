@@ -157,12 +157,42 @@ function buildPeaksIsland(seed,tierName='normal'){
   return island;
 }
 // Hot-spring scenery: a bathhouse by a spring and the road, open-air baths around the springs, a footbath by a path.
+// Deterministic bath approaches: connected walkable cells only; no inventory or terrain mutation.
+// Shared by server generation and the client renderer.
+function onsenApproachRoutes(g,gr){
+ const baths=new Set(['onsen','yuya','ashiyu']),routes=[],claimed=new Set(),dirs=[[0,1],[1,0],[0,-1],[-1,0]];
+ const neighbors=i=>dirs.map(([dx,dz])=>[i%N+dx,Math.floor(i/N)+dz]).filter(([x,z])=>valid(x,z)).map(([x,z])=>key(x,z));
+ const ordinary=i=>{const a=g[i];return a&&a.h>0&&!a.o&&['grass','path'].includes(a.t)&&!a.u&&!a.b&&!a.c&&!a.f&&!a.l&&!a.r&&gr.nodes.has(i)};
+ const linked=(i,j)=>(gr.edges.get(i)||[]).includes(j);
+ const reachable=new Set(),queue=[];
+ for(let i=0;i<g.length;i++)if(g[i].o==='shrine'){const a=g[i],c=a.complex||{x:i%N,z:Math.floor(i/N),size:1};for(let x=c.x;x<c.x+c.size;x++){const z=c.z+c.size;if(valid(x,z)){const j=key(x,z);if(gr.nodes.has(j)&&!reachable.has(j)){reachable.add(j);queue.push(j)}}}if(c.family!=='royal')for(let k=0;k<c.size;k++)for(const [x,z] of [[c.x-1,c.z+k],[c.x+c.size,c.z+k],[c.x+k,c.z-1]])if(valid(x,z)){const j=key(x,z);if(gr.nodes.has(j)&&!reachable.has(j)){reachable.add(j);queue.push(j)}}}
+ for(let k=0;k<queue.length;k++)for(const j of gr.edges.get(queue[k])||[])if(!reachable.has(j)){reachable.add(j);queue.push(j)}
+ for(let bath=0;bath<g.length;bath++){
+  const a=g[bath];if(!baths.has(a.o)&&!(a.hs&&a.t==='water'&&!a.l))continue;
+  if(!a.h||a.u||a.b||a.c||a.f)continue;
+  const starts=neighbors(bath).filter(i=>ordinary(i)&&reachable.has(i)&&g[i].h===a.h).sort((i,j)=>(g[j].t==='path')-(g[i].t==='path')||i-j);
+  if(!starts.length)continue;
+  let best=null;
+  for(const start of starts){const paths=[[start]],seen=new Set([start]);for(let k=0;k<paths.length;k++){const path=paths[k],i=path[path.length-1];if(g[i].t==='path'&&path.length>=2){const score=path.length+(claimed.has(start)?2:0);if(!best||score<best.score)best={path,score};break}if(path.length>=8)continue;for(const j of neighbors(i))if(!seen.has(j)&&ordinary(j)&&reachable.has(j)&&linked(i,j)&&!claimed.has(j)){seen.add(j);paths.push([...path,j])}}}
+  let path=best?.path||[starts[0]];
+  // If the bath already opens straight onto the main road, use a short connected stretch.
+  if(path.length===1&&g[path[0]].t==='path'){const next=neighbors(path[0]).find(j=>ordinary(j)&&reachable.has(j)&&linked(path[0],j)&&g[j].t==='path'&&!claimed.has(j));if(next!==undefined)path.push(next)}
+  if(path.length===1&&g[path[0]].t!=='path')continue;
+  let family='',distance=99;for(let j=0;j<g.length;j++)if(g[j].o==='shrine'){const d=Math.abs(j%N-bath%N)+Math.abs(Math.floor(j/N)-Math.floor(bath/N));if(d<distance){distance=d;family=g[j].complex?.family||''}}
+  const roll=((Math.imul(bath+1,2654435761)>>>0)%100),formal=['royal','urban','cyber','heian','taisha','shinmei','castle'].includes(family);
+  const style=a.o==='yuya'?(roll<70?'covered':'wood'):formal?(roll<55?'covered':roll<80?'wood':'open'):a.o==='onsen'||a.hs?(roll<52?'open':roll<90?'wood':'covered'):(roll<45?'wood':roll<75?'covered':'open');
+  const cells=[];for(let k=0;k<path.length;k++){const i=path[k];if(claimed.has(i))continue;claimed.add(i);cells.push({i,prev:k?path[k-1]:bath,next:k+1<path.length?path[k+1]:null,style:style==='covered'&&path.length>=4&&k===0?'open':style})}
+  routes.push({bath,path,cells,style});
+ }
+ return routes;
+}
+
 function onsenScenery(g,R,n,blocked=()=>false){
   const natural=new Set(['','tree','pine','rock','flower','maple','bamboo','sakura']),free=i=>{const a=g[i];return a.h>0&&a.t==='grass'&&natural.has(a.o)&&!a.f&&!a.b&&!a.c&&!a.u&&!a.sc&&!blocked(i)};
   const nbr=(i,r)=>{const out=[],x=i%N,z=Math.floor(i/N);for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++)if((dx||dz)&&valid(x+dx,z+dz))out.push(key(x+dx,z+dz));return out};
   const spring=i=>nbr(i,2).some(j=>g[j].hs),byPath=i=>NB.some(([dx,dz])=>{const x=i%N+dx,z=Math.floor(i/N)+dz;return valid(x,z)&&g[key(x,z)].t==='path'&&!g[key(x,z)].u});
   let placed=0;const put=(o,score)=>{const list=[];for(let i=0;i<441;i++)if(free(i)){const sc=score(i);if(sc>-1)list.push([sc+R()*.8,i])}list.sort((a,b)=>b[0]-a[0]);
-    for(const [,i] of list.slice(0,12)){const old={...g[i]};g[i].o=o;delete g[i].v;if(allShrinesReachable(g)){placed++;return true}g[i]=old}return false};
+    for(const [,i] of list.slice(0,12)){const old={...g[i]};g[i].o=o;delete g[i].v;if(allShrinesReachable(g)&&onsenApproachRoutes(g,graph(g)).some(route=>route.bath===i)){placed++;return true}g[i]=old}return false};
   const hasSpring=g.some(a=>a.hs);
   if(hasSpring||n>=3)put('yuya',i=>byPath(i)?(spring(i)?3:1)+nbr(i,1).filter(j=>g[j].o==='onsen').length:-2);
   for(let k=0;k<n;k++)put('onsen',i=>(spring(i)?3:0)+nbr(i,2).filter(j=>['onsen','yuya'].includes(g[j].o)).length*.9-nbr(i,1).filter(j=>g[j].o==='onsen').length*1.5+(g[i].h>=4?.5:0));
@@ -590,4 +620,4 @@ function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 // fx / hostFx: wardrobe set effects of the worshipper and of the shrine's owner. Set bonuses do not count toward the daily cap.
 function rewards(player,owner,self,now,fx={},hostFx={}){resetDay(player,now);const cap=100+(fx.cap||0);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=cap,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;const bonus=(fx.worship||0)+(fx.self||0);addFaith(player,bonus);return {visitor:10+bonus,owner:0,bonus}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=cap,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const bonus=(fx.worship||0)+(fx.visit||0);addFaith(player,bonus);const n=Math.min(15,Math.max(0,100+(hostFx.cap||0)-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;const hostBonus=hostFx.host||0;addFaith(owner,hostBonus);return {visitor:20+bonus,owner:n+hostBonus,bonus,hostBonus}}
-export {onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
