@@ -1,7 +1,11 @@
 // Game rules shared by the server. Pure functions, no I/O.
 const N=21,key=(x,z)=>z*N+x,valid=(x,z)=>Number.isInteger(x)&&Number.isInteger(z)&&x>=0&&z>=0&&x<N&&z<N;
-const items={raise:'升地',path:'石板路',grass:'草地',water:'水池',rice:'稻田',tree:'樹木',bamboo:'竹林',flower:'花叢',lamp:'石燈籠',rock:'岩石',torii:'鳥居',basin:'手水舍',jizo:'地藏',fox:'石狐',firefly:'螢火蟲',pier:'碼頭',city:'都市樓房',cybercity:'霓虹樓房',shop:'商店',cybershop:'霓虹商店',saisen:'賽錢箱'};
-const pools=[{weight:70,items:['raise','path','grass','flower','tree','rock','lamp','water','rice','bamboo']},{weight:25,items:['torii','basin','jizo','fox','firefly','pier','shop','saisen']},{weight:5,items:['city','cybercity','cybershop']}];
+const items={raise:'升地',path:'石板路',grass:'草地',water:'水池',rice:'稻田',tree:'樹木',bamboo:'竹林',flower:'花叢',lamp:'石燈籠',rock:'岩石',torii:'鳥居',basin:'手水舍',jizo:'地藏',fox:'石狐',firefly:'螢火蟲',pier:'碼頭',city:'都市樓房',cybercity:'霓虹樓房',shop:'商店',cybershop:'霓虹商店',saisen:'賽錢箱',sakura:'櫻花樹',maple:'楓樹',hydrangea:'紫陽花',bench:'長椅',ema:'繪馬架',well:'古井',chochin:'提燈柱',bell:'梵鐘',stall:'屋台',pagoda:'五重塔',teahouse:'茶屋',xmastree:'聖誕樹',snowman:'雪人',giftbox:'聖誕禮物',candycane:'拐杖糖',reindeer:'麋鹿'};
+const pools=[{weight:70,items:['raise','path','grass','flower','tree','rock','lamp','water','rice','bamboo','sakura','maple','hydrangea']},{weight:25,items:['torii','basin','jizo','fox','firefly','pier','shop','saisen','bench','ema','well','chochin','bell','stall']},{weight:5,items:['city','cybercity','cybershop','pagoda','teahouse']}];
+// Limited events: their own draw, a direct buy and a one-time gift while the event runs. Items placed stay forever.
+const EVENTS=[{id:'xmas2026',name:'聖誕祭',from:Date.UTC(2026,11,12,16),to:Date.UTC(2026,11,31,16),pool:[['candycane',30,3,'普通'],['giftbox',26,3,'普通'],['snowman',22,2,'稀有'],['reindeer',14,1,'稀有'],['xmastree',8,1,'極稀有']],buy:{xmastree:200},gift:{xmastree:1,giftbox:3}}];
+const activeEvent=now=>EVENTS.find(e=>now>=e.from&&now<e.to)||null;
+function eventDraw(inv,random,ev,minRare=false){const list=minRare?ev.pool.filter(x=>x[3]!=='普通'):ev.pool;let r=random()*list.reduce((n,x)=>n+x[1],0);let pick=list[list.length-1];for(const x of list){r-=x[1];if(r<0){pick=x;break}}const [item,,quantity,rarity]=pick;return {inventory:{...inv,[item]:(inv[item]||0)+quantity},kind:'item',item,quantity,rarity}}
 const COST_DRAW=30,COST_GENERATE=120,MAX_FAITH=1000000;
 function ensure(ok,msg){if(!ok){const e=Error(msg);e.code='failed-precondition';throw e}}
 function seedRandom(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
@@ -109,6 +113,7 @@ function buildIsland(seed,theme,tierName='normal',safe=false){
     if(theme==='rice'){if(h<=4&&w<.1&&r<.55)g[i].t='rice';else if(w>.3&&r<.7)g[i].o=['tree','bamboo','tree'][Math.floor(R()*3)];else if(r<.06)g[i].o='flower'}
     else if(theme==='mountain'){if(h>=5&&r<.32)g[i].o='rock';else if(w>.12&&r<.75)g[i].o=['tree','tree','bamboo'][Math.floor(R()*3)];else if(r<.04)g[i].o='flower'}
     else{if(w>.05&&r<.72)g[i].o=['tree','tree','bamboo'][Math.floor(R()*3)];else if(w<-.25&&r<.18)g[i].o='flower';else if(h>=5&&r<.12)g[i].o='rock'}}
+  const blossom=weighted(theme==='mountain'?[['maple',2],['',3]]:[['sakura',1.4],['maple',1],['',3]],R);if(blossom)for(let i=0;i<441;i++)if(g[i].o==='tree'&&R()<.28)g[i].o=blossom;
   const fam=tierName==='gold'?weighted(GOLD_FAMILIES,R):tierName==='silver'?weighted(SILVER_FAMILIES,R):weighted(START_FAMILIES[theme],R);
   shrine(g,site.x,site.z,size,fam,seed);
   if(DISTRICTS[fam])district(g,{x:site.x,z:site.z,size},fam,R);
@@ -144,7 +149,7 @@ function district(tiles,p,family,R){
     const a=tiles[key(tx,tz)];if(!a.h)continue;
     const ring=Math.max(tx<p.x?p.x-tx:tx>=p.x+p.size?tx-p.x-p.size+1:0,tz<p.z?p.z-tz:tz>=p.z+p.size?tz-p.z-p.size+1:0);
     if(a.t==='path'&&!a.o){if(ring===2)paved.push(key(tx,tz));continue}
-    if(a.t!=='grass'||!['','tree','flower','bamboo','rock'].includes(a.o))continue;
+    if(a.t!=='grass'||!['','tree','flower','bamboo','rock','sakura','maple','hydrangea'].includes(a.o))continue;
     (ring===1?ring1:ring2).push(key(tx,tz));
   }
   for(const k of ring1){tiles[k].t='path';tiles[k].o='';delete tiles[k].v} // paving never blocks walking
@@ -163,11 +168,11 @@ function district(tiles,p,family,R){
 }
 // Generation-ticket shrine: a 2×2–4×4 spot of grass (natural trees, flowers and rocks are cleared; a one-level
 // step is levelled) with a walkable cell in front, still reachable from the landing.
-function expandIsland(island,seed){const g=clone(island),R=seedRandom(seed),choices=[],natural=new Set(['','tree','flower','bamboo','rock']),sp=spawn(g.tiles),reach=sp<0?new Map():distances(graph(g.tiles),sp);for(const step of [1,2]){for(const size of [4,3,2])for(let z=1;z<=19-size;z++)for(let x=1;x<=19-size;x++){let lo=9,hi=0,objs=0,ok=true;const count={};for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const a=g.tiles[key(x+dx,z+dz)];if(!a.h||!['grass','rice'].includes(a.t)||!natural.has(a.o)){ok=false;break}lo=Math.min(lo,a.h);hi=Math.max(hi,a.h);count[a.h]=(count[a.h]||0)+1;if(a.o||a.t==='rice')objs++}if(!ok||hi-lo>step)continue;const h=hi-lo===2?lo+1:(count[hi]||0)>(count[lo]||0)?hi:lo;const fronts=Array.from({length:size},(_,j)=>key(x+j,z+size)).filter(k=>{const a=g.tiles[k];return a.h===h&&['','flower','torii','firefly'].includes(a.o)&&['grass','path'].includes(a.t)});if(!fronts.length)continue;choices.push({x,z,size,h,cost:objs*.6+(hi-lo)*size+R()*2+(fronts.some(k=>reach.has(k))?0:50)})}if(choices.length)break}ensure(choices.length,'沒有足夠連續空地；請先清理空間');const sizes=[4,3,2].filter(n=>choices.some(c=>c.size===n)),sw={4:.45,3:.35,2:.2};let roll=R()*sizes.reduce((n,k)=>n+sw[k],0),first=sizes[sizes.length-1];for(const k of sizes){roll-=sw[k];if(roll<0){first=k;break}}const ordered=[first,...sizes.filter(k=>k!==first)].flatMap(k=>choices.filter(c=>c.size===k).sort((a,b)=>a.cost-b.cost)).slice(0,40);for(const p of ordered){const family=pickFamily(p.size,R);const candidate=clone(g);for(let dz=0;dz<p.size;dz++)for(let dx=0;dx<p.size;dx++)candidate.tiles[key(p.x+dx,p.z+dz)].h=p.h;const i=shrine(candidate.tiles,p.x,p.z,p.size,family,seed);if(allShrinesReachable(candidate.tiles)){district(candidate.tiles,p,family,R);return {island:candidate,shrine:i,family}}}ensure(false,'找不到連通既有參道的神社空地')}
+function expandIsland(island,seed){const g=clone(island),R=seedRandom(seed),choices=[],natural=new Set(['','tree','flower','bamboo','rock','sakura','maple','hydrangea']),sp=spawn(g.tiles),reach=sp<0?new Map():distances(graph(g.tiles),sp);for(const step of [1,2]){for(const size of [4,3,2])for(let z=1;z<=19-size;z++)for(let x=1;x<=19-size;x++){let lo=9,hi=0,objs=0,ok=true;const count={};for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const a=g.tiles[key(x+dx,z+dz)];if(!a.h||!['grass','rice'].includes(a.t)||!natural.has(a.o)){ok=false;break}lo=Math.min(lo,a.h);hi=Math.max(hi,a.h);count[a.h]=(count[a.h]||0)+1;if(a.o||a.t==='rice')objs++}if(!ok||hi-lo>step)continue;const h=hi-lo===2?lo+1:(count[hi]||0)>(count[lo]||0)?hi:lo;const fronts=Array.from({length:size},(_,j)=>key(x+j,z+size)).filter(k=>{const a=g.tiles[k];return a.h===h&&['','flower','torii','firefly'].includes(a.o)&&['grass','path'].includes(a.t)});if(!fronts.length)continue;choices.push({x,z,size,h,cost:objs*.6+(hi-lo)*size+R()*2+(fronts.some(k=>reach.has(k))?0:50)})}if(choices.length)break}ensure(choices.length,'沒有足夠連續空地；請先清理空間');const sizes=[4,3,2].filter(n=>choices.some(c=>c.size===n)),sw={4:.45,3:.35,2:.2};let roll=R()*sizes.reduce((n,k)=>n+sw[k],0),first=sizes[sizes.length-1];for(const k of sizes){roll-=sw[k];if(roll<0){first=k;break}}const ordered=[first,...sizes.filter(k=>k!==first)].flatMap(k=>choices.filter(c=>c.size===k).sort((a,b)=>a.cost-b.cost)).slice(0,40);for(const p of ordered){const family=pickFamily(p.size,R);const candidate=clone(g);for(let dz=0;dz<p.size;dz++)for(let dx=0;dx<p.size;dx++)candidate.tiles[key(p.x+dx,p.z+dz)].h=p.h;const i=shrine(candidate.tiles,p.x,p.z,p.size,family,seed);if(allShrinesReachable(candidate.tiles)){district(candidate.tiles,p,family,R);return {island:candidate,shrine:i,family}}}ensure(false,'找不到連通既有參道的神社空地')}
 function place(island,inventory,tool,i){ensure(Number.isInteger(i)&&i>=0&&i<441,'無效地格');ensure(tool==='erase'||Object.hasOwn(items,tool),'此工具未在雲端版開放');const g=clone(island),inv={...inventory},a=g.tiles[i];ensure(!['shrine','shrine_part'].includes(a.o),'神社為永久建築，不能拆除或直接改建');if(tool==='erase'){ensure(a.o!==''||a.t!=='grass','此處已清空');a.o='';a.t='grass';delete a.v;return {island:g,inventory:inv}}ensure((inv[tool]||0)>0,'物塊不足，請至信仰商店抽取');if(tool==='raise'){ensure(!a.o&&a.h<8,'只能升高空地');a.h++}else if(['grass','water','path','rice'].includes(tool)){ensure(a.h>0&&!a.o,'請先準備空地');a.t=tool}else{ensure(a.h>0&&!a.o&&['grass','path'].includes(a.t),'需要乾燥空地');a.o=tool;if(tool.endsWith('shop'))a.v=i%14}inv[tool]--;ensure(allShrinesReachable(g.tiles),'此操作會封閉既有神社參道');return {island:g,inventory:inv}}
 // One draw: 普通 60% blocks ×3 · 稀有 22% blocks ×2 · 生靈碎片 10% · 神職碎片 5% · 極稀有 3% block ×1
-function draw(inv,random,shards={staff:0,pet:0}){
-  const r=random()*100,pickFrom=list=>list[Math.floor(random()*list.length)];
+function draw(inv,random,shards={staff:0,pet:0},minRare=false){
+  const r=minRare?60+random()*40:random()*100,pickFrom=list=>list[Math.floor(random()*list.length)];
   if(r>=82&&r<92)return {inventory:{...inv},shards:{...shards,pet:(shards.pet||0)+1},kind:'petShard',item:'petShard',quantity:1,rarity:'稀有'};
   if(r>=92&&r<97)return {inventory:{...inv},shards:{...shards,staff:(shards.staff||0)+1},kind:'staffShard',item:'staffShard',quantity:1,rarity:'極稀有'};
   const tier=r<60?0:r<82?1:2,item=pickFrom(pools[tier].items),quantity=[3,2,1][tier];
@@ -248,6 +253,16 @@ function autoPlace(island,inventory,tool,count,seed,opts={}){
       case 'flower':return j+path*.8+(near<=4?1:0)+water*.3;
       case 'lamp':case 'jizo':case 'fox':case 'basin':return path?j+2+(near<=4?2:0)-(count(1,b=>b.o===tool)?1.5:0):-1;
       case 'saisen':return path&&near<=4?j+4-near*.5-(count(3,b=>b.o==='saisen')?3:0):-1;
+      case 'sakura':case 'maple':return j+path*.7+count(2,b=>['tree','sakura','maple'].includes(b.o))*.3-(near<=1?3:0);
+      case 'hydrangea':return j+path*.9+water*.6+(near<=4?.6:0);
+      case 'bench':return path?j+1.5+count(2,b=>['sakura','maple','tree'].includes(b.o))*.5-(count(2,b=>b.o==='bench')?2:0):-1;
+      case 'ema':case 'bell':return path&&near<=5?j+3-near*.4-(count(3,b=>b.o===tool)?3:0):-1;
+      case 'chochin':return path?j+2+(near<=5?1:0)-(count(1,b=>b.o==='chochin')?1.5:0):-1;
+      case 'well':return j+water*.8+path*.8-(count(4,b=>b.o==='well')?3:0)-(near<=1?2:0);
+      case 'stall':return path?j+1.5+count(2,b=>b.o==='stall')*.8-(near<=1?2:0):-1;
+      case 'pagoda':case 'teahouse':return j+(near>=2&&near<=6?2:0)+path*.6+(a.h>2?.5:0)-(count(4,b=>b.o===tool)?4:0);
+      case 'xmastree':return j+(path?2:0)+(near<=5?2:0)-(count(3,b=>b.o==='xmastree')?3:0);
+      case 'snowman':case 'giftbox':case 'candycane':case 'reindeer':return j+count(2,b=>b.o==='xmastree')*2+path*.5-(count(1,b=>b.o===tool)?1:0);
       case 'torii':return j+(near<=5?3-near*.4:0)-(count(2,b=>b.o==='torii')?3:0);
       case 'rock':return j+count(1,b=>b.h>a.h)*.5+(a.h>2?.5:0);
       case 'firefly':return j+water+side(i,b=>b.t==='rice')*.6+count(2,b=>b.o==='tree')*.2;
@@ -300,4 +315,4 @@ function addFaith(p,n){p.faith=Math.min(MAX_FAITH,p.faith+n)}
 function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 function rewards(player,owner,self,now){resetDay(player,now);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=100,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;return {visitor:10,owner:0}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=100,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const n=Math.min(15,Math.max(0,100-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;return {visitor:20,owner:n}}
-export {day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};

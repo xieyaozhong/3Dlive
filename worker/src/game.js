@@ -22,6 +22,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p),
+    event: (ev => ev && { id: ev.id, name: ev.name, until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy })(C.activeEvent(now)),
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -61,6 +62,7 @@ const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = {
   // v151: every player who existed before silver/gold tickets gets one of each, once.
   if (p.premiumGift === undefined) { p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.premiumGift = now; p._gift = { ...(p._gift || {}), silver: 1, gold: 1 }; changed = true; }
   // v153: new island generator; every existing player gets one generation, silver and gold ticket, once.
+  const ev = C.activeEvent(now); if (ev && p.island && p.eventGift !== ev.id) { p.eventGift = ev.id; p.inventory = { ...(p.inventory || {}) }; for (const [k, n] of Object.entries(ev.gift)) p.inventory[k] = (p.inventory[k] || 0) + n; p._gift = { ...(p._gift || {}), items: { ...ev.gift }, event: ev.name }; changed = true; }
   if (p.grant153 === undefined) { p.tickets = (p.tickets || 0) + 1; p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.grant153 = now; const g = p._gift || {}; p._gift = { ...g, tickets: (g.tickets || 0) + 1, silver: (g.silver || 0) + 1, gold: (g.gold || 0) + 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; p._migrated = changed; return p; };
 const GUIDE_REWARD = 100;
 const invalidateSession = p => { p.session = null; p.ritual = null; };
@@ -81,7 +83,7 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
+    if (existing) { migrate(existing, now); /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.inventory = { ...existing.inventory }; for (const k of ['sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -105,7 +107,6 @@ export function handle(db, auth, d, now, rnd) {
 
   const p = migrate(read(uid), now);
   delete p._migrated;
-  const gift = p._gift; delete p._gift;
   let other = null;
   if (action === 'request') {
     const code = String(d.code || '').trim().toUpperCase();
@@ -118,7 +119,7 @@ export function handle(db, auth, d, now, rnd) {
 
   // Background manifestation checks have their own limits and never block the player's own taps.
   if (!['omen', 'observe', 'guests', 'wander'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
-  const result = gift ? { gift } : {};
+  const result = {}; // gifts (p._gift) wait for the next bootstrap, which is when the client shows them
 
   switch (action) {
     case 'generate':
@@ -132,11 +133,26 @@ export function handle(db, auth, d, now, rnd) {
         result.bonusPet = C.addPet(p.island, kinds[rnd.int(0, kinds.length)], seed());
       }
       break;
-    case 'draw': {
-      C.ensure(p.island && p.faith >= C.COST_DRAW, '需要 30 信仰值');
-      const x = C.draw(p.inventory, () => rnd.int(0, 1000000) / 1000000, p.shards);
-      p.faith -= C.COST_DRAW; p.inventory = x.inventory; p.shards = x.shards;
-      result.draw = { kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: x.shards };
+    case 'draw': case 'eventDraw': {
+      // One draw, or ten at once; ten always hold at least one rare-or-better result.
+      const n = d.count === 10 ? 10 : 1, cost = C.COST_DRAW * n, ev = action === 'eventDraw' ? C.activeEvent(now) : null;
+      C.ensure(action === 'draw' || ev, '限定活動已經結束');
+      C.ensure(p.island && p.faith >= cost, '需要 ' + cost + ' 信仰值');
+      const random = () => rnd.int(0, 1000000) / 1000000, list = [];
+      for (let k = 0; k < n; k++) {
+        const guard = n === 10 && k === n - 1 && list.every(r => r.rarity === '普通');
+        const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard);
+        p.inventory = x.inventory; if (x.shards) p.shards = x.shards;
+        list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards });
+      }
+      p.faith -= cost; result.draw = list[0]; result.draws = list;
+      break;
+    }
+    case 'eventBuy': {
+      const ev = C.activeEvent(now); C.ensure(ev, '限定活動已經結束');
+      const item = String(d.item || ''), price = ev.buy[item]; C.ensure(price, '這個物塊不能直接購買');
+      C.ensure(p.island && p.faith >= price, '需要 ' + price + ' 信仰值');
+      p.faith -= price; p.inventory = { ...p.inventory, [item]: (p.inventory[item] || 0) + 1 }; result.bought = { item, price };
       break;
     }
     case 'buyTicket':
