@@ -79,14 +79,14 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander' : ''),
+      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai' : ''),
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
     };
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 166, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 167, configured: !!env.FIREBASE_PROJECT_ID });
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 
@@ -95,9 +95,10 @@ export default {
     let data;
     try { data = JSON.parse(text || '{}'); } catch (e) { return reply({ error: '格式錯誤' }, 400); }
 
-    if (data && typeof data === 'object') { delete data._testOmenChance; delete data._testGift; delete data._testWanderChance; } // never trust these from a player
+    if (data && typeof data === 'object') { delete data._testOmenChance; delete data._testGift; delete data._testWanderChance; delete data._testYokaiChance; } // never trust these from a player
     if (emulator && request.headers.get('x-test-gift')) data._testGift = true;
     if (emulator && request.headers.get('x-test-wander')) data._testWanderChance = Number(request.headers.get('x-test-wander'));
+    if (emulator && request.headers.get('x-test-yokai')) data._testYokaiChance = Number(request.headers.get('x-test-yokai'));
     if (emulator && request.headers.get('x-test-omen')) data._testOmenChance = Number(request.headers.get('x-test-omen'));
     const testNow = emulator ? Number(request.headers.get('x-test-now')) : NaN;
     const now = Number.isFinite(testNow) && testNow > 0 ? testNow : Date.now();
