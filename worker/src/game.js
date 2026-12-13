@@ -103,12 +103,17 @@ const TERRAIN_GIFT = { tickets: 1, reason: 'terrain-v143' };
 const NOTE_WINDOW = 15 * 60000, NOTE_DAILY = 5;
 const GUEST_LOG = 60, GUEST_PRESENT_MS = 10 * 60000;
 function guestEvent(host, guest, kind, extra, now) {
+  if (kind === 'leave' && host.guestLive) delete host.guestLive[guest.uid];
   host.guests = [{ uid: guest.uid, name: guest.name, kind, t: now, look: W.publicLook(guest), ...extra }, ...(host.guests || [])].slice(0, GUEST_LOG);
 }
 function guestView(p, now) {
   const log = (p.guests || []).filter(e => p.friendIds.includes(e.uid)), latest = new Map();
   for (const e of log) if (!latest.has(e.uid)) latest.set(e.uid, e);
-  const present = [...latest.values()].filter(e => e.kind !== 'leave' && now - e.t < GUEST_PRESENT_MS);
+  const present = [...latest.values()].filter(e => e.kind !== 'leave' && now - Math.max(e.t, p.guestLive?.[e.uid]?.t || 0) < GUEST_PRESENT_MS).map(e => {
+    const live = p.guestLive?.[e.uid];
+    if (!live || live.t < e.t || now - live.t > 45000 || live.revision !== p.revision) return e;
+    return { ...e, tile: live.tile, t: live.t, look: live.look || e.look, kind: live.tile !== e.tile ? 'walk' : e.kind };
+  });
   const seen = p.guestsSeen || 0, unseen = new Set(log.filter(e => e.t > seen && e.kind !== 'leave').map(e => e.uid)).size;
   return { present, log: log.slice(0, 30), unseen, now };
 }
@@ -119,6 +124,44 @@ const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = {
   // v153: new island generator; every existing player gets one generation, silver and gold ticket, once.
   const ev = C.activeEvent(now); if (ev && p.island && p.eventGift !== ev.id) { p.eventGift = ev.id; p.inventory = { ...(p.inventory || {}) }; for (const [k, n] of Object.entries(ev.gift)) p.inventory[k] = (p.inventory[k] || 0) + n; p._gift = { ...(p._gift || {}), items: { ...ev.gift }, event: ev.name }; changed = true; }
   if (p.grant153 === undefined) { p.tickets = (p.tickets || 0) + 1; p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.grant153 = now; const g = p._gift || {}; p._gift = { ...g, tickets: (g.tickets || 0) + 1, silver: (g.silver || 0) + 1, gold: (g.gold || 0) + 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; p._migrated = changed; return p; };
+// Snapshot tag also catches changes that intentionally do not advance the topology revision
+// (staff, pets, fortune text). This is a cache validator, never an authorization token.
+function visitSnapshotTag(island) {
+  const raw = JSON.stringify(island); let a = 2166136261, b = 0x9e3779b9;
+  for (let i = 0; i < raw.length; i++) { const c = raw.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822519); }
+  return raw.length + ':' + (a >>> 0).toString(16) + ':' + (b >>> 0).toString(16);
+}
+function syncVisit(db, uid, d, now) {
+  const p = db.get(uid); C.ensure(p?.session && p.session.id === d.session, '拜訪已失效，請重新傳送');
+  const ss = p.session, host = db.get(ss.owner);
+  C.ensure(host?.island && p.friendIds.includes(host.uid) && host.friendIds.includes(uid), '好友關係或島嶼已失效');
+  const gr = C.graph(host.island.tiles), changed = ss.revision !== host.revision;
+  // When the island changes, preserve the last verified position only if its origin and route
+  // remain valid. Otherwise return to a legal spawn and restart movement timing.
+  let reset = false;
+  if (changed) {
+    const origin = ss.at, old = ss.liveAt ?? origin;
+    if (!gr.nodes.has(origin) || !gr.nodes.has(old) || !C.distances(gr, origin).has(old)) {
+      const at = C.spawn(host.island.tiles); C.ensure(at >= 0, '好友島嶼沒有可通行的參道');
+      ss.at = at; ss.entered = now; ss.liveAt = at; ss.liveTime = now; reset = true;
+    }
+    ss.revision = host.revision; p.ritual = null;
+  }
+  let at = ss.liveAt ?? ss.at;
+  if (!reset && Number.isInteger(d.at) && gr.nodes.has(d.at)) {
+    const dist = C.distances(gr, at).get(d.at), fromStart = C.distances(gr, ss.at).get(d.at);
+    const speed = W.effects(p).speed || 1, elapsed = Math.max(0, now - (ss.liveTime ?? ss.entered));
+    if (Number.isInteger(dist) && Number.isInteger(fromStart) && dist * 350 / speed <= elapsed + 350 && fromStart * 350 / speed <= now - ss.entered + 350) at = d.at;
+  }
+  const moved = ss.liveAt !== at; ss.liveAt = at;
+  if (moved || !Number.isFinite(ss.liveTime)) ss.liveTime = now;
+  const tag = visitSnapshotTag(host.island), live = host.guestLive || {};
+  // Presence is separate from the journal: periodic updates must not create arrivals or rewards.
+  for (const k of Object.keys(live)) if (now - live[k].t > 600000 || !host.friendIds.includes(k)) delete live[k];
+  live[uid] = { tile: at, t: now, revision: host.revision, look: W.publicLook(p) }; host.guestLive = live;
+  db.put(p); db.put(host);
+  return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now).present.filter(e => e.uid !== uid) } };
+}
 const GUIDE_REWARD = 100;
 const invalidateSession = p => { p.session = null; p.ritual = null; };
 
@@ -154,6 +197,8 @@ export function handle(db, auth, d, now, rnd) {
     db.putCode(code, uid); db.put(p);
     return state(p);
   }
+
+  if (action === 'visitSync') return syncVisit(db, uid, d, now);
 
   if (action === 'friends') {
     const p = db.get(uid); C.ensure(p, '請先登入');
@@ -472,10 +517,11 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(p.friendIds.includes(other.uid) && other.friendIds.includes(uid) && other.island, '好友尚未生成島嶼或未接受邀請');
       const at = C.spawn(other.island.tiles);
       C.ensure(at >= 0, '好友島嶼沒有可通行的參道');
-      p.session = { id: id(), owner: other.uid, revision: other.revision, at, entered: now };
+      if (p.session?.owner && p.session.owner !== other.uid) { const previous = db.get(p.session.owner); if (previous) { guestEvent(previous, p, 'leave', {}, now); write(previous); } }
+      p.session = { id: id(), owner: other.uid, revision: other.revision, at, entered: now, liveAt: at, liveTime: now };
       p.ritual = null;
-      result.visit = { uid: other.uid, name: other.name, island: other.island, at, session: p.session.id };
-      guestEvent(other, p, 'arrive', { tile: at }, now); write(other);
+      result.visit = { uid: other.uid, name: other.name, island: other.island, at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
+      guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p)}; write(other);
       break;
     }
     case 'home':
@@ -486,6 +532,7 @@ export function handle(db, auth, d, now, rnd) {
       const guest = !!p.session, host = guest ? other : p;
       C.ensure(host?.island, '沒有神社');
       const i = d.i, a = host.island.tiles[i];
+      if (guest) C.ensure(p.session.revision === host.revision, '好友島嶼已更新，請同步後重新參拜');
       C.ensure(Number.isInteger(i) && a?.o === 'shrine', '無效神社');
       if (guest) {
         C.ensure(p.friendIds.includes(host.uid) && p.session.revision === host.revision, '好友島嶼已更新，請重新拜訪');
