@@ -36,13 +36,22 @@ const OMEN_REWARD = { ambient: 8, visit: 12 }, OMEN_CHANCE = { ambient: 30, visi
 // and only while a shrine has room. Recruiting the wanderer is free but must happen before it leaves.
 const WANDER_CHECK = 50000, WANDER_TTL = 180000, WANDER_DAILY = 1, WANDER_CHANCE = 6;
 const WANDER_ROLES = [['monk', 34], ['miko', 30], ['negi', 18], ['onmyoji', 12], ['guji', 6]];
-// Yokai visitors (v167): now and then a tengu or a kappa drops by. Greet it before it leaves and it leaves a gift.
+// Silent encounters. Only a timely greeting on the owner's island consumes a roll.
 // Rolled on the same once-a-minute check as wandering staff, at most YOKAI_DAILY visits a day.
 const YOKAI_CHECK = 45000, YOKAI_TTL = 240000, YOKAI_DAILY = 3, YOKAI_CHANCE = 9;
 const YOKAI = {
-  tengu: { name: '天狗', faith: [30, 60], giftChance: 45, gifts: [['pine', 2, 30], ['maple', 2, 25], ['rock', 2, 20], ['bell', 1, 10], ['windbell', 1, 15]] },
-  kappa: { name: '河童', faith: [20, 45], giftChance: 60, gifts: [['iris', 3, 35], ['hydrangea', 2, 30], ['water', 2, 20], ['waterwheel', 1, 5], ['well', 1, 10]] },
+  tengu: { name: '天狗', special: 'tenguFan', ordinary: ['pine', 'maple', 'rock', 'tree', 'bamboo'] },
+  kappa: { name: '河童', special: 'kappaSpring', ordinary: ['iris', 'hydrangea', 'water', 'flower', 'rice'] },
 };
+const SPECIAL_CHANCE = 15, COMMON_CHANCE = 50;
+function encounterGift(kind, rnd) {
+  const { special, ordinary } = YOKAI[kind], roll = rnd.int(0, 100);
+  if (roll < SPECIAL_CHANCE) return { outcome: 'exclusive', item: special, count: 1 };
+  if (roll < SPECIAL_CHANCE + COMMON_CHANCE) {
+    return { outcome: 'common', item: ordinary[rnd.int(0, ordinary.length)], count: 1 };
+  }
+  return { outcome: 'none', item: null, count: 0 };
+}
 function yokaiView(p, now) { const y = p.yokai; return y && now < y.until ? { id: y.id, kind: y.kind, name: YOKAI[y.kind].name, left: y.until - now } : null; }
 function wanderView(p, now) { const w = p.wanderer; return w && now < w.until ? { id: w.id, role: w.role, roleName: C.STAFF[w.role].name, left: w.until - now } : null; }
 function kamiReset(p, now) { const d = C.day(now); if (p.kamiDay !== d) { p.kamiDay = d; p.kamiGranted = 0; p.kamiSeen = 0; } }
@@ -318,16 +327,10 @@ export function handle(db, auth, d, now, rnd) {
       const y = p.yokai;
       C.ensure(y && y.id === d.id && now < y.until, '牠已經離開了');
       C.ensure(p.island && !p.session, '請回到自己的島上再打招呼');
-      const Y = YOKAI[y.kind], faith = rnd.int(Y.faith[0], Y.faith[1] + 1);
-      p.faith = Math.min(1000000, p.faith + faith);
-      let item = null, count = 0;
-      if (rnd.int(0, 100) < Y.giftChance) {
-        const total = Y.gifts.reduce((n, g) => n + g[2], 0); let r = rnd.int(0, total);
-        for (const [k, n, w] of Y.gifts) { r -= w; if (r < 0) { item = k; count = n; break; } }
-        if (item) p.inventory = { ...p.inventory, [item]: (p.inventory?.[item] || 0) + count };
-      }
+      const gift = encounterGift(y.kind, rnd);
+      if (gift.item) p.inventory = { ...p.inventory, [gift.item]: (p.inventory?.[gift.item] || 0) + gift.count };
       p.yokai = null; p.yokaiMet = { ...(p.yokaiMet || {}), [y.kind]: ((p.yokaiMet || {})[y.kind] || 0) + 1 };
-      result.yokaiGift = { kind: y.kind, name: Y.name, faith, item, count, met: p.yokaiMet[y.kind] };
+      result.yokaiGift = { kind: y.kind, name: YOKAI[y.kind].name, faith: 0, ...gift, met: p.yokaiMet[y.kind] };
       break;
     }
     case 'wanderLeave': {

@@ -3,6 +3,8 @@ import {WEAR_CHANCE,rollWear,isWear} from './wardrobe.js';
 const N=21,key=(x,z)=>z*N+x,valid=(x,z)=>Number.isInteger(x)&&Number.isInteger(z)&&x>=0&&z>=0&&x<N&&z<N;
 const items={raise:'升地',path:'石板路',grass:'草地',water:'水池',rice:'稻田',tree:'樹木',bamboo:'竹林',flower:'花叢',lamp:'石燈籠',rock:'岩石',torii:'鳥居',basin:'手水舍',jizo:'地藏',fox:'石狐',firefly:'螢火蟲',pier:'碼頭',city:'都市樓房',cybercity:'霓虹樓房',shop:'商店',cybershop:'霓虹商店',saisen:'賽錢箱',sakura:'櫻花樹',maple:'楓樹',hydrangea:'紫陽花',bench:'長椅',ema:'繪馬架',well:'古井',chochin:'提燈柱',bell:'梵鐘',stall:'屋台',pagoda:'五重塔',teahouse:'茶屋',xmastree:'聖誕樹',snowman:'雪人',giftbox:'聖誕禮物',candycane:'拐杖糖',reindeer:'麋鹿',pine:'黑松',iris:'花菖蒲',camellia:'山茶花',komainu:'狛犬',daruma:'達摩',tanuki:'狸貓擺飾',maneki:'招財貓',bonfire:'篝火',scarecrow:'稻草人',wisteria:'紫藤棚',zen:'枯山水',windbell:'風鈴架',castle:'天守閣',waterwheel:'水車小屋',kagura:'神樂殿',xtree_snow:'雪白聖誕樹',xtree_pink:'粉櫻聖誕樹',xtree_gold:'金飾聖誕樹',xtree_shrine:'和風聖誕樹',xtree_giant:'巨大聖誕樹',xwreath:'聖誕花圈',xsleigh:'聖誕雪橇',xgingerbread:'薑餅屋',xarch:'燈飾拱門',xglobe:'雪花水晶球',xcandle:'聖誕蠟燭',xsanta:'聖誕老人',xpenguin:'小企鵝',jfhouse:'山城老屋',jflantern:'紅燈籠串'};
 const pools=[{weight:70,items:['raise','raise','path','path','grass','water','rice','flower','tree','rock','lamp','bamboo','sakura','maple','hydrangea','pine','iris','camellia']},{weight:25,items:['torii','basin','jizo','fox','firefly','pier','shop','saisen','bench','ema','well','chochin','bell','stall','komainu','daruma','tanuki','maneki','bonfire','scarecrow','wisteria','zen','windbell','jflantern','jfhouse']},{weight:5,items:['city','cybercity','cybershop','pagoda','teahouse','castle','waterwheel','kagura']}];
+// Visitor keepsakes are placeable, but are outside the lottery and event pools.
+Object.assign(items,{kappaSpring:'河童湧泉',tenguFan:'天狗羽扇台'});
 // Limited events: their own draw, a direct buy and a one-time gift while the event runs. Items placed stay forever.
 const EVENTS=[{id:'xmas2026',name:'聖誕祭',from:Date.UTC(2026,11,12,16),to:Date.UTC(2026,11,31,16),pool:[['candycane',12,3,'普通'],['giftbox',12,3,'普通'],['xcandle',11,3,'普通'],['xwreath',11,2,'普通'],['snowman',7,2,'稀有'],['reindeer',5,1,'稀有'],['w_hat_santa',3,1,'稀有'],['w_body_xsweater',3,1,'稀有'],['w_hand_candycane',2,1,'稀有'],['xpenguin',6,1,'稀有'],['xarch',5,1,'稀有'],['xglobe',4,1,'稀有'],['xgingerbread',4,1,'稀有'],['xtree_snow',3,1,'稀有'],['xtree_pink',2,1,'稀有'],['xmastree',3,1,'極稀有'],['xtree_gold',2,1,'極稀有'],['xtree_shrine',1.5,1,'極稀有'],['xsleigh',1.5,1,'極稀有'],['xsanta',1,1,'極稀有'],['xtree_giant',1,1,'極稀有']],buy:{xmastree:200,xtree_snow:240,xtree_pink:240,xtree_gold:320,xtree_shrine:320,xtree_giant:480},gift:{xmastree:1,giftbox:3}}];
 const XTREES=new Set(['xmastree','xtree_snow','xtree_pink','xtree_gold','xtree_shrine','xtree_giant']);
@@ -267,6 +269,8 @@ function autoPlace(island,inventory,tool,count,seed,opts={}){
       case 'jfhouse':return path?j+2+side(i,b=>b.o==='jfhouse')*.8+(a.h>2?.6:0)-(near<=1?3:0):-1;
       case 'jflantern':return path?j+1.5+count(1,b=>b.o==='jfhouse'||b.o==='teahouse')*.9-(count(1,b=>b.o==='jflantern')?1.5:0):-1;
       case 'chochin':return path?j+2+(near<=5?1:0)-(count(1,b=>b.o==='chochin')?1.5:0):-1;
+      case 'kappaSpring':return j+water*2+sea+path*.8-(near<=1?1:0);
+      case 'tenguFan':return j+path*1.3+Math.min(a.h,5)*.45+(near<=4?1:0);
       case 'well':return j+water*.8+path*.8-(count(4,b=>b.o==='well')?3:0)-(near<=1?2:0);
       case 'stall':return path?j+1.5+count(2,b=>b.o==='stall')*.8-(near<=1?2:0):-1;
       case 'pagoda':case 'teahouse':return j+(near>=2&&near<=6?2:0)+path*.6+(a.h>2?.5:0)-(count(4,b=>b.o===tool)?4:0);
