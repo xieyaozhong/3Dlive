@@ -18,6 +18,9 @@ new_sqlite_classes = ["World"]
 # Public values only. The Firebase project ID is used to check Google sign-in tokens.
 FIREBASE_PROJECT_ID = "moriniwa-d34e8"
 ALLOWED_ORIGINS = "https://xieyaozhong.github.io"
+# SHA-256 of the one-time admin claim code (the code itself is not stored anywhere in the repo).
+# It only works while no admin exists yet; after that, admins add each other from the admin page.
+ADMIN_CLAIM_SHA256 = "776df13ea2936de3a2d0adc9b8386e6883e2b9f1b194c4579d60944400d137c9"
 
 [observability]
 enabled = true

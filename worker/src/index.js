@@ -2,7 +2,8 @@
 // One Durable Object ("world") holds every player in SQLite and runs actions one at a time,
 // which gives the same all-or-nothing behaviour the Firestore transactions had.
 import { DurableObject } from 'cloudflare:workers';
-import { handle, GameError } from './game.js';
+import { handle, GameError, playerView } from './game.js';
+import { handleAdmin, isAdmin } from './admin.js';
 import { verifyIdToken } from './auth.js';
 
 const rnd = {
@@ -20,17 +21,35 @@ export class World extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS players (uid TEXT PRIMARY KEY, data TEXT NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS codes (code TEXT PRIMARY KEY, uid TEXT NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, data TEXT NOT NULL)');
     const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0];
     this.db = {
       get: uid => { const r = one('SELECT data FROM players WHERE uid = ?', uid); return r ? JSON.parse(r.data) : null; },
       put: p => { this.sql.exec('INSERT INTO players (uid, data) VALUES (?, ?) ON CONFLICT(uid) DO UPDATE SET data = excluded.data', p.uid, JSON.stringify(p)); },
       getCode: code => one('SELECT uid FROM codes WHERE code = ?', code)?.uid || null,
       putCode: (code, uid) => { this.sql.exec('INSERT INTO codes (code, uid) VALUES (?, ?)', code, uid); },
+      getMeta: key => { const r = one('SELECT data FROM meta WHERE key = ?', key); return r ? JSON.parse(r.data) : null; },
+      putMeta: (key, v) => { this.sql.exec('INSERT INTO meta (key, data) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET data = excluded.data', key, JSON.stringify(v)); },
+      // Admin player list: reads a few fields straight out of the stored JSON instead of loading whole islands.
+      roster: (q, limit) => {
+        const like = '%' + String(q).replace(/[\\%_]/g, c => '\\' + c) + '%';
+        const where = "WHERE json_extract(data, '$.name') LIKE ? ESCAPE '\\' OR json_extract(data, '$.code') LIKE ? ESCAPE '\\'";
+        const rows = this.sql.exec(`SELECT uid, json_extract(data, '$.name') AS name, json_extract(data, '$.code') AS code, json_extract(data, '$.faith') AS faith,
+          json_extract(data, '$.tickets') AS tickets, json_extract(data, '$.silver') AS silver, json_extract(data, '$.gold') AS gold,
+          json_extract(data, '$.lastAction') AS last, json_type(data, '$.island') = 'object' AS generated FROM players ${where} ORDER BY last DESC LIMIT ?`, like, like, limit).toArray();
+        const total = one(`SELECT COUNT(*) AS n FROM players ${where}`, like, like).n;
+        return { rows: rows.map(r => ({ ...r, generated: !!r.generated, silver: r.silver || 0, gold: r.gold || 0, last: r.last || 0 })), total };
+      },
     };
   }
-  run(auth, data, now) {
+  run(auth, data, now, extra = {}) {
     try {
-      return { ok: true, data: this.ctx.storage.transactionSync(() => handle(this.db, auth, data, now, rnd)) };
+      return { ok: true, data: this.ctx.storage.transactionSync(() => {
+        const admin = String(data?.action || '').startsWith('admin');
+        const out = admin ? { ...handleAdmin(this.db, auth, data, now, rnd, extra), player: playerView(this.db, auth.uid, now) } : handle(this.db, auth, data, now, rnd);
+        if (out.player && out.player.uid === auth.uid && isAdmin(this.db, auth.uid)) out.player.admin = true;
+        return out;
+      }) };
     } catch (e) {
       if (e instanceof GameError || e?.code === 'failed-precondition') return { ok: false, code: e.code, message: e.message };
       console.error('game action failed', data?.action, e && e.stack);
@@ -56,7 +75,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 158, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 159, configured: !!env.FIREBASE_PROJECT_ID });
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 
@@ -78,7 +97,15 @@ export default {
     if (!auth) return reply({ error: '請使用 Google 帳號登入' }, 401);
 
     const world = env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' });
-    const out = await world.run(auth, data, now);
+    // The one-time admin claim code is checked here (async hashing); only its SHA-256 is in wrangler.toml.
+    let extra = {};
+    if (data?.action === 'adminClaim') {
+      const code = String(data.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)))].map(b => b.toString(16).padStart(2, '0')).join('');
+      extra = { claimOk: !!env.ADMIN_CLAIM_SHA256 && code.length >= 16 && hash === env.ADMIN_CLAIM_SHA256 };
+      delete data.code;
+    }
+    const out = await world.run(auth, data, now, extra);
     return out.ok ? reply(out.data) : reply({ error: out.message, code: out.code }, STATUS[out.code] || 500);
   },
 };

@@ -4,6 +4,7 @@
 import * as C from './core.js';
 import * as L from './ledger.js';
 import * as W from './wardrobe.js';
+import * as M from './mail.js';
 
 export class GameError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -70,8 +71,12 @@ const invalidateSession = p => { p.session = null; p.ritual = null; };
 
 // auth: { uid, name, provider } from a verified Firebase ID token.
 // rnd: { int(min, max) -> integer in [min, max), hex(bytes) -> string }
+// The stored player as the client sees it (used after admin actions).
+export function playerView(db, uid, now) { const p = db.get(uid); return p ? { ...publicPlayer(p, now), mailNew: M.unread(p, db) } : null; }
+
 export function handle(db, auth, d, now, rnd) {
-  const state = p => ({ player: publicPlayer(p, now), island: p.island || null });
+  const pub = p => ({ ...publicPlayer(p, now), mailNew: M.unread(p, db) });
+  const state = p => ({ player: pub(p), island: p.island || null });
   if (!auth || auth.provider !== 'google.com') throw new GameError('unauthenticated', '請使用 Google 帳號登入');
   d = d && typeof d === 'object' ? d : {};
   const uid = auth.uid, action = d.action;
@@ -91,7 +96,7 @@ export function handle(db, auth, d, now, rnd) {
     const p = {
       uid, name, code, faith: 0, tickets: 0, inventory: { ...starterInventory }, island: null, revision: 0,
       friendIds: [], incoming: [], outgoing: [], visits: [], session: null, ritual: null,
-      rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 }, terrainGift: 0, premiumGift: 0, grant153: 0, silver: 0, gold: 0,
+      rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 }, terrainGift: 0, premiumGift: 0, grant153: 0, silver: 0, gold: 0, joined: now,
     };
     db.putCode(code, uid); db.put(p);
     return state(p);
@@ -101,7 +106,7 @@ export function handle(db, auth, d, now, rnd) {
     const p = db.get(uid); C.ensure(p, '請先登入');
     const ids = [...new Set([...p.friendIds, ...p.incoming, ...p.outgoing])];
     return {
-      player: publicPlayer((migrate(p, now), delete p._migrated, delete p._gift, p), now),
+      player: pub((migrate(p, now), delete p._migrated, delete p._gift, p)),
       people: ids.map(x => db.get(x)).filter(Boolean).map(a => ({ uid: a.uid, name: a.name, generated: !!a.island })),
     };
   }
@@ -150,6 +155,11 @@ export function handle(db, auth, d, now, rnd) {
       p.faith -= cost; result.draw = list[0]; result.draws = list;
       break;
     }
+    case 'mail': break;
+    case 'mailRead': M.read(p, db, String(d.id || '')); break;
+    case 'mailClaim': result.claimed = { letters: 1, gift: M.claim(p, db, String(d.id || '')) }; break;
+    case 'mailClaimAll': result.claimed = M.claimAll(p, db); break;
+    case 'mailDelete': M.remove(p, db, String(d.id || '')); break;
     case 'wear': {
       result.set = W.wear(p, String(d.slot || ''), d.item ? String(d.item) : null);
       break;
@@ -387,5 +397,6 @@ export function handle(db, auth, d, now, rnd) {
   L.syncLedger(p);
   write(p);
   commit();
+  if (action.startsWith('mail')) result.mail = M.letters(p, db).map(M.view);
   return { ...state(p), ...result };
 }
