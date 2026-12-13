@@ -151,7 +151,7 @@ export function handle(db, auth, d, now, rnd) {
   switch (action) {
     case 'generate':
       C.ensure(!p.island, '每個帳號僅可免費生成一次');
-      p.island = C.makeIsland(seed(), d.theme); p.revision++; p.terrainGift = 0; L.resetLedger(p);
+      p.island = C.makeIsland(seed(), d.theme, 'normal', !!d._testSky); p.revision++; p.terrainGift = 0; L.resetLedger(p);
       C.normalizeStaff(p.island, now);
       if (rnd.int(0, 100) < 55) result.bonusStaff = C.addStaff(p.island, ['miko', 'miko', 'negi', 'monk'][rnd.int(0, 4)], seed(), now);
       if (rnd.int(0, 100) < 60) {
@@ -227,7 +227,7 @@ export function handle(db, auth, d, now, rnd) {
       break;
     case 'expand': {
       C.ensure(p.island && p.tickets > 0, '需要神社生成券');
-      const x = C.expandIsland(p.island, seed());
+      const x = C.expandIsland(p.island, seed(), d._testFamily || null);
       p.island = x.island; p.tickets--; p.revision++; result.shrine = x.shrine; result.family = x.family; invalidateSession(p);
       L.recordShrine(p, x.shrine); // bought with a ticket, so it can be stored later
       break;
@@ -375,7 +375,7 @@ export function handle(db, auth, d, now, rnd) {
       const kind = ['normal', 'silver', 'gold'].includes(d.kind) ? d.kind : 'silver', field = kind === 'normal' ? 'tickets' : kind;
       C.ensure((p[field] || 0) > 0, { normal: '需要神社生成券', silver: '需要白銀生成券', gold: '需要黃金生成券' }[kind]);
       const old = p.island, staff = C.shrineAnchors(old).flatMap(i => (old.tiles[i].residents || []).filter(r => Number.isFinite(r.since)));
-      const isl = kind === 'gold' ? C.makeGoldIsland(seed(), d.theme) : C.makeIsland(seed(), d.theme, kind);
+      const isl = kind === 'gold' ? C.makeGoldIsland(seed(), d.theme, !!d._testSky) : C.makeIsland(seed(), d.theme, kind, !!d._testSky);
       C.normalizeStaff(isl, now); isl.pets = (old.pets || []).slice(0, C.PET_CAP);
       let refunded = 0;
       for (const r of staff) { const at = C.freeShrine(isl); if (at >= 0) isl.tiles[at].residents.push(r); else { refunded++; p.shards.staff += C.STAFF_SHARDS; } }
