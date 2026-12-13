@@ -3,6 +3,7 @@
 // so a failed check never leaves a half-applied action.
 import * as C from './core.js';
 import * as L from './ledger.js';
+import * as W from './wardrobe.js';
 
 export class GameError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -21,7 +22,7 @@ function publicPlayer(p, now) {
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
-    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p),
+    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p),
     event: (ev => ev && { id: ev.id, name: ev.name, until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy })(C.activeEvent(now)),
   };
 }
@@ -48,7 +49,7 @@ const TERRAIN_GIFT = { tickets: 1, reason: 'terrain-v143' };
 // Guests: the host keeps a short log of friends arriving, praying and leaving, and sees who is there now.
 const GUEST_LOG = 60, GUEST_PRESENT_MS = 10 * 60000;
 function guestEvent(host, guest, kind, extra, now) {
-  host.guests = [{ uid: guest.uid, name: guest.name, kind, t: now, ...extra }, ...(host.guests || [])].slice(0, GUEST_LOG);
+  host.guests = [{ uid: guest.uid, name: guest.name, kind, t: now, look: W.publicLook(guest), ...extra }, ...(host.guests || [])].slice(0, GUEST_LOG);
 }
 function guestView(p, now) {
   const log = (p.guests || []).filter(e => p.friendIds.includes(e.uid)), latest = new Map();
@@ -83,7 +84,7 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.inventory = { ...existing.inventory }; for (const k of ['sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
+    if (existing) { migrate(existing, now); /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.inventory = { ...existing.inventory }; for (const k of ['sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -143,9 +144,14 @@ export function handle(db, auth, d, now, rnd) {
         const guard = n === 10 && k === n - 1 && list.every(r => r.rarity === '普通');
         const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard);
         p.inventory = x.inventory; if (x.shards) p.shards = x.shards;
-        list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards });
+        const got = x.kind === 'wear' ? W.gain(p, x.item) : null; // duplicates of clothes turn into faith
+        list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards, ...(got ? { dup: got.dup, refund: got.refund } : {}) });
       }
       p.faith -= cost; result.draw = list[0]; result.draws = list;
+      break;
+    }
+    case 'wear': {
+      result.set = W.wear(p, String(d.slot || ''), d.item ? String(d.item) : null);
       break;
     }
     case 'eventBuy': {
@@ -202,8 +208,8 @@ export function handle(db, auth, d, now, rnd) {
     }
     case 'collect': {
       C.ensure(p.island, '請先生成島嶼');
-      const n = C.collectStaff(p.island, now); C.ensure(n > 0, '神職們還在累積信仰值，稍後再來');
-      p.faith = Math.min(1000000, p.faith + n); result.collected = n;
+      const base = C.collectStaff(p.island, now); C.ensure(base > 0, '神職們還在累積信仰值，稍後再來');
+      const n = base + Math.floor(base * (W.effects(p).staff || 0)); p.faith = Math.min(1000000, p.faith + n); result.collected = n; if (n > base) result.collectedBonus = n - base;
       break;
     }
     case 'wander': {
@@ -265,7 +271,7 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(now - o.started >= OMEN_MIN_AGE, '神明仍在降臨中');
       kamiReset(p, now); o.observed = true;
       if (p.kamiSeen >= OBSERVE_DAILY) { result.kami = { faith: 0, notice: '今日觀察神明的信仰獎勵已達上限（' + OBSERVE_DAILY + ' 次）' }; break; }
-      const gain = OMEN_REWARD[o.trigger] || 8; p.kamiSeen++; p.faith = Math.min(1000000, p.faith + gain);
+      const gain = (OMEN_REWARD[o.trigger] || 8) + (W.effects(p).observe || 0); p.kamiSeen++; p.faith = Math.min(1000000, p.faith + gain);
       result.kami = { faith: gain, notice: '', seen: p.kamiSeen, limit: OBSERVE_DAILY };
       break;
     }
@@ -354,7 +360,7 @@ export function handle(db, auth, d, now, rnd) {
         C.ensure(d.session === p.session.id && Number.isInteger(d.at), '無效拜訪工作階段');
         const gr = C.graph(host.island.tiles), dist = C.distances(gr, p.session.at).get(d.at);
         C.ensure(C.entrances(host.island.tiles, gr, i).includes(d.at) && Number.isInteger(dist) && dist > 0, '請先走到神社入口');
-        C.ensure(now - p.session.entered >= dist * 350, '移動時間不足');
+        C.ensure(now - p.session.entered >= dist * 350 / (W.effects(p).speed || 1), '移動時間不足');
       }
       p.ritual = { id: id(), owner: host.uid, revision: host.revision, i, seed: a.lore.seed, started: now, session: guest ? p.session.id : null, at: guest ? d.at : null };
       if (guest) { guestEvent(host, p, 'pray', { tile: d.at, shrine: i, shrineName: a.lore.name }, now); write(host); }
@@ -367,7 +373,7 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(now - w.started >= 4000 && now - w.started < 600000, '參拜時間不足或已逾時');
       if (host !== p) C.ensure(p.session?.id === w.session && p.friendIds.includes(host.uid), '拜訪已失效');
       let reward = { visitor: 0, owner: 0 }, notice = '';
-      try { reward = C.rewards(p, host, host === p, now); } catch (e) { if (e.code !== 'failed-precondition') throw e; notice = e.message; }
+      try { reward = C.rewards(p, host, host === p, now, W.effects(p), host === p ? {} : W.effects(host)); } catch (e) { if (e.code !== 'failed-precondition') throw e; notice = e.message; }
       p.ritual = null;
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
       if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }
