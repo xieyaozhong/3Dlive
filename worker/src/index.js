@@ -4,6 +4,7 @@
 import { DurableObject } from 'cloudflare:workers';
 import { handle, GameError, playerView } from './game.js';
 import { handleAdmin, isAdmin } from './admin.js';
+import { grantPending } from './mail.js';
 import { verifyIdToken } from './auth.js';
 
 const rnd = {
@@ -29,6 +30,12 @@ export class World extends DurableObject {
       getCode: code => one('SELECT uid FROM codes WHERE code = ?', code)?.uid || null,
       putCode: (code, uid) => { this.sql.exec('INSERT INTO codes (code, uid) VALUES (?, ?)', code, uid); },
       getMeta: key => { const r = one('SELECT data FROM meta WHERE key = ?', key); return r ? JSON.parse(r.data) : null; },
+      uids: () => this.sql.exec('SELECT uid FROM players').toArray().map(r => r.uid),
+      // Letters to everyone with attachments: add them to every player who had an account at time t, inside SQLite.
+      grantAll: (g, t) => this.sql.exec(`UPDATE players SET data = json_set(data,
+        '$.faith', MIN(1000000, COALESCE(json_extract(data, '$.faith'), 0) + ?), '$.tickets', COALESCE(json_extract(data, '$.tickets'), 0) + ?,
+        '$.silver', COALESCE(json_extract(data, '$.silver'), 0) + ?, '$.gold', COALESCE(json_extract(data, '$.gold'), 0) + ?)
+        WHERE COALESCE(json_extract(data, '$.joined'), 0) <= ?`, g.faith || 0, g.tickets || 0, g.silver || 0, g.gold || 0, t).rowsWritten,
       putMeta: (key, v) => { this.sql.exec('INSERT INTO meta (key, data) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET data = excluded.data', key, JSON.stringify(v)); },
       // Admin player list: reads a few fields straight out of the stored JSON instead of loading whole islands.
       roster: (q, limit) => {
@@ -43,6 +50,10 @@ export class World extends DurableObject {
     };
   }
   run(auth, data, now, extra = {}) {
+    if (!this.granted) { // one-time backfill in its own transaction, so a failing action can't roll it back
+      try { const g = this.ctx.storage.transactionSync(() => grantPending(this.db)); if (g) console.log('credited waiting mail attachments', JSON.stringify(g)); this.granted = true; }
+      catch (e) { console.error('mail backfill failed', e && e.stack); }
+    }
     try {
       return { ok: true, data: this.ctx.storage.transactionSync(() => {
         const admin = String(data?.action || '').startsWith('admin');
@@ -75,7 +86,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 161, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 162, configured: !!env.FIREBASE_PROJECT_ID });
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 

@@ -49,6 +49,7 @@ function grantOmen(p, island, owner, i, trigger, now, rnd, chance = OMEN_CHANCE[
 // Terrain update (v143): players whose island existed before it get one free generation ticket, once.
 const TERRAIN_GIFT = { tickets: 1, reason: 'terrain-v143' };
 // Guests: the host keeps a short log of friends arriving, praying and leaving, and sees who is there now.
+const NOTE_WINDOW = 15 * 60000, NOTE_DAILY = 5;
 const GUEST_LOG = 60, GUEST_PRESENT_MS = 10 * 60000;
 function guestEvent(host, guest, kind, extra, now) {
   host.guests = [{ uid: guest.uid, name: guest.name, kind, t: now, look: W.publicLook(guest), ...extra }, ...(host.guests || [])].slice(0, GUEST_LOG);
@@ -123,6 +124,7 @@ export function handle(db, auth, d, now, rnd) {
   } else if (['accept', 'decline', 'visit'].includes(action)) other = read(d.uid);
   else if (action === 'finish' && p.ritual?.owner && p.ritual.owner !== uid) other = read(p.ritual.owner);
   else if ((action === 'begin' || action === 'omen' || action === 'home') && p.session?.owner) other = read(p.session.owner);
+  else if (action === 'friendNote' && p.noteTicket?.host) other = read(p.noteTicket.host);
 
   // Background manifestation checks have their own limits and never block the player's own taps.
   if (!['omen', 'observe', 'guests', 'wander'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
@@ -154,6 +156,35 @@ export function handle(db, auth, d, now, rnd) {
         list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards, ...(got ? { dup: got.dup, refund: got.refund } : {}) });
       }
       p.faith -= cost; result.draw = list[0]; result.draws = list;
+      break;
+    }
+    // A message and/or a gift for the owner, left right after worshipping at a friend's shrine. Lands in their mailbox.
+    case 'friendNote': {
+      const tk = p.noteTicket;
+      C.ensure(tk && now < tk.until && other && other.uid === tk.host, '要在好友的神社參拜後才能留言');
+      C.ensure(p.friendIds.includes(other.uid) && other.friendIds.includes(p.uid), '你們不是好友');
+      const text = String(d.text || '').replace(/\r\n?/g, '\n').trim(), faith = Number(d.faith || 0), item = String(d.item || ''), count = Number(d.count || 0);
+      C.ensure([...text].length <= 120, '留言最多 120 個字');
+      C.ensure(Number.isInteger(faith) && faith >= 0 && faith <= 1000, '信仰值禮物一次最多 1000');
+      C.ensure(faith <= p.faith, '信仰值不夠');
+      const gift = {};
+      if (faith) gift.faith = faith;
+      if (item || count) {
+        C.ensure(Object.hasOwn(C.items, item) && Number.isInteger(count) && count >= 1 && count <= 20, '物塊禮物一次最多 20 個');
+        C.ensure((p.inventory?.[item] || 0) >= count, '背包裡的物塊不夠');
+        gift.items = { [item]: count };
+      }
+      C.ensure(text || gift.faith || gift.items, '請寫下留言或選擇禮物');
+      const today = C.day(now);
+      if (p.noteDay !== today) { p.noteDay = today; p.notesSent = {}; }
+      C.ensure((p.notesSent[other.uid] || 0) < NOTE_DAILY, '今天已經給這位好友留了 ' + NOTE_DAILY + ' 次');
+      p.notesSent = { ...p.notesSent, [other.uid]: (p.notesSent[other.uid] || 0) + 1 };
+      p.faith -= faith;
+      if (gift.items) p.inventory = { ...p.inventory, [item]: p.inventory[item] - count };
+      const title = p.name + (gift.faith || gift.items ? ' 在' + tk.shrine + '參拜，送你禮物' : ' 在' + tk.shrine + '參拜時留言');
+      M.deliver(other, { title, body: text, gift }, p.name, 'f' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid });
+      delete p.noteTicket; write(other);
+      result.noted = { to: other.name, gift };
       break;
     }
     case 'mail': break;
@@ -392,6 +423,7 @@ export function handle(db, auth, d, now, rnd) {
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
       if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }
       result.reward = { ...reward, notice };
+      if (host !== p) { p.noteTicket = { host: host.uid, shrine: host.island.tiles[w.i].lore.name, until: now + NOTE_WINDOW }; result.canNote = true; }
       result.omen = grantOmen(p, host.island, host.uid, w.i, 'visit', now, rnd, d._testOmenChance ?? OMEN_CHANCE.visit);
       break;
     }

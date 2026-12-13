@@ -1,4 +1,5 @@
 // Mailbox (v159). Letters from the admins, to one player or to everyone, optionally with faith or generation tickets attached.
+// Since v162 attachments are credited the moment the admin sends them ("granted"); the letter just tells the player.
 // Letters to one player live on the player. Letters to everyone are stored once (meta "broadcasts") and reach every
 // player who already had an account when the letter was sent; p.mailState remembers which of those were read or claimed.
 export const GIFT_LIMITS = { faith: 100000, tickets: 20, silver: 10, gold: 10 };
@@ -31,13 +32,20 @@ export function letters(p, db) {
   const st = p.mailState || {};
   const all = [
     ...(p.mail || []).map(m => ({ ...m, all: false })),
-    ...broadcasts(db).filter(b => eligible(p, b) && st[b.id] !== 3).map(b => ({ ...b, all: true, read: st[b.id] >= 1, claimed: st[b.id] >= 2 })),
+    ...broadcasts(db).filter(b => eligible(p, b) && st[b.id] !== 3).map(b => ({ ...b, all: true, read: st[b.id] >= 1, claimed: !!b.granted || st[b.id] >= 2 })),
   ];
   return all.sort((a, b) => b.t - a.t).slice(0, HARD_KEEP);
 }
 const hasGift = m => Object.keys(m.gift || {}).length > 0;
 export const unread = (p, db) => letters(p, db).filter(m => !m.read || (hasGift(m) && !m.claimed)).length;
-export const view = m => ({ id: m.id, t: m.t, from: m.from, title: m.title, body: m.body, gift: m.gift || {}, read: !!m.read, claimed: !!m.claimed, all: !!m.all });
+export const view = m => ({ id: m.id, t: m.t, from: m.from, kind: m.kind || 'admin', fromUid: m.fromUid || null, title: m.title, body: m.body, gift: m.gift || {}, read: !!m.read, claimed: !!m.claimed, granted: !!m.granted, all: !!m.all });
+function addGift(p, g) {
+  p.faith = Math.min(1000000, (p.faith || 0) + (g.faith || 0));
+  p.tickets = (p.tickets || 0) + (g.tickets || 0);
+  p.silver = (p.silver || 0) + (g.silver || 0);
+  p.gold = (p.gold || 0) + (g.gold || 0);
+  for (const [k, n] of Object.entries(g.items || {})) p.inventory = { ...(p.inventory || {}), [k]: (p.inventory?.[k] || 0) + n };
+}
 
 function find(p, db, id) {
   const m = letters(p, db).find(x => x.id === id);
@@ -57,13 +65,9 @@ export function claim(p, db, id) {
   const m = find(p, db, id);
   if (!hasGift(m)) fail('這封信沒有附件');
   if (m.claimed) fail('已經領取過了');
-  const g = m.gift;
-  p.faith = Math.min(1000000, (p.faith || 0) + (g.faith || 0));
-  p.tickets = (p.tickets || 0) + (g.tickets || 0);
-  p.silver = (p.silver || 0) + (g.silver || 0);
-  p.gold = (p.gold || 0) + (g.gold || 0);
+  addGift(p, m.gift);
   mark(p, db, m, 2);
-  return g;
+  return m.gift;
 }
 export function claimAll(p, db) {
   const total = {}; let n = 0;
@@ -83,8 +87,10 @@ export function remove(p, db, id) {
 }
 
 // Admin side
-export function deliver(target, letter, from, id, now) {
-  const m = { id, t: now, from, ...letter, read: false, claimed: false };
+export function deliver(target, letter, from, id, now, extra = {}) {
+  const granted = hasGift(letter);
+  if (granted) addGift(target, letter.gift); // credited right away
+  const m = { id, t: now, from, ...letter, ...extra, read: false, claimed: granted, granted };
   let list = [m, ...(target.mail || [])];
   while (list.length > KEEP) { // drop the oldest finished letters first; letters with unclaimed gifts stay
     const j = list.findLastIndex(x => x.read && (!hasGift(x) || x.claimed));
@@ -95,7 +101,28 @@ export function deliver(target, letter, from, id, now) {
   return m;
 }
 export function broadcast(db, letter, from, id, now) {
-  const b = { id, t: now, from, ...letter };
+  const granted = hasGift(letter);
+  if (granted) db.grantAll(letter.gift, now); // every player who already has an account, in one SQL update
+  const b = { id, t: now, from, ...letter, granted };
   db.putMeta('broadcasts', [b, ...broadcasts(db)].slice(0, BROADCAST_KEEP));
   return b;
+}
+
+// One-time (v162): attachments sent before v162 waited for the player to press 領取. Credit every one still waiting,
+// keep the letters unread so players notice them, and mark old letters to everyone as granted.
+export function grantPending(db) {
+  if (db.getMeta('grant162')) return null;
+  const list = broadcasts(db);
+  let players = 0, letters = 0;
+  for (const uid of db.uids()) {
+    const p = db.get(uid); if (!p) continue;
+    const st = p.mailState || {}; let n = 0;
+    for (const b of list) if (hasGift(b) && !b.granted && eligible(p, b) && !(st[b.id] >= 2)) { addGift(p, b.gift); n++; }
+    p.mail = (p.mail || []).map(m => hasGift(m) && !m.claimed ? (addGift(p, m.gift), n++, { ...m, claimed: true, granted: true }) : m);
+    if (n) { db.put(p); players++; letters += n; }
+  }
+  db.putMeta('broadcasts', list.map(b => hasGift(b) ? { ...b, granted: true } : b));
+  const done = { players, letters };
+  db.putMeta('grant162', done);
+  return done;
 }
