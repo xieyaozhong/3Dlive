@@ -12,13 +12,18 @@ const activeEvent=now=>EVENTS.find(e=>now>=e.from&&now<e.to)||null;
 function eventDraw(inv,random,ev,minRare=false){const list=minRare?ev.pool.filter(x=>x[3]!=='普通'):ev.pool;let r=random()*list.reduce((n,x)=>n+x[1],0);let pick=list[list.length-1];for(const x of list){r-=x[1];if(r<0){pick=x;break}}const [item,,quantity,rarity]=pick;if(isWear(item))return {inventory:{...inv},kind:'wear',item,quantity:1,rarity};return {inventory:{...inv,[item]:(inv[item]||0)+quantity},kind:'item',item,quantity,rarity}}
 const COST_DRAW=30,COST_GENERATE=120,MAX_FAITH=1000000;
 function ensure(ok,msg){if(!ok){const e=Error(msg);e.code='failed-precondition';throw e}}
+const mixSeed=s=>{s=Math.imul(s^s>>>16,0x45d9f3b);s=Math.imul(s^s>>>16,0x45d9f3b);return (s^s>>>16)>>>0};
 function seedRandom(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296}}
 const clone=v=>JSON.parse(JSON.stringify(v));
 const cell=(h=0,t='grass',o='')=>({h,t,o});
-function shrine(grid,x,z,size,family,seed){const i=key(x+Math.floor(size/2),z+Math.floor(size/2)),h=grid[i].h;for(let dz=0;dz<size;dz++)for(let dx=0;dx<size;dx++){const j=key(x+dx,z+dz),f=grid[j].f;grid[j]=j===i?cell(h,'grass','shrine'):{...cell(h,'grass','shrine_part'),owner:i};if(f)grid[j].f=1}const names={classic:'森守神社',forest:'青葉神社',urban:'天都大神社',cyber:'星環神宮',royal:'白鷺皇城御社',inari:'稻月神社',mountain:'雲峰神社',water:'水鏡神社',mirror:'水鏡神社',bamboo:'竹影神社',snow:'雪見神社',ruin:'苔生古祠',gongen:'金彩權現社',phantom:'幻光神社',jiufen:'九份山城神社',sky:'天空神社'};const types={jiufen:'mountain',forest:'forest',bamboo:'forest',ruin:'forest',inari:'rice',mountain:'mountain',snow:'mountain',water:'water',mirror:'water'};const styles={sky:'sacred',cyber:'sacred',phantom:'sacred',royal:'ornate',urban:'ornate',gongen:'ornate',forest:'aged',ruin:'ruin'};const a=grid[i];a.complex={size,x,z,style:styles[family]||'simple',family};a.lore={type:types[family]||'plain',seed,name:(names[family]||'月庭神社')+'・'+String(seed%10000).padStart(4,'0')};a.residents=[];return i}
+function shrine(grid,x,z,size,family,seed){const i=key(x+Math.floor(size/2),z+Math.floor(size/2)),h=grid[i].h;for(let dz=0;dz<size;dz++)for(let dx=0;dx<size;dx++){const j=key(x+dx,z+dz),f=grid[j].f,u=grid[j].u;grid[j]=j===i?cell(h,'grass','shrine'):{...cell(h,'grass','shrine_part'),owner:i};if(f)grid[j].f=1;if(u)grid[j].u=1}const names={classic:'森守神社',forest:'青葉神社',urban:'天都大神社',cyber:'星環神宮',royal:'白鷺皇城御社',inari:'稻月神社',mountain:'雲峰神社',water:'水鏡神社',mirror:'水鏡神社',bamboo:'竹影神社',snow:'雪見神社',ruin:'苔生古祠',gongen:'金彩權現社',phantom:'幻光神社',jiufen:'九份山城神社',sky:'天空神社',seabed:'海底神社'};const types={seabed:'sea',jiufen:'mountain',forest:'forest',bamboo:'forest',ruin:'forest',inari:'rice',mountain:'mountain',snow:'mountain',water:'water',mirror:'water'};const styles={seabed:'sacred',sky:'sacred',cyber:'sacred',phantom:'sacred',royal:'ornate',urban:'ornate',gongen:'ornate',forest:'aged',ruin:'ruin'};const a=grid[i];a.complex={size,x,z,style:styles[family]||'simple',family};a.lore={type:types[family]||'plain',seed,name:(names[family]||'月庭神社')+'・'+String(seed%10000).padStart(4,'0')};a.residents=[];return i}
 // Starting islands are nature only. Royal, city and future-city shrines appear later and rarely (generation tickets).
 // Every island also gets its own coastline, terrain style and season, so no two starts look alike.
-const START_THEMES=['forest','mountain','rice','jiufen'];
+const START_THEMES=['forest','mountain','rice','jiufen','city'];
+const NATURE_THEMES=['forest','mountain','rice','jiufen'];
+// City shrines (都市 / 未來都市) only appear on 都市神社 islands, and never on nature islands (v170).
+const CITY_FAMILIES=new Set(['urban','cyber']);
+const noCity=list=>list.filter(([k])=>!CITY_FAMILIES.has(k));
 const weighted=(list,R)=>{let r=R()*list.reduce((n,[,w])=>n+w,0);for(const [k,w] of list){r-=w;if(r<0)return k}return list[0][0]};
 // tier: 'normal' (first island and generation-ticket reset), 'silver' (bigger, rarer) or 'gold' (largest, rarest).
 function makeIsland(seed,theme='random',tier='normal',forceSky=false){
@@ -30,7 +35,7 @@ function makeIsland(seed,theme='random',tier='normal',forceSky=false){
 }
 // Gold generation ticket: richer terrain, a 4x4 shrine from the rare families, and a fully dressed island.
 const GOLD_FAMILIES=[['royal',2.5],['urban',2],['cyber',2],['gongen',1.5],['phantom',1.5],['mirror',1]];
-const GOLD_DRESSING={forest:{bamboo:4,flower:4},mountain:{rock:4,bamboo:3},rice:{rice:6,water:3},jiufen:{jflantern:5,chochin:2}};
+const GOLD_DRESSING={city:{chochin:3,bench:2,flower:4},forest:{bamboo:4,flower:4},mountain:{rock:4,bamboo:3},rice:{rice:6,water:3},jiufen:{jflantern:5,chochin:2}};
 function makeGoldIsland(seed,theme='random',forceSky=false){const isl=makeIsland(seed,theme,'gold',forceSky);isl.gold=true;return isl}
 // Decoration for a gold island, applied a few kinds at a time (see goldDress) so each request stays light.
 function goldDressPlan(isl){return Object.entries({lamp:6,saisen:1,basin:1,tree:6,flower:6,jizo:2,fox:2,firefly:3,...(GOLD_DRESSING[isl.theme]||{})})}
@@ -79,19 +84,65 @@ function buildSkyIsland(seed,tierName='normal'){
   const d=distances(graph(g),sp);if(![...used].every(i=>foot.has(i)||d.has(i))){return null}
   return island;
 }
+// ---------- Sea features (v170) ----------
+// 海底神社: a 2×2 or 3×3 hall on the sea floor in open water, reached by a glass tunnel from the shore.
+// Undersea cells are walkable at logical height 1 and marked u:1; the web page draws them under the waves.
+// The tunnel touches land only at its shore end, so walkers can only enter and leave there.
+function seabedShrine(g,R,seed){
+  const sp=spawn(g);if(sp<0)return -1;const gr=graph(g),reach=distances(gr,sp);
+  const sea=i=>{const a=g[i];return !a.h&&!a.o&&!a.r&&!a.u},land=i=>g[i].h>0&&!g[i].u,landNb=i=>{const x=i%N,z=Math.floor(i/N),out=[];for(const [dx,dz] of NB)if(valid(x+dx,z+dz)&&land(key(x+dx,z+dz)))out.push(key(x+dx,z+dz));return out};
+  const starts=new Set([...reach.keys()].filter(i=>{const a=g[i];return a.h<=2&&!a.f&&!a.b&&['grass','path'].includes(a.t)&&['','flower','firefly'].includes(a.o)&&NB.some(([dx,dz])=>{const x=i%N+dx,z=Math.floor(i/N)+dz;return valid(x,z)&&sea(key(x,z))})}));
+  if(!starts.size)return -1;
+  const sites=[];for(const size of [3,2])for(let z=1;z<=20-size;z++)for(let x=1;x<=20-size;x++){let ok=true;for(let dz=-1;dz<=size&&ok;dz++)for(let dx=-1;dx<=size;dx++){const i=key(x+dx,z+dz),inside=dx>=0&&dz>=0&&dx<size&&dz<size;if(!sea(i)||inside&&landNb(i).length){ok=false;break}}if(!ok)continue;let best=99;for(const i of starts)best=Math.min(best,Math.abs(i%N-x-size/2)+Math.abs(Math.floor(i/N)-z-size/2));if(best>9)continue;sites.push({x,z,size,score:-Math.abs(best-4.5)+(size===3?.8:0)+R()*2})}
+  sites.sort((a,b)=>b.score-a.score);
+  for(const s of sites.slice(0,8)){
+    const foot=new Set();for(let dz=0;dz<s.size;dz++)for(let dx=0;dx<s.size;dx++)foot.add(key(s.x+dx,s.z+dz));
+    const fronts=new Set(Array.from({length:s.size},(_,j)=>key(s.x+j,s.z+s.size)));
+    const wob=Array.from({length:441},()=>R()*.5);
+    const path=route([...starts],i=>fronts.has(i),(i,j)=>{if(foot.has(j)||!sea(j))return Infinity;const nb=landNb(j);if(nb.length&&!(starts.has(i)&&nb.length===1&&nb[0]===i))return Infinity;return 1+wob[j]});
+    if(!path||path.length<3||path.length>11)continue;
+    const before=clone(g);
+    for(const i of path.slice(1))g[i]={h:1,t:'path',o:'',u:1};
+    const st=g[path[0]];st.t='path';if(st.o)st.o='';
+    for(const i of foot)g[i]={...cell(1),u:1};
+    const at=shrine(g,s.x,s.z,s.size,'seabed',seed);
+    if(allShrinesReachable(g))return at;
+    for(let i=0;i<441;i++)g[i]=before[i];
+  }
+  return -1;
+}
+// 海上列車: a straight track across open water that passes close to the island (r:1; r:2 is the station stop).
+function seaRail(g,R){
+  const sea=i=>!g[i].h&&!g[i].o&&!g[i].u,lines=[];
+  for(const axis of ['x','z'])for(let k=1;k<=19;k++){const cells=[];let ok=true;for(let t=0;t<N;t++){const i=axis==='x'?key(t,k):key(k,t);if(!sea(i)){ok=false;break}cells.push(i)}if(!ok)continue;
+    const coast=cells.filter(i=>NB.some(([dx,dz])=>{const x=i%N+dx,z=Math.floor(i/N)+dz;return valid(x,z)&&g[key(x,z)].h>0&&!g[key(x,z)].u}));if(coast.length<2)continue;lines.push({cells,coast,score:coast.length+R()*3})}
+  if(!lines.length)return false;lines.sort((a,b)=>b.score-a.score);const L=lines[0];
+  for(const i of L.cells)g[i].r=1;
+  const stop=L.coast.filter(i=>NB.some(([dx,dz])=>{const x=i%N+dx,z=Math.floor(i/N)+dz;if(!valid(x,z))return false;const b=g[key(x,z)];return b.h>0&&b.h<=3&&!b.u&&['grass','path'].includes(b.t)}));
+  if(stop.length)g[stop[Math.floor(R()*stop.length)]].r=2;
+  return true;
+}
+// Sea stacks: lone rock pillars standing off the coast.
+function seaStacks(g,R,n){const free=[];for(let i=0;i<441;i++){const a=g[i];if(a.h||a.o||a.r||a.u)continue;const x=i%N,z=Math.floor(i/N);if(x<2||z<2||x>18||z>18)continue;let ok=true,near=false;for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dz)continue;const b=g[key(x+dx,z+dz)];if(b.h||b.o==='pier'||b.r||b.u)ok=false}for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++)if(valid(x+dx,z+dz)&&g[key(x+dx,z+dz)].h&&!g[key(x+dx,z+dz)].u)near=true;if(ok&&near)free.push(i)}
+  let made=0;while(made<n&&free.length){const i=free.splice(Math.floor(R()*free.length),1)[0],x=i%N,z=Math.floor(i/N);if(NB.some(([dx,dz])=>g[key(x+dx,z+dz)].h))continue;g[i]={h:2+Math.floor(R()*3),t:'grass',o:R()<.6?'rock':'pine'};made++}return made}
+// 都市神社 islands: city blocks line the streets.
+function cityStreets(g,fam,R,ok){const blocks=fam==='cyber'?['cybercity','cybercity','cybershop']:['city','city','shop'];for(let i=0;i<441;i++){const a=g[i];if(!ok(i)||a.t!=='grass'||a.o&&!['tree','flower','sakura'].includes(a.o))continue;const x=i%N,z=Math.floor(i/N);if(!NB.some(([dx,dz])=>valid(x+dx,z+dz)&&g[key(x+dx,z+dz)].t==='path'&&!g[key(x+dx,z+dz)].u))continue;if(R()>.32)continue;const old={...a};a.o=blocks[Math.floor(R()*blocks.length)];if(a.o.endsWith('shop'))a.v=Math.floor(R()*14);else delete a.v;if(!allShrinesReachable(g))g[i]=old}}
 // ---------- Island generator (v153) ----------
 // Organic coastlines (round, long, twin-lobed, crescent bay, fingered, lagoon ring), noisy relief with peaks and
 // plateaus, a shrine on raised ground, stone paths that wind and climb one step at a time, streams, ponds and
 // patchy woods. Tiers scale it: silver islands are larger than normal ones and gold the largest, with taller
 // relief, more paths and rarer shrines (silver 3×3 or 4×4, gold always 4×4).
-const SHAPES=[['round',3],['long',2.5],['twin',2],['crescent',2],['fingers',1.6],['lagoon',1]];
+const SHAPES=[['round',3],['long',2.5],['twin',2],['crescent',2],['fingers',1.6],['lagoon',1],['atoll',2],['archipelago',1.4],['fjord',1.5]];
+const SHAPE_NAMES={round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島'};
+const FEATURE_NAMES={caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰'};
+const SEA_SHAPES=new Set(['atoll','archipelago','fjord','lagoon']);
 const TERRAINS=SHAPES;
 const TIERS={
   normal:{lo:1,hi:19,radius:[8.1,8.8],amp:[1.6,2.6],peaks:[1,2],branches:[2,3],river:.45,pond:.4,shapes:SHAPES.filter(([k])=>k!=='lagoon'),minWalk:45,minLand:135},
   silver:{lo:1,hi:19,radius:[8.9,9.5],amp:[2.1,3.1],peaks:[1,3],branches:[3,4],river:.6,pond:.5,shapes:SHAPES,minWalk:60,minLand:182},
   gold:{lo:1,hi:19,radius:[9.5,10.2],amp:[2.4,3.5],peaks:[2,3],branches:[4,5],river:.7,pond:.55,shapes:SHAPES,minWalk:70,minLand:202},
 };
-const START_FAMILIES={forest:[['classic',3],['forest',2]],mountain:[['mountain',1]],rice:[['inari',1]],jiufen:[['jiufen',1]]};
+const START_FAMILIES={forest:[['classic',3],['forest',2]],mountain:[['mountain',1]],rice:[['inari',1]],jiufen:[['jiufen',1]],city:[['urban',1],['cyber',1]]};
 const SILVER_FAMILIES=[['jiufen',.8],['mirror',2],['bamboo',2],['snow',1.5],['gongen',1.5],['phantom',1.2],['ruin',1],['royal',.7],['urban',.7],['cyber',.7],['mountain',.6],['inari',.6]];
 function valueNoise(R,n=7){const v=Array.from({length:n*n},()=>R()*2-1),f=t=>t*t*(3-2*t);return (x,z)=>{x=((x%n)+n)%n;z=((z%n)+n)%n;const x0=Math.floor(x),z0=Math.floor(z),x1=(x0+1)%n,z1=(z0+1)%n,u=f(x-x0),w=f(z-z0),a=v[z0*n+x0],b=v[z0*n+x1],c=v[z1*n+x0],d=v[z1*n+x1];return a+(b-a)*u+(c-a)*w+(a-b-c+d)*u*w}}
 function fbm(R){const n1=valueNoise(R),n2=valueNoise(R),ox=R()*7,oz=R()*7;return (x,z)=>.68*n1(x/4.2+ox,z/4.2+oz)+.32*n2(x/2.1+oz,z/2.1+ox)}
@@ -100,16 +151,24 @@ const NB=[[1,0],[-1,0],[0,1],[0,-1]];
 function route(starts,goal,cost){const dist=new Float64Array(441).fill(Infinity),prev=new Int16Array(441).fill(-1),done=new Uint8Array(441);for(const s of starts)dist[s]=0;for(;;){let i=-1,best=Infinity;for(let k=0;k<441;k++)if(!done[k]&&dist[k]<best){best=dist[k];i=k}if(i<0)return null;if(goal(i)){const out=[];for(let k=i;k>=0;k=prev[k])out.unshift(k);return out}done[i]=1;const x=i%N,z=Math.floor(i/N);for(const [dx,dz] of NB){if(!valid(x+dx,z+dz))continue;const j=key(x+dx,z+dz);if(done[j])continue;const c=cost(i,j);if(c===Infinity)continue;if(dist[i]+c<dist[j]){dist[j]=dist[i]+c;prev[j]=i}}}}
 function buildIsland(seed,theme,tierName='normal',safe=false){
   const R=seedRandom(seed),T=TIERS[tierName]||TIERS.normal;
-  if(!START_THEMES.includes(theme))theme=START_THEMES[Math.floor(R()*START_THEMES.length)];
+  if(!START_THEMES.includes(theme))theme=NATURE_THEMES[Math.floor(R()*NATURE_THEMES.length)];
+  const city=theme==='city',cityFam=city?weighted(tierName==='normal'?[['urban',1],['cyber',1.2]]:[['urban',1],['cyber',1]],R):null;
   const span=([a,b])=>a+R()*(b-a),count=([a,b])=>a+Math.floor(R()*(b-a+1));
-  const shape=safe?'round':weighted(T.shapes,R),rad=(safe?T.radius[1]:span(T.radius))*({long:1.06,twin:1.12,crescent:1.1,fingers:1.18,lagoon:1.06}[shape]||1),cx=10+(R()-.5)*1.4,cz=10+(R()-.5)*1.4,ang=R()*Math.PI*2,ca=Math.cos(ang),sa=Math.sin(ang);
+  const shape=safe?'round':weighted(city?T.shapes.filter(([k])=>!['archipelago','atoll','fingers'].includes(k)):T.shapes,R),rad=(safe?T.radius[1]:span(T.radius))*({long:1.06,twin:1.12,crescent:1.1,fingers:1.18,lagoon:1.06,atoll:1.1,archipelago:1.02,fjord:1.12}[shape]||1),cx=10+(R()-.5)*1.4,cz=10+(R()-.5)*1.4,ang=R()*Math.PI*2,ca=Math.cos(ang),sa=Math.sin(ang);
   const coastN=fbm(R),reliefN=fbm(R),woodN=fbm(R),fingers=3+Math.floor(R()*3),fph=R()*6.283;
+  // v170 shapes: an atoll ring with one channel, a scattered archipelago, deep fjord inlets.
+  const chan=R()*6.283,angDiff=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+  const blobs=[{u:(R()-.5)*rad*.3,v:(R()-.5)*rad*.3,r:rad*.7}];for(let k=0,n=4+Math.floor(R()*3),a0=R()*6.283;k<n;k++){const a=a0+k*6.283/n+(R()-.5)*.6,d=rad*(.8+R()*.22);blobs.push({u:Math.cos(a)*d,v:Math.sin(a)*d,r:rad*(.17+R()*.15)})}
+  const inlets=Array.from({length:2+Math.floor(R()*2)},()=>({a:R()*6.283,w:.75+R()*.45,depth:.22+R()*.2}));
   const shapeD=(x,z)=>{const dx=x-cx,dz=z-cz,u=dx*ca+dz*sa,v=-dx*sa+dz*ca,r=Math.hypot(dx,dz);switch(shape){
     case 'long':return Math.hypot(u/(rad*1.17),v/(rad*.74));
     case 'twin':{const o=rad*.42;return Math.min(Math.hypot(u-o,v*1.06),Math.hypot(u+o,v*1.06))/(rad*.67)}
     case 'crescent':return Math.hypot(u-rad*.8,v)<rad*.5?2:r/rad;
     case 'fingers':return r/(rad*(.76+.24*Math.cos(fingers*Math.atan2(dz,dx)+fph)));
     case 'lagoon':return r<rad*.32?2:r/rad;
+    case 'atoll':return r<rad*.43||angDiff(Math.atan2(v,u),chan)*r<1.15?2:r/rad;
+    case 'archipelago':return Math.min(...blobs.map(b=>Math.hypot(u-b.u,v-b.v)/b.r));
+    case 'fjord':{const a=Math.atan2(v,u);for(const f of inlets)if(r>rad*f.depth&&angDiff(a,f.a)*r<f.w)return 2;return r/rad}
     default:return r/rad}};
   const g=Array.from({length:441},()=>cell());
   const half=(T.hi-T.lo)/2,mid=(T.hi+T.lo)/2,edge=(x,z)=>{const e=Math.max(Math.abs(x-mid),Math.abs(z-mid))-(half-2.6);return e>0?(e/2.6)**2*.5:0};
@@ -117,21 +176,33 @@ function buildIsland(seed,theme,tierName='normal',safe=false){
   for(let z=T.lo;z<=T.hi;z++)for(let x=T.lo;x<=T.hi;x++)if(shapeD(x,z)+edge(x,z)+(safe?.08:.27)*coastN(x*1.25,z*1.25)<1)g[key(x,z)]=cell(2);
   // Keep the main landmass and islets of 4+ cells.
   const comp=new Int16Array(441).fill(-1),sizes=[];for(let i=0;i<441;i++){if(!g[i].h||comp[i]>=0)continue;const id=sizes.length,q=[i];comp[i]=id;for(let k=0;k<q.length;k++){const x=q[k]%N,z=Math.floor(q[k]/N);for(const [dx,dz] of NB){if(!valid(x+dx,z+dz))continue;const j=key(x+dx,z+dz);if(g[j].h&&comp[j]<0){comp[j]=id;q.push(j)}}}sizes.push(q.length)}
-  if(!sizes.length)return null;const mainId=sizes.indexOf(Math.max(...sizes));if(!safe&&Math.max(...sizes)<T.minLand)return null;for(let i=0;i<441;i++)if(g[i].h&&comp[i]!==mainId&&sizes[comp[i]]<4)g[i]=cell();
+  if(!sizes.length)return null;const mainId=sizes.indexOf(Math.max(...sizes));if(!safe&&Math.max(...sizes)<T.minLand*(shape==='archipelago'?.62:shape==='atoll'?.8:1))return null;for(let i=0;i<441;i++)if(g[i].h&&comp[i]!==mainId&&sizes[comp[i]]<4)g[i]=cell();
   const main=i=>g[i].h>0&&comp[i]===mainId;
   // Distance to the sea.
   const dc=new Int16Array(441).fill(0),q=[];for(let i=0;i<441;i++){if(!g[i].h)continue;const x=i%N,z=Math.floor(i/N);if(NB.some(([dx,dz])=>!valid(x+dx,z+dz)||!g[key(x+dx,z+dz)].h)){dc[i]=1;q.push(i)}}
   for(let k=0;k<q.length;k++){const i=q[k],x=i%N,z=Math.floor(i/N);for(const [dx,dz] of NB){if(!valid(x+dx,z+dz))continue;const j=key(x+dx,z+dz);if(g[j].h&&!dc[j]){dc[j]=dc[i]+1;q.push(j)}}}
   const inner=(d)=>{const list=[];for(let i=0;i<441;i++)if(main(i)&&dc[i]>=d)list.push(i);return list};
   // Relief: noise everywhere inland, plus peaks and flat-topped plateaus.
-  const amp=(safe?1.2:span(T.amp))*(theme==='mountain'?1.35:theme==='rice'?.72:theme==='jiufen'?1.55:1),peaks=[],plateaus=[];
+  const amp=(safe?1.2:span(T.amp))*(theme==='mountain'?1.35:theme==='rice'?.72:theme==='jiufen'?1.55:city?.5:1),peaks=[],plateaus=[];
   const deep=inner(3);
+  // v170 landforms: a crater lake, a gorge cut in from the sea, stepped terraces, a raised tableland with cliffs, twin peaks.
+  const feature=safe||!deep.length?'none':weighted(city?[['none',4],['mesa',1]]:theme==='jiufen'?[['none',2],['terraces',1.4],['canyon',.8]]:[['none',2.2],['caldera',theme==='mountain'?1.6:1],['canyon',1],['terraces',theme==='rice'?2.6:1],['mesa',1],['twinpeaks',theme==='mountain'?1.2:.6]],R);
+  const fc=deep.length?deep[Math.floor(R()*deep.length)]:0,fx0=fc%N,fz0=Math.floor(fc/N),fang=R()*6.283,coastPts=[];for(let i=0;i<441;i++)if(main(i)&&dc[i]===1)coastPts.push(i);
+  const gorgeFrom=coastPts.length?coastPts.map(i=>({i,d:-Math.hypot(i%N-fx0,Math.floor(i/N)-fz0)+R()*3})).sort((a,b)=>a.d-b.d).pop().i:fc,gx=gorgeFrom%N,gz=Math.floor(gorgeFrom/N);
+  const segD=(x,z)=>{const vx=fx0-gx,vz=fz0-gz,L=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-gx)*vx+(z-gz)*vz)/L));return Math.hypot(x-gx-t*vx,z-gz-t*vz)};
+  if(feature==='twinpeaks')for(const s of [-1,1])peaks.push({x:fx0+Math.cos(fang)*2.2*s,z:fz0+Math.sin(fang)*2.2*s,a:2.6+R()*.8,s:3.2});
   if(!safe&&deep.length){for(let k=0,n=count(T.peaks)+(theme==='mountain'||theme==='jiufen'?1:0);k<n;k++){const i=deep[Math.floor(R()*deep.length)];peaks.push({x:i%N,z:Math.floor(i/N),a:(1.2+R()*1.8)*(theme==='mountain'?1.4:theme==='jiufen'?1.5:1),s:(3+R()*5)*(theme==='jiufen'?1.6:1)})}if(R()<(theme==='rice'?.35:theme==='jiufen'?.2:.6)){const i=deep[Math.floor(R()*deep.length)];plateaus.push({x:i%N,z:Math.floor(i/N),r:1.6+R()*1.8,lift:1+Math.floor(R()*2)})}}
-  for(let i=0;i<441;i++){if(!g[i].h)continue;const x=i%N,z=Math.floor(i/N),inland=Math.min(1,(dc[i]-1)/3);let h=2+inland*amp*(.55+.45*reliefN(x,z));for(const p of peaks)h+=inland*p.a*Math.exp(-((x-p.x)**2+(z-p.z)**2)/p.s);for(const p of plateaus)if(Math.hypot(x-p.x,z-p.z)<=p.r)h=Math.max(h,2+p.lift+Math.round(amp*.6));g[i].h=Math.max(2,Math.min(7,Math.round(h)))}
+  for(let i=0;i<441;i++){if(!g[i].h)continue;const x=i%N,z=Math.floor(i/N),inland=Math.min(1,(dc[i]-1)/3);let h=2+inland*amp*(.55+.45*reliefN(x,z));for(const p of peaks)h+=inland*p.a*Math.exp(-((x-p.x)**2+(z-p.z)**2)/p.s);for(const p of plateaus)if(Math.hypot(x-p.x,z-p.z)<=p.r)h=Math.max(h,2+p.lift+Math.round(amp*.6));
+    const fd=Math.hypot(x-fx0,z-fz0);
+    if(feature==='caldera'){h+=inland*3.3*Math.exp(-((fd-2.6)**2)/1.1);if(fd<1.7)h=Math.min(h,3+inland)}
+    else if(feature==='terraces'&&fd<6)h=Math.max(h,2+Math.max(0,4-Math.floor(fd/1.35)));
+    else if(feature==='mesa'){const pu=(x-cx)*Math.cos(fang)+(z-cz)*Math.sin(fang);if(pu>rad*.12)h+=2*Math.min(1,inland*1.5)}
+    else if(feature==='canyon'){const sd=segD(x,z);if(sd<1.05)h=2;else if(sd<2.4)h+=1.1}
+    g[i].h=Math.max(2,Math.min(7,Math.round(h)))}
   // Median passes turn noisy speckle into terraces: larger level areas joined by slopes the paths climb.
   for(const r of [1,1,0]){const next=g.map(a=>a.h);for(let i=0;i<441;i++){if(!g[i].h)continue;const x=i%N,z=Math.floor(i/N),hs=[];for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!r&&dx&&dz)continue;if(!valid(x+dx,z+dz))continue;const b=g[key(x+dx,z+dz)];if(b.h)hs.push(b.h)}hs.sort((a,b)=>a-b);next[i]=hs[hs.length>>1]}for(let i=0;i<441;i++)if(g[i].h)g[i].h=next[i]}
   // Shrine on raised, fairly even ground, away from the coast, with room for a front approach.
-  const size=tierName==='gold'?4:tierName==='silver'?(R()<.6?4:3):3,sites=[];
+  const size=city?(cityFam==='urban'||tierName!=='normal'?4:3):tierName==='gold'?4:tierName==='silver'?(R()<.6?4:3):3,sites=[];
   for(let z=T.lo+1;z<=T.hi-size-1;z++)for(let x=T.lo+1;x<=T.hi-size;x++){let ok=true,sum=0,lo=9,hi=0,minDc=99;for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const i=key(x+dx,z+dz);if(!main(i)||dc[i]<2){ok=false;break}sum+=g[i].h;lo=Math.min(lo,g[i].h);hi=Math.max(hi,g[i].h);minDc=Math.min(minDc,dc[i])}if(!ok)continue;for(let dx=0;dx<size;dx++)if(!main(key(x+dx,z+size)))ok=false;if(!ok)continue;const mean=sum/(size*size);sites.push({x,z,h:Math.max(2,Math.round(mean)),score:mean*(theme==='jiufen'?1.8:.9)+Math.min(minDc,4)*.35-(hi-lo)*.6+R()*1.4})}
   if(!sites.length)return null;sites.sort((a,b)=>b.score-a.score);const site=sites[Math.floor(R()*Math.min(3,sites.length))],h0=site.h;
   const foot=new Set(),apron=[];for(let dz=0;dz<size;dz++)for(let dx=0;dx<size;dx++){const i=key(site.x+dx,site.z+dz);foot.add(i);g[i].h=h0}
@@ -156,24 +227,32 @@ function buildIsland(seed,theme,tierName='normal',safe=false){
   const dry=i=>main(i)&&!foot.has(i)&&!isPath(i)&&!g[i].o&&!near(i);
   if(!safe&&R()<T.river+(theme==='mountain'?.2:0)){const src=inner(3).filter(dry).sort((a,b)=>g[b].h-g[a].h).slice(0,6);if(src.length){let cur=src[Math.floor(R()*src.length)];const seen=new Set();for(let n=0;n<28;n++){seen.add(cur);if(!isPath(cur))g[cur].t='water';const x=cur%N,z=Math.floor(cur/N);let next=-1,best=Infinity,sea=false;for(const [dx,dz] of NB){if(!valid(x+dx,z+dz)){sea=true;continue}const j=key(x+dx,z+dz);if(!g[j].h){sea=true;continue}if(seen.has(j)||foot.has(j)||apron.includes(j)||g[j].o==='pier')continue;const v=g[j].h+R()*.6+(isPath(j)?.4:0);if(v<best){best=v;next=j}}if(sea||next<0)break;if(!isPath(next))g[next].h=Math.min(g[next].h,g[cur].h);cur=next}}}
   if(!safe&&R()<T.pond+(theme==='rice'?.35:0)){const c=inner(3).filter(dry);if(c.length){const p=c[Math.floor(R()*c.length)],px=p%N,pz=Math.floor(p/N),r=1.1+R()*.9,cells=[];for(let i=0;i<441;i++){if(!dry(i))continue;if(Math.hypot(i%N-px,Math.floor(i/N)-pz)<=r)cells.push(i)}const lvl=Math.min(...cells.map(i=>g[i].h));for(const i of cells){g[i].t='water';g[i].h=lvl}}}
+  if(feature==='caldera'){const cells=[];for(let i=0;i<441;i++)if(dry(i)&&Math.hypot(i%N-fx0,Math.floor(i/N)-fz0)<1.75)cells.push(i);if(cells.length>=2){const lvl=Math.min(...cells.map(i=>g[i].h));for(const i of cells){g[i].t='water';g[i].h=lvl}}}
+  if(feature==='canyon')for(let i=0;i<441;i++)if(dry(i)&&segD(i%N,Math.floor(i/N))<.75)g[i].t='water';
   // Fields, woods, flowers and rocks in patches rather than scattered evenly.
   const open=i=>main(i)&&g[i].t==='grass'&&!g[i].o&&!foot.has(i)&&!near(i);
   for(let i=0;i<441;i++){if(!g[i].h||!open(i)&&comp[i]===mainId)continue;if(g[i].t!=='grass'||g[i].o||foot.has(i))continue;const x=i%N,z=Math.floor(i/N),w=woodN(x,z),r=R(),h=g[i].h;
-    if(theme==='rice'){if(h<=4&&w<.1&&r<.55)g[i].t='rice';else if(w>.3&&r<.7)g[i].o=['tree','bamboo','tree'][Math.floor(R()*3)];else if(r<.06)g[i].o='flower'}
+    if(theme==='rice'){if((h<=4||feature==='terraces')&&w<.1&&r<.55)g[i].t='rice';else if(w>.3&&r<.7)g[i].o=['tree','bamboo','tree'][Math.floor(R()*3)];else if(r<.06)g[i].o='flower'}
     else if(theme==='jiufen'){if(w>.25&&r<.5)g[i].o=['tree','pine','tree'][Math.floor(R()*3)];else if(h>=6&&r<.15)g[i].o='rock';else if(r<.03)g[i].o='flower'}
+    else if(city){if(w>.42&&r<.4)g[i].o=['tree','sakura','tree'][Math.floor(R()*3)];else if(r<.03)g[i].o='flower'}
     else if(theme==='mountain'){if(h>=5&&r<.32)g[i].o='rock';else if(w>.12&&r<.75)g[i].o=['tree','tree','bamboo'][Math.floor(R()*3)];else if(r<.04)g[i].o='flower'}
     else{if(w>.05&&r<.72)g[i].o=['tree','tree','bamboo'][Math.floor(R()*3)];else if(w<-.25&&r<.18)g[i].o='flower';else if(h>=5&&r<.12)g[i].o='rock'}}
   const blossom=weighted(theme==='jiufen'?[['maple',1],['',4]]:theme==='mountain'?[['maple',2],['',3]]:[['sakura',1.4],['maple',1],['',3]],R);if(blossom)for(let i=0;i<441;i++)if(g[i].o==='tree'&&R()<.28)g[i].o=blossom;
   if(theme==='jiufen'){const shops=new Set();for(let i=0;i<441;i++){if(!isPath(i))continue;const x=i%N,z=Math.floor(i/N);for(const [dx,dz] of NB){if(!valid(x+dx,z+dz))continue;const j=key(x+dx,z+dz),b=g[j];if(!main(j)||b.t!=='grass'||foot.has(j)||apron.includes(j)||near(j)||b.o==='pier'||Math.abs(b.h-g[i].h)>1||shops.has(j))continue;if(b.o&&!['tree','pine','flower','rock','maple'].includes(b.o))continue;const r=R();if(r<.38){b.o='jfhouse';b.v=Math.floor(R()*6)}else if(r<.5)b.o='jflantern';else if(r<.54)b.o='teahouse';else continue;shops.add(j)}}}
-  const fam=tierName==='gold'?weighted(GOLD_FAMILIES,R):tierName==='silver'?weighted(SILVER_FAMILIES,R):weighted(START_FAMILIES[theme],R);
+  const fam=city?cityFam:tierName==='gold'?weighted(noCity(GOLD_FAMILIES),R):tierName==='silver'?weighted(noCity(SILVER_FAMILIES),R):weighted(START_FAMILIES[theme],R);
   shrine(g,site.x,site.z,size,fam,seed);
   if(DISTRICTS[fam])district(g,{x:site.x,z:site.z,size},fam,R);
+  if(city){cityStreets(g,fam,R,i=>main(i)&&!foot.has(i)&&!near(i));harbor(g,{x:site.x,z:site.z,size},fam)}
   const season=weighted(theme==='jiufen'?[['autumn',3],['winter',2],['summer',3]]:theme==='mountain'?[['autumn',6],['winter',1.5],['summer',2.5]]:theme==='rice'?[['spring',3],['summer',5],['autumn',2]]:[['spring',3.5],['summer',4],['autumn',2.5]],R);
-  const island={tiles:g,bridges:[],season,timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:shape,theme,tier:tierName};
+  const landCells=g.filter(a=>a.h).length,watery=SEA_SHAPES.has(shape)||landCells<180;
+  if(!safe&&watery&&R()<.45)seabedShrine(g,R,seed+11);
+  if(!safe&&watery&&R()<.6)seaRail(g,R);
+  if(!safe&&R()<.55)seaStacks(g,R,2+Math.floor(R()*4));
+  const island={tiles:g,bridges:[],season,timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:shape,feature,theme,tier:tierName};
   const sp=spawn(g);if(sp<0||!allShrinesReachable(g))return null;
   if(distances(graph(g),sp).size<(safe?20:T.minWalk))return null;
   // Leave room for at least one more shrine from a generation ticket.
-  if(!safe)try{expandIsland(island,seed^0x2545f491);if(theme==='jiufen')for(const k of [1,2,3])expandIsland(island,seed*31+k)}catch(e){return null}
+  if(!safe)try{expandIsland(island,seed^0x2545f491,'land');if(theme==='jiufen')for(const k of [1,2,3])expandIsland(island,seed*31+k,'land')}catch(e){return null}
   return island;
 }
 function graph(g){const nodes=new Set(),edges=new Map();for(let i=0;i<g.length;i++){const a=g[i];if(a.h>0&&['grass','path'].includes(a.t)&&['','flower','firefly','torii','pier'].includes(a.o))nodes.add(i)}for(const i of nodes){const a=g[i],list=[];for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){const x=i%N+dx,z=Math.floor(i/N)+dz;if(!valid(x,z))continue;const j=key(x,z),b=g[j];if(nodes.has(j)&&(a.h===b.h||Math.abs(a.h-b.h)===1&&(a.t==='path'&&b.t==='path'||['torii','pier'].includes(a.o)||['torii','pier'].includes(b.o))))list.push(j)}edges.set(i,list)}return {nodes,edges}}
@@ -189,7 +268,9 @@ const EXPAND_FAMILIES={
   2:[['classic',3],['forest',3],['inari',3],['bamboo',2],['ruin',1]],
 };
 const DISTRICTS={jiufen:['jfhouse','jfhouse','jfhouse','jflantern','teahouse'],royal:['lamp','tree','lamp','flower','tree','rock'],urban:['city','city','shop'],cyber:['cybercity','cybercity','cybershop']};
-function pickFamily(size,R){const list=EXPAND_FAMILIES[size];let r=R()*list.reduce((n,[,w])=>n+w,0);for(const [k,w] of list){r-=w;if(r<0)return k}return list[0][0]}
+const CITY_EXPAND={4:[['urban',1],['cyber',1]],3:[['cyber',1]],2:[]};
+function familiesFor(size,city){return city?CITY_EXPAND[size]:noCity(EXPAND_FAMILIES[size])}
+function pickFamily(size,R,city=false){const list=familiesFor(size,city);let r=R()*list.reduce((n,[,w])=>n+w,0);for(const [k,w] of list){r-=w;if(r<0)return k}return list[0][0]}
 function district(tiles,p,family,R){
   const outer=DISTRICTS[family];if(!outer)return false;
   const backup=clone(tiles),ring1=[],ring2=[],paved=[];
@@ -197,7 +278,7 @@ function district(tiles,p,family,R){
     if(!valid(tx,tz))continue;
     if(tx>=p.x&&tx<p.x+p.size&&tz>=p.z&&tz<p.z+p.size)continue;
     if(tz>=p.z+p.size&&tx>=p.x-1&&tx<=p.x+p.size)continue; // keep the front approach clear
-    const a=tiles[key(tx,tz)];if(!a.h)continue;
+    const a=tiles[key(tx,tz)];if(!a.h||a.b||a.u||a.f)continue;
     const ring=Math.max(tx<p.x?p.x-tx:tx>=p.x+p.size?tx-p.x-p.size+1:0,tz<p.z?p.z-tz:tz>=p.z+p.size?tz-p.z-p.size+1:0);
     if(a.t==='path'&&!a.o){if(ring===2)paved.push(key(tx,tz));continue}
     if(a.t!=='grass'||!['','tree','flower','bamboo','rock','sakura','maple','hydrangea','pine','iris','camellia'].includes(a.o))continue;
@@ -230,8 +311,8 @@ function harbor(tiles,p,family){
 }
 // Generation-ticket shrine: a 2×2–4×4 spot of grass (natural trees, flowers and rocks are cleared; a one-level
 // step is levelled) with a walkable cell in front, still reachable from the landing.
-function expandIsland(island,seed,force=null){const g=clone(island),R=seedRandom(seed),choices=[],natural=new Set(['','tree','flower','bamboo','rock','sakura','maple','hydrangea','pine','iris','camellia']),sp=spawn(g.tiles),reach=sp<0?new Map():distances(graph(g.tiles),sp);for(const step of [1,2]){for(const size of [4,3,2])for(let z=1;z<=19-size;z++)for(let x=1;x<=19-size;x++){let lo=9,hi=0,objs=0,ok=true;const count={};for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const a=g.tiles[key(x+dx,z+dz)];if(!a.h||!['grass','rice'].includes(a.t)||!natural.has(a.o)){ok=false;break}lo=Math.min(lo,a.h);hi=Math.max(hi,a.h);count[a.h]=(count[a.h]||0)+1;if(a.o||a.t==='rice')objs++}if(!ok||hi-lo>step)continue;const h=hi-lo===2?lo+1:(count[hi]||0)>(count[lo]||0)?hi:lo;const fronts=Array.from({length:size},(_,j)=>key(x+j,z+size)).filter(k=>{const a=g.tiles[k];return a.h===h&&['','flower','torii','firefly'].includes(a.o)&&['grass','path'].includes(a.t)});if(!fronts.length)continue;choices.push({x,z,size,h,cost:objs*.6+(hi-lo)*size+R()*2+(fronts.some(k=>reach.has(k))?0:50)})}if(choices.length)break}ensure(choices.length,'沒有足夠連續空地；請先清理空間');const sizes=[4,3,2].filter(n=>choices.some(c=>c.size===n)),sw={4:.45,3:.35,2:.2};let roll=R()*sizes.reduce((n,k)=>n+sw[k],0),first=sizes[sizes.length-1];for(const k of sizes){roll-=sw[k];if(roll<0){first=k;break}}const ordered=[first,...sizes.filter(k=>k!==first)].flatMap(k=>choices.filter(c=>c.size===k).sort((a,b)=>a.cost-b.cost)).slice(0,40);for(const p of ordered){if(force&&!EXPAND_FAMILIES[p.size].some(([k])=>k===force))continue;const family=force||pickFamily(p.size,R);const candidate=clone(g);for(let dz=0;dz<p.size;dz++)for(let dx=0;dx<p.size;dx++)candidate.tiles[key(p.x+dx,p.z+dz)].h=p.h;const i=shrine(candidate.tiles,p.x,p.z,p.size,family,seed);if(allShrinesReachable(candidate.tiles)){district(candidate.tiles,p,family,R);return {island:candidate,shrine:i,family}}}ensure(false,'找不到連通既有參道的神社空地')}
-function place(island,inventory,tool,i){ensure(Number.isInteger(i)&&i>=0&&i<441,'無效地格');ensure(tool==='erase'||Object.hasOwn(items,tool),'此工具未在雲端版開放');const g=clone(island),inv={...inventory},a=g.tiles[i];ensure(!['shrine','shrine_part'].includes(a.o),'神社為永久建築，不能拆除或直接改建');if(tool==='erase'){ensure(a.o!==''||a.t!=='grass'&&!a.b,'此處已清空');a.o='';a.t=a.b?'path':'grass';delete a.v;return {island:g,inventory:inv}}ensure(!a.b,'吊橋橋面只能通行，不能放置物塊');ensure((inv[tool]||0)>0,'物塊不足，請至信仰商店抽取');if(tool==='raise'){ensure(!a.o&&a.h<8,'只能升高空地');a.h++}else if(['grass','water','path','rice'].includes(tool)){ensure(a.h>0&&!a.o,'請先準備空地');a.t=tool}else{ensure(a.h>0&&!a.o&&['grass','path'].includes(a.t),'需要乾燥空地');a.o=tool;if(tool.endsWith('shop'))a.v=i%14}inv[tool]--;ensure(allShrinesReachable(g.tiles),'此操作會封閉既有神社參道');return {island:g,inventory:inv}}
+function expandIsland(island,seed,force=null){const g=clone(island),R=seedRandom(seed),city=island.theme==='city',landOnly=force==='land';if(landOnly)force=null;if(force==='seabed'||!force&&!landOnly&&!island.sky&&seedRandom(mixSeed(seed))()<.12){const at=seabedShrine(g.tiles,R,seed);if(at>=0)return {island:g,shrine:at,family:'seabed'};ensure(force!=='seabed','找不到適合海底神社的海域')}const choices=[],natural=new Set(['','tree','flower','bamboo','rock','sakura','maple','hydrangea','pine','iris','camellia']),sp=spawn(g.tiles),reach=sp<0?new Map():distances(graph(g.tiles),sp);for(const step of [1,2]){for(const size of [4,3,2])for(let z=1;z<=19-size;z++)for(let x=1;x<=19-size;x++){let lo=9,hi=0,objs=0,ok=true;const count={};for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const a=g.tiles[key(x+dx,z+dz)];if(!a.h||!['grass','rice'].includes(a.t)||!natural.has(a.o)){ok=false;break}lo=Math.min(lo,a.h);hi=Math.max(hi,a.h);count[a.h]=(count[a.h]||0)+1;if(a.o||a.t==='rice')objs++}if(!ok||hi-lo>step)continue;const h=hi-lo===2?lo+1:(count[hi]||0)>(count[lo]||0)?hi:lo;const fronts=Array.from({length:size},(_,j)=>key(x+j,z+size)).filter(k=>{const a=g.tiles[k];return a.h===h&&['','flower','torii','firefly'].includes(a.o)&&['grass','path'].includes(a.t)});if(!fronts.length)continue;choices.push({x,z,size,h,cost:objs*.6+(hi-lo)*size+R()*2+(fronts.some(k=>reach.has(k))?0:50)})}if(choices.length)break}ensure(choices.length,'沒有足夠連續空地；請先清理空間');const sizes=[4,3,2].filter(n=>choices.some(c=>c.size===n)),sw={4:.45,3:.35,2:.2};let roll=R()*sizes.reduce((n,k)=>n+sw[k],0),first=sizes[sizes.length-1];for(const k of sizes){roll-=sw[k];if(roll<0){first=k;break}}const ordered=[first,...sizes.filter(k=>k!==first)].flatMap(k=>choices.filter(c=>c.size===k).sort((a,b)=>a.cost-b.cost)).slice(0,90);for(const p of ordered){if(force&&!EXPAND_FAMILIES[p.size].some(([k])=>k===force))continue;if(!force&&!familiesFor(p.size,city).length)continue;const family=force||pickFamily(p.size,R,city);const candidate=clone(g);for(let dz=0;dz<p.size;dz++)for(let dx=0;dx<p.size;dx++)candidate.tiles[key(p.x+dx,p.z+dz)].h=p.h;const i=shrine(candidate.tiles,p.x,p.z,p.size,family,seed);if(allShrinesReachable(candidate.tiles)){district(candidate.tiles,p,family,R);return {island:candidate,shrine:i,family}}}ensure(false,'找不到連通既有參道的神社空地')}
+function place(island,inventory,tool,i){ensure(Number.isInteger(i)&&i>=0&&i<441,'無效地格');ensure(tool==='erase'||Object.hasOwn(items,tool),'此工具未在雲端版開放');const g=clone(island),inv={...inventory},a=g.tiles[i];ensure(!['shrine','shrine_part'].includes(a.o),'神社為永久建築，不能拆除或直接改建');if(tool==='erase'){ensure(a.o!==''||a.t!=='grass'&&!a.b&&!a.u,'此處已清空');a.o='';a.t=a.b||a.u?'path':'grass';delete a.v;return {island:g,inventory:inv}}ensure(!a.b&&!a.u,a.u?'海底隧道只能通行，不能放置物塊':'吊橋橋面只能通行，不能放置物塊');ensure(!(a.r&&tool==='raise'),'海上鐵道經過這裡，不能升地');ensure((inv[tool]||0)>0,'物塊不足，請至信仰商店抽取');if(tool==='raise'){ensure(!a.o&&a.h<8,'只能升高空地');a.h++}else if(['grass','water','path','rice'].includes(tool)){ensure(a.h>0&&!a.o,'請先準備空地');a.t=tool}else{ensure(a.h>0&&!a.o&&['grass','path'].includes(a.t),'需要乾燥空地');a.o=tool;if(tool.endsWith('shop'))a.v=i%14}inv[tool]--;ensure(allShrinesReachable(g.tiles),'此操作會封閉既有神社參道');return {island:g,inventory:inv}}
 // One draw: 普通 60% blocks ×3 · 稀有 22% blocks ×2 · 生靈碎片 10% · 神職碎片 5% · 極稀有 3% block ×1
 function draw(inv,random,shards={staff:0,pet:0},minRare=false){
   const r=minRare?60+random()*40:random()*100,pickFrom=list=>list[Math.floor(random()*list.length)];
@@ -263,7 +344,7 @@ function normalizeStaff(island,now){
   return changed;
 }
 function staffNames(island){return new Set(shrineAnchors(island).flatMap(i=>island.tiles[i].residents||[]).map(r=>r.name))}
-function freeShrine(island){let best=-1,room=0;for(const i of shrineAnchors(island)){const a=island.tiles[i],free=staffCapacity(a)-(a.residents||[]).length;if(free>room){room=free;best=i}}return best}
+function freeShrine(island){let best=-1,room=0;const sea=i=>island.tiles[i].complex?.family==='seabed',all=shrineAnchors(island),land=all.filter(i=>!sea(i)&&staffCapacity(island.tiles[i])>(island.tiles[i].residents||[]).length);for(const i of land.length?land:all.filter(sea)){const a=island.tiles[i],free=staffCapacity(a)-(a.residents||[]).length;if(free>room){room=free;best=i}}return best}
 function addStaff(island,role,seed,now){
   ensure(Object.hasOwn(STAFF,role),'沒有這種神職');
   const at=freeShrine(island);ensure(at>=0,'神社人手已滿；用生成券增建神社可容納更多神職');
@@ -309,7 +390,7 @@ function autoPlace(island,inventory,tool,count,seed,opts={}){
   const cheb=(i,j)=>Math.max(Math.abs(i%N-j%N),Math.abs(Math.floor(i/N)-Math.floor(j/N)));
   const around=(i,r)=>{const out=[],x=i%N,z=Math.floor(i/N);for(let dz=-r;dz<=r;dz++)for(let dx=-r;dx<=r;dx++)if((dx||dz)&&valid(x+dx,z+dz))out.push(key(x+dx,z+dz));return out};
   const side=(i,fn)=>{const x=i%N,z=Math.floor(i/N);let n=0;for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])if(valid(x+dx,z+dz)&&fn(t[key(x+dx,z+dz)]))n++;return n};
-  const eligible=i=>{const a=t[i];if(!a.h||a.o||a.b||i===start)return false;if(tool==='torii')return a.t==='path';if(tool==='path')return a.t==='grass';if(entry.has(i))return false;if(tool==='raise')return a.t==='grass'&&a.h<8;return a.t==='grass'};
+  const eligible=i=>{const a=t[i];if(!a.h||a.o||a.b||a.u||i===start)return false;if(tool==='torii')return a.t==='path';if(tool==='path')return a.t==='grass';if(entry.has(i))return false;if(tool==='raise')return a.t==='grass'&&a.h<8;return a.t==='grass'};
   const score=i=>{
     const a=t[i],j=R()*.6,path=side(i,b=>b.t==='path'),water=side(i,b=>b.h>0&&b.t==='water'),sea=side(i,b=>!b.h),near=nearShrine[i],count=(r,fn)=>around(i,r).filter(k=>fn(t[k])).length;
     switch(tool){
@@ -399,4 +480,4 @@ function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 // fx / hostFx: wardrobe set effects of the worshipper and of the shrine's owner. Set bonuses do not count toward the daily cap.
 function rewards(player,owner,self,now,fx={},hostFx={}){resetDay(player,now);const cap=100+(fx.cap||0);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=cap,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;const bonus=(fx.worship||0)+(fx.self||0);addFaith(player,bonus);return {visitor:10+bonus,owner:0,bonus}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=cap,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const bonus=(fx.worship||0)+(fx.visit||0);addFaith(player,bonus);const n=Math.min(15,Math.max(0,100+(hostFx.cap||0)-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;const hostBonus=hostFx.host||0;addFaith(owner,hostBonus);return {visitor:20+bonus,owner:n+hostBonus,bonus,hostBonus}}
-export {buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};

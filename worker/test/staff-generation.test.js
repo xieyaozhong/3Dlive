@@ -86,10 +86,11 @@ test('moving never rerolls trained residents, adds to a varied team or replaces 
   island.pets = [{ id: 'kept-pet', kind: 'fox', name: '小森', seed: 127 }];
   const run = fixture(['monk', 'miko'], { island });
   const original = run('bootstrap');
-  const old = original.island.tiles.find(a => a.o === 'shrine').residents;
+  const main = isl => isl.tiles.find(a => a.o === 'shrine' && a.complex.family !== 'seabed'); // undersea shrines (v174) can share an island
+  const old = main(original.island).residents;
   for (const [i, kind] of ['normal', 'silver', 'gold'].entries()) {
     const r = run('regen', [], { theme: 'mountain', kind }, now + (i + 1) * 1000);
-    assert.deepEqual(r.island.tiles.find(a => a.o === 'shrine').residents, old);
+    assert.deepEqual(main(r.island).residents, old);
     assert.deepEqual(r.player.pets, original.player.pets);
     assert.equal(r.bonusStaff, undefined);
     assert.equal(r.player.faith, 70);
