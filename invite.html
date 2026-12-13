@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>森庭 MORINIWA · 好友邀請</title>
+<meta name="description" content="點開後用 Google 登入森庭，就能互相傳送到彼此的神社參拜。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="森庭 MORINIWA">
+<meta property="og:title" content="來森庭當我的神社好友">
+<meta property="og:description" content="點開後用 Google 登入，就會自動送出好友申請，可以互相傳送到彼此的神社參拜。">
+<meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/icon-512.png">
+<meta property="og:url" content="https://xieyaozhong.github.io/3Dlive/invite.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#182b29">
+<link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 0%,#24413b 0%,#162a29 55%,#101e1d 100%);color:#eee9d9;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+body{min-height:100vh;display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+main{width:min(100%,400px);background:#1c3430e6;border:1px solid #d6bf8755;border-radius:18px;padding:26px 22px;box-shadow:0 18px 50px #0008;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:#d6bf87}
+.torii{width:58px;height:58px;margin:14px auto 6px;display:block}
+h1{font-size:21px;margin:6px 0 4px;font-weight:650;letter-spacing:.04em}
+.code{display:inline-block;margin:10px 0 4px;padding:6px 14px;border:1px dashed #d6bf8799;border-radius:10px;font:600 18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#f3e3b3}
+p{line-height:1.6;margin:8px 0;color:#d9d2bd;font-size:14px}
+.btn{display:block;width:100%;margin:12px 0 0;padding:13px 14px;border-radius:12px;border:0;background:#eee6d0;color:#20352e;font:650 15px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:#eee6d0;border:1px solid #eee6d066}
+.btn[hidden],#inapp[hidden]{display:none}
+#inapp{margin-top:14px;text-align:left}
+#inapp ol{padding-left:20px;margin:8px 0;font-size:14px;line-height:1.7;color:#eee9d9}
+.hint{font-size:12px;color:#b9b19b;text-align:center}
+.dots::after{content:'';animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">MORINIWA · 好友邀請</div>
+  <svg class="torii" viewBox="0 0 64 64" aria-hidden="true"><path fill="#c8463c" d="M6 14c9 3 43 3 52 0l-2 7H8z"/><rect x="10" y="23" width="44" height="5" rx="1" fill="#c8463c"/><rect x="15" y="20" width="6" height="40" rx="1" fill="#c8463c"/><rect x="43" y="20" width="6" height="40" rx="1" fill="#c8463c"/><rect x="29" y="23" width="6" height="8" fill="#a83a32"/></svg>
+  <h1 id="who">好友邀請你來森庭</h1>
+  <div id="codeBox" hidden><span class="code" id="code"></span></div>
+  <p id="msg">正在開啟森庭<span class="dots"></span></p>
+  <a id="go" class="btn" href="./island.html?online=1">進入森庭</a>
+  <div id="inapp" hidden>
+    <p>你現在在 <b id="app">App</b> 的內建瀏覽器裡，Google 不允許在這裡登入，所以要換到手機的瀏覽器開啟：</p>
+    <ol id="steps"></ol>
+    <a id="chrome" class="btn" hidden>用 Chrome 開啟</a>
+    <button id="copy" class="btn ghost" type="button">複製邀請連結</button>
+    <p class="hint">在瀏覽器開啟、用 Google 登入後，就會詢問是否送出好友申請。</p>
+  </div>
+</main>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), ua = navigator.userAgent || '';
+  var raw = q.get('c') || q.get('friend') || ((location.hash.match(/friend=([A-Fa-f0-9]{12})/) || [])[1]) || '';
+  var code = /^[A-Fa-f0-9]{12}$/.test(raw) ? raw.toUpperCase() : '';
+  var name = (q.get('n') || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 20);
+  var base = location.href.split('#')[0].replace(/invite\.html.*$/, '');
+  var target = base + 'island.html?online=1' + (code ? '&friend=' + code : '');
+  var self = base + 'invite.html?' + (code ? 'c=' + code + '&' : '') + 'openExternalBrowser=1' + (name ? '&n=' + encodeURIComponent(name) : '');
+  var $ = function (id) { return document.getElementById(id); };
+  if (name) $('who').textContent = name + ' 邀請你來森庭';
+  if (code) { $('code').textContent = code; $('codeBox').hidden = false; }
+  $('go').href = target;
+
+  // LINE opens links that carry openExternalBrowser=1 in the phone's own browser.
+  if (/\bLine\//i.test(ua) && q.get('openExternalBrowser') !== '1') { location.replace(self); return; }
+
+  function inApp() {
+    if (/\bLine\//i.test(ua)) return 'LINE';
+    if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return 'Facebook';
+    if (/Instagram/i.test(ua)) return 'Instagram';
+    if (/MicroMessenger/i.test(ua)) return '微信';
+    if (/KAKAOTALK/i.test(ua)) return 'KakaoTalk';
+    if (/Threads|Barcelona/i.test(ua)) return 'Threads';
+    if (/Android/i.test(ua) && /; wv\)/.test(ua)) return 'App';
+    if (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//.test(ua) && !navigator.standalone) return 'App';
+    return '';
+  }
+  var app = inApp();
+  if (!app) { setTimeout(function () { location.replace(target); }, 350); return; }
+
+  // Still inside a chat app's browser: explain how to leave it, and keep the friend code with the link.
+  var ios = /iPhone|iPad|iPod/i.test(ua), android = /Android/i.test(ua);
+  $('msg').textContent = '還差一步：請用手機的瀏覽器開啟。';
+  $('go').hidden = true; $('inapp').hidden = false; $('app').textContent = app;
+  var steps = ios
+    ? ['點畫面右下角或右上角的「分享」或「⋯」', '選「在 Safari 中開啟」或「用預設瀏覽器開啟」', '用 Google 登入森庭']
+    : ['點畫面右上角的「⋮」或「⋯」', '選「在瀏覽器中開啟」或「用 Chrome 開啟」', '用 Google 登入森庭'];
+  steps.forEach(function (s) { var li = document.createElement('li'); li.textContent = s; $('steps').appendChild(li); });
+  if (android) {
+    var c = $('chrome'); c.hidden = false;
+    c.href = 'intent://' + target.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(target) + ';end';
+  }
+  $('copy').onclick = function () {
+    var done = function () { $('copy').textContent = '已複製，貼到 Chrome 或 Safari 的網址列'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(self).then(done, function () { window.prompt('複製這個連結，貼到 Chrome 或 Safari：', self); });
+    else window.prompt('複製這個連結，貼到 Chrome 或 Safari：', self);
+  };
+})();
+</script>
+</body>
+</html>
