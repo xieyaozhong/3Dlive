@@ -20,7 +20,7 @@ function publicPlayer(p, now) {
     staff, pendingFaith: staff.reduce((n, r) => n + r.pending, 0), shards: p.shards || { staff: 0, pet: 0 },
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
-    guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), dressLeft: (p.dressPlan || []).length,
+    guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p),
   };
 }
@@ -59,7 +59,10 @@ function guestView(p, now) {
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
   // v151: every player who existed before silver/gold tickets gets one of each, once.
-  if (p.premiumGift === undefined) { p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.premiumGift = now; p._gift = { ...(p._gift || {}), silver: 1, gold: 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; p._migrated = changed; return p; };
+  if (p.premiumGift === undefined) { p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.premiumGift = now; p._gift = { ...(p._gift || {}), silver: 1, gold: 1 }; changed = true; }
+  // v153: new island generator; every existing player gets one generation, silver and gold ticket, once.
+  if (p.grant153 === undefined) { p.tickets = (p.tickets || 0) + 1; p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.grant153 = now; const g = p._gift || {}; p._gift = { ...g, tickets: (g.tickets || 0) + 1, silver: (g.silver || 0) + 1, gold: (g.gold || 0) + 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; p._migrated = changed; return p; };
+const GUIDE_REWARD = 100;
 const invalidateSession = p => { p.session = null; p.ritual = null; };
 
 // auth: { uid, name, provider } from a verified Firebase ID token.
@@ -85,7 +88,7 @@ export function handle(db, auth, d, now, rnd) {
     const p = {
       uid, name, code, faith: 0, tickets: 0, inventory: { ...starterInventory }, island: null, revision: 0,
       friendIds: [], incoming: [], outgoing: [], visits: [], session: null, ritual: null,
-      rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 }, terrainGift: 0, premiumGift: 0, silver: 0, gold: 0,
+      rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 }, terrainGift: 0, premiumGift: 0, grant153: 0, silver: 0, gold: 0,
     };
     db.putCode(code, uid); db.put(p);
     return state(p);
@@ -204,6 +207,12 @@ export function handle(db, auth, d, now, rnd) {
       result.hired = C.addStaff(p.island, w.role, seed(), now); p.wanderer = null;
       break;
     }
+    case 'guideReward':
+      C.ensure(p.island, '請先生成島嶼');
+      C.ensure(!p.guideReward, '新手指引獎勵已經領過了');
+      C.ensure((p.visits || []).length > 0, '完成第一次參拜後才能領取新手指引獎勵');
+      p.faith = Math.min(C.MAX_FAITH ?? 1000000, p.faith + GUIDE_REWARD); p.guideReward = now; result.guideReward = GUIDE_REWARD;
+      break;
     case 'recycle':
       Object.assign(result, L.recycle(p, d));
       break;
@@ -258,14 +267,14 @@ export function handle(db, auth, d, now, rnd) {
     }
     case 'regen': {
       C.ensure(p.island, '請先生成島嶼');
-      const kind = d.kind === 'gold' ? 'gold' : 'silver';
-      C.ensure((p[kind] || 0) > 0, kind === 'gold' ? '需要黃金生成券' : '需要白銀生成券');
+      const kind = ['normal', 'silver', 'gold'].includes(d.kind) ? d.kind : 'silver', field = kind === 'normal' ? 'tickets' : kind;
+      C.ensure((p[field] || 0) > 0, { normal: '需要神社生成券', silver: '需要白銀生成券', gold: '需要黃金生成券' }[kind]);
       const old = p.island, staff = C.shrineAnchors(old).flatMap(i => (old.tiles[i].residents || []).filter(r => Number.isFinite(r.since)));
-      const isl = kind === 'gold' ? C.makeGoldIsland(seed(), d.theme) : C.makeIsland(seed(), d.theme);
+      const isl = kind === 'gold' ? C.makeGoldIsland(seed(), d.theme) : C.makeIsland(seed(), d.theme, kind);
       C.normalizeStaff(isl, now); isl.pets = (old.pets || []).slice(0, C.PET_CAP);
       let refunded = 0;
       for (const r of staff) { const at = C.freeShrine(isl); if (at >= 0) isl.tiles[at].residents.push(r); else { refunded++; p.shards.staff += C.STAFF_SHARDS; } }
-      p.island = isl; p[kind]--; p.revision++; invalidateSession(p); L.resetLedger(p);
+      p.island = isl; p[field]--; p.revision++; invalidateSession(p); L.resetLedger(p);
       p.dressPlan = kind === 'gold' ? C.goldDressPlan(isl) : null;
       const main = isl.tiles.find(a => a.o === 'shrine');
       result.regen = { kind, family: main?.complex?.family, size: main?.complex?.size, moved: staff.length - refunded, refunded, pets: isl.pets.length, terrain: isl.terrain, dressLeft: (p.dressPlan || []).length };
