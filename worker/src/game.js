@@ -109,9 +109,10 @@ function guestEvent(host, guest, kind, extra, now) {
 function guestView(p, now) {
   const log = (p.guests || []).filter(e => p.friendIds.includes(e.uid)), latest = new Map();
   for (const e of log) if (!latest.has(e.uid)) latest.set(e.uid, e);
-  const present = [...latest.values()].filter(e => e.kind !== 'leave' && now - Math.max(e.t, p.guestLive?.[e.uid]?.t || 0) < GUEST_PRESENT_MS).map(e => {
+  const present = [...latest.values()].filter(e => { const live = p.guestLive?.[e.uid]; return e.kind !== 'leave' && (live && live.t >= e.t ? now - live.t < 45000 : now - e.t < GUEST_PRESENT_MS); }).map(e => {
     const live = p.guestLive?.[e.uid];
-    if (!live || live.t < e.t || now - live.t > 45000 || live.revision !== p.revision) return e;
+    if (!live || live.t < e.t || now - live.t > 45000) return e;
+    if (live.revision !== p.revision) return { ...e, tile: null, kind: 'arrive' };
     return { ...e, tile: live.tile, t: live.t, look: live.look || e.look, kind: live.tile !== e.tile ? 'walk' : e.kind };
   });
   const seen = p.guestsSeen || 0, unseen = new Set(log.filter(e => e.t > seen && e.kind !== 'leave').map(e => e.uid)).size;
@@ -199,6 +200,7 @@ export function handle(db, auth, d, now, rnd) {
   }
 
   if (action === 'visitSync') return syncVisit(db, uid, d, now);
+  if (action === 'guestSync') { const p = read(uid); return { guests: guestView(p, now) }; }
 
   if (action === 'friends') {
     const p = db.get(uid); C.ensure(p, '請先登入');
