@@ -1,3 +1,4 @@
+import {wonderTerrain} from './wonder-terrain.js';
 import {WEAR_CHANCE,rollWear,isWear} from './wardrobe.js';
 // Game rules shared by the server. Pure functions, no I/O.
 const N=21,key=(x,z)=>z*N+x,valid=(x,z)=>Number.isInteger(x)&&Number.isInteger(z)&&x>=0&&z>=0&&x<N&&z<N;
@@ -59,9 +60,27 @@ const GOLD_FAMILIES=[...grandWeights(1.5),['royal',2.5],['urban',2],['cyber',2],
 const GOLD_DRESSING={city:{chochin:3,bench:2,flower:4},forest:{bamboo:4,flower:4},mountain:{rock:4,bamboo:3},rice:{rice:6,water:3},jiufen:{jflantern:5,chochin:2}};
 function makeGoldIsland(seed,theme='random',forceSky=false,forceSeabed=false){const isl=makeIsland(seed,theme,'gold',forceSky,forceSeabed);isl.gold=true;return isl}
 // Decoration for a gold island, applied a few kinds at a time (see goldDress) so each request stays light.
-function goldDressPlan(isl){return Object.entries({lamp:6,saisen:1,basin:1,tree:6,flower:6,jizo:2,fox:2,firefly:3,...(GOLD_DRESSING[isl.theme]||{})})}
+const WONDER_DRESSING={aegean:{flower:8,bench:2},desert:{rock:4,flower:8},rainforest:{tree:9,flower:7},astral:{rock:4,firefly:5}};
+function goldDressPlan(isl){const extra=WONDER_DRESSING[isl.terrain]||GOLD_DRESSING[isl.theme];return Object.entries({lamp:6,saisen:1,basin:1,tree:6,flower:6,jizo:2,fox:2,firefly:3,...(extra||{})})}
 // A step that would leave no room for a generation-ticket shrine is undone.
-function goldDress(isl,steps,seed){const shared={};for(const [tool,n] of steps){const before=clone(isl.tiles);try{autoPlace(isl,{[tool]:n},tool,n,seed+tool.length*131,{batch:true,inPlace:true,ctx:shared.ctx,ctxOut:shared})}catch(e){}let room=true;try{expandIsland(isl,seed,'land')}catch(e){room=false}if(!room){isl.tiles=before;shared.ctx=undefined}}return isl}
+function goldDress(isl,steps,seed){
+  const shared={},wonder=WONDER_DRESSING[isl.terrain];
+  for(const [tool,n] of steps){
+    const before=clone(isl.tiles);
+    try{
+      const {placed}=autoPlace(isl,{[tool]:n},tool,n,seed+tool.length*131,{
+        batch:true,inPlace:true,minWalk:wonder?TIERS.gold.minWalk:0,ctx:shared.ctx,ctxOut:shared
+      });
+      const variant=({tree:81,rock:82,flower:83})[tool];
+      if(variant&&wonder)for(const i of placed)isl.tiles[i].v=variant;
+      expandIsland(isl,seed,'land');
+    }catch{
+      isl.tiles=before;
+      shared.ctx=undefined;
+    }
+  }
+  return isl;
+}
 // ---------- Sky shrine (v168, hidden) ----------
 // A central islet with the shrine and 3–5 smaller islets around it, all floating high above the sea and joined by
 // rope bridges. Floating land is marked f:1 and bridge decks b:1 (a deck is a walkable path tile over the void),
@@ -330,7 +349,7 @@ const SEABED_CHANCE={normal:.04,silver:.06,gold:.1};
 // would have stood, a paved plaza looks out over the water toward the glass lift.
 function buildSeabedIsland(seed,tierName='normal'){
   const R=seedRandom(seed^0x6c8e9cf5);let fallback=null;
-  for(let k=0;k<(tierName==='gold'?18:12);k++){const base=buildIsland(seed+k*977+k*k*7,['forest','rice','mountain'][Math.floor(R()*3)],tierName);if(!base)continue;
+  for(let k=0;k<(tierName==='gold'?18:12);k++){const base=rollIsland(seed+k*977+k*k*7,['forest','rice','mountain'][Math.floor(R()*3)],tierName);if(!base)continue;
     const g=base.tiles,old=g.findIndex(a=>a.o==='shrine');if(old<0)continue;const before=clone(g);
     const at=seabedShrine(g,R,seed+k,tierName==='gold'?[4,3]:tierName==='silver'?[3]:[3,2],true);if(at<0)continue;
     const c=g[old].complex;for(let dz=0;dz<c.size;dz++)for(let dx=0;dx<c.size;dx++){const i=key(c.x+dx,c.z+dz);g[i]={h:g[i].h,t:'path',o:''}}
@@ -379,8 +398,8 @@ function cityStreets(g,fam,R,ok,density=.32){const blocks=fam==='cyber'?['cyberc
 // patchy woods. Tiers scale it: silver islands are larger than normal ones and gold the largest, with taller
 // relief, more paths and rarer shrines (silver 3×3 or 4×4, gold always 4×4).
 const SHAPES=[['round',3],['long',2.5],['twin',2],['crescent',2],['fingers',1.6],['lagoon',1],['atoll',2],['archipelago',1.4],['fjord',1.5]];
-const SHAPE_NAMES={peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島'};
-const FEATURE_NAMES={volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰'};
+const SHAPE_NAMES={aegean:'愛琴海',desert:'金砂沙漠',rainforest:'翡翠雨林',astral:'星晶高地',peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島'};
+const FEATURE_NAMES={oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰'};
 const SEA_SHAPES=new Set(['atoll','archipelago','fjord','lagoon']);
 const TERRAINS=SHAPES;
 const TIERS={
@@ -399,7 +418,28 @@ function fbm(R){const n1=valueNoise(R),n2=valueNoise(R),ox=R()*7,oz=R()*7;return
 const NB=[[1,0],[-1,0],[0,1],[0,-1]];
 // Cheapest route on the grid (Dijkstra; 441 cells is small enough for a linear scan).
 function route(starts,goal,cost){const dist=new Float64Array(441).fill(Infinity),prev=new Int16Array(441).fill(-1),done=new Uint8Array(441);for(const s of starts)dist[s]=0;for(;;){let i=-1,best=Infinity;for(let k=0;k<441;k++)if(!done[k]&&dist[k]<best){best=dist[k];i=k}if(i<0)return null;if(goal(i)){const out=[];for(let k=i;k>=0;k=prev[k])out.unshift(k);return out}done[i]=1;const x=i%N,z=Math.floor(i/N);for(const [dx,dz] of NB){if(!valid(x+dx,z+dz))continue;const j=key(x+dx,z+dz);if(done[j])continue;const c=cost(i,j);if(c===Infinity)continue;if(dist[i]+c<dist[j]){dist[j]=dist[i]+c;prev[j]=i}}}}
+// Reuse the existing roll and its retry order. Never convert the temporary
+// surface shrine used when generating a hidden seabed island.
 function buildIsland(seed,theme,tierName='normal',safe=false,wonder=null){
+  const base=rollIsland(seed,theme,tierName,safe,wonder);
+  if(!base)return null;
+  const anchor=base.tiles.find(a=>a.o==='shrine'),family=anchor?.complex?.family;
+  if(!WONDER_FAMILIES.includes(family))return base;
+  const R=seedRandom(mixSeed(seed^0x7c53fd91)),tier=TIERS[tierName]||TIERS.normal;
+  for(let attempt=0;attempt<8;attempt++){
+    const {tiles,x,z,terrain,feature,season}=wonderTerrain(family,tierName,R,N,cell);
+    const i=shrine(tiles,x,z,4,family,seed);
+    tiles[i].complex.realm=terrain;
+    const island={...base,tiles,terrain,feature,season};
+    const sp=spawn(tiles),gr=graph(tiles),d=distances(gr,sp);
+    if(sp<0||!d.has(tiles.findIndex(a=>a.o==='pier'))||d.size<tier.minWalk||spotSize(tiles)<4||
+       tiles.filter(a=>a.h).length<tier.minLand||!entrances(tiles,gr,i).some(j=>d.has(j)))continue;
+    try{expandIsland(island,seed^0x2545f491,'land')}catch{continue}
+    return island;
+  }
+  return null;
+}
+function rollIsland(seed,theme,tierName='normal',safe=false,wonder=null){
   const R=seedRandom(seed),T=TIERS[tierName]||TIERS.normal;
   if(!START_THEMES.includes(theme))theme=NATURE_THEMES[Math.floor(R()*NATURE_THEMES.length)];
   const volcano=theme==='volcano',city=theme==='city',cityFam=city?weighted(tierName==='normal'?[['urban',1],['cyber',1.2]]:[['urban',1],['cyber',1]],R):null,future=cityFam==='cyber';
@@ -715,7 +755,7 @@ function autoPlace(island,inventory,tool,count,seed,opts={}){
     return j;
   };
   const apply=i=>{const a=t[i];if(tool==='raise')a.h++;else if(terrainTool)a.t=tool;else{a.o=tool;if(tool.endsWith('shop'))a.v=i%14}};
-  const reach=()=>{const g2=graph(t);if(!g2.nodes.has(start))return false;const d=distances(g2,start);return anchors.every(k=>entrances(t,g2,k).some(j=>d.has(j)))};
+  const reach=()=>{const g2=graph(t);if(!g2.nodes.has(start))return false;const d=distances(g2,start);if(opts.minWalk&&d.size<opts.minWalk)return false;return anchors.every(k=>entrances(t,g2,k).some(j=>d.has(j)))};
   const keep=spotSize(t),placed=[];
   if(opts.batch){ // score once, place a whole batch, verify once; fall back to one-by-one if the batch breaks a rule
     const cand=[];for(let i=0;i<t.length;i++)if(eligible(i)){const sc=score(i);if(sc>=0)cand.push([sc,i])}
