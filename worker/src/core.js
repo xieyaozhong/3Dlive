@@ -399,7 +399,7 @@ function cityStreets(g,fam,R,ok,density=.32){const blocks=fam==='cyber'?['cyberc
 // relief, more paths and rarer shrines (silver 3×3 or 4×4, gold always 4×4).
 const SHAPES=[['round',3],['long',2.5],['twin',2],['crescent',2],['fingers',1.6],['lagoon',1],['atoll',2],['archipelago',1.4],['fjord',1.5]];
 const SHAPE_NAMES={aegean:'愛琴海',desert:'金砂沙漠',rainforest:'翡翠雨林',astral:'星晶高地',peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島'};
-const FEATURE_NAMES={oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰'};
+const FEATURE_NAMES={marbleCape:'大理石岬角',blueCove:'蔚藍海灣',duneSea:'風紋沙丘',sandstoneMesa:'砂岩高台',jungleGorge:'雨林深谷',canopyTerraces:'林冠梯地',crystalMesa:'星晶斷崖',starLagoon:'星輝水潭',oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰'};
 const SEA_SHAPES=new Set(['atoll','archipelago','fjord','lagoon']);
 const TERRAINS=SHAPES;
 const TIERS={
@@ -610,7 +610,50 @@ function harbor(tiles,p,family){
 }
 // Generation-ticket shrine: a 2×2–4×4 spot of grass (natural trees, flowers and rocks are cleared; a one-level
 // step is levelled) with a walkable cell in front, still reachable from the landing.
-function expandIsland(island,seed,force=null){const g=clone(island),R=seedRandom(seed),city=island.theme==='city',landOnly=force==='land';if(landOnly)force=null;if(force==='seabed'){const at=seabedShrine(g.tiles,R,seed);if(at>=0)return {island:g,shrine:at,family:'seabed'};ensure(force!=='seabed','找不到適合海底神社的海域')}const choices=[],natural=new Set(['','tree','flower','bamboo','rock','sakura','maple','hydrangea','pine','iris','camellia','holotree','holoflower']),sp=spawn(g.tiles),reach=sp<0?new Map():distances(graph(g.tiles),sp);for(const step of [1,2]){for(const size of [4,3,2])for(let z=1;z<=19-size;z++)for(let x=1;x<=19-size;x++){let lo=9,hi=0,objs=0,ok=true;const count={};for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const a=g.tiles[key(x+dx,z+dz)];if(!a.h||!['grass','rice'].includes(a.t)||!natural.has(a.o)){ok=false;break}lo=Math.min(lo,a.h);hi=Math.max(hi,a.h);count[a.h]=(count[a.h]||0)+1;if(a.o||a.t==='rice')objs++}if(!ok||hi-lo>step)continue;const h=hi-lo===2?lo+1:(count[hi]||0)>(count[lo]||0)?hi:lo;const fronts=Array.from({length:size},(_,j)=>key(x+j,z+size)).filter(k=>{const a=g.tiles[k];return a.h===h&&['','flower','torii','firefly'].includes(a.o)&&['grass','path'].includes(a.t)});if(!fronts.length)continue;choices.push({x,z,size,h,cost:objs*.6+(hi-lo)*size+R()*2+(fronts.some(k=>reach.has(k))?0:50)})}if(choices.length)break}ensure(choices.length,'沒有足夠連續空地；請先清理空間');const sizes=[4,3,2].filter(n=>choices.some(c=>c.size===n)),sw={4:.45,3:.35,2:.2};let roll=R()*sizes.reduce((n,k)=>n+sw[k],0),first=sizes[sizes.length-1];for(const k of sizes){roll-=sw[k];if(roll<0){first=k;break}}const ordered=[first,...sizes.filter(k=>k!==first)].flatMap(k=>choices.filter(c=>c.size===k).sort((a,b)=>a.cost-b.cost)).slice(0,landOnly?600:300);for(const p of ordered){if(force&&!EXPAND_FAMILIES[p.size].some(([k])=>k===force))continue;if(!force&&!familiesFor(p.size,city).length)continue;const family=force||pickFamily(p.size,R,city);const candidate=clone(g);for(let dz=0;dz<p.size;dz++)for(let dx=0;dx<p.size;dx++)candidate.tiles[key(p.x+dx,p.z+dz)].h=p.h;const i=shrine(candidate.tiles,p.x,p.z,p.size,family,seed);if(allShrinesReachable(candidate.tiles)){district(candidate.tiles,p,family,R);return {island:candidate,shrine:i,family}}}ensure(false,'找不到連通既有參道的神社空地')}
+// An added wonder receives a small, real local landform without replacing the island.
+function wonderDistrict(tiles,p,family,R,protectedCells=new Set()){
+  const realm={parthenon:'aegean',tutPyramid:'desert',mayaTemple:'rainforest',mageTower:'astral'}[family];
+  if(!realm)return null;
+  const types={aegean:['oliveCliffs','marbleCape','blueCove'],desert:['oasis','duneSea','sandstoneMesa'],rainforest:['cascades','jungleGorge','canopyTerraces'],astral:['crystalRift','crystalMesa','starLagoon']};
+  const variant=Math.floor(R()*3),feature=types[realm][variant],cells=[];
+  const initialSpawn=spawn(tiles),initialWalk=initialSpawn<0?0:distances(graph(tiles),initialSpawn).size;
+  const cy=p.z+(p.size-1)/2,cx=p.x+(p.size-1)/2;
+  for(let z=p.z-2;z<=p.z+p.size+1;z++)for(let x=p.x-2;x<=p.x+p.size+1;x++){
+    if(!valid(x,z))continue;
+    const i=key(x,z),a=tiles[i],dx=x-cx,dz=z-cy;
+    // Only unoccupied, ordinary terrain. Never touch paid cells, paths, bridges, water,
+    // other shrines or the front approach.
+    if(protectedCells.has(i)||!a.h||a.o||a.t!=='grass'||a.b||a.f||a.u||a.c||a.l||a.hs||a.sc||a.cy||a.r||a.fireUntil)continue;
+    if(z>=p.z+p.size&&x>=p.x-1&&x<=p.x+p.size)continue;
+    if(NB.some(([ox,oz])=>valid(x+ox,z+oz)&&['shrine','shrine_part'].includes(tiles[key(x+ox,z+oz)].o)&&!(x+ox>=p.x&&x+ox<p.x+p.size&&z+oz>=p.z&&z+oz<p.z+p.size)))continue;
+    cells.push({i,dx,dz,score:R()});
+  }
+  cells.sort((a,b)=>a.score-b.score);
+  let changed=0;const cap=Math.min(14,cells.length);
+  for(const {i,dx,dz,score} of cells.slice(0,cap)){
+    const a=tiles[i],old={...a},r=R(),h=a.h;
+    if(realm==='aegean'){
+      if(variant===2&&dx>0&&r<.40){a.t='water';a.h=Math.max(1,h-1)}
+      else if(variant!==2&&dz<0&&r<.6){a.h=Math.min(7,h+1);a.o='rock';a.v=84}
+      else{a.o=r<.64?'tree':'flower';a.v=a.o==='tree'?(variant===1?82:81):83}
+    }else if(realm==='desert'){
+      if(variant===0&&dx>0&&r<.5){a.t='water';a.h=Math.max(1,h-1)}
+      else if(variant===1){a.h=Math.max(1,Math.min(7,h+(Math.round(dx+dz)%2?1:-1)));if(r<.26){a.o='rock';a.v=82}}
+      else if(variant===2&&dz<0){a.h=Math.min(7,h+1);a.o='rock';a.v=84}
+      else{a.o=r<.52?'tree':'flower';a.v=a.o==='tree'?81:83}
+    }else if(realm==='rainforest'){
+      if(variant<2&&dx>0&&r<.5){a.t='water';a.h=Math.max(1,Math.min(7,p.h-Math.max(0,Math.round(dz+1))))}
+      else{if(variant===2&&dz<0)a.h=Math.min(7,h+1);a.o=r<.76?'tree':'flower';a.v=a.o==='tree'?81:83}
+    }else{
+      if(variant===2&&dx>0&&r<.45){a.t='water';a.h=Math.max(1,h-1)}
+      else{if(variant!==2&&r<.6)a.h=Math.min(7,h+1);a.o=r<.7?'rock':'flower';a.v=a.o==='rock'?(variant===1?84:82):83}
+    }
+    const sp=spawn(tiles);if(sp<0||!allShrinesReachable(tiles)||distances(graph(tiles),sp).size<Math.max(2,Math.floor(initialWalk*.9))){tiles[i]=old;continue}
+    changed++;
+  }
+  return {feature,changed};
+}
+function expandIsland(island,seed,force=null,protectedCells=new Set()){const g=clone(island),R=seedRandom(seed),city=island.theme==='city',landOnly=force==='land';if(landOnly)force=null;if(force==='seabed'){const at=seabedShrine(g.tiles,R,seed);if(at>=0)return {island:g,shrine:at,family:'seabed'};ensure(force!=='seabed','找不到適合海底神社的海域')}const choices=[],natural=new Set(['','tree','flower','bamboo','rock','sakura','maple','hydrangea','pine','iris','camellia','holotree','holoflower']),sp=spawn(g.tiles),reach=sp<0?new Map():distances(graph(g.tiles),sp);for(const step of [1,2]){for(const size of [4,3,2])for(let z=1;z<=19-size;z++)for(let x=1;x<=19-size;x++){let lo=9,hi=0,objs=0,ok=true;const count={};for(let dz=0;dz<size&&ok;dz++)for(let dx=0;dx<size;dx++){const a=g.tiles[key(x+dx,z+dz)];if(!a.h||!['grass','rice'].includes(a.t)||!natural.has(a.o)){ok=false;break}lo=Math.min(lo,a.h);hi=Math.max(hi,a.h);count[a.h]=(count[a.h]||0)+1;if(a.o||a.t==='rice')objs++}if(!ok||hi-lo>step)continue;const h=hi-lo===2?lo+1:(count[hi]||0)>(count[lo]||0)?hi:lo;const fronts=Array.from({length:size},(_,j)=>key(x+j,z+size)).filter(k=>{const a=g.tiles[k];return a.h===h&&['','flower','torii','firefly'].includes(a.o)&&['grass','path'].includes(a.t)});if(!fronts.length)continue;choices.push({x,z,size,h,cost:objs*.6+(hi-lo)*size+R()*2+(fronts.some(k=>reach.has(k))?0:50)})}if(choices.length)break}ensure(choices.length,'沒有足夠連續空地；請先清理空間');const sizes=[4,3,2].filter(n=>choices.some(c=>c.size===n)),sw={4:.45,3:.35,2:.2};let roll=R()*sizes.reduce((n,k)=>n+sw[k],0),first=sizes[sizes.length-1];for(const k of sizes){roll-=sw[k];if(roll<0){first=k;break}}const ordered=[first,...sizes.filter(k=>k!==first)].flatMap(k=>choices.filter(c=>c.size===k).sort((a,b)=>a.cost-b.cost)).slice(0,landOnly?600:300);for(const p of ordered){if(force&&!EXPAND_FAMILIES[p.size].some(([k])=>k===force))continue;if(!force&&!familiesFor(p.size,city).length)continue;const family=force||pickFamily(p.size,R,city);const candidate=clone(g);for(let dz=0;dz<p.size;dz++)for(let dx=0;dx<p.size;dx++)candidate.tiles[key(p.x+dx,p.z+dz)].h=p.h;const i=shrine(candidate.tiles,p.x,p.z,p.size,family,seed);if(allShrinesReachable(candidate.tiles)){district(candidate.tiles,p,family,R);if(!landOnly){const local=wonderDistrict(candidate.tiles,p,family,R,protectedCells);if(local){candidate.tiles[i].complex.landform=local.feature;candidate.tiles[i].complex.localRealm=true}}return {island:candidate,shrine:i,family}}}ensure(false,'找不到連通既有參道的神社空地')}
 // v182: fire damage never changes a shrine footprint or a walkable node.
 const FIRE_SECONDS=45, FIRE_CHANCE=24, FIRE_COOLDOWN=30000;
 const FIRE_OBJECTS=new Set(['tree','pine','bamboo','sakura','maple','hydrangea','camellia','iris','bench','ema','stall','pagoda','teahouse','jfhouse','castle','waterwheel','kagura','yuya','ashiyu','scarecrow','wisteria','xmastree','xtree_snow','xtree_pink','xtree_gold','xtree_shrine','xtree_giant','xwreath','xsleigh','xgingerbread','giftbox','jflantern']);
