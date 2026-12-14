@@ -8,7 +8,9 @@ const lands = {
 };
 
 export function wonderTerrain(family,tier,R,N,cell) {
-  const {terrain,feature,summit,season}=lands[family];
+  const {terrain,feature:defaultFeature,summit,season}=lands[family];
+  const variants={aegean:['oliveCliffs','marbleCape','blueCove'],desert:['oasis','duneSea','sandstoneMesa'],rainforest:['cascades','jungleGorge','canopyTerraces'],astral:['crystalRift','crystalMesa','starLagoon']};
+  const variant=Math.floor(R()*3),feature=variants[terrain]?.[variant]||defaultFeature;
   const greek=terrain==='aegean',sand=terrain==='desert',jungle=terrain==='rainforest',magic=terrain==='astral';
   const mid=(N-1)/2,dir=R()<.5?-1:1,cx=mid+Math.floor(R()*3)-1,front=mid+Math.floor(R()*2);
   const x=cx-(dir===1?2:1),z=front-4;
@@ -54,6 +56,18 @@ export function wonderTerrain(family,tier,R,N,cell) {
       h=2+Math.round(Math.max(0,4.45-d*.57)+1.34*spur+noise);
       if(v<0&&u< -4&&spur>.32)h+=2;
       if(u>=4&&v>0&&v<6&&Math.abs(u-5-.66*Math.sin(v+phase))<1.22)continue;
+    }
+    // Change actual coastline and relief, not only the biome palette.
+    if(variant===1){
+      if(greek){if(u>3&&v>0&&Math.hypot(u-6,v-3)<2.5)continue;h+=u<-3&&v<1?1:0}
+      if(sand){h+=Math.round(1.0*Math.sin(u*.81+v*.28+phase));if(d>4&&v<0&&u>1)h++}
+      if(jungle){if(u>2&&v>1&&Math.abs(u-5-.55*Math.sin(v))<1.25)h=2;else if(v<0&&u>2)h++}
+      if(magic){if(u>3&&v<1)h=Math.max(h,5+Math.round(Math.cos(v*.8)));if(u>5&&v>4&&r>radius-1.7)continue}
+    }else if(variant===2){
+      if(greek){if(u>4&&v>1&&Math.hypot(u-6,v-4)<3.65)continue;if(v< -3&&u>1)h++}
+      if(sand){if(u>2&&v<0)h=Math.max(h,Math.min(6,6-Math.floor(Math.abs(v+3)/2)));else if(v>1)h=Math.min(h,3)}
+      if(jungle){h=Math.max(2,Math.min(7,Math.round(h/2)*2));if(u>2&&v<1)h=Math.max(h,4)}
+      if(magic){if(u>2&&v>1&&Math.hypot(u-5,v-4)<2.45)h=2;else if(u< -3&&v<0)h++}
     }
     set(u,v,clamp(h,1,7));
   }
@@ -101,6 +115,18 @@ export function wonderTerrain(family,tier,R,N,cell) {
   }
   if(greek){
     for(const [u,v,h] of [[3,0,4],[4,0,4],[5,0,3],[6,4,2],[7,4,1],[6,5,1]])set(u,v,h);
+  }
+  // Extra signature formations, away from the main temple and its expansion plot.
+  if(variant===1){
+    if(greek)for(const [u,v,h] of [[4,-4,6],[5,-4,6],[5,-3,5],[6,-3,4],[6,-2,3]])set(u,v,h);
+    if(sand)for(const [u,v,h] of [[4,-5,5],[5,-4,5],[6,-3,4],[6,-2,3]])set(u,v,h);
+    if(jungle)for(const [u,v,h] of [[6,-3,6],[6,-2,5],[6,-1,4],[6,0,3]])set(u,v,h,'water');
+    if(magic)for(const [u,v,h] of [[4,-5,7],[5,-5,7],[5,-4,6],[6,-4,5]])set(u,v,h);
+  }else if(variant===2){
+    if(greek)for(const [u,v,h] of [[4,2,3],[5,2,2],[5,3,1]])set(u,v,h);
+    if(sand)for(const [u,v,h] of [[4,-5,6],[5,-5,6],[4,-4,6],[5,-4,6],[6,-4,5]])set(u,v,h);
+    if(jungle)for(const [u,v,h] of [[3,-5,7],[4,-5,7],[3,-4,6],[4,-4,6]])set(u,v,h);
+    if(magic)for(const [u,v] of [[4,2],[5,2],[4,3],[5,3]])set(u,v,2,'water');
   }
   // Leave a level 4×4 plot opening onto the western approach. A second
   // shrine can be added without removing any of the signature scenery.
