@@ -3764,7 +3764,7 @@ function renderIslandFires(){islandFireActors=[];islandFireHits=[];for(const i o
  }}
 function animateIslandFires(t){for(const f of islandFireActors){for(let k=0;k<f.flames.length;k++){const m=f.flames[k],q=.5+.5*Math.sin(t*8+k*2.4);m.position.set(Math.sin(k*2.4)*.21,.32+q*.13,Math.cos(k*2.4)*.21);m.scale.set(.14+q*.07,.5+q*.25,.14+q*.07);m.rotation.z=Math.sin(t*4+k)*.14}for(let k=0;k<f.smoke.length;k++){const m=f.smoke[k],q=(t*.38+k*.25)%1;m.position.set(q*.16,.6+q*.91,Math.sin(k)*.10);m.scale.setScalar(.08+q*.19)}}
  const now=fireNow();if(now-fireNoticeAt>500){fireNoticeAt=now;fireAlertUI()}
- if(now-firePollAt<5000||document.hidden)return;firePollAt=now;
+ if(now-firePollAt<(cloudMode?(fireLocations().length?3000:20000):1000)||document.hidden)return;firePollAt=now;
  if(cloudMode){if(!visitor&&cloudPlayer?.fireVersion===1)cloudFireAction('fireSync');return}
  if(!visitor&&!auto){const burned=fireSettle({tiles},now);if(burned.length){dirty=true;save();message(burned.length+' 個物塊已燒成焦黑殘骸，可使用清除工具。');fireAlertUI()}}
 }
