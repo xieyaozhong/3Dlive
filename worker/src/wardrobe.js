@@ -1,6 +1,10 @@
 // Avatar wardrobe (v158). Clothes and props come out of the same draws as blocks; a duplicate turns into faith.
 // Wearing every piece of a set switches on that set's effect. Effects are only ever applied here on the server.
 export const WEAR = {
+  // v185: Skyfox celestial messenger, cosmetic only.
+  w_hat_skyfox: { slot: 'head', name: '蒼月天狐面', tier: 2 },
+  w_body_skyfox: { slot: 'body', name: '蒼羽星紋羽織', tier: 2 },
+  w_hand_skyfox: { slot: 'hand', name: '狐火琉璃提燈', tier: 2 },
   // v184: Crimson Sakura Kagura, cosmetic only.
   w_hat_sakurakagura: { slot: 'head', name: '緋櫻流蘇花冠', tier: 1 },
   w_body_sakurakagura: { slot: 'body', name: '緋櫻神樂華裳', tier: 2 },
@@ -73,6 +77,7 @@ export const WEAR = {
 };
 export const SLOTS = ['hair', 'head', 'body', 'hand'];
 export const SETS = [
+  { id: 'skyfox', name: '蒼羽天狐套裝', items: ['w_hat_skyfox', 'w_body_skyfox', 'w_hand_skyfox'], effect: {}, desc: '守護星夜的天狐使者・純外觀收藏，無數值加成' },
   { id: 'sakurakagura', name: '緋櫻神樂套裝', items: ['w_hat_sakurakagura','w_body_sakurakagura','w_hand_sakurakagura'], effect: {}, desc: '春櫻祭舞・純外觀收藏，無數值加成' },
   { id: 'moonforest', name: '月華森靈套裝', items: ['w_hat_moonforest', 'w_body_moonforest', 'w_hand_moonforest'], effect: {}, desc: '森庭限定風格・純外觀收藏，無數值加成' },
   { id: 'traveler', name: '旅人套裝', items: ['w_hat_straw', 'w_body_yukata', 'w_hand_umbrella'], effect: { speed: 1.4 }, desc: '拜訪好友時分身走得更快' },
