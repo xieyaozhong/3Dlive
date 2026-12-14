@@ -5,13 +5,14 @@ import * as L from '../src/ledger.js';
 import { handle } from '../src/game.js';
 
 const names = {
+  parthenon:'帕德嫩神廟',tutPyramid:'圖坦卡門金字塔',mayaTemple:'瑪雅大神廟',mageTower:'法師塔',
   sunPhoenix:'日輪鳳凰大社', dragonFalls:'蒼龍瀧宮', foxGates:'千本稻荷大社', sakuraCloud:'八重櫻大社',
   snowCitadel:'白峰雪宮', lanternFair:'宵祭大神社', thunderDrum:'雷鼓神宮', tideTurtle:'玄武鎮海大社',
   lotusLake:'蓮華水社', teaSpring:'竹泉茶社'
 };
 const gardens = ['lotusLake','teaSpring'];
 
-test('the eight grand families only occupy 4×4 sites',()=>{
+test('the grand families only occupy 4×4 sites',()=>{
   assert.deepEqual(new Set(C.GRAND_FAMILIES),new Set(Object.keys(names).filter(k=>!gardens.includes(k))));
   for (const family of Object.keys(names)) {
     const grand=C.GRAND_FAMILIES.includes(family);
