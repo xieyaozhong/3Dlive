@@ -331,7 +331,7 @@ export function handle(db, auth, d, now, rnd) {
       break;
     case 'expand': {
       C.ensure(p.island && p.tickets > 0, '需要神社生成券');
-      const x = C.expandIsland(p.island, seed(), d._testFamily || null);
+      const x = C.expandIsland(p.island, seed(), d._testFamily || null, new Set(Object.keys(L.ledger(p).paid).map(Number)));
       p.island = x.island; p.tickets--; p.revision++; result.shrine = x.shrine; result.family = x.family; invalidateSession(p);
       L.recordShrine(p, x.shrine); // bought with a ticket, so it can be stored later
       break;
