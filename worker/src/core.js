@@ -345,21 +345,61 @@ function seabedShrine(g,R,seed,sizes=[3,2],newIsland=false){
   return fallback?install(...fallback):-1;
 }
 const SEABED_CHANCE={normal:.04,silver:.06,gold:.1};
-// A hidden 海底神社 island: an ordinary landscape whose only shrine lies on the sea floor; where its land shrine
-// would have stood, a paved plaza looks out over the water toward the glass lift.
+// v197: a central submarine sanctuary. A compact pair of surface islands
+// feeds a large, connected glass-tunnel network with loops and four approaches.
+// A dry 4x4 expansion plot and its front path remain available on the NW island.
 function buildSeabedIsland(seed,tierName='normal'){
-  const R=seedRandom(seed^0x6c8e9cf5);let fallback=null;
-  for(let k=0;k<(tierName==='gold'?18:12);k++){const base=rollIsland(seed+k*977+k*k*7,['forest','rice','mountain'][Math.floor(R()*3)],tierName);if(!base)continue;
-    const g=base.tiles,old=g.findIndex(a=>a.o==='shrine');if(old<0)continue;const before=clone(g);
-    const at=seabedShrine(g,R,seed+k,tierName==='gold'?[4,3]:tierName==='silver'?[3]:[3,2],true);if(at<0)continue;
-    const c=g[old].complex;for(let dz=0;dz<c.size;dz++)for(let dx=0;dx<c.size;dx++){const i=key(c.x+dx,c.z+dz);g[i]={h:g[i].h,t:'path',o:''}}
-    if(g.filter(a=>a.o==='shrine').length!==1||spawn(g)<0||!allShrinesReachable(g)){base.tiles=before;continue}
-    base.seabed=true;try{expandIsland(base,seed^0x2545f491,'land')}catch(e){continue}
-    const gr=graph(g),lifts=[...gr.nodes].filter(i=>g[i].u&&gr.edges.get(i).some(j=>!g[j].u));
-    if(lifts.length>=2)return base;
-    // Prefer a second approach even when the first landscape was viable.
-    fallback??=base}
-  return fallback;
+  const R=seedRandom(seed^0x6c8e9cf5),g=Array.from({length:N*N},()=>cell());
+  const size=tierName==='gold'?4:3,x=10-Math.floor(size/2),z=10-Math.floor(size/2);
+  const setLand=(x,z,h=2,t='grass',o='')=>{g[key(x,z)]=cell(h,t,o)};
+  const pathLand=(x,z,o='')=>setLand(x,z,2,'path',o);
+  // Two surface landing islands, both small compared with the ocean.
+  for(let j=1;j<=5;j++)for(let k=1;k<=5;k++)setLand(k,j);
+  for(let k=1;k<=5;k++)pathLand(k,5);
+  for(let j=1;j<=5;j++)pathLand(5,j);
+  pathLand(1,5,'pier');
+  for(let j=16;j<=19;j++)for(let k=16;k<=19;k++)setLand(k,j);
+  for(let k=16;k<=19;k++)pathLand(k,16);
+  for(let j=16;j<=19;j++)pathLand(16,j);
+  pathLand(19,16,'pier');
+  for(const [k,j] of [[18,18],[19,19],[17,19]])if(R()<.7)g[key(k,j)].o=R()<.6?'pine':'flower';
+  const foot=(k,j)=>k>=x&&k<x+size&&j>=z&&j<z+size;
+  const tunnel=(k,j)=>{if(!valid(k,j)||foot(k,j))return;const a=g[key(k,j)];if(!a.h||a.u)g[key(k,j)]={h:1,t:'path',o:'',u:1}};
+  const line=(a,b)=>{let [k,j]=a;const [ex,ez]=b;if(k!==ex&&j!==ez)throw Error('nonorthogonal tunnel');tunnel(k,j);while(k!==ex||j!==ez){k+=Math.sign(ex-k);j+=Math.sign(ez-j);tunnel(k,j)}};
+  const chain=pts=>{for(let i=1;i<pts.length;i++)line(pts[i-1],pts[i])};
+  // Inner ambulatory, four direct entrances, and the octagonal outer loop.
+  chain([[7,7],[13,7],[13,13],[7,13],[7,7]]);
+  chain([[10,7],[10,z-1]]);chain([[10,z+size],[10,13]]);
+  chain([[7,10],[x-1,10]]);chain([[x+size,10],[13,10]]);
+  chain([[7,3],[15,3],[15,5],[17,5],[17,13],[13,13],[13,17],[5,17],[5,15],[3,15],[3,7],[7,7],[7,3]]);
+  // Cross connections between rings. Every tunnel is joined to the shrine loop.
+  chain([[10,3],[10,7]]);chain([[13,10],[17,10]]);
+  chain([[10,13],[10,17]]);chain([[3,10],[7,10]]);
+  chain([[7,5],[6,5]]);chain([[15,13],[15,16]]);
+  // Additional observation branches vary with the seed; they stay underwater.
+  if(R()<.72||tierName!=='normal')chain([[10,3],[10,1],[13,1],[13,3]]);
+  if(R()<.72||tierName!=='normal')chain([[10,17],[10,19],[7,19],[7,17]]);
+  if(R()<.65||tierName==='gold')chain([[3,10],[1,10],[1,13],[3,13]]);
+  if(R()<.65||tierName==='gold')chain([[17,10],[19,10],[19,7],[17,7]]);
+  // Optional tiny third/fourth islands, each with a single lift, no separate shrine.
+  if(tierName!=='normal'||R()<.5){
+    for(let j=1;j<=3;j++)for(let k=17;k<=19;k++)setLand(k,j);
+    for(let k=17;k<=19;k++)pathLand(k,3);
+    pathLand(19,3,'pier');g[key(18,1)].o='pine';chain([[15,3],[16,3]]);
+  }
+  if(tierName==='gold'||R()<.38){
+    for(let j=17;j<=19;j++)for(let k=1;k<=3;k++)setLand(k,j);
+    for(let j=17;j<=19;j++)pathLand(3,j);
+    pathLand(3,19,'pier');g[key(1,18)].o='pine';chain([[5,17],[4,17]]);
+  }
+  for(let j=z;j<z+size;j++)for(let k=x;k<x+size;k++)g[key(k,j)]={...cell(1),u:1};
+  const at=shrine(g,x,z,size,'seabed',seed);
+  const island={tiles:g,bridges:[],season:'summer',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'seabed',feature:'submarineNetwork',theme:'seabed',tier:tierName,seabed:true};
+  const gr=graph(g),sp=spawn(g);if(sp<0||!allShrinesReachable(g))return null;
+  const reach=distances(gr,sp),tunnels=g.flatMap((a,i)=>a.u&&a.t==='path'?[i]:[]);
+  if(tunnels.length<80||!tunnels.every(i=>reach.has(i))||entrances(g,gr,at).length<4)return null;
+  try{expandIsland(island,seed^0x2545f491,'land')}catch(e){return null}
+  return island;
 }
 // 海上列車: a straight track across open water that passes close to the island (r:1; r:2 is the station stop).
 function seaRail(g,R){
@@ -398,8 +438,8 @@ function cityStreets(g,fam,R,ok,density=.32){const blocks=fam==='cyber'?['cyberc
 // patchy woods. Tiers scale it: silver islands are larger than normal ones and gold the largest, with taller
 // relief, more paths and rarer shrines (silver 3×3 or 4×4, gold always 4×4).
 const SHAPES=[['round',3],['long',2.5],['twin',2],['crescent',2],['fingers',1.6],['lagoon',1],['atoll',2],['archipelago',1.4],['fjord',1.5]];
-const SHAPE_NAMES={aegean:'愛琴海',desert:'金砂沙漠',rainforest:'翡翠雨林',astral:'星晶高地',peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島'};
-const FEATURE_NAMES={marbleCape:'大理石岬角',blueCove:'蔚藍海灣',duneSea:'風紋沙丘',sandstoneMesa:'砂岩高台',jungleGorge:'雨林深谷',canopyTerraces:'林冠梯地',crystalMesa:'星晶斷崖',starLagoon:'星輝水潭',oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰'};
+const SHAPE_NAMES={seabed:'深海群島',aegean:'愛琴海',desert:'金砂沙漠',rainforest:'翡翠雨林',astral:'星晶高地',peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島'};
+const FEATURE_NAMES={submarineNetwork:'海底環形通道網',marbleCape:'大理石岬角',blueCove:'蔚藍海灣',duneSea:'風紋沙丘',sandstoneMesa:'砂岩高台',jungleGorge:'雨林深谷',canopyTerraces:'林冠梯地',crystalMesa:'星晶斷崖',starLagoon:'星輝水潭',oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰'};
 const SEA_SHAPES=new Set(['atoll','archipelago','fjord','lagoon']);
 const TERRAINS=SHAPES;
 const TIERS={
