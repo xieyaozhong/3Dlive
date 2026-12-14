@@ -22,6 +22,9 @@ const stable = x => x === null || typeof x !== 'object' ? JSON.stringify(x)
   : Array.isArray(x) ? '[' + x.map(stable).join(',') + ']'
     : '{' + Object.keys(x).filter(k => x[k] !== undefined).sort().map(k => JSON.stringify(k) + ':' + stable(x[k])).join(',') + '}';
 const same = (a, b) => stable(a) === stable(b);
+// Temporary fire does not destroy a paid placement's provenance until it actually burns.
+const noFire = a => { if (!a || !Object.hasOwn(a,'fireUntil')) return a; const {fireUntil,...rest}=a; return rest; };
+const sameTile = (a,b) => same(noFire(a),noFire(b));
 const copy = x => JSON.parse(JSON.stringify(x));
 const cellIndex = i => Number.isInteger(i) && i >= 0 && i < LEN;
 const capacity = a => Math.min(5, (a.complex?.size || 1) + 1);
@@ -39,7 +42,7 @@ export function syncLedger(p) {
   const l = ledger(p), t = p.island.tiles;
   for (const k of Object.keys(l.paid)) {
     const s = l.paid[k];
-    if (!Array.isArray(s) || !s.length || !same(s[s.length - 1].after, t[k])) delete l.paid[k];
+    if (!Array.isArray(s) || !s.length || !sameTile(s[s.length - 1].after, t[k])) delete l.paid[k];
   }
   for (const k of Object.keys(l.shrines)) {
     const r = l.shrines[k], i = Number(k), a = t[i];
@@ -78,7 +81,7 @@ export function reclaimView(p) {
   const l = ledger(p);
   return {
     reclaimVersion: 1,
-    reclaimableCells: Object.keys(l.paid).map(Number),
+    reclaimableCells: Object.keys(l.paid).map(Number).filter(i=>!C.fireBurning(p.island?.tiles?.[i])&&p.island?.tiles?.[i]?.o!=='charred'),
     reclaimableShrines: Object.keys(l.shrines).map(Number),
     storedShrines: (p.storedShrines || []).map(s => ({ id: s.id, name: s.root.lore?.name || '神社', family: s.root.complex?.family || 'classic', size: s.size })),
   };
@@ -113,6 +116,7 @@ export function reclaim(p, d) {
   const old = previous(p, d.requestId, 'reclaim', r => r.i === i);
   if (old) return { reclaim: old, replayed: true };
   const l = ledger(p), g = C.clone(p.island), t = g.tiles, a = t[i];
+  C.ensure(!C.fireBurning(a) && a.o!=='charred', '燃燒或焦黑的物塊不可收回，請先滅火或清除');
   const root = a.o === 'shrine' ? i : a.o === 'shrine_part' && cellIndex(a.owner) ? a.owner : -1;
   let res;
   if (root >= 0) {
