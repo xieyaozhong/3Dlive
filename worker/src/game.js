@@ -170,7 +170,7 @@ function fireAction(db,uid,d,now,rnd,pub){
  const p=db.get(uid); C.ensure(p?.island&&!p.session,'請先回到自己的島嶼');
  const settled=settlePlayerFire(p,now);let changed=settled.changed,ignited=false,rescued=false;
  if(d.action==='fireStrike'){
-  if(C.fireEligible(p.island.tiles[d.i])&&Number.isInteger(d.i)&&!C.fireBurning(p.island.tiles[d.i])&&now-(p.fireAttemptAt||0)>=C.FIRE_COOLDOWN){
+  if(Number.isInteger(d.i)&&C.fireEligible(p.island.tiles[d.i])&&!C.fireBurning(p.island.tiles[d.i])&&now-(p.fireAttemptAt||0)>=C.FIRE_COOLDOWN){
    p.fireAttemptAt=now;changed=true;ignited=C.fireStart(p.island,d.i,now,rnd.int(0,100));
   }
  }else if(d.action==='fireExtinguish'){
