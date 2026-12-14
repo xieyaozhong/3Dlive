@@ -89,7 +89,7 @@ export function offer(p, i, item, now, rnd) {
   else { out.outcome = 'wrath'; out.faith = -Math.min(p.faith || 0, 5 + lv * 3); g.mood = Math.max(-3, g.mood - 1.2); }
   g.mood = Math.round(g.mood * 100) / 100;
   p.faith = Math.min(1000000, Math.max(0, (p.faith || 0) + out.faith));
-  Object.assign(out, describe(g, p.faith, i), { today: p.offerCount, limit: OFFER_DAILY });
+  Object.assign(out, describe(g, p.faith, i), { trait, main: ranked(g.taste)[0], today: p.offerCount, limit: OFFER_DAILY });
   return out;
 }
 function choreReset(p, now) { const d = C.day(now); if (p.chores?.day !== d) p.chores = { day: d, drain: { n: 0, last: 0 }, sweep: { n: 0, last: 0 }, light: { n: 0, last: 0 } }; }
