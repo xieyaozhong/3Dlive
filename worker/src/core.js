@@ -11,6 +11,8 @@ Object.assign(items,{onsen:'露天溫泉',yuya:'湯屋',ashiyu:'足湯'});pools[
 Object.assign(items,{holotree:'投影樹',holoflower:'投影花叢',holosign:'全息看板'});pools[1].items.push('holotree','holoflower');pools[2].items.push('holosign');
 // v200 主神 rewards: one exclusive block per personality, and two shabby blocks an offended deity hands back. Not in the draw pools.
 Object.assign(items,{kamiSapling:'神木苗',kamiLantern:'神燈籠',kamiGohei:'金御幣',kamiOrb:'龍神玉',kamiIwakura:'磐座',kamiFox:'福狐像',kamiHalo:'星環神鏡',kareeda:'枯枝堆',yabureChochin:'破燈籠'});
+// v203 blocks only a deity can make (神威 Lv3 and up).
+Object.assign(items,{kamiDeer:'神鹿像',kamiToriiLight:'光之鳥居',kamiKoi:'金鯉池',kamiTree:'千年神木',kamiPhoenix:'鳳凰台',kamiCloud:'祥雲'});
 // Limited events: their own draw, a direct buy and a one-time gift while the event runs. Items placed stay forever.
 const EVENTS=[{id:'xmas2026',name:'聖誕祭',from:Date.UTC(2026,11,12,16),to:Date.UTC(2026,11,31,16),pool:[['candycane',12,3,'普通'],['giftbox',12,3,'普通'],['xcandle',11,3,'普通'],['xwreath',11,2,'普通'],['snowman',7,2,'稀有'],['reindeer',5,1,'稀有'],['w_hat_santa',3,1,'稀有'],['w_body_xsweater',3,1,'稀有'],['w_hand_candycane',2,1,'稀有'],['xpenguin',6,1,'稀有'],['xarch',5,1,'稀有'],['xglobe',4,1,'稀有'],['xgingerbread',4,1,'稀有'],['xtree_snow',3,1,'稀有'],['xtree_pink',2,1,'稀有'],['xmastree',3,1,'極稀有'],['xtree_gold',2,1,'極稀有'],['xtree_shrine',1.5,1,'極稀有'],['xsleigh',1.5,1,'極稀有'],['xsanta',1,1,'極稀有'],['xtree_giant',1,1,'極稀有']],buy:{xmastree:200,xtree_snow:240,xtree_pink:240,xtree_gold:320,xtree_shrine:320,xtree_giant:480},gift:{xmastree:1,giftbox:3}}];
 const XTREES=new Set(['xmastree','xtree_snow','xtree_pink','xtree_gold','xtree_shrine','xtree_giant']);
