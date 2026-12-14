@@ -52,7 +52,7 @@ function publicPlayer(p, now) {
   const staff = C.staffView(p.island, now);
   return {
     uid: p.uid, name: p.name, code: p.code, faith: p.faith, tickets: p.tickets, inventory: p.inventory,
-    generated: !!p.island, revision: p.revision, friendIds: p.friendIds, incoming: p.incoming,
+    generated: !!p.island, revision: p.revision, fireVersion: 1, friendIds: p.friendIds, incoming: p.incoming,
     outgoing: p.outgoing, visits: p.visits || [],
     staff, staffPreview: staffPreview(!!p.island, staff), pendingFaith: staff.reduce((n, r) => n + r.pending, 0), shards: p.shards || { staff: 0, pet: 0 },
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
@@ -136,6 +136,7 @@ function syncVisit(db, uid, d, now) {
   const p = db.get(uid); C.ensure(p?.session && p.session.id === d.session, '拜訪已失效，請重新傳送');
   const ss = p.session, host = db.get(ss.owner);
   C.ensure(host?.island && p.friendIds.includes(host.uid) && host.friendIds.includes(uid), '好友關係或島嶼已失效');
+  settlePlayerFire(host,now);
   const gr = C.graph(host.island.tiles), changed = ss.revision !== host.revision;
   // When the island changes, preserve the last verified position only if its origin and route
   // remain valid. Otherwise return to a legal spawn and restart movement timing.
@@ -163,6 +164,23 @@ function syncVisit(db, uid, d, now) {
   db.put(p); db.put(host);
   return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now).present.filter(e => e.uid !== uid) } };
 }
+// Server clock and authoritative island tiles determine fire outcomes. No client can edit a friend's island.
+function settlePlayerFire(p,now){const before=C.fireTag(p.island),burned=C.fireSettle(p.island,now);if(burned.length)L.syncLedger(p);return {burned,changed:before!==C.fireTag(p.island)}}
+function fireAction(db,uid,d,now,rnd,pub){
+ const p=db.get(uid); C.ensure(p?.island&&!p.session,'請先回到自己的島嶼');
+ const settled=settlePlayerFire(p,now);let changed=settled.changed,ignited=false,rescued=false;
+ if(d.action==='fireStrike'){
+  if(C.fireEligible(p.island.tiles[d.i])&&Number.isInteger(d.i)&&!C.fireBurning(p.island.tiles[d.i])&&now-(p.fireAttemptAt||0)>=C.FIRE_COOLDOWN){
+   p.fireAttemptAt=now;changed=true;ignited=C.fireStart(p.island,d.i,now,rnd.int(0,100));
+  }
+ }else if(d.action==='fireExtinguish'){
+  rescued=C.fireExtinguish(p.island,d.i,now);changed=changed||rescued;
+ }
+ if(changed)db.put(p);
+ const tag=C.fireTag(p.island),need=d.tag!==tag||ignited||rescued||settled.burned.length>0;
+ return {fire:{tag,ignited,rescued,burned:settled.burned,now},...(need?{player:pub(p),island:p.island}:{})};
+}
+
 const GUIDE_REWARD = 100;
 const invalidateSession = p => { p.session = null; p.ritual = null; };
 
@@ -186,7 +204,7 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.inventory = { ...existing.inventory }; for (const k of ['holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
+    if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.inventory = { ...existing.inventory }; for (const k of ['holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -199,6 +217,7 @@ export function handle(db, auth, d, now, rnd) {
     return state(p);
   }
 
+  if (['fireSync','fireStrike','fireExtinguish'].includes(action)) return fireAction(db,uid,d,now,rnd,pub);
   if (action === 'visitSync') return syncVisit(db, uid, d, now);
   if (action === 'guestSync') { const p = read(uid); return { guests: guestView(p, now) }; }
 
@@ -211,7 +230,7 @@ export function handle(db, auth, d, now, rnd) {
     };
   }
 
-  const p = migrate(read(uid), now);
+  const p = migrate(read(uid), now); settlePlayerFire(p,now);
   // Include a visit already in progress when upgrading from an older release.
   if (p.wanderer) p.lastWanderRole = p.wanderer.role;
   delete p._migrated;
@@ -517,6 +536,7 @@ export function handle(db, auth, d, now, rnd) {
       break;
     case 'visit': {
       C.ensure(p.friendIds.includes(other.uid) && other.friendIds.includes(uid) && other.island, '好友尚未生成島嶼或未接受邀請');
+      settlePlayerFire(other,now);
       const at = C.spawn(other.island.tiles);
       C.ensure(at >= 0, '好友島嶼沒有可通行的參道');
       if (p.session?.owner && p.session.owner !== other.uid) { const previous = db.get(p.session.owner); if (previous) { guestEvent(previous, p, 'leave', {}, now); write(previous); } }
