@@ -1,6 +1,12 @@
 // Avatar wardrobe (v158). Clothes and props come out of the same draws as blocks; a duplicate turns into faith.
 // Wearing every piece of a set switches on that set's effect. Effects are only ever applied here on the server.
 export const WEAR = {
+  // v187: independent face accessories.
+  w_face_kitsune: { slot: 'face', name: '月白稻荷狐面', tier: 2 },
+  w_face_oni: { slot: 'face', name: '朱漆鬼神面', tier: 2 },
+  w_face_butterfly: { slot: 'face', name: '琉璃蝶翼半面', tier: 1 },
+  w_face_crow: { slot: 'face', name: '玄羽天狗面', tier: 2 },
+  w_face_sakura: { slot: 'face', name: '櫻雪花鈿半面', tier: 1 },
   // v185: Skyfox celestial messenger, cosmetic only.
   w_hat_skyfox: { slot: 'head', name: '蒼月天狐面', tier: 2 },
   w_body_skyfox: { slot: 'body', name: '蒼羽星紋羽織', tier: 2 },
@@ -75,7 +81,7 @@ export const WEAR = {
   w_body_xsweater: { slot: 'body', name: '聖誕毛衣', tier: 1, event: true },
   w_hand_candycane: { slot: 'hand', name: '拐杖糖手杖', tier: 1, event: true },
 };
-export const SLOTS = ['hair', 'head', 'body', 'hand'];
+export const SLOTS = ['hair', 'head', 'face', 'body', 'hand'];
 export const SETS = [
   { id: 'skyfox', name: '蒼羽天狐套裝', items: ['w_hat_skyfox', 'w_body_skyfox', 'w_hand_skyfox'], effect: {}, desc: '守護星夜的天狐使者・純外觀收藏，無數值加成' },
   { id: 'sakurakagura', name: '緋櫻神樂套裝', items: ['w_hat_sakurakagura','w_body_sakurakagura','w_hand_sakurakagura'], effect: {}, desc: '春櫻祭舞・純外觀收藏，無數值加成' },
