@@ -1,6 +1,10 @@
 // Avatar wardrobe (v158). Clothes and props come out of the same draws as blocks; a duplicate turns into faith.
 // Wearing every piece of a set switches on that set's effect. Effects are only ever applied here on the server.
 export const WEAR = {
+  // v183: Moonforest ceremonial set, cosmetic only.
+  w_hat_moonforest: { slot: 'head', name: '月桂靈冠', tier: 2 },
+  w_body_moonforest: { slot: 'body', name: '月華森靈羽衣', tier: 2 },
+  w_hand_moonforest: { slot: 'hand', name: '月露靈杖', tier: 2 },
   w_hat_straw: { slot: 'head', name: '斗笠', tier: 0 },
   w_hat_flower: { slot: 'head', name: '花簪', tier: 0 },
   w_hat_fox: { slot: 'head', name: '狐面', tier: 1 },
@@ -65,6 +69,7 @@ export const WEAR = {
 };
 export const SLOTS = ['hair', 'head', 'body', 'hand'];
 export const SETS = [
+  { id: 'moonforest', name: '月華森靈套裝', items: ['w_hat_moonforest', 'w_body_moonforest', 'w_hand_moonforest'], effect: {}, desc: '森庭限定風格・純外觀收藏，無數值加成' },
   { id: 'traveler', name: '旅人套裝', items: ['w_hat_straw', 'w_body_yukata', 'w_hand_umbrella'], effect: { speed: 1.4 }, desc: '拜訪好友時分身走得更快' },
   { id: 'festival', name: '祭典套裝', items: ['w_hat_fox', 'w_body_happi', 'w_hand_lantern'], effect: { visit: 5 }, desc: '在好友的神社參拜時信仰值 +5' },
   { id: 'miko', name: '巫女套裝', items: ['w_hat_flower', 'w_body_miko', 'w_hand_suzu'], effect: { observe: 4 }, desc: '觀察神明顯現時信仰值 +4' },
