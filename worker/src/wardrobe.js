@@ -4,9 +4,12 @@ export const WEAR = {
   // v187: independent face accessories.
   w_face_kitsune: { slot: 'face', name: '月白稻荷狐面', tier: 2 },
   w_face_oni: { slot: 'face', name: '朱漆鬼神面', tier: 2 },
-  w_face_butterfly: { slot: 'face', name: '琉璃蝶翼半面', tier: 1 },
+  w_face_butterfly: { slot: 'face', name: '靜水修行狐面', tier: 1 },
   w_face_crow: { slot: 'face', name: '玄羽天狗面', tier: 2 },
-  w_face_sakura: { slot: 'face', name: '櫻雪花鈿半面', tier: 1 },
+  w_face_sakura: { slot: 'face', name: '赤岳山伏天狗面', tier: 1 },
+  w_face_fox_flame: { slot: 'face', name: '朱焰修行狐面', tier: 1 },
+  w_face_tengu_storm: { slot: 'face', name: '蒼嵐山伏天狗面', tier: 2 },
+  w_face_fox_flower: { slot: 'face', name: '山櫻守護狐面', tier: 2 },
   // v185: Skyfox celestial messenger, cosmetic only.
   w_hat_skyfox: { slot: 'head', name: '蒼月天狐面', tier: 2 },
   w_body_skyfox: { slot: 'body', name: '蒼羽星紋羽織', tier: 2 },
