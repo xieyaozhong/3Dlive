@@ -77,7 +77,7 @@ export function addFaith(p, n) { p.faith = Math.min(C.MAX_FAITH ?? 1000000, p.fa
 function core(I) { return CORES[I.type] || CORES.meadow; }
 // v207 泡湯: a hot spring on the island itself, or on the shrine island once the two are joined.
 const BATHS = new Set(['onsen', 'yuya', 'ashiyu']);
-export function hasBath(p, I) { return I.cells.some(a => a && BATHS.has(a.o)) || (linked(I) && (p.island?.tiles || []).some(a => a && (BATHS.has(a.o) || (a.hs && a.t === 'water')))); }
+export function hasBath(p, I) { return I.cells.some(a => a && BATHS.has(a.o)) || (!!travelMode(p, I) && (p.island?.tiles || []).some(a => a && (BATHS.has(a.o) || (a.hs && a.t === 'water')))); }
 const bathed = (x, t) => !!x && Number.isFinite(x.bath) && t - x.bath < DAY;
 export function islandName(I) { return core(I).isle + '（' + SIDE_NAMES[I.side] + '）'; }
 
@@ -112,8 +112,24 @@ function syncLink(p, I) {
   L.ex = ex; L.uw = uw;
 }
 export function linked(I) { return I.link.seg.every(s => BUILT.has(s)); }
+// v209 交通: with a pier or harbour on the shrine island islanders can come by boat, and with a sea train or seabed
+// metro they can ride the train. Either way they no longer need a finished bridge.
+const BOATS = new Set(['pier', 'harbor', 'skyport']);
+export const TRAVEL = { walk: '步行過橋', boat: '搭船', train: '搭列車' };
+export function transports(p) { const t = p.island?.tiles || []; return { boat: t.some(a => a && BOATS.has(a.o)), train: t.some(a => a && (a.r || a.ur)) }; }
+// How islanders actually travel right now: '' when they cannot reach the shrine island at all.
+export function travelMode(p, I) { const T = transports(p); return I.travel === 'boat' && T.boat ? 'boat' : I.travel === 'train' && T.train ? 'train' : linked(I) ? 'walk' : ''; }
+export function setTravel(p, side, mode) {
+  const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); C.ensure(Object.hasOwn(TRAVEL, mode), '沒有這種交通方式');
+  const T = transports(p); C.ensure(mode !== 'boat' || T.boat, '神社島上要先有碼頭或港口'); C.ensure(mode !== 'train' || T.train, '神社島上要先有海上列車或海底列車');
+  const before = travelMode(p, I); I.travel = mode; I.rev++;
+  const now = travelMode(p, I);
+  if (now && !before) for (const x of alive(I)) if (x.next < I.at) x.next = I.at + HOUR;
+  if (mode !== 'walk') log(I, I.at, 'build', islandName(I) + '的島民開始' + TRAVEL[mode] + '往來神社島' + (before ? '。' : '，不用等橋蓋好就能來參拜了。'));
+  return { side, travel: mode, mode: now };
+}
 // Sides whose edge of the shrine island has land to start a link from.
-export function freeSides(p) { const used = new Set(isles(p).map(I => I.side)); return Object.keys(SIDES).filter(s => !used.has(s) && [8, 10, 12].some(z => mainEdge(p.island, s, z) >= 0)); }
+export function freeSides(p) { const used = new Set(isles(p).map(I => I.side)); return Object.keys(SIDES).filter(s => !used.has(s) && [6, 7, 8, 9, 10, 11, 12, 13, 14].some(z => mainEdge(p.island, s, z) >= 0)); }
 
 function growOne(I, rnd, t, why = 'core') {
   let best = -1, score = Infinity;
@@ -251,7 +267,7 @@ function newIncident(p, I, t, rnd) {
   const farms = alive(I).filter(x => x.kind === 'farmer' || x.kind === 'fisher').length;
   const list = [];
   if (ok.length) list.push(['sick', 4], ['hurt', 3], ['lost', 2], ['tengu', 1.2], ['kappa', 1.5]);
-  if (ok.length && bridge && linked(I)) list.push(['sea', rope ? 4 : 2.5]);
+  if (ok.length && bridge && travelMode(p, I) === 'walk') list.push(['sea', rope ? 4 : 2.5]);
   if (huts.length) list.push(['fire', 2]);
   if (ok.length >= 2) list.push(['quarrel', 2]);
   if (alive(I).length >= 3 && farms < 2 && !I.incidents.some(n => n.k === 'famine')) list.push(['famine', 1.5]);
@@ -330,11 +346,12 @@ function step(p, I, t, rnd) {
     const ok = people.filter(x => x.st === 'ok');
     if (ok.length) { const x = ok[rnd.int(0, ok.length)]; x.bath = t; I.lastBath = t; log(I, t, 'bath', x.name + ' 去泡了溫泉，神清氣爽地回來了。'); }
   }
-  if (linked(I)) {
+  const mode = travelMode(p, I);
+  if (mode) {
     const came = []; let total = 0;
     for (const x of people) {
       if (x.st !== 'ok' || x.next > t || x.carry) continue;
-      x.next = t + (5 + rnd.int(0, 5)) * HOUR;
+      x.next = t + ((mode === 'train' ? 4 : mode === 'boat' ? 6 : 5) + rnd.int(0, 5)) * HOUR;
       const g = Math.max(0, Math.min(KINDS[x.kind].gift + (rnd.int(0, 100) < 30 ? 1 : 0), faithRoom(p, t)));
       p.isleFaith.n += g; total += g; x.visits++; x.faith += g; addFaith(p, g); came.push(x.name);
       if (I.take !== false && rnd.int(0, 100) < TAKE_CHANCE) {
@@ -342,7 +359,7 @@ function step(p, I, t, rnd) {
         if (list.length) { const k = pickW(list, R(rnd)); p.inventory = { ...inv, [k]: inv[k] - 1 }; x.carry = k; x.back = t + HOUR; log(I, t, 'take', x.name + ' 從你的背包帶走了 1 個「' + C.items[k] + '」，要拿回' + islandName(I) + '建設。'); }
       }
     }
-    if (came.length) log(I, t, 'visit', came.join('、') + ' 從' + islandName(I) + '走過來參拜' + (total ? '，+' + total + ' 信仰值。' : '（今天的參拜信仰值已滿）。'));
+    if (came.length) log(I, t, 'visit', came.join('、') + ' 從' + islandName(I) + (mode === 'boat' ? '搭船' : mode === 'train' ? '搭列車' : '走') + '過來參拜' + (total ? '，+' + total + ' 信仰值。' : '（今天的參拜信仰值已滿）。'));
   }
   for (const n of [...I.incidents]) if (n.until <= t) settleIncident(p, I, n, false, t, rnd);
   const away = t - (I.seen || 0) > 12 * HOUR;
@@ -398,7 +415,7 @@ function islandView(p, I, now) {
   return {
     v: 2, side: I.side, sideName: SIDE_NAMES[I.side], type: I.type, name: islandName(I), coreName: core(I).name, rev: I.rev, M, MID, GAP, row: I.row,
     cells: I.cells.map(a => a ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0), land: land(I), cap: cap(I),
-    shifting: I.cells.filter(a => a && a.b !== I.type).length, bath: hasBath(p, I),
+    shifting: I.cells.filter(a => a && a.b !== I.type).length, bath: hasBath(p, I), travel: I.travel || 'walk', mode: travelMode(p, I), transports: transports(p),
     people: I.people.map(x => ({ id: x.id, kind: x.kind, kindName: KINDS[x.kind].name, name: x.name, st: x.st, home: x.home, visits: x.visits, faith: x.faith, carry: x.carry || null, why: x.why || null, bathed: bathed(x, now) })),
     incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until })),
     link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I) }, log: I.log.slice(-30), memorial: I.memorial, stock: I.stock, take: I.take !== false,

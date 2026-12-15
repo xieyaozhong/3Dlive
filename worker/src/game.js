@@ -469,6 +469,7 @@ export function handle(db, auth, d, now, rnd) {
     case 'isle2Build': case 'isleBuild': { C.ensure(!p.session, '請回到自己的島上'); result.isle2Built = I2.build(p, String(d.side || 'E'), String(d.kind || 'b'), Number(d.n) || 1); break; }
     case 'isle2Decide': case 'isleDecide': { C.ensure(!p.session, '請回到自己的島上'); result.isle2Decided = I2.decide(p, String(d.id || ''), !!d.help, now, rnd); break; }
     case 'isle2Take': case 'isleTake': { result.isle2Take = I2.setTake(p, String(d.side || 'E'), !!d.on); break; }
+    case 'isleTravel': { C.ensure(!p.session, '請回到自己的島上'); result.isleTravel = I2.setTravel(p, String(d.side || 'E'), String(d.mode || 'walk')); break; }
     case 'coreBuy': { C.ensure(p.island, '請先生成島嶼'); result.coreBought = K.buy(p, String(d.core || '')); break; }
     case 'coreRedeem': { result.coreRedeemed = K.redeem(p); break; }
     case 'coreEntrust': { C.ensure(!p.session, '請回到自己的島上'); result.coreEntrusted = K.entrust(p, d.i, now, rnd); break; }
