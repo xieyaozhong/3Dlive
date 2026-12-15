@@ -1,6 +1,47 @@
 // Avatar wardrobe (v158). Clothes and props come out of the same draws as blocks; a duplicate turns into faith.
 // Wearing every piece of a set switches on that set's effect. Effects are only ever applied here on the server.
 export const WEAR = {
+  // v220: twelve more outfits, each with its own headwear and hand item, and five more masks. All cosmetic.
+  w_face_hannya: { slot: 'face', name: '金眼般若面', tier: 2 },
+  w_face_koomote: { slot: 'face', name: '小面能面', tier: 1 },
+  w_face_neko: { slot: 'face', name: '招福三花貓面', tier: 1 },
+  w_face_hyottoko: { slot: 'face', name: '火男面', tier: 0 },
+  w_face_okame: { slot: 'face', name: '阿龜福面', tier: 0 },
+  w_hat_ninja: { slot: 'head', name: '忍者頭巾', tier: 1 },
+  w_body_ninja: { slot: 'body', name: '忍者裝束', tier: 1 },
+  w_hand_kunai: { slot: 'hand', name: '苦無', tier: 1 },
+  w_hat_kanzashi: { slot: 'head', name: '流蘇花簪', tier: 2 },
+  w_body_furisode: { slot: 'body', name: '緋紅振袖', tier: 2 },
+  w_hand_kinchaku: { slot: 'hand', name: '巾着袋', tier: 1 },
+  w_hat_hachimaki: { slot: 'head', name: '祭典鉢卷', tier: 0 },
+  w_body_jinbei: { slot: 'body', name: '甚平', tier: 0 },
+  w_hand_uchiwa: { slot: 'hand', name: '團扇', tier: 0 },
+  w_hat_ajirogasa: { slot: 'head', name: '網代笠', tier: 1 },
+  w_body_monk: { slot: 'body', name: '雲水僧衣', tier: 1 },
+  w_hand_shakujo: { slot: 'hand', name: '錫杖', tier: 1 },
+  w_hat_saishi: { slot: 'head', name: '平額金釵', tier: 2 },
+  w_body_junihitoe: { slot: 'body', name: '十二單', tier: 2 },
+  w_hand_hiogi: { slot: 'hand', name: '檜扇', tier: 2 },
+  w_hat_hachigane: { slot: 'head', name: '白鉢金', tier: 1 },
+  w_body_shinsen: { slot: 'body', name: '淺蔥羽織', tier: 1 },
+  w_hat_headdress: { slot: 'head', name: '蕾絲頭飾', tier: 1 },
+  w_body_gothic: { slot: 'body', name: '哥德洋裝', tier: 1 },
+  w_hand_parasol: { slot: 'hand', name: '蕾絲陽傘', tier: 1 },
+  w_hat_rainhat: { slot: 'head', name: '黃色雨帽', tier: 0 },
+  w_body_raincoat: { slot: 'body', name: '黃色雨衣', tier: 0 },
+  w_hand_teru: { slot: 'hand', name: '晴天娃娃', tier: 0 },
+  w_hat_cathood: { slot: 'head', name: '貓咪兜帽', tier: 1 },
+  w_body_kigurumi: { slot: 'body', name: '貓咪連身裝', tier: 1 },
+  w_hand_catwand: { slot: 'hand', name: '逗貓棒', tier: 0 },
+  w_hat_knit: { slot: 'head', name: '毛線帽', tier: 0 },
+  w_body_hanten: { slot: 'body', name: '棉襖半纏', tier: 0 },
+  w_hand_yakiimo: { slot: 'hand', name: '烤地瓜', tier: 0 },
+  w_hat_visor: { slot: 'head', name: '全息護目鏡', tier: 2 },
+  w_body_cyber: { slot: 'body', name: '霓虹夾克', tier: 2 },
+  w_hand_holo: { slot: 'hand', name: '全息面板', tier: 2 },
+  w_hat_sweatband: { slot: 'head', name: '運動頭帶', tier: 0 },
+  w_body_jersey: { slot: 'body', name: '運動服', tier: 0 },
+  w_hand_bottle: { slot: 'hand', name: '運動水壺', tier: 0 },
   // v187: independent face accessories.
   w_face_kitsune: { slot: 'face', name: '月白稻荷狐面', tier: 2 },
   w_face_oni: { slot: 'face', name: '朱漆鬼神面', tier: 2 },
@@ -86,6 +127,18 @@ export const WEAR = {
 };
 export const SLOTS = ['hair', 'head', 'face', 'body', 'hand'];
 export const SETS = [
+  { id: 'ninja', name: '忍者套裝', items: ['w_hat_ninja', 'w_body_ninja', 'w_hand_kunai'], effect: {}, desc: '夜行無聲的影之者・純外觀收藏，無數值加成' },
+  { id: 'furisode', name: '振袖套裝', items: ['w_hat_kanzashi', 'w_body_furisode', 'w_hand_kinchaku'], effect: {}, desc: '新年參拜的盛裝・純外觀收藏，無數值加成' },
+  { id: 'jinbei', name: '夏祭套裝', items: ['w_hat_hachimaki', 'w_body_jinbei', 'w_hand_uchiwa'], effect: {}, desc: '夏夜祭典的輕便打扮・純外觀收藏，無數值加成' },
+  { id: 'monk', name: '雲水套裝', items: ['w_hat_ajirogasa', 'w_body_monk', 'w_hand_shakujo'], effect: {}, desc: '行腳四方的修行僧・純外觀收藏，無數值加成' },
+  { id: 'junihitoe', name: '平安姬套裝', items: ['w_hat_saishi', 'w_body_junihitoe', 'w_hand_hiogi'], effect: {}, desc: '宮廷女房的層層華衣・純外觀收藏，無數值加成' },
+  { id: 'shinsen', name: '志士套裝', items: ['w_hat_hachigane', 'w_body_shinsen', 'w_hand_katana'], effect: {}, desc: '淺蔥羽織與白鉢金・純外觀收藏，無數值加成' },
+  { id: 'gothic', name: '哥德套裝', items: ['w_hat_headdress', 'w_body_gothic', 'w_hand_parasol'], effect: {}, desc: '黑與酒紅的蕾絲洋裝・純外觀收藏，無數值加成' },
+  { id: 'raincoat', name: '雨天套裝', items: ['w_hat_rainhat', 'w_body_raincoat', 'w_hand_teru'], effect: {}, desc: '下雨天也要出門散步・純外觀收藏，無數值加成' },
+  { id: 'kigurumi', name: '貓咪套裝', items: ['w_hat_cathood', 'w_body_kigurumi', 'w_hand_catwand'], effect: {}, desc: '和神社貓混在一起・純外觀收藏，無數值加成' },
+  { id: 'hanten', name: '冬日套裝', items: ['w_hat_knit', 'w_body_hanten', 'w_hand_yakiimo'], effect: {}, desc: '暖呼呼的冬天散步・純外觀收藏，無數值加成' },
+  { id: 'cyber', name: '霓虹套裝', items: ['w_hat_visor', 'w_body_cyber', 'w_hand_holo'], effect: {}, desc: '未來都市的夜行者・純外觀收藏，無數值加成' },
+  { id: 'jersey', name: '運動套裝', items: ['w_hat_sweatband', 'w_body_jersey', 'w_hand_bottle'], effect: {}, desc: '晨跑參拜兩不誤・純外觀收藏，無數值加成' },
   { id: 'skyfox', name: '蒼羽天狐套裝', items: ['w_hat_skyfox', 'w_body_skyfox', 'w_hand_skyfox'], effect: {}, desc: '守護星夜的天狐使者・純外觀收藏，無數值加成' },
   { id: 'sakurakagura', name: '緋櫻神樂套裝', items: ['w_hat_sakurakagura','w_body_sakurakagura','w_hand_sakurakagura'], effect: {}, desc: '春櫻祭舞・純外觀收藏，無數值加成' },
   { id: 'moonforest', name: '月華森靈套裝', items: ['w_hat_moonforest', 'w_body_moonforest', 'w_hand_moonforest'], effect: {}, desc: '森庭限定風格・純外觀收藏，無數值加成' },
@@ -134,6 +187,9 @@ export function wear(p, slot, item) {
   return activeSet(p)?.id || null;
 }
 
+// How a mask is worn: over the face, or pushed to the side of the head so the face shows.
+export function maskStyle(p, side) { p.lookStyle = { ...(p.lookStyle || {}), mask: side ? 'side' : 'front' }; return p.lookStyle.mask; }
+
 // What friends see of someone's avatar.
-export const publicLook = p => { const out = {}; for (const s of SLOTS) if (isWear(p?.look?.[s])) out[s] = p.look[s]; return out; };
+export const publicLook = p => { const out = {}; for (const s of SLOTS) if (isWear(p?.look?.[s])) out[s] = p.look[s]; if (out.face && p?.lookStyle?.mask === 'side') out.maskSide = true; return out; };
 export const wardrobeView = p => ({ wardrobe: Object.keys(p.wardrobe || {}).filter(isWear), look: publicLook(p), set: activeSet(p)?.id || null });

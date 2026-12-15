@@ -327,6 +327,7 @@ export function handle(db, auth, d, now, rnd) {
       result.set = W.wear(p, String(d.slot || ''), d.item ? String(d.item) : null);
       break;
     }
+    case 'wearStyle': { result.maskStyle = W.maskStyle(p, d.mask === 'side'); break; }
     case 'eventBuy': {
       const ev = C.activeEvent(now); C.ensure(ev, '限定活動已經結束');
       const item = String(d.item || ''), price = ev.buy[item]; C.ensure(price, '這個物塊不能直接購買');
