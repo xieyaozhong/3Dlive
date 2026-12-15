@@ -6,6 +6,7 @@ import * as L from './ledger.js';
 import * as W from './wardrobe.js';
 import * as M from './mail.js';
 import * as D from './deity.js';
+import * as I2 from './isle2.js';
 
 export class GameError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -59,7 +60,7 @@ function publicPlayer(p, now) {
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
-    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now),
+    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now),
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (W.effects(p).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy })(C.activeEvent(now)),
   };
@@ -205,7 +206,7 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.inventory = { ...existing.inventory }; for (const k of ['kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
+    if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; if (I2.settle(existing, now, rnd, true)) existing._migrated = true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.inventory = { ...existing.inventory }; for (const k of ['kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -232,6 +233,9 @@ export function handle(db, auth, d, now, rnd) {
   }
 
   const p = migrate(read(uid), now); settlePlayerFire(p,now);
+  if (d._testIsle2 && p.isle2) I2.rewind(p, d._testIsle2); // emulator tests only
+  I2.settle(p, now, rnd, !['omen', 'observe', 'guests', 'wander'].includes(action));
+  if (d._testIncident && p.isle2) I2.forceIncident(p, d._testIncident, now);
   // Include a visit already in progress when upgrading from an older release.
   if (p.wanderer) p.lastWanderRole = p.wanderer.role;
   delete p._migrated;
@@ -446,6 +450,11 @@ export function handle(db, auth, d, now, rnd) {
     // v200 主神: offer a block to a shrine's deity; island chores (drain, sweep, light) earn a little faith.
     case 'offer': { C.ensure(!p.session, '請回到自己的島上供奉'); result.offering = D.offer(p, d.i, d.items && typeof d.items === 'object' ? d.items : String(d.item || ''), now, rnd); break; }
     case 'deityClaim': { C.ensure(!p.session, '請回到自己的島上領取'); result.claimed = D.claim(p, d.all ? 'all' : Array.isArray(d.ids) ? d.ids.map(String).slice(0, 60) : []); break; }
+    // 第二島嶼 (v205)
+    case 'isle2Start': { C.ensure(p.island && !p.session, '請回到自己的島上'); C.ensure(!p.isle2, '核心裝置已經啟動了'); I2.create(p, now, rnd); result.isle2Started = true; break; }
+    case 'isle2Build': { C.ensure(!p.session, '請回到自己的島上'); result.isle2Built = I2.build(p, d.kind === 'l' ? 'l' : 'b', Number(d.n) || 1); break; }
+    case 'isle2Decide': { C.ensure(!p.session, '請回到自己的島上'); result.isle2Decided = I2.decide(p, String(d.id || ''), !!d.help, now, rnd); break; }
+    case 'isle2Take': { result.isle2Take = I2.setTake(p, !!d.on); break; }
     case 'chore': { C.ensure(!p.session, '請回到自己的島上'); result.chore = D.chore(p, String(d.kind || ''), d.n, now); break; }
     case 'wanderLeave': {
       if (p.wanderer && p.wanderer.id === d.id) p.wanderer = null;
@@ -547,7 +556,8 @@ export function handle(db, auth, d, now, rnd) {
       if (p.session?.owner && p.session.owner !== other.uid) { const previous = db.get(p.session.owner); if (previous) { guestEvent(previous, p, 'leave', {}, now); write(previous); } }
       p.session = { id: id(), owner: other.uid, revision: other.revision, at, entered: now, liveAt: at, liveTime: now };
       p.ritual = null;
-      result.visit = { uid: other.uid, name: other.name, island: other.island, at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
+      I2.settle(other, now, rnd);
+      result.visit = { uid: other.uid, name: other.name, island: other.island, isle2: I2.view(other, now).isle2, at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
       guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p)}; write(other);
       break;
     }
