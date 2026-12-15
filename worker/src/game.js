@@ -237,6 +237,7 @@ export function handle(db, auth, d, now, rnd) {
   if (d._testIsle2) I2.rewind(p, d._testIsle2); // emulator tests only
   I2.settle(p, now, rnd, !['omen', 'observe', 'guests', 'wander'].includes(action));
   if (d._testIncident) I2.forceIncident(p, d._testIncident, now);
+  if (d._testLife) I2.forceLife(p, d._testLife, now, rnd);
   // Include a visit already in progress when upgrading from an older release.
   if (p.wanderer) p.lastWanderRole = p.wanderer.role;
   delete p._migrated;
@@ -469,6 +470,9 @@ export function handle(db, auth, d, now, rnd) {
     case 'isle2Build': case 'isleBuild': { C.ensure(!p.session, '請回到自己的島上'); result.isle2Built = I2.build(p, String(d.side || 'E'), String(d.kind || 'b'), Number(d.n) || 1); break; }
     case 'isle2Decide': case 'isleDecide': { C.ensure(!p.session, '請回到自己的島上'); result.isle2Decided = I2.decide(p, String(d.id || ''), !!d.help, now, rnd); break; }
     case 'isle2Take': case 'isleTake': { result.isle2Take = I2.setTake(p, String(d.side || 'E'), !!d.on); break; }
+    // v210 島民生活: grant a wish or give a present from the bag.
+    case 'isleWish': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.grant(p, String(d.side || 'E'), String(d.id || ''), now, rnd); break; }
+    case 'isleGift': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.gift(p, String(d.side || 'E'), String(d.id || ''), String(d.item || ''), now, rnd); break; }
     case 'isleTravel': { C.ensure(!p.session, '請回到自己的島上'); result.isleTravel = I2.setTravel(p, String(d.side || 'E'), String(d.mode || 'walk')); break; }
     case 'coreBuy': { C.ensure(p.island, '請先生成島嶼'); result.coreBought = K.buy(p, String(d.core || '')); break; }
     case 'coreRedeem': { result.coreRedeemed = K.redeem(p); break; }

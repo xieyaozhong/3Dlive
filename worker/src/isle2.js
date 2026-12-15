@@ -61,9 +61,31 @@ export const INCIDENTS = {
   tengu: { name: '被天狗帶走', who: true, cost: 45, hours: 12, help: '向天狗獻上供品，', ignore: [['gift', 40], ['back', 30], ['missing', 30]] },
   kappa: { name: '河童惡作劇', who: true, cost: 15, hours: 6, help: '用小黃瓜換回了人，', ignore: [['back', 60], ['gift', 25], ['weak', 15]] },
   quarrel: { name: '島民爭吵', who: true, cost: 15, hours: 8, help: '出面調解，', ignore: [['calm', 60], ['leave', 40]] },
+  homesick: { name: '想離開島嶼', who: true, cost: 20, hours: 12, help: '陪著聊了一整夜，', ignore: [['stay', 45], ['leave', 55]] },
   famine: { name: '糧食短缺', who: false, cost: 50, hours: 16, help: '送去了米糧，', ignore: [['endure', 55], ['leave', 30], ['die', 15]] },
   storm: { name: '暴風吹壞橋', who: false, cost: 30, hours: 6, help: '連夜加固了橋，', ignore: [['broken', 100]] },
 };
+
+// v210 島民生活: every islander has a mood, grows from child to adult to elder, makes friends and may marry, gets
+// better at their trade the more they worship, and now and then wishes for a block from the player's bag.
+export const GROW_UP = 3 * DAY, ELDER_DAYS = 12, WISH_HOURS = 24, WISH_OPEN = 2, WISH_FAITH = 10, MASTER_FAITH = 4, MASTER_MAX = 6, FEST_HOURS = 6, FEST_EVERY = 4 * DAY;
+export const RANKS = [{ n: 0, name: '新手', gift: 0 }, { n: 10, name: '熟練', gift: 1 }, { n: 30, name: '名人', gift: 2 }];
+export const STAGES = { child: '孩童', adult: '壯年', elder: '長老' };
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+export function rank(x) { let r = 0; if (x.kind !== 'child') RANKS.forEach((k, i) => { if ((x.visits || 0) >= k.n) r = i; }); return r; }
+function lived(x, t) { return (t - (x.adult || x.since || t)) / DAY; }
+export function stage(x, t) { return x.kind === 'child' ? 'child' : Number.isFinite(x.span) && lived(x, t) >= x.span - ELDER_DAYS ? 'elder' : 'adult'; }
+export function moodName(m) { return m >= 80 ? '開心' : m >= 45 ? '平穩' : m >= 25 ? '悶悶不樂' : '想離開'; }
+function cheer(x, n) { if (x && x.st !== 'gone') x.mood = clamp((Number.isFinite(x.mood) ? x.mood : 60) + n, 0, 100); }
+// Islanders from before v210 get a mood and a lifespan the first time they are looked at.
+function life(x, t, rnd) {
+  if (!Number.isFinite(x.mood)) x.mood = 60;
+  if (x.kind !== 'child' && !Number.isFinite(x.span)) x.span = Math.floor(lived(x, t)) + 30 + rnd.int(0, 31);
+}
+const tieKey = (a, b) => a < b ? a + '|' + b : b + '|' + a;
+function tie(I, a, b) { return (I.ties || {})[tieKey(a, b)] || 0; }
+function strain(I, a, b, n) { if (!a || !b || a === b) return 0; const T = I.ties ||= {}, k = tieKey(a, b); return T[k] = clamp((T[k] || 0) + n, -50, 100); }
+const kin = (a, b) => (a.parents || []).includes(b.id) || (b.parents || []).includes(a.id) || (!!a.parents && !!b.parents && a.parents.some(i => b.parents.includes(i)));
 
 function R(rnd) { return rnd.int(0, 1000000) / 1000000; }
 function pickW(list, r) { let x = r * list.reduce((n, [, w]) => n + w, 0); for (const [k, w] of list) { x -= w; if (x < 0) return k; } return list[0][0]; }
@@ -194,13 +216,14 @@ function nameFor(p, kind, rnd) {
   return pool.length ? pool[rnd.int(0, pool.length)] : KINDS[kind].names[rnd.int(0, KINDS[kind].names.length)] + (used.size + 1);
 }
 function nextId(I, pre) { return I.side + pre + (I.next = (I.next || 0) + 1); }
-function arrive(p, I, kind, t, rnd, why) {
+function arrive(p, I, kind, t, rnd, why) { // why === false: no arrival line (a birth writes its own)
   const empty = I.cells.findIndex(a => a && a.o === 'hut' && !a.home), home = empty >= 0 ? empty : hutSpot(I, rnd);
   if (home < 0) return null;
-  const x = { id: nextId(I, 'n'), kind, name: nameFor(p, kind, rnd), st: 'ok', home, since: t, next: t + (2 + rnd.int(0, 5)) * HOUR, visits: 0, faith: 0 };
+  const x = { id: nextId(I, 'n'), kind, name: nameFor(p, kind, rnd), st: 'ok', home, since: t, next: t + (2 + rnd.int(0, 5)) * HOUR, visits: 0, faith: 0, mood: 60 };
+  life(x, t, rnd);
   I.cells[home].o = 'hut'; I.cells[home].home = x.id;
   I.people.push(x); I.lastArrive = t;
-  log(I, t, 'arrive', x.name + '（' + KINDS[kind].name + '）搬到了' + islandName(I) + (why ? '，因為島上有' + why : '') + '。');
+  if (why !== false) log(I, t, 'arrive', x.name + '（' + KINDS[kind].name + '）搬到了' + islandName(I) + (why ? '，因為島上有' + why : '') + '。');
   return x;
 }
 const WHY = { farmer: '稻田', fisher: '碼頭和水邊', woodcutter: '樹林', gardener: '花木', mason: '石材', merchant: '攤販', teamaster: '茶屋', yumori: '溫泉', apprentice: '鳥居和神具', monk: '寺院景物', child: '玩具擺飾', engineer: '投影裝置' };
@@ -239,9 +262,12 @@ export function install(p, side, type) {
 function islander(I, id) { return I.people.find(x => x.id === id && x.st !== 'gone'); }
 function farewell(I, x, t, why) {
   const a = I.cells[x.home]; if (a && a.home === x.id) delete a.home;
-  x.st = 'gone'; x.gone = t; x.why = why;
+  x.st = 'gone'; x.gone = t; x.why = why; delete x.wish;
+  if (x.mate) { const m = I.people.find(y => y.id === x.mate && y.st !== 'gone'); if (m) { delete m.mate; cheer(m, why === 'left' ? -15 : -25); } }
+  if (why !== 'left') { I.mourn = t + (why === 'old' ? DAY : 2 * DAY); for (const y of alive(I)) cheer(y, why === 'old' ? -4 : -8); }
+  if (I.ties) for (const k of Object.keys(I.ties)) if (k.split('|').includes(x.id)) delete I.ties[k];
   I.memorial.push({ name: x.name, kind: x.kind, why, t }); if (I.memorial.length > MEMORIAL) I.memorial.splice(0, I.memorial.length - MEMORIAL);
-  if (why === 'died') { const i = I.cells.map((a, j) => j).filter(j => free(I, j) && shore(I, j)).sort((a, b) => dist(b) - dist(a))[0]; if (i !== undefined) { I.cells[i].o = 'grave'; I.cells[i].name = x.name; } }
+  if (why === 'died' || why === 'old') { const i = I.cells.map((a, j) => j).filter(j => free(I, j) && shore(I, j)).sort((a, b) => dist(b) - dist(a))[0]; if (i !== undefined) { I.cells[i].o = 'grave'; I.cells[i].name = x.name; } }
   I.people = I.people.filter(y => y.st !== 'gone' || t - (y.gone || 0) < DAY);
   for (const n of I.incidents) if (n.who === x.id) n.done = true;
   I.incidents = I.incidents.filter(n => !n.done);
@@ -274,7 +300,8 @@ function newIncident(p, I, t, rnd) {
   if (bridge && !I.incidents.some(n => n.k === 'storm')) list.push(['storm', 1.8]);
   if (ok.length) list.push(['found', 1.5]);
   if (alive(I).some(x => x.kind === 'farmer')) list.push(['harvest', 1.2]);
-  if (alive(I).length >= 2 && alive(I).length < cap(I)) list.push(['baby', .8]);
+  const couples = alive(I).filter(x => x.mate && x.id < x.mate && x.st === 'ok' && islander(I, x.mate)?.st === 'ok');
+  if (couples.length && alive(I).length < cap(I)) list.push(['baby', 1.2 * couples.length]);
   if (!list.length) return;
   const k = pickW(list, R(rnd));
   if (k === 'found') {
@@ -283,18 +310,26 @@ function newIncident(p, I, t, rnd) {
     log(I, t, 'good', x.name + ' 在海邊撿到「' + C.items[item] + '」，送到了你的背包。'); return;
   }
   if (k === 'harvest') { const n = 6 + rnd.int(0, 7); addFaith(p, n); log(I, t, 'good', islandName(I) + '豐收了！島民獻上 ' + n + ' 信仰值。'); return; }
-  if (k === 'baby') { const x = arrive(p, I, 'child', t, rnd, ''); if (x) log(I, t, 'good', '島上有新生命誕生了，大家都很開心。'); return; }
+  if (k === 'baby') { birth(p, I, couples[rnd.int(0, couples.length)], t, rnd); return; }
   const pool = k === 'fire' ? huts : ok, who = INCIDENTS[k].who ? pool[rnd.int(0, pool.length)] : null;
   if (INCIDENTS[k].who && !who) return;
   const extra = {}; if (k === 'quarrel') { const other = ok.filter(x => x !== who); extra.with = other[rnd.int(0, other.length)].id; }
   openIncident(I, k, who, t, extra);
+  if (k === 'quarrel') strain(I, who.id, extra.with, -25);
+}
+function birth(p, I, a, t, rnd) {
+  const b = islander(I, a?.mate); if (!a || !b) return null;
+  const c = arrive(p, I, 'child', t, rnd, false); if (!c) return null;
+  c.parents = [a.id, b.id]; c.of = a.name + '・' + b.name; c.pk = [a.kind, b.kind]; cheer(a, 15); cheer(b, 15);
+  log(I, t, 'good', a.name + ' 和 ' + b.name + ' 的孩子「' + c.name + '」出生了，' + islandName(I) + '多了笑聲。');
+  return c;
 }
 export function describe(I, n) {
   const x = islander(I, n.who), name = x ? x.name : '島民', w = islander(I, n.with);
   return ({
     sick: name + ' 染上了風寒，躺在小屋裡發燒。', hurt: name + ' 工作時受了傷，沒辦法出門。', lost: name + ' 在霧裡迷了路，還沒回來。',
     sea: name + ' 走在橋上時被浪打落海裡！', fire: name + ' 的小屋冒出了火光！', tengu: name + ' 被天狗帶到山裡去了。',
-    kappa: name + ' 被河童拉到水邊惡作劇。', quarrel: name + ' 和 ' + (w ? w.name : '鄰居') + ' 吵得不可開交。',
+    homesick: name + ' 悶悶不樂，收拾起行李想離開島嶼。', kappa: name + ' 被河童拉到水邊惡作劇。', quarrel: name + ' 和 ' + (w ? w.name : '鄰居') + ' 吵得不可開交。',
     famine: islandName(I) + '的存糧快吃完了，島民們餓著肚子。', storm: '暴風雨打在' + islandName(I) + '的木橋上，橋快撐不住了。',
   })[n.k] + (n.sev ? '（病情加重了）' : '');
 }
@@ -303,7 +338,8 @@ function settleIncident(p, I, n, helped, t, rnd) {
   I.incidents = I.incidents.filter(m => m !== n);
   if (helped) {
     if (x && x.st !== 'gone') x.st = 'ok';
-    log(I, t, 'help', def.help + (x ? x.name + ' 平安無事。' : n.k === 'famine' ? '島民們撐過去了。' : '橋保住了。'));
+    if (x) { cheer(x, 15); if (n.k === 'homesick') x.mood = Math.max(x.mood, 60); if (n.k === 'quarrel') strain(I, x.id, n.with, 15); } else for (const y of alive(I)) cheer(y, 6);
+    log(I, t, 'help', def.help + (n.k === 'homesick' && x ? x.name + ' 決定留下來。' : x ? x.name + ' 平安無事。' : n.k === 'famine' ? '島民們撐過去了。' : '橋保住了。'));
     return { outcome: 'helped', thanks: thank(p, I, x || alive(I)[0], t, rnd) };
   }
   const soak = bathed(x, t) && (n.k === 'sick' || n.k === 'hurt'); // a recent soak helps the body mend
@@ -311,6 +347,7 @@ function settleIncident(p, I, n, helped, t, rnd) {
   const name = x ? x.name : '島民';
   switch (o) {
     case 'recover': case 'back': case 'calm': case 'endure': if (x) x.st = 'ok'; log(I, t, 'ignore', ({ recover: name + ' 自己慢慢好起來了。', back: name + ' 自己回到了家。', calm: '吵架的兩人自己和好了。', endure: '島民們勒緊肚子，撐過了這次。' })[o]); break;
+    case 'stay': if (x) { cheer(x, 20); log(I, t, 'ignore', name + ' 想了想，還是留了下來。'); } break;
     case 'worse': { if (x) { x.st = 'sick'; openIncident(I, 'sick', x, t, { sev: n.sev + 1 }); } break; }
     case 'weak': { const spa = hasBath(p, I); if (x) { x.st = 'hurt'; x.until = t + (spa ? DAY / 2 : DAY); } log(I, t, 'ignore', name + (spa ? ' 回來了，但受了傷；泡泡溫泉，休養半天就好。' : ' 回來了，但受了傷，要休養一天。')); break; }
     case 'gift': { if (x) x.st = 'ok'; const item = n.k === 'tengu' && rnd.int(0, 100) < 30 ? 'tenguFan' : n.k === 'kappa' && rnd.int(0, 100) < 30 ? 'kappaSpring' : null;
@@ -319,14 +356,133 @@ function settleIncident(p, I, n, helped, t, rnd) {
       break; }
     case 'burned': { const a = x && I.cells[x.home]; if (a) { a.o = 'ash'; delete a.home; x.home = -1; x.st = 'ok'; } log(I, t, 'ignore', name + ' 的小屋燒毀了，只能暫時借住別人家。'); break; }
     case 'broken': { const ids = I.link.seg.map((s, i) => breaks(s) ? i : -1).filter(i => i >= 0); for (let k = 0; k < Math.min(2, ids.length); k++) { const j = ids.splice(rnd.int(0, ids.length), 1)[0]; I.link.seg[j] = 'x'; } log(I, t, 'ignore', '木橋被暴風吹斷了，要修好才能再走到神社島。'); break; }
-    case 'leave': { const okNow = alive(I).filter(z => z.st === 'ok'), y = n.k === 'quarrel' ? (rnd.int(0, 2) ? x : islander(I, n.with)) || x : okNow[rnd.int(0, okNow.length)]; if (y) { log(I, t, 'leave', y.name + ' 收拾行李，離開了' + islandName(I) + '。'); farewell(I, y, t, 'left'); } break; }
+    case 'leave': { const okNow = alive(I).filter(z => z.st === 'ok'), y = n.k === 'homesick' ? x : n.k === 'quarrel' ? (rnd.int(0, 2) ? x : islander(I, n.with)) || x : okNow[rnd.int(0, okNow.length)]; if (y) { log(I, t, 'leave', y.name + ' 收拾行李，離開了' + islandName(I) + '。'); farewell(I, y, t, 'left'); } break; }
     case 'missing': if (x) { log(I, t, 'leave', name + ' 再也沒有回來……'); farewell(I, x, t, 'missing'); } break;
     case 'die': { const y = x || alive(I)[rnd.int(0, alive(I).length)]; if (y) { log(I, t, 'die', y.name + ' 離開了人世。島民們在海邊為他立了一座慰靈碑。'); farewell(I, y, t, 'died'); } break; }
   }
+  if (o === 'calm' && x) strain(I, x.id, n.with, 8);
+  if (x && x.st !== 'gone' && ['weak', 'worse', 'burned'].includes(o)) cheer(x, -10);
   return { outcome: o };
 }
 
-function faithRoom(p, t) { const d = C.day(t); if (!p.isleFaith || p.isleFaith.day !== d) p.isleFaith = { day: d, n: 0 }; return FAITH_DAILY + FAITH_EXTRA * Math.max(0, isles(p).length - 1) - p.isleFaith.n; }
+// ---- v210 島民生活 ----
+function likeItems(x) { return KINDS[x.kind].like.filter(k => !k.endsWith('*') && Object.hasOwn(C.items, k)); }
+function nearLikes(I, x) {
+  if (!(x.home >= 0)) return 0; const hu = x.home % M, hv = Math.floor(x.home / M), likes = KINDS[x.kind].like; let n = 0;
+  for (let dv = -2; dv <= 2; dv++) for (let du = -2; du <= 2; du++) { const u = hu + du, v = hv + dv; if (!inside(u, v)) continue; const a = I.cells[at(u, v)]; if (a && likes.some(l => l.endsWith('*') ? a.t === l.slice(0, -1) : a.o === l)) n++; }
+  return n;
+}
+function friendsOf(I, x) { return alive(I).filter(y => y !== x && tie(I, x.id, y.id) >= 40); }
+// Where an islander's mood settles when nothing special happens.
+function baseline(p, I, x, t) {
+  let b = 55 + Math.min(12, nearLikes(I, x) * 4) + Math.min(9, friendsOf(I, x).length * 3);
+  if (bathed(x, t)) b += 8;
+  if (x.mate && islander(I, x.mate)) b += 8;
+  if (I.fest && I.fest.until > t) b += 15;
+  if (stage(x, t) === 'elder') b += 5;
+  if (x.home < 0) b -= 15;
+  if (x.st === 'sick' || x.st === 'hurt') b -= 12;
+  if (I.incidents.some(n => n.k === 'famine')) b -= 15;
+  if ((I.mourn || 0) > t) b -= 10;
+  return clamp(b, 5, 95);
+}
+// Two islanders spend time together. Good friends at 40; at 80 two unmarried adults marry.
+function bond(p, I, a, b, n, t) {
+  if (!a || !b || a === b) return 0;
+  const before = tie(I, a.id, b.id), now = strain(I, a.id, b.id, n);
+  if (before < 40 && now >= 40) log(I, t, 'love', a.name + ' 和 ' + b.name + ' 成了好朋友。');
+  if (now >= 80 && !a.mate && !b.mate && a.kind !== 'child' && b.kind !== 'child' && !kin(a, b)) {
+    a.mate = b.id; b.mate = a.id; cheer(a, 20); cheer(b, 20); for (const x of alive(I)) cheer(x, 4); addFaith(p, 10);
+    log(I, t, 'love', a.name + ' 和 ' + b.name + ' 結為連理！島民們獻上 10 信仰值一同慶祝。');
+  }
+  return now;
+}
+function growUp(I, x, t, rnd) {
+  const par = x.pk || []; let best = par[0] || 'woodcutter', top = 0;
+  for (const k of Object.keys(KINDS)) { if (k === 'child') continue; const s = score(I, k) + (par.includes(k) ? 1.5 : 0) + R(rnd) * .5; if (s > top) { top = s; best = k; } }
+  x.kind = best; x.adult = t; delete x.span; life(x, t, rnd); cheer(x, 10);
+  log(I, t, 'grow', x.name + ' 長大了，成為' + islandName(I) + '的' + KINDS[best].name + '。');
+}
+function passAway(p, I, x, t, rnd) {
+  const days = Math.max(1, Math.round((t - x.since) / DAY)), likes = likeItems(x), item = likes.length ? likes[rnd.int(0, likes.length)] : 'flower';
+  p.inventory = { ...p.inventory, [item]: (p.inventory?.[item] || 0) + 1 };
+  log(I, t, 'die', x.name + ' 在島上住了 ' + days + ' 天，安詳地走完了一生，留給你一個「' + C.items[item] + '」作紀念。');
+  farewell(I, x, t, 'old');
+}
+function makeWish(p, I, x, t, rnd) {
+  const inv = p.inventory || {}, likes = likeItems(x).filter(k => TAKEABLE.has(k)), owned = likes.filter(k => inv[k] > 0);
+  const any = [...TAKEABLE].filter(k => Object.hasOwn(C.items, k) && !TERRAIN.has(k) && k !== 'raise');
+  const pool = owned.length && rnd.int(0, 100) < 60 ? owned : likes.length ? likes : any; if (!pool.length) return null;
+  x.wish = { item: pool[rnd.int(0, pool.length)], at: t, until: t + WISH_HOURS * HOUR };
+  log(I, t, 'wish', x.name + ' 許了個心願：想要一個「' + C.items[x.wish.item] + '」。');
+  return x.wish;
+}
+function festival(p, I, t) {
+  const who = alive(I), n = Math.min(30, who.length * 3);
+  I.fest = { until: t + FEST_HOURS * HOUR }; I.lastFest = t; addFaith(p, n); for (const x of who) cheer(x, 6);
+  log(I, t, 'fest', islandName(I) + '的島民辦起了祭典！燈籠點亮了整座島，獻上 ' + n + ' 信仰值。');
+}
+// One hour of island life.
+function living(p, I, t, rnd) {
+  if (I.fest && I.fest.until <= t) { delete I.fest; log(I, t, 'fest', islandName(I) + '的祭典結束了，大家心滿意足地回家休息。'); }
+  for (const x of alive(I)) {
+    life(x, t, rnd);
+    if (x.kind === 'child' && t - x.since >= GROW_UP && x.st === 'ok') growUp(I, x, t, rnd);
+    x.mood = clamp(x.mood + clamp(baseline(p, I, x, t) - x.mood, -3, 3), 0, 100);
+    if (x.wish && x.wish.until <= t) { log(I, t, 'wish', x.name + ' 的心願「' + C.items[x.wish.item] + '」沒有實現，有點失落。'); delete x.wish; cheer(x, -5); }
+  }
+  const busy = x => I.incidents.some(n => n.who === x.id || n.with === x.id);
+  const old = alive(I).find(x => x.st === 'ok' && x.kind !== 'child' && lived(x, t) >= x.span && !busy(x));
+  if (old) passAway(p, I, old, t, rnd);
+  const ok = alive(I).filter(x => x.st === 'ok');
+  for (const a of ok) {
+    if (ok.length < 2 || rnd.int(0, 100) >= 12) continue;
+    const b = ok.filter(y => y !== a).map(y => [y, 1 + Math.max(0, tie(I, a.id, y.id)) / 20]);
+    bond(p, I, a, pickW(b, R(rnd)), 4 + rnd.int(0, 7) + (I.fest ? 4 : 0), t);
+  }
+  for (const x of ok) if (x.mood <= 15 && !busy(x) && I.incidents.length < OPEN_INCIDENTS && rnd.int(0, 100) < 10) { openIncident(I, 'homesick', x, t); break; }
+  const here = t - (I.seen || 0) <= 12 * HOUR; // wishes only come up while the player is around to answer them
+  if (here && alive(I).filter(x => x.wish).length < WISH_OPEN) for (const x of ok) if (!x.wish && rnd.int(0, 1000) < 35) { makeWish(p, I, x, t, rnd); break; }
+  const who = alive(I), mean = who.length ? who.reduce((n, x) => n + x.mood, 0) / who.length : 0;
+  if (!I.fest && who.length >= 4 && !I.incidents.length && mean >= 70 && t - (I.lastFest || 0) >= FEST_EVERY && rnd.int(0, 100) < (I.type === 'festival' ? 12 : 6)) festival(p, I, t);
+}
+// Take one block out of the bag and build it on the island, by the islander's home when there is room.
+function receive(p, I, x, item, t, rnd) {
+  const inv = p.inventory || {}; C.ensure((inv[item] || 0) > 0, '背包裡沒有「' + (C.items[item] || item) + '」');
+  p.inventory = { ...inv, [item]: inv[item] - 1 };
+  if (placeBlock(I, item, x.home, rnd, t)) return true;
+  if (I.stock.length < STOCK) I.stock.push(item); return false;
+}
+function target(p, side, id) {
+  const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); const x = islander(I, id); C.ensure(x, '這位島民已經不在島上了'); C.ensure(x.st !== 'away', x.name + ' 現在不在島上');
+  return [I, x];
+}
+// Grant an islander's wish with a block from the bag.
+export function grant(p, side, id, now, rnd) {
+  const [I, x] = target(p, side, id); C.ensure(x.wish, x.name + ' 現在沒有心願');
+  const item = x.wish.item; I._said = [];
+  let placed; try { placed = receive(p, I, x, item, now, rnd); } catch (e) { delete I._said; throw e; }
+  delete x.wish; life(x, now, rnd); cheer(x, 25); x.wishes = (x.wishes || 0) + 1; addFaith(p, WISH_FAITH);
+  log(I, now, 'wish', x.name + ' 的心願實現了！收到「' + C.items[item] + '」' + (placed ? (item === 'raise' ? '，把島嶼擴大了一格' : '，馬上擺到了家附近') : '，先收進倉庫') + '，回贈 ' + WISH_FAITH + ' 信仰值。');
+  const thanks = thank(p, I, x, now, rnd, 50), said = I._said; delete I._said; I.rev++;
+  return { side, id, name: x.name, item, wish: true, liked: true, faith: WISH_FAITH, thanks, mood: Math.round(x.mood), text: said.join('') };
+}
+// Give an islander any ordinary block, once a day each. A favourite cheers them up far more.
+export function gift(p, side, id, item, now, rnd) {
+  const [I, x] = target(p, side, id); C.ensure(TAKEABLE.has(item) && Object.hasOwn(C.items, item), '這個物塊不能送給島民');
+  if (x.wish?.item === item) return grant(p, side, id, now, rnd);
+  const d = C.day(now); C.ensure(x.gifted !== d, x.name + ' 今天已經收過禮物了，明天再送吧');
+  const likes = new Set(KINDS[x.kind].like), liked = likes.has(item) || likes.has(item + '*'); I._said = [];
+  try { receive(p, I, x, item, now, rnd); } catch (e) { delete I._said; throw e; }
+  x.gifted = d; life(x, now, rnd); cheer(x, liked ? 18 : 8);
+  log(I, now, 'wish', x.name + (liked ? ' 收到最喜歡的「' + C.items[item] + '」，開心得跳了起來。' : ' 收到「' + C.items[item] + '」，向你道了謝。'));
+  const thanks = liked ? thank(p, I, x, now, rnd, 25) : null, said = I._said; delete I._said; I.rev++;
+  return { side, id, name: x.name, item, wish: false, liked, faith: 0, thanks, mood: Math.round(x.mood), text: said.join('') };
+}
+// Masters lift the daily worship limit a little.
+export function dailyLimit(p) { const list = isles(p), masters = list.reduce((n, I) => n + alive(I).filter(x => rank(x) === 2).length, 0); return FAITH_DAILY + FAITH_EXTRA * Math.max(0, list.length - 1) + MASTER_FAITH * Math.min(MASTER_MAX, masters); }
+
+function faithRoom(p, t) { const d = C.day(t); if (!p.isleFaith || p.isleFaith.day !== d) p.isleFaith = { day: d, n: 0 }; return dailyLimit(p) - p.isleFaith.n; }
 function step(p, I, t, rnd) {
   const people = alive(I);
   I.grow = (I.grow || 0) + (GROW_PER_DAY + Math.floor(people.length / 3)) / 24;
@@ -344,16 +500,24 @@ function step(p, I, t, rnd) {
   }
   if (people.length && t - (I.lastBath || 0) >= 4 * HOUR && rnd.int(0, 100) < 22 && hasBath(p, I)) {
     const ok = people.filter(x => x.st === 'ok');
-    if (ok.length) { const x = ok[rnd.int(0, ok.length)]; x.bath = t; I.lastBath = t; log(I, t, 'bath', x.name + ' 去泡了溫泉，神清氣爽地回來了。'); }
+    if (ok.length) { const x = ok[rnd.int(0, ok.length)]; x.bath = t; I.lastBath = t; cheer(x, 6); if (stage(x, t) === 'elder' && (x.ext || 0) < 15) { x.ext = (x.ext || 0) + 1; x.span += 1; } log(I, t, 'bath', x.name + ' 去泡了溫泉，神清氣爽地回來了。'); }
   }
+  living(p, I, t, rnd);
   const mode = travelMode(p, I);
   if (mode) {
     const came = []; let total = 0;
     for (const x of people) {
       if (x.st !== 'ok' || x.next > t || x.carry) continue;
+      if (x.mood < 25) { x.next = t + 3 * HOUR; continue; } // too glum to go out
       x.next = t + ((mode === 'train' ? 4 : mode === 'boat' ? 6 : 5) + rnd.int(0, 5)) * HOUR;
-      const g = Math.max(0, Math.min(KINDS[x.kind].gift + (rnd.int(0, 100) < 30 ? 1 : 0), faithRoom(p, t)));
+      const rk = rank(x), bonus = RANKS[rk].gift + (stage(x, t) === 'elder' ? 1 : 0) + (x.mood >= 80 ? 1 : 0);
+      const g = Math.max(0, Math.min(KINDS[x.kind].gift + bonus + (rnd.int(0, 100) < 30 ? 1 : 0), faithRoom(p, t)));
       p.isleFaith.n += g; total += g; x.visits++; x.faith += g; addFaith(p, g); came.push(x.name);
+      if (rank(x) > rk) log(I, t, 'grow', x.name + ' 參拜了 ' + x.visits + ' 次，成為「' + RANKS[rank(x)].name + '」的' + KINDS[x.kind].name + '，每次帶來的信仰值變多了。');
+      if (rk === 2 && x.craft !== C.day(t) && rnd.int(0, 100) < 20) {
+        const made = likeItems(x), item = made.length ? made[rnd.int(0, made.length)] : 'flower'; x.craft = C.day(t);
+        p.inventory = { ...p.inventory, [item]: (p.inventory?.[item] || 0) + 1 }; log(I, t, 'thanks', '名人 ' + x.name + ' 帶來親手準備的「' + C.items[item] + '」，已放進背包。');
+      }
       if (I.take !== false && rnd.int(0, 100) < TAKE_CHANCE) {
         const inv = p.inventory || {}, likes = new Set(KINDS[x.kind].like), list = Object.keys(inv).filter(k => inv[k] > 0 && TAKEABLE.has(k)).map(k => [k, likes.has(k) || likes.has(k + '*') ? 4 : k === 'raise' ? 2 : 1]);
         if (list.length) { const k = pickW(list, R(rnd)); p.inventory = { ...inv, [k]: inv[k] - 1 }; x.carry = k; x.back = t + HOUR; log(I, t, 'take', x.name + ' 從你的背包帶走了 1 個「' + C.items[k] + '」，要拿回' + islandName(I) + '建設。'); }
@@ -416,7 +580,12 @@ function islandView(p, I, now) {
     v: 2, side: I.side, sideName: SIDE_NAMES[I.side], type: I.type, name: islandName(I), coreName: core(I).name, rev: I.rev, M, MID, GAP, row: I.row,
     cells: I.cells.map(a => a ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0), land: land(I), cap: cap(I),
     shifting: I.cells.filter(a => a && a.b !== I.type).length, bath: hasBath(p, I), travel: I.travel || 'walk', mode: travelMode(p, I), transports: transports(p),
-    people: I.people.map(x => ({ id: x.id, kind: x.kind, kindName: KINDS[x.kind].name, name: x.name, st: x.st, home: x.home, visits: x.visits, faith: x.faith, carry: x.carry || null, why: x.why || null, bathed: bathed(x, now) })),
+    people: I.people.map(x => { const sg = stage(x, now), rk = rank(x), mood = Math.round(Number.isFinite(x.mood) ? x.mood : 60), mate = x.mate ? islander(I, x.mate) : null; return {
+      id: x.id, kind: x.kind, kindName: KINDS[x.kind].name, name: x.name, st: x.st, home: x.home, visits: x.visits, faith: x.faith, carry: x.carry || null, why: x.why || null, bathed: bathed(x, now),
+      stage: sg, stageName: STAGES[sg], days: Math.max(0, Math.floor((now - x.since) / DAY)), mood, moodName: moodName(mood), rank: rk, rankName: RANKS[rk].name, nextRank: RANKS[rk + 1] && x.kind !== 'child' ? RANKS[rk + 1].n : 0,
+      mate: mate ? mate.name : '', of: x.of || '', friends: x.st === 'gone' ? [] : friendsOf(I, x).filter(y => y !== mate).map(y => y.name), likes: KINDS[x.kind].like.map(k => k.replace('*', '')).filter(k => TAKEABLE.has(k) && Object.hasOwn(C.items, k)),
+      wish: x.wish ? { item: x.wish.item, until: x.wish.until, have: (p.inventory?.[x.wish.item] || 0) > 0 } : null, gifted: x.gifted === C.day(now), wishes: x.wishes || 0 }; }),
+    fest: I.fest && I.fest.until > now ? I.fest.until : 0, mood: alive(I).length ? Math.round(alive(I).reduce((n, x) => n + (Number.isFinite(x.mood) ? x.mood : 60), 0) / alive(I).length) : 0,
     incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until })),
     link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I) }, log: I.log.slice(-30), memorial: I.memorial, stock: I.stock, take: I.take !== false,
     growth: { perDay, progress: I.grow || 0, next: I.at + Math.ceil(Math.max(0, 1 - (I.grow || 0)) * 24 / perDay) * HOUR },
@@ -425,17 +594,18 @@ function islandView(p, I, now) {
 }
 export function view(p, now) {
   const list = isles(p).map(I => islandView(p, I, now)), d = C.day(now);
-  const today = p.isleFaith?.day === d ? p.isleFaith.n : 0, limit = FAITH_DAILY + FAITH_EXTRA * Math.max(0, list.length - 1);
+  const today = p.isleFaith?.day === d ? p.isleFaith.n : 0, limit = dailyLimit(p), inv = p.inventory || {};
   for (const v of list) { v.today = today; v.dailyFaith = limit; }
-  return { isles: list, isle2: list[0] || null, isleSides: p.island ? freeSides(p) : [], isleMax: MAX_ISLES };
+  return { isles: list, isle2: list[0] || null, isleSides: p.island ? freeSides(p) : [], isleMax: MAX_ISLES, isleGifts: list.length ? Object.keys(inv).filter(k => inv[k] > 0 && TAKEABLE.has(k) && Object.hasOwn(C.items, k)) : [], wishFaith: WISH_FAITH };
 }
 
 // Emulator tests only: index.js strips every _test field from real requests.
 export function rewind(p, hours) {
   const d = Math.max(0, Math.min(24 * 30, Number(hours) || 0)) * HOUR; if (!d) return;
   for (const I of isles(p)) {
-    for (const k of ['at', 'made', 'lastArrive']) if (Number.isFinite(I[k])) I[k] -= d;
-    for (const x of I.people) for (const k of ['since', 'next', 'back', 'until', 'gone']) if (Number.isFinite(x[k])) x[k] -= d;
+    for (const k of ['at', 'made', 'lastArrive', 'lastFest', 'mourn']) if (Number.isFinite(I[k])) I[k] -= d;
+    if (I.fest) I.fest.until -= d;
+    for (const x of I.people) { for (const k of ['since', 'next', 'back', 'until', 'gone', 'adult']) if (Number.isFinite(x[k])) x[k] -= d; if (x.wish) { x.wish.at -= d; x.wish.until -= d; } delete x.gifted; delete x.craft; }
     for (const n of I.incidents) { n.at -= d; n.until -= d; }
     for (const e of I.log) e.t -= d;
   }
@@ -448,4 +618,21 @@ export function forceIncident(p, k, now, side) {
   if (def.who && !who) return;
   const extra = {}; if (k === 'quarrel') { if (!ok[1]) return; extra.with = ok[1].id; }
   openIncident(I, k, who, now, extra); I.rev++;
+}
+export function forceLife(p, what, now, rnd, side) {
+  const I = side ? bySide(p, side) : isles(p)[0]; if (!I) return;
+  if (what === 'join') { recruit(p, I, now, rnd, true); I.rev++; return; }
+  const ok = alive(I).filter(x => x.st === 'ok'), x = ok[0]; if (!x) return;
+  for (const y of alive(I)) life(y, now, rnd);
+  if (what === 'wish') { const inv = p.inventory || {}, own = Object.keys(inv).filter(k => inv[k] > 0 && TAKEABLE.has(k) && !TERRAIN.has(k) && k !== 'raise'); x.wish = { item: own[0] || likeItems(x)[0], at: now, until: now + WISH_HOURS * HOUR }; log(I, now, 'wish', x.name + ' 許了個心願：想要一個「' + C.items[x.wish.item] + '」。'); }
+  else if (what === 'pair') { const a = ok.filter(y => y.kind !== 'child'); if (a[1]) { strain(I, a[0].id, a[1].id, 79 - tie(I, a[0].id, a[1].id)); bond(p, I, a[0], a[1], 5, now); } }
+  else if (what === 'baby') { const a = ok.find(y => y.mate && islander(I, y.mate)); if (a) birth(p, I, a, now, rnd); }
+  else if (what === 'grow') { const c = alive(I).find(y => y.kind === 'child'); if (c) c.since = now - GROW_UP; }
+  else if (what === 'elder') x.span = Math.floor(lived(x, now)) + 2;
+  else if (what === 'old') x.span = Math.floor(lived(x, now));
+  else if (what === 'sad') x.mood = 5;
+  else if (what === 'happy') for (const y of alive(I)) y.mood = 90;
+  else if (what === 'master') x.visits = Math.max(x.visits, 30);
+  else if (what === 'fest') festival(p, I, now);
+  I.rev++;
 }
