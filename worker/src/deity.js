@@ -56,6 +56,8 @@ function describe(g, faith, i) {
   return { i, trait: r[0], persona: PERSONA[r[0]], likes: r.slice(0, 2), dislike, mood: g.mood, offered: g.offered,
     fav: g.known.includes('fav') ? g.fav : null, taboo: g.known.includes('taboo') ? g.taboo : null, level: lv, gift: { count: lv, rare: rr, epic: e, common: c } };
 }
+// v206: what a shrine's deity is like, for raising unknown island cores.
+export function profile(p, i) { const a = p.island?.tiles?.[i], g = a ? p.deities?.[a.lore?.name || 'shrine'] || fresh(a) : null, r = g ? ranked(g.taste) : ['solemn']; return { taste: g ? { ...g.taste } : {}, trait: r[0], persona: PERSONA[r[0]], level: level(p.faith || 0), mood: g?.mood || 0 }; }
 export function view(p, now) {
   const out = {}; reset(p, now);
   for (const i of (p.island ? C.shrineAnchors(p.island) : [])) { const a = p.island.tiles[i], g = p.deities?.[a.lore?.name || 'shrine']; out[i] = describe(g || fresh(a), p.faith || 0, i); }
