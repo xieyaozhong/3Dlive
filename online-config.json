@@ -7,5 +7,7 @@
     "authDomain": "moriniwa-d34e8.firebaseapp.com",
     "projectId": "moriniwa-d34e8",
     "appId": "1:986784185224:web:714faa48c24285ee35d83d"
-  }
+  },
+  "googleClientId": "986784185224-0npfqcomjgl9jjsvq7fqmmihdga0eqdn.apps.googleusercontent.com",
+  "googleRedirect": "https://xieyaozhong.github.io/3Dlive/island.html"
 }
