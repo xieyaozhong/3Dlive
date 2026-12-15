@@ -34,6 +34,10 @@ export const CORES = {
   neon: { name: '霓虹核心', isle: '霓虹島', price: 600, blurb: '金屬地板與投影植物的未來小島，機工會來', empty: .36, find: .2,
     nature: [['holotree', 10], ['holoflower', 10], ['rock', 3]],
     finds: [['holosign', 4], ['lamp', 3], ['cybershop', 1], ['cybercity', 1], ['vending', 3], ['busstop', 2]] },
+  // v212 貓島: catTower and fishRack only ever grow here; isle2.js keeps the cats themselves.
+  cat: { name: '貓島核心', isle: '貓島', price: 450, blurb: '漁村風的小島，到處是曬太陽的貓咪；漁夫、商人和孩子會搬來', empty: .38, find: .34,
+    nature: [['flower', 7], ['tree', 5], ['reeds', 4], ['rock', 4], ['pine', 3], ['cosmos', 3], ['water*', 3]],
+    finds: [['catTower', 5], ['fishRack', 5], ['pier', 5], ['maneki', 3], ['bench', 3], ['stall', 2], ['lamp', 2], ['well', 1], ['daruma', 1]] },
   divine: { name: '神域核心', isle: '神域島', price: 0, blurb: '只有主神培養才孵得出來：鳥居、狛犬與主神限定的神物', empty: .34, find: .3,
     nature: [['tree', 6], ['sakura', 4], ['flower', 5], ['rock', 3], ['kamiSapling', 1]],
     finds: [['torii', 4], ['komainu', 3], ['fox', 3], ['basin', 2], ['saisen', 2], ['bell', 2], ['kagura', 1], ['kamiLantern', 1], ['kamiDeer', .6], ['kamiTree', .4], ['shimenawa', 2], ['omamori', 2], ['ryubasin', 2], ['shinme', .5], ['senbon', .5]] },
@@ -45,7 +49,7 @@ export const UNKNOWN_PRICE = 200, SHARDS_PER_CORE = 10, EGG_SLOTS = 3, EGG_HOURS
 // Which cores each side of a deity's personality tends to hatch.
 const HATCH = {
   nature: { meadow: 3, bamboo: 2, sakura: 2 }, festive: { festival: 4, sakura: 1 }, solemn: { bamboo: 2, snow: 1, meadow: 1, divine: 1 },
-  water: { tide: 3, paddy: 2 }, stone: { ember: 3, snow: 2 }, playful: { festival: 2, tide: 1, sakura: 1 }, tech: { neon: 4 },
+  water: { tide: 3, paddy: 2, cat: 1 }, stone: { ember: 3, snow: 2 }, playful: { festival: 2, tide: 1, sakura: 1, cat: 2 }, tech: { neon: 4 },
 };
 const DIVINE_EGG = [3, 5, 9, 14, 20];
 

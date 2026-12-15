@@ -35,7 +35,7 @@ const dist = i => Math.hypot(i % M - MID, Math.floor(i / M) - MID);
 // Which blocks draw which islanders. Terrain counts with a '*': rice paddies and ponds.
 export const KINDS = {
   farmer: { name: '農夫', like: ['rice*', 'scarecrow', 'waterwheel', 'well', 'windmill'], gift: 2, names: ['阿稻', '田吉', '秋穗', '米助', '禾子', '豐作'] },
-  fisher: { name: '漁夫', like: ['pier', 'water*', 'waterwheel', 'reeds', 'lotus'], gift: 2, names: ['阿海', '浪助', '潮音', '漁太', '小鰹', '汐見'] },
+  fisher: { name: '漁夫', like: ['pier', 'water*', 'waterwheel', 'reeds', 'lotus', 'fishRack'], gift: 2, names: ['阿海', '浪助', '潮音', '漁太', '小鰹', '汐見'] },
   woodcutter: { name: '樵夫', like: ['tree', 'pine', 'bamboo', 'maple', 'ginkgo', 'willow'], gift: 2, names: ['阿松', '木助', '竹丸', '杉作', '樵吉', '楓太'] },
   gardener: { name: '花匠', like: ['flower', 'sakura', 'hydrangea', 'iris', 'camellia', 'wisteria', 'sunflower', 'lavender', 'cosmos'], gift: 3, names: ['花子', '小菊', '櫻音', '藤乃', '蘭丸', '椿'] },
   mason: { name: '石匠', like: ['rock', 'stonewall', 'lamp', 'jizo', 'zen'], gift: 3, names: ['石松', '岩吉', '砂丸', '石子', '磐太', '玉石'] },
@@ -44,7 +44,7 @@ export const KINDS = {
   yumori: { name: '湯守', like: ['onsen', 'yuya', 'ashiyu'], gift: 4, names: ['湯太', '泉子', '溫吉', '阿湯', '霧丸', '白湯'] },
   apprentice: { name: '見習巫女', like: ['torii', 'ema', 'saisen', 'komainu', 'fox', 'basin', 'bell', 'omamori', 'shimenawa', 'ryubasin', 'senbon'], gift: 5, names: ['小鈴', '御幸', '千早', '神樂', '鈴音', '巫子'] },
   monk: { name: '修行僧', like: ['pagoda', 'kagura', 'bell', 'zen', 'jizo', 'taiko'], gift: 5, names: ['了然', '慧心', '覺明', '靜心', '空雲', '圓海'] },
-  child: { name: '孩童', like: ['daruma', 'tanuki', 'snowman', 'giftbox', 'candycane', 'maneki', 'bonfire', 'koinobori', 'kagamimochi'], gift: 1, names: ['小丸', '阿福', '豆太', '小梅', '團子', '小桃'] },
+  child: { name: '孩童', like: ['daruma', 'tanuki', 'snowman', 'giftbox', 'candycane', 'maneki', 'bonfire', 'koinobori', 'kagamimochi', 'catTower'], gift: 1, names: ['小丸', '阿福', '豆太', '小梅', '團子', '小桃'] },
   engineer: { name: '機工', like: ['holotree', 'holoflower', 'holosign', 'cybercity', 'cybershop', 'vending', 'busstop', 'postbox'], gift: 4, names: ['零號', '電助', '光子', '晶太', '阿光', '迴路'] },
 };
 const BIG = new Set(['waterwheel', 'teahouse', 'pagoda', 'kagura', 'yuya', 'onsen', 'shop', 'stall', 'cybercity', 'cybershop', 'windmill', 'senbon', 'shinme', 'ramen']);
@@ -87,6 +87,11 @@ function tie(I, a, b) { return (I.ties || {})[tieKey(a, b)] || 0; }
 function strain(I, a, b, n) { if (!a || !b || a === b) return 0; const T = I.ties ||= {}, k = tieKey(a, b); return T[k] = clamp((T[k] || 0) + n, -50, 100); }
 const kin = (a, b) => (a.parents || []).includes(b.id) || (b.parents || []).includes(a.id) || (!!a.parents && !!b.parents && a.parents.some(i => b.parents.includes(i)));
 
+// v212 貓島: an island grown by a cat core fills up with cats. They can be petted once a day each.
+export const CAT_MAX = 10, CAT_HOURS = 8, PET_FAITH_DAILY = 12, PET_GIFT_EVERY = 5;
+const CAT_NAMES = ['墨丸', '小福', '三色', '炭糰', '花捲', '麻糬', '饅頭', '小虎', '阿橘', '豆腐', '雪球', '栗子', '海苔', '芝麻', '布丁', '奶茶', '年糕', '小判', '鈴鐺', '竹輪', '鰹節', '小梅', '團子', '柚子', '可樂餅', '銅鑼燒'];
+const PURR = [' 呼嚕呼嚕地蹭了蹭你的手。', ' 瞇起眼睛，翻出了肚子。', ' 用頭頂了頂你，尾巴豎得高高的。', ' 喵了一聲，繞著你轉了一圈。', ' 伸了個大大的懶腰，靠在你腳邊。'];
+
 function R(rnd) { return rnd.int(0, 1000000) / 1000000; }
 function pickW(list, r) { let x = r * list.reduce((n, [, w]) => n + w, 0); for (const [k, w] of list) { x -= w; if (x < 0) return k; } return list[0][0]; }
 function land(I) { let n = 0; for (const a of I.cells) if (a) n++; return n; }
@@ -101,6 +106,33 @@ function core(I) { return CORES[I.type] || CORES.meadow; }
 const BATHS = new Set(['onsen', 'yuya', 'ashiyu']);
 export function hasBath(p, I) { return I.cells.some(a => a && BATHS.has(a.o)) || (!!travelMode(p, I) && (p.island?.tiles || []).some(a => a && (BATHS.has(a.o) || (a.hs && a.t === 'water')))); }
 const bathed = (x, t) => !!x && Number.isFinite(x.bath) && t - x.bath < DAY;
+export function catCap(I) { return I.type === 'cat' ? Math.min(CAT_MAX, 2 + Math.floor(land(I) / 6)) : 0; }
+function newCat(p, I, t, rnd) {
+  const used = new Set(isles(p).flatMap(J => (J.cats || []).map(c => c.name))), pool = CAT_NAMES.filter(n => !used.has(n));
+  const c = { id: nextId(I, 'c'), name: pool.length ? pool[rnd.int(0, pool.length)] : CAT_NAMES[rnd.int(0, CAT_NAMES.length)] + ((I.cats || []).length + 1), seed: rnd.int(1, 999999), at: t };
+  (I.cats ||= []).push(c); I.lastCat = t; return c;
+}
+// Cats drift in as the island grows; if the core is swapped for another kind they slowly wander off.
+function catLife(p, I, t, rnd) {
+  const n = I.cats?.length || 0, want = catCap(I); if (!n && !want) return;
+  if (n < want && t - (I.lastCat || 0) >= CAT_HOURS * HOUR) { const c = newCat(p, I, t, rnd); log(I, t, 'cat', '一隻貓咪「' + c.name + '」在' + islandName(I) + '住了下來。'); }
+  else if (n > want && t - (I.lastCat || 0) >= 12 * HOUR) { const c = I.cats.shift(); I.lastCat = t; log(I, t, 'cat', '貓咪「' + c.name + '」離開了' + islandName(I) + '。'); }
+}
+export function pet(p, side, id, now, rnd) {
+  const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); const c = (I.cats || []).find(x => x.id === id); C.ensure(c, '這隻貓咪已經不在島上了');
+  const d = C.day(now); C.ensure(c.pet !== d, c.name + ' 今天已經被摸夠了，明天再來吧');
+  c.pet = d; c.pets = (c.pets || 0) + 1;
+  if (!p.catFaith || p.catFaith.day !== d) p.catFaith = { day: d, n: 0 };
+  const faith = p.catFaith.n < PET_FAITH_DAILY ? 1 : 0; p.catFaith.n += faith; addFaith(p, faith);
+  let gift = null, text = c.name + PURR[rnd.int(0, PURR.length)];
+  if (c.pets % PET_GIFT_EVERY === 0) {
+    const pool = C.pools[0].items.filter(k => Object.hasOwn(C.items, k)); gift = pool[rnd.int(0, pool.length)];
+    p.inventory = { ...p.inventory, [gift]: (p.inventory?.[gift] || 0) + 1 }; text += '然後叼來一個「' + C.items[gift] + '」放在你面前。';
+    log(I, now, 'cat', '貓咪「' + c.name + '」叼來一個「' + C.items[gift] + '」送你，已放進背包。');
+  }
+  I.rev++;
+  return { side, id, name: c.name, faith, gift, pets: c.pets, today: p.catFaith.n, limit: PET_FAITH_DAILY, text };
+}
 export function islandName(I) { return core(I).isle + '（' + SIDE_NAMES[I.side] + '）'; }
 
 // The list of islands; v205 kept a single one in p.isle2.
@@ -247,6 +279,7 @@ export function create(p, now, rnd, side = 'E', type = 'meadow') {
   for (const i of I.cells.map((a, j) => j).filter(j => free(I, j) && dist(j) > 1.01)) seed(I, i, rnd);
   isles(p).push(I); syncLink(p, I);
   log(I, now, 'core', CORES[type].name + '啟動了。' + islandName(I) + '每天都會往外長大一點。');
+  if (type === 'cat') { const a = newCat(p, I, now, rnd), b = newCat(p, I, now, rnd); log(I, now, 'cat', '貓咪「' + a.name + '」和「' + b.name + '」已經在島上曬太陽了。'); }
   recruit(p, I, now, rnd, true);
   return I;
 }
@@ -384,6 +417,7 @@ function baseline(p, I, x, t) {
   if (x.st === 'sick' || x.st === 'hurt') b -= 12;
   if (I.incidents.some(n => n.k === 'famine')) b -= 15;
   if ((I.mourn || 0) > t) b -= 10;
+  if ((I.cats?.length || 0) >= 2) b += 6; // cats are good company
   return clamp(b, 5, 95);
 }
 // Two islanders spend time together. Good friends at 40; at 80 two unmarried adults marry.
@@ -502,7 +536,7 @@ function step(p, I, t, rnd) {
     const ok = people.filter(x => x.st === 'ok');
     if (ok.length) { const x = ok[rnd.int(0, ok.length)]; x.bath = t; I.lastBath = t; cheer(x, 6); if (stage(x, t) === 'elder' && (x.ext || 0) < 15) { x.ext = (x.ext || 0) + 1; x.span += 1; } log(I, t, 'bath', x.name + ' 去泡了溫泉，神清氣爽地回來了。'); }
   }
-  living(p, I, t, rnd);
+  living(p, I, t, rnd); catLife(p, I, t, rnd);
   const mode = travelMode(p, I);
   if (mode) {
     const came = []; let total = 0;
@@ -585,6 +619,7 @@ function islandView(p, I, now) {
       stage: sg, stageName: STAGES[sg], days: Math.max(0, Math.floor((now - x.since) / DAY)), mood, moodName: moodName(mood), rank: rk, rankName: RANKS[rk].name, nextRank: RANKS[rk + 1] && x.kind !== 'child' ? RANKS[rk + 1].n : 0,
       mate: mate ? mate.name : '', of: x.of || '', friends: x.st === 'gone' ? [] : friendsOf(I, x).filter(y => y !== mate).map(y => y.name), likes: KINDS[x.kind].like.map(k => k.replace('*', '')).filter(k => TAKEABLE.has(k) && Object.hasOwn(C.items, k)),
       wish: x.wish ? { item: x.wish.item, until: x.wish.until, have: (p.inventory?.[x.wish.item] || 0) > 0 } : null, gifted: x.gifted === C.day(now), wishes: x.wishes || 0 }; }),
+    cats: (I.cats || []).map(c => ({ id: c.id, name: c.name, seed: c.seed, petted: c.pet === C.day(now), pets: c.pets || 0 })), catCap: catCap(I),
     fest: I.fest && I.fest.until > now ? I.fest.until : 0, mood: alive(I).length ? Math.round(alive(I).reduce((n, x) => n + (Number.isFinite(x.mood) ? x.mood : 60), 0) / alive(I).length) : 0,
     incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until })),
     link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I) }, log: I.log.slice(-30), memorial: I.memorial, stock: I.stock, take: I.take !== false,
@@ -596,20 +631,23 @@ export function view(p, now) {
   const list = isles(p).map(I => islandView(p, I, now)), d = C.day(now);
   const today = p.isleFaith?.day === d ? p.isleFaith.n : 0, limit = dailyLimit(p), inv = p.inventory || {};
   for (const v of list) { v.today = today; v.dailyFaith = limit; }
-  return { isles: list, isle2: list[0] || null, isleSides: p.island ? freeSides(p) : [], isleMax: MAX_ISLES, isleGifts: list.length ? Object.keys(inv).filter(k => inv[k] > 0 && TAKEABLE.has(k) && Object.hasOwn(C.items, k)) : [], wishFaith: WISH_FAITH };
+  return { isles: list, isle2: list[0] || null, isleSides: p.island ? freeSides(p) : [], isleMax: MAX_ISLES, isleGifts: list.length ? Object.keys(inv).filter(k => inv[k] > 0 && TAKEABLE.has(k) && Object.hasOwn(C.items, k)) : [], wishFaith: WISH_FAITH,
+    petFaith: { n: p.catFaith?.day === d ? p.catFaith.n : 0, limit: PET_FAITH_DAILY, every: PET_GIFT_EVERY } };
 }
 
 // Emulator tests only: index.js strips every _test field from real requests.
 export function rewind(p, hours) {
   const d = Math.max(0, Math.min(24 * 30, Number(hours) || 0)) * HOUR; if (!d) return;
   for (const I of isles(p)) {
-    for (const k of ['at', 'made', 'lastArrive', 'lastFest', 'mourn']) if (Number.isFinite(I[k])) I[k] -= d;
+    for (const k of ['at', 'made', 'lastArrive', 'lastFest', 'mourn', 'lastCat']) if (Number.isFinite(I[k])) I[k] -= d;
+    for (const c of I.cats || []) { c.at -= d; delete c.pet; }
     if (I.fest) I.fest.until -= d;
     for (const x of I.people) { for (const k of ['since', 'next', 'back', 'until', 'gone', 'adult']) if (Number.isFinite(x[k])) x[k] -= d; if (x.wish) { x.wish.at -= d; x.wish.until -= d; } delete x.gifted; delete x.craft; }
     for (const n of I.incidents) { n.at -= d; n.until -= d; }
     for (const e of I.log) e.t -= d;
   }
   if (p.isleFaith) p.isleFaith.day = null;
+  if (p.catFaith) p.catFaith.day = null;
   for (const e of p.coreEggs || []) e.at -= d;
 }
 export function forceIncident(p, k, now, side) {
