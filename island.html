@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="221"><link rel="manifest" href="./manifest.webmanifest?v=221"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="222"><link rel="manifest" href="./manifest.webmanifest?v=222"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
 #autoPanel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #8f9f7855;border-radius:11px;background:#263e34}#autoPanel button,#autoPanel select{font:11px sans-serif;padding:7px 8px;border-radius:8px}#autoPanel select{background:#182f29;color:#e7e6cc;border:1px solid #71826c}#autoStart{background:#d8c59d;color:#26392d;font-weight:bold}#autoProgress{height:4px;flex:1 0 100%;background:#132823;border-radius:6px;overflow:hidden}#autoFill{height:100%;background:#d9bc80;width:0%;transition:width .2s}#tools{grid-template-columns:repeat(6,minmax(0,1fr));max-height:156px;overflow-y:auto;overscroll-behavior:contain}#tools button{min-height:44px}#autoText{font:10px sans-serif;color:#c4d6bd;margin-left:auto}#fireflyToggle.active{background:#d9d9a2;color:#293d2b}@media(min-width:750px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:125px}}@media(max-height:550px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:92px}#autoPanel{padding:4px;margin-bottom:4px}#autoPanel button,#autoPanel select{padding:5px}#message{min-height:0;padding:5px 9px}} 
@@ -271,8 +271,8 @@ button.mail-new{border-color:#ffdf91;color:#ffe9b0}
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=221">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
-<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v221</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v221</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=222">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
+<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v222</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v222</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><optgroup label="4×4 異域神社"><option value="parthenon">帕德嫩神廟</option><option value="tutPyramid">圖坦卡門金字塔</option><option value="mayaTemple">瑪雅大神廟</option><option value="mageTower">法師塔</option></optgroup><optgroup label="4×4 大神社"><option value="sunPhoenix">日輪鳳凰大社</option><option value="dragonFalls">蒼龍瀧宮</option><option value="foxGates">千本稻荷大社</option><option value="sakuraCloud">八重櫻大社</option><option value="snowCitadel">白峰雪宮</option><option value="lanternFair">宵祭大神社</option><option value="thunderDrum">雷鼓神宮</option><option value="tideTurtle">玄武鎮海大社</option></optgroup><optgroup label="庭園神社"><option value="lotusLake">蓮華水社</option><option value="teaSpring">竹泉茶社</option></optgroup><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="fujiCourt">藤霞神社</option><option value="starTower">星巡神宮</option><option value="crane">白鶴水宮</option><option value="windChime">風鈴神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="toolCats" role="group" aria-label="工具分類"></div><div id="tools"></div><p id="toolEmpty" hidden></p><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="guideDialog" class="action-guide" hidden></div><div id="bookContent" class="bookContent"></div></dialog>
 <script src="./vendor/qrcode-generator.js?v=137"></script><script type="module">
@@ -6946,7 +6946,7 @@ function focusCave(i){const a=tiles[i],c=complexInfo(a,i),w=c.size*S;setCaveCuta
  function visitorApproaches(grid,graph,i){const a=grid[i];if(a?.o!=='shrine')return [];const c=complexInfo(a,i),candidates=[],push=(x,z)=>{if(!valid(x,z))return;const j=key(x,z),n=graph.nodes.get(j);if(n&&(a.u?grid[j].u&&grid[j].t==='path':!grid[j].u&&Math.abs(n.y-baseY(a))<=.65))candidates.push(j)};for(let x=c.x;x<c.x+c.size;x++)push(x,c.z+c.size);if(c.family==='royal')return candidates;for(let z=c.z;z<c.z+c.size;z++){push(c.x-1,z);push(c.x+c.size,z)}for(let x=c.x;x<c.x+c.size;x++)push(x,c.z-1);return [...new Set(candidates)]}
  function visitorSpawn(grid,graph){const targets=grid.map((a,i)=>a.o==='shrine'?i:-1).filter(i=>i>=0).flatMap(i=>visitorApproaches(grid,graph,i));if(!targets.length)return -1;let best=-1,bestScore=-Infinity;const seen=new Set();for(const target of targets){if(seen.has(target))continue;const q=[target],dist=new Map([[target,0]]);for(let k=0;k<q.length;k++){const i=q[k];seen.add(i);for(const j of graph.edges.get(i)||[])if(!dist.has(j)){dist.set(j,dist.get(i)+1);q.push(j)}}const count=targets.filter(x=>dist.has(x)).length;for(const i of q){const n=graph.nodes.get(i);if(n.bridge||grid[i].u)continue;if(q.length<2)continue;const score=count*1000+q.length*2+dist.get(i)*3+(grid[i].t==='path'?1:0)-(targets.includes(i)?100:0);if(score>bestScore||score===bestScore&&i<best){bestScore=score;best=i}}}return best}
 // Avatar wardrobe (mirrors worker/src/wardrobe.js; the server decides what is owned and what a set does).
-const WEAR={w_face_hannya:{slot:'face',name:'金眼般若面'},w_face_koomote:{slot:'face',name:'小面能面'},w_face_neko:{slot:'face',name:'招福三花貓面'},w_face_hyottoko:{slot:'face',name:'火男面'},w_face_okame:{slot:'face',name:'阿龜福面'},w_hat_ninja:{slot:'head',name:'忍者頭巾'},w_body_ninja:{slot:'body',name:'忍者裝束'},w_hand_kunai:{slot:'hand',name:'苦無'},w_hat_kanzashi:{slot:'head',name:'流蘇花簪'},w_body_furisode:{slot:'body',name:'緋紅振袖'},w_hand_kinchaku:{slot:'hand',name:'巾着袋'},w_hat_hachimaki:{slot:'head',name:'祭典鉢卷'},w_body_jinbei:{slot:'body',name:'甚平'},w_hand_uchiwa:{slot:'hand',name:'團扇'},w_hat_ajirogasa:{slot:'head',name:'網代笠'},w_body_monk:{slot:'body',name:'雲水僧衣'},w_hand_shakujo:{slot:'hand',name:'錫杖'},w_hat_saishi:{slot:'head',name:'平額金釵'},w_body_junihitoe:{slot:'body',name:'十二單'},w_hand_hiogi:{slot:'hand',name:'檜扇'},w_hat_hachigane:{slot:'head',name:'白鉢金'},w_body_shinsen:{slot:'body',name:'淺蔥羽織'},w_hat_headdress:{slot:'head',name:'蕾絲頭飾'},w_body_gothic:{slot:'body',name:'哥德洋裝'},w_hand_parasol:{slot:'hand',name:'蕾絲陽傘'},w_hat_rainhat:{slot:'head',name:'黃色雨帽'},w_body_raincoat:{slot:'body',name:'黃色雨衣'},w_hand_teru:{slot:'hand',name:'晴天娃娃'},w_hat_cathood:{slot:'head',name:'貓咪兜帽'},w_body_kigurumi:{slot:'body',name:'貓咪連身裝'},w_hand_catwand:{slot:'hand',name:'逗貓棒'},w_hat_knit:{slot:'head',name:'毛線帽'},w_body_hanten:{slot:'body',name:'棉襖半纏'},w_hand_yakiimo:{slot:'hand',name:'烤地瓜'},w_hat_visor:{slot:'head',name:'全息護目鏡'},w_body_cyber:{slot:'body',name:'霓虹夾克'},w_hand_holo:{slot:'hand',name:'全息面板'},w_hat_sweatband:{slot:'head',name:'運動頭帶'},w_body_jersey:{slot:'body',name:'運動服'},w_hand_bottle:{slot:'hand',name:'運動水壺'},w_face_kitsune:{slot:'face',name:'月白稻荷狐面'},w_face_oni:{slot:'face',name:'朱漆鬼神面'},w_face_butterfly:{slot:'face',name:'靜水修行狐面'},w_face_crow:{slot:'face',name:'玄羽天狗面'},w_face_sakura:{slot:'face',name:'赤岳山伏天狗面'},w_face_fox_flame:{slot:'face',name:'朱焰修行狐面'},w_face_tengu_storm:{slot:'face',name:'蒼嵐山伏天狗面'},w_face_fox_flower:{slot:'face',name:'山櫻守護狐面'},w_hat_skyfox:{slot:'head',name:'蒼月天狐面'},w_body_skyfox:{slot:'body',name:'蒼羽星紋羽織'},w_hand_skyfox:{slot:'hand',name:'狐火琉璃提燈'},w_hat_sakurakagura:{slot:'head',name:'緋櫻流蘇花冠'},w_body_sakurakagura:{slot:'body',name:'緋櫻神樂華裳'},w_hand_sakurakagura:{slot:'hand',name:'金霞櫻舞扇'},w_hat_moonforest:{slot:'head',name:'月桂靈冠'},w_body_moonforest:{slot:'body',name:'月華森靈羽衣'},w_hand_moonforest:{slot:'hand',name:'月露靈杖'},w_hair_long:{slot:'hair',name:'黑長直'},w_hair_twin:{slot:'hair',name:'雙馬尾'},w_hair_pony:{slot:'hair',name:'高馬尾'},w_hair_bob:{slot:'hair',name:'鮑伯頭'},w_hair_spiky:{slot:'hair',name:'刺蝟頭'},w_hair_bun:{slot:'hair',name:'丸子頭'},w_hair_hime:{slot:'hair',name:'公主切'},w_hair_curly:{slot:'hair',name:'栗色捲髮'},w_hair_topknot:{slot:'hair',name:'武士髻'},w_hair_pinktwin:{slot:'hair',name:'粉紅雙馬尾'},w_hair_drill:{slot:'hair',name:'金色螺旋捲'},w_hair_silver:{slot:'hair',name:'銀白長髮'},w_hat_ribbon:{slot:'head',name:'大蝴蝶結'},w_hat_beret:{slot:'head',name:'貝雷帽'},w_hat_cap:{slot:'head',name:'學生帽'},w_hat_catears:{slot:'head',name:'貓耳'},w_hat_maid:{slot:'head',name:'女僕頭飾'},w_hat_star:{slot:'head',name:'星星髮夾'},w_hat_witch:{slot:'head',name:'魔女帽'},w_hat_tiara:{slot:'head',name:'公主頭冠'},w_body_sailor:{slot:'body',name:'水手服'},w_body_gakuran:{slot:'body',name:'學蘭制服'},w_body_hoodie:{slot:'body',name:'連帽衫'},w_body_dress:{slot:'body',name:'夏日洋裝'},w_body_blazer:{slot:'body',name:'西裝外套制服'},w_body_maid:{slot:'body',name:'女僕裝'},w_body_qipao:{slot:'body',name:'旗袍'},w_body_suit:{slot:'body',name:'西裝'},w_body_hakama:{slot:'body',name:'大正袴'},w_body_witch:{slot:'body',name:'魔女洋裝'},w_body_princess:{slot:'body',name:'公主禮服'},w_body_idol:{slot:'body',name:'偶像打歌服'},w_hand_bag:{slot:'hand',name:'書包'},w_hand_bouquet:{slot:'hand',name:'花束'},w_hand_tray:{slot:'hand',name:'紅茶托盤'},w_hand_mic:{slot:'hand',name:'麥克風'},w_hand_broom:{slot:'hand',name:'魔法掃帚'},w_hand_scepter:{slot:'hand',name:'公主權杖'},w_hat_straw:{slot:'head',name:'斗笠'},w_hat_flower:{slot:'head',name:'花簪'},w_hat_fox:{slot:'head',name:'狐面'},w_hat_eboshi:{slot:'head',name:'烏帽子'},w_hat_kabuto:{slot:'head',name:'武士頭盔'},w_hat_crown:{slot:'head',name:'金冠'},w_hat_santa:{slot:'head',name:'聖誕帽'},w_body_yukata:{slot:'body',name:'浴衣'},w_body_happi:{slot:'body',name:'法被'},w_body_miko:{slot:'body',name:'巫女服'},w_body_kariginu:{slot:'body',name:'狩衣'},w_body_samurai:{slot:'body',name:'武士甲冑'},w_body_gold:{slot:'body',name:'金襴和服'},w_body_xsweater:{slot:'body',name:'聖誕毛衣'},w_hand_fan:{slot:'hand',name:'扇子'},w_hand_umbrella:{slot:'hand',name:'和傘'},w_hand_gohei:{slot:'hand',name:'御幣'},w_hand_suzu:{slot:'hand',name:'神樂鈴'},w_hand_lantern:{slot:'hand',name:'提燈'},w_hand_katana:{slot:'hand',name:'武士刀'},w_hand_candycane:{slot:'hand',name:'拐杖糖手杖'}};
+const WEAR={w_face_hannya:{slot:'face',name:'金眼般若面'},w_face_koomote:{slot:'face',name:'小面能面'},w_face_neko:{slot:'face',name:'招福三花貓面'},w_face_hyottoko:{slot:'face',name:'火男面'},w_face_okame:{slot:'face',name:'阿龜福面'},w_hat_ninja:{slot:'head',name:'忍者頭巾'},w_body_ninja:{slot:'body',name:'忍者裝束'},w_hand_kunai:{slot:'hand',name:'苦無'},w_hat_kanzashi:{slot:'head',name:'流蘇花簪'},w_body_furisode:{slot:'body',name:'緋紅振袖'},w_hand_kinchaku:{slot:'hand',name:'巾着袋'},w_hat_hachimaki:{slot:'head',name:'祭典鉢卷'},w_body_jinbei:{slot:'body',name:'甚平'},w_hand_uchiwa:{slot:'hand',name:'團扇'},w_hat_ajirogasa:{slot:'head',name:'網代笠'},w_body_monk:{slot:'body',name:'雲水僧衣'},w_hand_shakujo:{slot:'hand',name:'錫杖'},w_hat_saishi:{slot:'head',name:'平額金釵'},w_body_junihitoe:{slot:'body',name:'十二單'},w_hand_hiogi:{slot:'hand',name:'檜扇'},w_hat_hachigane:{slot:'head',name:'白鉢金'},w_body_shinsen:{slot:'body',name:'淺蔥羽織'},w_hat_headdress:{slot:'head',name:'蕾絲頭飾'},w_body_gothic:{slot:'body',name:'哥德洋裝'},w_hand_parasol:{slot:'hand',name:'蕾絲陽傘'},w_hat_rainhat:{slot:'head',name:'黃色雨帽'},w_body_raincoat:{slot:'body',name:'黃色雨衣'},w_hand_teru:{slot:'hand',name:'晴天娃娃'},w_hat_cathood:{slot:'head',name:'貓咪兜帽'},w_body_kigurumi:{slot:'body',name:'貓咪連身裝'},w_hand_catwand:{slot:'hand',name:'逗貓棒'},w_hat_knit:{slot:'head',name:'毛線帽'},w_body_hanten:{slot:'body',name:'棉襖半纏'},w_hand_yakiimo:{slot:'hand',name:'烤地瓜'},w_hat_visor:{slot:'head',name:'全息護目鏡'},w_body_cyber:{slot:'body',name:'霓虹夾克'},w_hand_holo:{slot:'hand',name:'全息面板'},w_hat_sweatband:{slot:'head',name:'運動頭帶'},w_body_jersey:{slot:'body',name:'運動服'},w_hand_bottle:{slot:'hand',name:'運動水壺'},w_face_kitsune:{slot:'face',name:'月白稻荷狐面'},w_face_oni:{slot:'face',name:'朱漆鬼神面'},w_face_butterfly:{slot:'face',name:'靜水修行狐面'},w_face_crow:{slot:'face',name:'玄羽天狗面'},w_face_sakura:{slot:'face',name:'赤岳山伏天狗面'},w_face_fox_flame:{slot:'face',name:'朱焰修行狐面'},w_face_tengu_storm:{slot:'face',name:'蒼嵐山伏天狗面'},w_face_fox_flower:{slot:'face',name:'山櫻守護狐面'},w_hat_skyfox:{slot:'head',name:'蒼月天狐面'},w_body_skyfox:{slot:'body',name:'蒼羽星紋羽織'},w_hand_skyfox:{slot:'hand',name:'狐火琉璃提燈'},w_hat_sakurakagura:{slot:'head',name:'緋櫻流蘇花冠'},w_body_sakurakagura:{slot:'body',name:'緋櫻神樂華裳'},w_hand_sakurakagura:{slot:'hand',name:'金霞櫻舞扇'},w_hat_moonforest:{slot:'head',name:'月桂靈冠'},w_body_moonforest:{slot:'body',name:'月華森靈羽衣'},w_hand_moonforest:{slot:'hand',name:'月露靈杖'},w_hand_ukulele:{slot:'hand',name:'烏克麗麗'},w_hand_ocarina:{slot:'hand',name:'陶笛'},w_hand_tambourine:{slot:'hand',name:'鈴鼓'},w_hand_maracas:{slot:'hand',name:'沙鈴'},w_hand_denden:{slot:'hand',name:'撥浪鼓'},w_hand_shamisen:{slot:'hand',name:'三味線'},w_hand_shakuhachi:{slot:'hand',name:'尺八'},w_hand_ryuteki:{slot:'hand',name:'龍笛'},w_hand_tsuzumi:{slot:'hand',name:'小鼓'},w_hand_guitar:{slot:'hand',name:'木吉他'},w_hand_erhu:{slot:'hand',name:'二胡'},w_hand_trumpet:{slot:'hand',name:'小號'},w_hand_biwa:{slot:'hand',name:'琵琶'},w_hand_eguitar:{slot:'hand',name:'電吉他'},w_hand_violin:{slot:'hand',name:'小提琴'},w_hand_sho:{slot:'hand',name:'笙'},w_hair_short:{slot:'hair',name:'清爽短髮'},w_hair_ahoge:{slot:'hair',name:'呆毛短髮'},w_hair_braid:{slot:'hair',name:'側邊麻花辮'},w_hair_twinbraid:{slot:'hair',name:'雙麻花辮'},w_hair_sidetail:{slot:'hair',name:'側馬尾'},w_hair_lowtwin:{slot:'hair',name:'低雙馬尾'},w_hair_wolf:{slot:'hair',name:'狼尾頭'},w_hair_odango:{slot:'hair',name:'雙丸子頭'},w_hair_wavy:{slot:'hair',name:'大波浪長髮'},w_hair_afro:{slot:'hair',name:'爆炸頭'},w_hair_halfup:{slot:'hair',name:'公主頭'},w_hair_mohawk:{slot:'hair',name:'龐克莫霍克'},w_hair_gradient:{slot:'hair',name:'晚霞漸層長髮'},w_hair_oiran:{slot:'hair',name:'花魁髻'},w_hair_long:{slot:'hair',name:'黑長直'},w_hair_twin:{slot:'hair',name:'雙馬尾'},w_hair_pony:{slot:'hair',name:'高馬尾'},w_hair_bob:{slot:'hair',name:'鮑伯頭'},w_hair_spiky:{slot:'hair',name:'刺蝟頭'},w_hair_bun:{slot:'hair',name:'丸子頭'},w_hair_hime:{slot:'hair',name:'公主切'},w_hair_curly:{slot:'hair',name:'栗色捲髮'},w_hair_topknot:{slot:'hair',name:'武士髻'},w_hair_pinktwin:{slot:'hair',name:'粉紅雙馬尾'},w_hair_drill:{slot:'hair',name:'金色螺旋捲'},w_hair_silver:{slot:'hair',name:'銀白長髮'},w_hat_ribbon:{slot:'head',name:'大蝴蝶結'},w_hat_beret:{slot:'head',name:'貝雷帽'},w_hat_cap:{slot:'head',name:'學生帽'},w_hat_catears:{slot:'head',name:'貓耳'},w_hat_maid:{slot:'head',name:'女僕頭飾'},w_hat_star:{slot:'head',name:'星星髮夾'},w_hat_witch:{slot:'head',name:'魔女帽'},w_hat_tiara:{slot:'head',name:'公主頭冠'},w_body_sailor:{slot:'body',name:'水手服'},w_body_gakuran:{slot:'body',name:'學蘭制服'},w_body_hoodie:{slot:'body',name:'連帽衫'},w_body_dress:{slot:'body',name:'夏日洋裝'},w_body_blazer:{slot:'body',name:'西裝外套制服'},w_body_maid:{slot:'body',name:'女僕裝'},w_body_qipao:{slot:'body',name:'旗袍'},w_body_suit:{slot:'body',name:'西裝'},w_body_hakama:{slot:'body',name:'大正袴'},w_body_witch:{slot:'body',name:'魔女洋裝'},w_body_princess:{slot:'body',name:'公主禮服'},w_body_idol:{slot:'body',name:'偶像打歌服'},w_hand_bag:{slot:'hand',name:'書包'},w_hand_bouquet:{slot:'hand',name:'花束'},w_hand_tray:{slot:'hand',name:'紅茶托盤'},w_hand_mic:{slot:'hand',name:'麥克風'},w_hand_broom:{slot:'hand',name:'魔法掃帚'},w_hand_scepter:{slot:'hand',name:'公主權杖'},w_hat_straw:{slot:'head',name:'斗笠'},w_hat_flower:{slot:'head',name:'花簪'},w_hat_fox:{slot:'head',name:'狐面'},w_hat_eboshi:{slot:'head',name:'烏帽子'},w_hat_kabuto:{slot:'head',name:'武士頭盔'},w_hat_crown:{slot:'head',name:'金冠'},w_hat_santa:{slot:'head',name:'聖誕帽'},w_body_yukata:{slot:'body',name:'浴衣'},w_body_happi:{slot:'body',name:'法被'},w_body_miko:{slot:'body',name:'巫女服'},w_body_kariginu:{slot:'body',name:'狩衣'},w_body_samurai:{slot:'body',name:'武士甲冑'},w_body_gold:{slot:'body',name:'金襴和服'},w_body_xsweater:{slot:'body',name:'聖誕毛衣'},w_hand_fan:{slot:'hand',name:'扇子'},w_hand_umbrella:{slot:'hand',name:'和傘'},w_hand_gohei:{slot:'hand',name:'御幣'},w_hand_suzu:{slot:'hand',name:'神樂鈴'},w_hand_lantern:{slot:'hand',name:'提燈'},w_hand_katana:{slot:'hand',name:'武士刀'},w_hand_candycane:{slot:'hand',name:'拐杖糖手杖'}};
 const WEAR_SETS=[{id:'ninja',name:'忍者套裝',items:['w_hat_ninja','w_body_ninja','w_hand_kunai'],desc:'夜行無聲的影之者・純外觀收藏，無數值加成'},{id:'furisode',name:'振袖套裝',items:['w_hat_kanzashi','w_body_furisode','w_hand_kinchaku'],desc:'新年參拜的盛裝・純外觀收藏，無數值加成'},{id:'jinbei',name:'夏祭套裝',items:['w_hat_hachimaki','w_body_jinbei','w_hand_uchiwa'],desc:'夏夜祭典的輕便打扮・純外觀收藏，無數值加成'},{id:'monk',name:'雲水套裝',items:['w_hat_ajirogasa','w_body_monk','w_hand_shakujo'],desc:'行腳四方的修行僧・純外觀收藏，無數值加成'},{id:'junihitoe',name:'平安姬套裝',items:['w_hat_saishi','w_body_junihitoe','w_hand_hiogi'],desc:'宮廷女房的層層華衣・純外觀收藏，無數值加成'},{id:'shinsen',name:'志士套裝',items:['w_hat_hachigane','w_body_shinsen','w_hand_katana'],desc:'淺蔥羽織與白鉢金・純外觀收藏，無數值加成'},{id:'gothic',name:'哥德套裝',items:['w_hat_headdress','w_body_gothic','w_hand_parasol'],desc:'黑與酒紅的蕾絲洋裝・純外觀收藏，無數值加成'},{id:'raincoat',name:'雨天套裝',items:['w_hat_rainhat','w_body_raincoat','w_hand_teru'],desc:'下雨天也要出門散步・純外觀收藏，無數值加成'},{id:'kigurumi',name:'貓咪套裝',items:['w_hat_cathood','w_body_kigurumi','w_hand_catwand'],desc:'和神社貓混在一起・純外觀收藏，無數值加成'},{id:'hanten',name:'冬日套裝',items:['w_hat_knit','w_body_hanten','w_hand_yakiimo'],desc:'暖呼呼的冬天散步・純外觀收藏，無數值加成'},{id:'cyber',name:'霓虹套裝',items:['w_hat_visor','w_body_cyber','w_hand_holo'],desc:'未來都市的夜行者・純外觀收藏，無數值加成'},{id:'jersey',name:'運動套裝',items:['w_hat_sweatband','w_body_jersey','w_hand_bottle'],desc:'晨跑參拜兩不誤・純外觀收藏，無數值加成'},{id:'skyfox',name:'蒼羽天狐套裝',items:['w_hat_skyfox','w_body_skyfox','w_hand_skyfox'],desc:'守護星夜的天狐使者・純外觀收藏，無數值加成'},{id:'sakurakagura',name:'緋櫻神樂套裝',items:['w_hat_sakurakagura','w_body_sakurakagura','w_hand_sakurakagura'],desc:'春櫻祭舞・純外觀收藏，無數值加成'},{id:'moonforest',name:'月華森靈套裝',items:['w_hat_moonforest','w_body_moonforest','w_hand_moonforest'],desc:'森庭限定風格・純外觀收藏，無數值加成'},{id:'traveler',name:'旅人套裝',items:['w_hat_straw','w_body_yukata','w_hand_umbrella'],desc:'拜訪好友時分身走得更快'},{id:'festival',name:'祭典套裝',items:['w_hat_fox','w_body_happi','w_hand_lantern'],desc:'在好友的神社參拜時信仰值 +5'},{id:'miko',name:'巫女套裝',items:['w_hat_flower','w_body_miko','w_hand_suzu'],desc:'觀察神明顯現時信仰值 +4'},{id:'priest',name:'神職套裝',items:['w_hat_eboshi','w_body_kariginu','w_hand_gohei'],desc:'每次參拜（自己或好友的神社）信仰值 +5'},{id:'samurai',name:'武士套裝',items:['w_hat_kabuto','w_body_samurai','w_hand_katana'],desc:'每日參拜信仰上限 +20（100 → 120）'},{id:'gold',name:'金襴套裝',items:['w_hat_crown','w_body_gold','w_hand_fan'],desc:'收取神職信仰時多 15%'},{id:'princess',name:'公主套裝',items:['w_hat_tiara','w_body_princess','w_hand_scepter'],desc:'抽取御神籤便宜 10%（30 → 27，十連 300 → 270）'},{id:'student',name:'學生套裝',items:['w_hat_ribbon','w_body_sailor','w_hand_bag'],desc:'參拜自己的神社信仰值 +8'},{id:'maid',name:'女僕套裝',items:['w_hat_maid','w_body_maid','w_hand_tray'],desc:'回收物塊多得 25% 信仰值'},{id:'witch',name:'魔女套裝',items:['w_hat_witch','w_body_witch','w_hand_broom'],desc:'神明顯現的機率提高 50%'},{id:'idol',name:'偶像套裝',items:['w_hat_star','w_body_idol','w_hand_mic'],desc:'在好友神社參拜 +3；好友來你的神社參拜時你也 +3'},{id:'xmas',name:'聖誕套裝',items:['w_hat_santa','w_body_xsweater','w_hand_candycane'],desc:'好友來你的神社參拜時，你多得 5 信仰值（聖誕抽取限定）'}];
 const wearIcon=k=>({hair:'wearHair',head:'wearHead',face:'wearFace',body:'wearBody',hand:'wearHand'})[WEAR[k]?.slot]||'stamp';
 const itemName=k=>cloudItemNames[k]||WEAR[k]?.name||k,itemIcon=k=>types[k]?.[1]||(WEAR[k]?wearIcon(k):'stamp');
@@ -7342,28 +7342,30 @@ function figureMask({M,cord},head,k,side=false){
  return pivot
 }
 function figureHair({M,shape,cord},b,hair,k,hat,tint){
- const shades={long:0x292432,twin:0x54302b,pony:0x392832,bob:0x80432c,spiky:0x633723,bun:0x422a28,hime:0x211c2b,curly:0x9a562e,topknot:0x30232a,pinktwin:0xef7eac,drill:0xe8ad44,silver:0xd1d6ed};
+ const shades={long:0x292432,twin:0x54302b,pony:0x392832,bob:0x80432c,spiky:0x633723,bun:0x422a28,hime:0x211c2b,curly:0x9a562e,topknot:0x30232a,pinktwin:0xef7eac,drill:0xe8ad44,silver:0xd1d6ed,
+  short:0x3b2a26,ahoge:0xc98a4b,braid:0x6b3f2a,twinbraid:0x8a4a2e,sidetail:0xd9a441,lowtwin:0x2d2a3a,wolf:0x6a7280,odango:0x2b2330,wavy:0xb5651d,afro:0x2a1d1a,halfup:0x7a4a32,mohawk:0xe0457b,gradient:0xf08fb0,oiran:0x1d1822};
  const style=(k||'').slice(7),c=tint??shades[style]??0x283440,
   hi=new T.Color(c).multiplyScalar(1.42),lo=new T.Color(c).multiplyScalar(.67),
   covered=['traveler','w_hat_beret','w_hat_straw','w_hat_cap','w_hat_santa','w_hat_eboshi','w_hat_witch','w_hat_kabuto','w_hat_crown','w_hat_ninja','w_hat_ajirogasa','w_hat_rainhat','w_hat_cathood','w_hat_knit'].includes(hat),
-  long=['long','hime','silver'].includes(style),twin=style==='twin'||style==='pinktwin';
+  long=['long','hime','silver','halfup','gradient'].includes(style),twin=style==='twin'||style==='pinktwin',
+  shaved=style==='mohawk',bare=shaved||style==='afro',scalp=shaved?new T.Color(0x54464c):c;
  // Back of the head, continuous crown, temples and a swept fringe.
- M(b,'ball',lo,0,.512,-.046,.134,.133,.099);
- shape(b,c,[[.503,.13,.072,0,-.035,.68],[.544,.137,.12,0,-.011,.85],[.575,.134,.13,0,-.009],[.607,.121,.117,0,-.009,1.12],[.635,.093,.09,0,-.009,1.13],[.652,.057,.055,0,-.009],[.661,.012,.014,0,-.009]],28);
- for(const s of [-1,1]){
-  const end=style==='bob'?.407:style==='hime'?.428:long?.363:.447;
+ M(b,'ball',shaved?scalp:lo,0,.512,-.046,.134,.133,.099);
+ shape(b,scalp,[[.503,.13,.072,0,-.035,.68],[.544,.137,.12,0,-.011,.85],[.575,.134,.13,0,-.009],[.607,.121,.117,0,-.009,1.12],[.635,.093,.09,0,-.009,1.13],[.652,.057,.055,0,-.009],[.661,.012,.014,0,-.009]],28);
+ if(!bare)for(const s of [-1,1]){
+  const end=style==='bob'?.407:style==='hime'?.428:long?.363:style==='wavy'?.4:style==='wolf'?.425:.447;
   shape(b,c,[[end,.005,.011,s*.105,.052,.62],[end+.026,.016,.023,s*.115,.048,.85],[.51,.022,.04,s*.118,.032],[.557,.027,.049,s*.106,.029,1.1],[.601,.03,.046,s*.084,.027],[.626,.022,.026,s*.067,.019]],12);
   if(style==='bob'||long)shape(b,c,[[end-.024,.012,.022,s*.098,-.021,.65],[end,.028,.053,s*.108,-.019],[.481,.031,.067,s*.109,-.017,1.1],[.55,.037,.069,s*.097,-.018],[.61,.036,.058,s*.077,-.018]],14);
  }
- const straight=style==='hime'||style==='bob'||twin;
- for(let i=-3;i<=3;i++){
+ const straight=style==='hime'||style==='bob'||twin||style==='lowtwin'||style==='oiran';
+ if(!bare)for(let i=-3;i<=3;i++){
   const u=i/3,x=u*.096,slide=straight?0:(i<1?-.018:.014),z=.119-.043*u*u;
   const tip=(straight?.538:.527)+.009*Math.abs(i%2)+.01*(1-Math.abs(u))+(straight?0:i===1?.022:0);
   shape(b,i%2?c:hi,[[tip,straight?.014:.002,.004,x+slide,z-.003,.7],[tip+.012,.019,.009,x+slide*.63,z,.91],
    [.576,.027,.015,x,z-.004,1.07],[.606,.027,.015,x*.84,z*.84,1.06],[.631,.022,.012,x*.55,z*.55],[.65,.014,.01,x*.27,z*.23,.9]],10)
  }
  if(long||style==='bob'){
-  const bottom=style==='bob'?.375:style==='silver'?.157:.24;
+  const bottom=style==='bob'?.375:style==='silver'||style==='gradient'?.157:.24;
   for(let i=-2;i<=2;i++){
    const u=i/2,x=u*.09,z=-.139+.039*u*u,y=bottom+.018*Math.abs(i%2);
    shape(hair,i%2?lo:c,[[y,.012,.004,x*1.18,z-.012,.65],[y+.021,.034,.014,x*1.13,z-.015,.79],[.428,.042,.029,x*1.03,z,1.02],[.509,.042,.034,x,z+.024,1.09],[.575,.032,.025,x*.94,z+.039]],12)
@@ -7403,6 +7405,77 @@ function figureHair({M,shape,cord},b,hair,k,hat,tint){
   if(!pony&&!knot){
    M(b,'cyl',0xffcf7a,.029,y+.02,z-.025,.004,.142,.004,-1.07);
    M(b,'dot',0xed6152,.094,y+.055,z-.025,.012,.012,.012)
+  }
+ }
+ // v222: fourteen more styles.
+ if(style==='short'){
+  M(b,'ball',lo,0,.492,-.088,.098,.045,.05);
+  if(!covered)for(let i=0;i<6;i++){const a=-1.1+i*.44;shape(b,i%2?c:hi,[[.6,.03,.03,Math.sin(a)*.07,-.04+Math.cos(a)*.02],[.645,.026,.03,Math.sin(a)*.085,-.05],[.672+(i%2)*.008,.003,.003,Math.sin(a)*.1+.01,-.075]],8)}
+ }
+ if(style==='ahoge'){
+  M(b,'ball',lo,0,.492,-.088,.098,.045,.05);
+  if(!covered){cord(b,c,.0085,[[0,.65,.004],[.004,.692,.012],[.024,.728,.028],[.054,.73,.046],[.07,.708,.056]],12);M(b,'ball',c,.073,.7,.058,.0085,.012,.0085)}
+ }
+ if(style==='braid'||style==='twinbraid')for(const s of style==='braid'?[1]:[-1,1]){
+  for(let i=0;i<8;i++){const u=i/7,k=1-.32*u;M(hair,'ball',i%2?c:hi,s*(.117-.045*u)+(i%2?.006:-.006),.49-.19*u,-.004+.082*u,.03*k,.026*k,.03*k,i%2?.5:-.5)}
+  M(hair,'leaf',style==='braid'?0xd24248:0x7fb7e6,s*.07,.288,.082,.024,.013,.022);M(hair,'ball',c,s*.069,.262,.084,.017,.026,.017)
+ }
+ if(style==='sidetail'){
+  M(b,'ring',0xf6ead0,.131,.598,-.03,.024,.024,.036,0,0,0,1.25);
+  shape(hair,c,[[.33,.002,.006,.203,-.07,.72],[.38,.03,.026,.208,-.07,.82],[.46,.044,.04,.193,-.06],[.54,.046,.046,.174,-.05,1.04],[.59,.034,.036,.152,-.04,1.14],[.615,.012,.014,.134,-.034]],16);
+  cord(hair,hi,.003,[[.15,.6,-.012],[.172,.54,-.01],[.19,.46,-.024],[.203,.38,-.05]])
+ }
+ if(style==='lowtwin')for(const s of [-1,1]){
+  M(b,'leaf',0x7fb7e6,s*.102,.474,-.078,.022,.02,.02);
+  shape(hair,c,[[.265,.002,.005,s*.128,-.102,.7],[.305,.028,.024,s*.128,-.1,.82],[.38,.037,.032,s*.12,-.094],[.44,.03,.03,s*.109,-.086,1.08],[.476,.012,.014,s*.1,-.078]],14)
+ }
+ if(style==='wolf'){
+  for(let i=-2;i<=2;i++){const u=i/2,x=u*.085,z=-.125+.03*u*u;
+   shape(hair,i%2?lo:c,[[.385+.012*Math.abs(i),.003,.003,x*1.45,z-.03,.7],[.42,.02,.012,x*1.25,z-.014,.85],[.47,.034,.024,x*1.05,z,1.02],[.53,.04,.03,x,z+.02,1.08],[.58,.03,.024,x*.94,z+.036]],10)}
+  if(!covered)for(let i=0;i<8;i++){const a=i*Math.PI/4+.3,x=Math.sin(a),z=Math.cos(a);shape(b,i%2?c:hi,[[.58,.036,.036,x*.085,z*.075-.01],[.625,.03,.032,x*.095,z*.08-.012],[.66+(i%2)*.012,.002,.002,x*.125-.01,z*.1-.03]],8)}
+ }
+ if(style==='odango'){
+  if(covered)for(const s of [-1,1])M(b,'ball',c,s*.098,.492,-.092,.04,.04,.04);
+  else for(const s of [-1,1]){M(b,'ball',c,s*.092,.668,-.022,.046,.044,.046);M(b,'ball',hi,s*.097,.684,-.014,.028,.024,.028);M(b,'ring',0xd24248,s*.088,.646,-.022,.031,.031,.03,0,0,Math.PI/2);M(b,'dot',0xf6c768,s*.112,.652,.014,.008,.008,.008)}
+ }
+ if(style==='wavy'){
+  for(let i=-2;i<=2;i++){const u=i/2,x=u*.095,z=-.139+.039*u*u,rows=[];
+   for(let j=0;j<=9;j++){const v=j/9;rows.push([.2+.375*v,.006+.036*Math.sin(Math.min(1,v*1.7)*Math.PI/2),.006+.027*Math.min(1,v*2.2),x*(1.24-.28*v)+Math.sin(v*9+i)*.014,z+.03*v-.012+Math.cos(v*9+i)*.01,.72+.38*v])}
+   shape(hair,i%2?lo:c,rows,12)}
+  for(const s of [-1,1]){const rows=[];for(let j=0;j<=7;j++){const v=j/7;rows.push([.3+.2*v,.004+.022*Math.sin(Math.min(1,v*1.8)*Math.PI/2),.006+.024*Math.min(1,v*2),s*(.118+.012*Math.sin(v*8)),.045-.02*v+.01*Math.cos(v*8),.75+.3*v])}shape(hair,c,rows,10)}
+ }
+ if(style==='afro'){
+  const R=covered?.78:1;M(b,'ball',c,0,.612,-.03,.186*R,.152*R,.168*R);
+  for(let i=0;i<34;i++){const a=i*2.399,v=1-(i+.5)/34*1.45,r=Math.sqrt(Math.max(0,1-v*v)),x=Math.cos(a)*r,z=Math.sin(a)*r;
+   if(z>.4&&v<.12)continue;
+   M(b,'ball',i%3?c:hi,x*.168*R,.612+v*.14*R,-.03+z*.152*R,.052*R,.05*R,.052*R)}
+  // Hairline over the forehead and down past the ears.
+  for(let i=-3;i<=3;i++){const a=i*.42;M(b,'ball',i%2?c:hi,Math.sin(a)*.112,.578-.012*Math.abs(i),Math.cos(a)*.1-.004,.036,.034,.034)}
+  for(const s of [-1,1]){M(b,'ball',c,s*.14,.535,-.012,.04,.045,.05);M(b,'ball',hi,s*.134,.492,-.03,.03,.034,.04)}
+ }
+ if(style==='halfup'){
+  for(const s of [-1,1])M(b,'leaf',0xe86a8a,s*.03,.603,-.128,.032,.022,.012,s*.45);
+  M(b,'dot',0xf6c768,0,.6,-.14,.011,.011,.009);
+  shape(hair,hi,[[.43,.003,.004,0,-.176,.8],[.475,.022,.016,0,-.168,.9],[.55,.03,.022,0,-.152],[.598,.02,.018,0,-.136]],10)
+ }
+ // Separate spikes standing straight out from the scalp, from the forehead over the crown to the nape.
+ if(shaved&&!covered)for(let i=0;i<7;i++){const f=.78-i*.43,h=i%2?.078:.105,dy=Math.cos(f),dz=Math.sin(f);
+  M(b,'pine',i%2?hi:c,0,.578+dy*(.084+h*.5),-.012+dz*(.122+h*.5),.021,h,.025,0,0,f)}
+ if(style==='gradient'){
+  const c2=new T.Color(0xffa64d);
+  for(let i=-2;i<=2;i++){const u=i/2,x=u*.09,z=-.139+.039*u*u,y=.157+.018*Math.abs(i%2);
+   shape(hair,c2,[[y-.003,.0125,.0045,x*1.18,z-.0125,i%2?1.2:1.32],[y+.021,.035,.015,x*1.13,z-.0155,i%2?1.05:1.2],[.3,.0392,.0222,x*1.08,z-.0085,i%2?.92:1.04],[.345,.0395,.0235,x*1.065,z-.006,.98],[.39,.036,.021,x*1.045,z-.001,1]],12)}
+  for(const s of [-1,1])shape(b,c2,[[.361,.0055,.0115,s*.105,.052,1.15],[.387,.0165,.0235,s*.115,.048,1.05],[.425,.0205,.031,s*.1175,.0415,1]],12)
+ }
+ if(style==='oiran'){
+  M(b,'ball',c,0,.5,-.115,.085,.06,.05);
+  if(!covered){
+   M(b,'ball',c,0,.675,-.03,.075,.05,.06);M(b,'ball',hi,0,.706,-.036,.048,.034,.04);
+   for(const s of [-1,1]){
+    M(b,'ball',c,s*.133,.565,-.03,.046,.06,.07);
+    for(let j=0;j<3;j++){const a=s*(.5+j*.33);M(b,'cyl',0xf5c765,Math.sin(a)*.155,.62+Math.cos(a)*.155,-.022,.003,.16,.003,-a);M(b,'dot',j%2?0xe0574f:0xfff1ce,Math.sin(a)*.238,.62+Math.cos(a)*.238,-.022,.011,.011,.011)}
+   }
+   M(b,'soft',0xf5c765,0,.652,.088,.058,.022,.012);M(b,'dot',0xe0574f,0,.646,.101,.011,.011,.008)
   }
  }
 }
@@ -8151,11 +8224,113 @@ function dressFigure({M,shape,cord},body,arms,legs,color,skin,look){
  }
  return {fore,shin}
 }
-function figureProp({M,cord},hand,item){
+function figureProp({M,cord,shape},hand,item){
  const P=(...args)=>M(hand,...args),gold=0xf5c765,red=0xc73841,wood=0x804735,white=0xfff5e0,ink=0x302439;
  const rod=(c,y,h,r=.007)=>P('cyl',c,0,y,0,r,h,r);
  const bead=(c,x,y,z,r)=>P('leaf',c,x,y,z,r,r,r);
+ // v222 instruments: the neck or tube runs up the hand (+Y), the face looks forward (+Z).
+ const disc=(c,x,y,z,a,b,th,l=0)=>P('cyl',c,x,y,z,a,th,b,0,l,Math.PI/2);
+ const wire=(x,y0,y1,z0,z1=z0)=>P('cyl',0xf3efe2,x,(y0+y1)/2,(z0+z1)/2,.0011,Math.hypot(y1-y0,z1-z0),.0011,0,0,Math.atan2(z1-z0,y1-y0));
+ const lute=(k,body,face,neck,n)=>{
+  disc(body,0,-.14*k,0,.064*k,.058*k,.03*k);disc(body,0,-.066*k,0,.048*k,.046*k,.03*k);
+  disc(face,0,-.14*k,.0152*k,.059*k,.053*k,.003);disc(face,0,-.066*k,.0152*k,.043*k,.041*k,.003);
+  disc(0x2a1a14,0,-.093*k,.0172*k,.018*k,.018*k,.002);P('soft',0x3a241c,0,-.158*k,.019*k,.03*k,.008*k,.005);
+  P('soft',neck,0,.07*k,.004*k,.017*k,.24*k,.014*k);P('soft',0x2a1a14,0,.07*k,.0125*k,.015*k,.23*k,.003);
+  P('soft',body,0,.21*k,0,.027*k,.05*k,.012*k);
+  for(let j=0;j<n;j++){wire((j-(n-1)/2)*.0056*k,-.156*k,.2*k,.0185*k);P('dot',0xdcdcdc,(j%2?1:-1)*.017*k,(.196+.012*Math.floor(j/2))*k,0,.006*k,.006*k,.006*k)}
+ };
+ const bowed=(x,y,z,len,stick,rest,play)=>{const bow=new T.Group();hand.add(bow);hand.userData.bow=bow;bow.position.set(x,y,z);bow.rotation.z=rest;bow.userData={x0:x,y0:y,rest,play};
+  M(bow,'cyl',stick,0,.006,0,.0022,len,.0022,Math.PI/2);M(bow,'cyl',0xf7f3e8,0,0,0,.0012,len-.02,.0012,Math.PI/2);
+  M(bow,'soft',0x2a1a14,-len/2+.008,.003,0,.014,.01,.006);M(bow,'soft',stick,len/2-.004,.004,0,.006,.008,.004);return bow};
  switch(item){
+ case 'w_hand_ukulele':lute(.66,0xb9783f,0xe3b574,0x7a4a2a,4);break;
+ case 'w_hand_guitar':lute(1,0x9c5a2c,0xe0b070,0x5a3620,6);break;
+ case 'w_hand_eguitar':
+  P('soft',0xc92f3a,0,-.11,0,.1,.12,.022);P('ball',0xc92f3a,-.04,-.045,0,.024,.034,.011);P('ball',0xc92f3a,.038,-.05,0,.02,.028,.011);
+  P('soft',0xf4f1ea,.012,-.115,.0115,.05,.07,.003);for(const y of [-.085,-.125])P('soft',0x1d1d22,0,y,.0135,.04,.012,.004);
+  P('soft',0xcfd3d8,0,-.155,.0135,.036,.01,.005);for(const [x,y] of [[.03,-.152],[.04,-.134]])P('dot',gold,x,y,.014,.006,.006,.004);
+  P('soft',0xd9b27a,0,.075,.003,.016,.25,.013);P('soft',0x4a2c1c,0,.075,.0105,.014,.24,.003);P('soft',0xd9b27a,.006,.215,0,.024,.05,.011);
+  for(let j=0;j<6;j++){wire((j-2.5)*.0044,-.155,.2,.0155);P('dot',0xdcdcdc,-.012,.196+j*.008,0,.005,.005,.005)}
+  break;
+ case 'w_hand_shamisen':
+  P('soft',0x4a2c22,0,-.115,0,.094,.1,.04);P('soft',0xf5eedd,0,-.115,.0185,.082,.088,.006);
+  P('soft',0x4a2c22,0,.075,0,.012,.3,.012);P('soft',0x4a2c22,0,.236,-.004,.016,.04,.016);
+  for(let j=0;j<3;j++){P('cyl',0xf3ead2,(j%2?1:-1)*.016,.222+j*.011,-.002,.0035,.045,.0035,Math.PI/2);wire((j-1)*.004,-.15,.225,.0225,.0075)}
+  P('soft',0xe8dcc0,0,-.147,.0235,.022,.006,.006);break;
+ case 'w_hand_biwa':
+  shape(hand,0x6b3a22,[[-.205,.02,.012],[-.185,.045,.02],[-.14,.066,.024],[-.09,.058,.022],[-.04,.034,.017],[0,.018,.012],[.06,.013,.01]],16);
+  shape(hand,0xc79a5b,[[-.2,.016,.004,0,.016],[-.183,.04,.005,0,.018],[-.14,.06,.006,0,.02],[-.09,.052,.006,0,.018],[-.04,.029,.005,0,.014],[-.005,.015,.004,0,.01]],16);
+  for(const s of [-1,1])P('leaf',0x3a2218,s*.03,-.12,.027,.004,.014,.002,s*.3);
+  P('soft',0x3a2218,0,-.165,.027,.05,.012,.006);
+  for(let j=0;j<4;j++)P('soft',0xe8dcc0,0,-.03+j*.022,.0125,.024-j*.002,.004,.006);
+  P('soft',0x3a2218,0,.083,-.014,.02,.06,.014,0,0,-.5);
+  for(let j=0;j<4;j++){P('cyl',0xe8dcc0,(j%2?1:-1)*.02,.07+j*.01,-.009-j*.005,.0035,.03,.0035,Math.PI/2);wire((j-1.5)*.0045,-.165,.058,.031,.0125)}
+  break;
+ case 'w_hand_violin':
+  disc(0xa5562a,0,-.115,0,.04,.036,.022);disc(0xa5562a,0,-.062,0,.032,.03,.022);
+  disc(0xc77a3c,0,-.115,.0112,.036,.032,.002);disc(0xc77a3c,0,-.062,.0112,.028,.026,.002);
+  for(const s of [-1,1])P('leaf',0x2a1a14,s*.017,-.09,.013,.003,.014,.0015,s*.2);
+  P('soft',0x2a1a14,0,-.135,.014,.012,.03,.004);P('ball',0x2a1a14,.022,-.142,.013,.013,.01,.005);P('soft',0xe8dcc0,0,-.095,.0155,.02,.003,.007);
+  P('soft',0x2a1a14,0,.01,.011,.011,.12,.006);P('soft',0x8a4524,0,.03,.003,.012,.1,.01);
+  P('ball',0x8a4524,0,.092,-.002,.011,.014,.012);P('ball',0x6b3219,0,.1,-.006,.007,.007,.007);
+  for(const s of [-1,1])for(let j=0;j<2;j++)P('cyl',0x2a1a14,s*.014,.072+j*.012,-.001,.003,.014,.003,Math.PI/2);
+  for(let j=0;j<4;j++)wire((j-1.5)*.0035,-.125,.085,.0175,.0145);
+  bowed(.02,-.078,.024,.24,0x5a3620,1.45,.9);break;
+ case 'w_hand_erhu':
+  rod(0x4a2c22,-.045,.33,.006);P('cyl',0x4a2c22,0,-.17,.012,.03,.05,.03,0,0,Math.PI/2);disc(0xb9a06a,0,-.17,.038,.027,.027,.002);
+  P('soft',0x4a2c22,0,-.212,.012,.03,.012,.04);P('ball',0x4a2c22,0,.127,-.008,.008,.014,.014);
+  for(let j=0;j<2;j++)P('cyl',0x6b4630,0,.07+j*.028,-.02,.0045,.05,.0045,0,0,Math.PI/2);
+  for(const s of [-1,1])wire(s*.0025,-.165,.085,.04,.008);
+  P('soft',0xe8dcc0,0,-.165,.0405,.01,.004,.004);
+  bowed(-.01,-.08,.02,.25,0xc9a36a,1.4,0);break;
+ case 'w_hand_shakuhachi':
+  P('trunk',0xc9a25c,0,.005,0,.0135,.21,.0135);P('cyl',0x8a6a3a,0,-.1,0,.0148,.008,.0148);
+  for(const y of [-.07,-.02,.035,.08]){const r=.0135*(1-.38*(y+.1)/.21);P('cyl',0x9a7440,0,y,0,r+.0012,.004,r+.0012)}
+  for(const y of [-.045,-.005,.03,.06]){const r=.0135*(1-.38*(y+.1)/.21);P('dot',0x2a1a14,0,y,r,.003,.003,.0015)}
+  P('dot',0x2a1a14,0,.109,.004,.0045,.002,.003);break;
+ case 'w_hand_ryuteki':
+  rod(0x2e1a17,.025,.19,.0085);for(const y of [-.068,.118])rod(red,y,.006,.0092);
+  for(let j=0;j<6;j++)rod(j%2?0x4a2a22:0x1e100e,-.052+j*.03,.003,.0089);
+  for(let j=0;j<7;j++)P('dot',red,0,-.045+j*.0125,.0082,.0028,.0034,.0015);
+  P('dot',red,0,.092,.0082,.0038,.0046,.0015);break;
+ case 'w_hand_ocarina':
+  P('ball',0x3f7fc4,-.035,.04,.03,.042,.024,.026,-.25,.12);P('ball',0x3f7fc4,-.061,.038,.008,.012,.012,.02);
+  P('ball',0x6fa5de,-.027,.05,.04,.026,.012,.014,-.25,.2);
+  for(const [x,y] of [[-.008,.03],[.006,.036],[.02,.04],[.034,.04],[0,.018],[.016,.022]])P('dot',0x1d2c44,x-.047,y+.01,.0545-Math.abs(x-.012)*.12,.0036,.0036,.002);
+  break;
+ case 'w_hand_trumpet':
+  P('cyl',gold,0,.03,0,.0042,.19,.0042,0,.1,Math.PI/2);P('pine',gold,0,.03,.1,.036,.075,.036,0,.1,-Math.PI/2);
+  P('cyl',0x8a6a1e,0,.03,.1372,.031,.0015,.031,0,0,Math.PI/2);
+  P('ring',gold,0,.012,.01,.036,.016,.03,0,.05,0,Math.PI/2);
+  for(let j=0;j<3;j++){P('cyl',gold,0,.022,-.015+j*.013,.0048,.04,.0048);P('dot',white,0,.046,-.015+j*.013,.0045,.003,.0045)}
+  P('trunk',0xd9dde2,0,.03,-.1,.006,.014,.006,0,0,Math.PI/2);break;
+ case 'w_hand_sho':{
+  const ox=-.05,oy=.02,oz=.035;
+  P('cyl',0x2a1d1a,ox,oy+.012,oz,.03,.03,.03);P('cyl',gold,ox,oy+.028,oz,.031,.004,.031);
+  P('cyl',0x2a1d1a,ox,oy+.012,oz-.035,.008,.022,.008,0,0,Math.PI/2);P('cyl',0xd9dde2,ox,oy+.012,oz-.048,.009,.004,.009,0,0,Math.PI/2);
+  for(let j=0;j<15;j++){const a=j/15*Math.PI*2,h=.07+.06*Math.abs(Math.cos(a))**1.5;P('cyl',j%2?0xd8b46a:0xc9a25c,ox+Math.sin(a)*.021,oy+.028+h/2,oz+Math.cos(a)*.021,.0038,h,.0038)}
+  P('ring',0xd9dde2,ox,oy+.075,oz,.0245,.0245,.04,0,0,Math.PI/2);break}
+ case 'w_hand_tsuzumi':
+  for(const s of [-1,1]){
+   P('cyl',0xf5ecd8,s*.05,.03,0,.043,.005,.043,Math.PI/2);P('ring',0x2a1d1a,s*.05,.03,0,.043,.043,.03,0,0,0,Math.PI/2);
+   P('trunk',0x3a2218,s*.024,.03,0,.027,.047,.027,s*Math.PI/2);P('cyl',gold,s*.03,.03,0,.0235,.003,.0235,Math.PI/2)
+  }
+  for(let j=0;j<6;j++){const a=j*Math.PI/3;P('cyl',0xe8762c,0,.03+Math.cos(a)*.04,Math.sin(a)*.04,.0016,.1,.0016,Math.PI/2)}
+  P('ring',0xe8762c,0,.03,0,.03,.03,.03,0,0,0,Math.PI/2);break;
+ case 'w_hand_tambourine':
+  P('ring',0xc98a4b,0,.062,0,.052,.052,.14);disc(0xf5ecd8,0,.062,-.004,.05,.05,.004);
+  for(let j=0;j<6;j++){const a=j*Math.PI/3+.52;for(const z of [-.004,.006])P('cyl',gold,Math.sin(a)*.053,.062+Math.cos(a)*.053,z,.011,.0025,.011,0,.15,Math.PI/2)}
+  break;
+ case 'w_hand_maracas':
+  for(const [s,col,band] of [[-1,0xd9442f,gold],[1,0x3f9c62,0xfff1ce]]){const rz=-s*.42,dx=-Math.sin(rz),dy=Math.cos(rz);
+   P('cyl',0xc9a36a,dx*.03,dy*.03,s*.006,.0055,.1,.0055,rz);P('ball',col,dx*.105,dy*.105,s*.006,.03,.038,.03,rz);
+   P('cyl',band,dx*.105,dy*.105,s*.006,.0305,.008,.0305,rz);P('cyl',band,dx*.082,dy*.082,s*.006,.022,.004,.022,rz)}
+  break;
+ case 'w_hand_denden':
+  rod(red,0,.15,.005);P('cyl',red,0,.105,0,.04,.024,.04,0,0,Math.PI/2);
+  for(const z of [-.0125,.0125]){disc(0xf5ecd8,0,.105,z,.036,.036,.002);for(let j=0;j<3;j++){const a=j*2.094;P('dot',0x2a3a6a,Math.sin(a)*.014,.105+Math.cos(a)*.014,z+(z>0?.0015:-.0015),.008,.008,.001)}}
+  for(const s of [-1,1]){P('cyl',0xf3efe2,s*.052,.09,0,.0012,.04,.0012,s*.7);P('dot',gold,s*.066,.074,0,.0075,.0075,.0075)}
+  break;
  case 'i_hoe':rod(wood,.04,.4,.007);P('soft',0x8d9399,0,.225,.04,.06,.014,.085);P('soft',0x6f747a,0,.232,.004,.03,.03,.03);break;
  case 'i_rod':rod(0x9a7a4a,.14,.56,.0045);rod(0x5b4630,-.1,.08,.007);P('cyl',0xf2f2f2,0,.27,.07,.0012,.3,.0012,0,0,-.42);bead(0xe0574f,0,.13,.133,.012);bead(0xffffff,0,.142,.133,.007);break;
  case 'i_axe':rod(wood,.03,.28,.0075);P('soft',0x9aa0a6,0,.15,.04,.014,.075,.07);P('soft',0xd6dade,0,.15,.076,.006,.07,.01);break;
@@ -8365,25 +8540,80 @@ function buildAvatar(color,look){
  poseFigure(av,0);av.eyes.scale.y=1;return av
 }
 // What each hand item does when used: [motion, sparkle colour, line shown to the player].
-var ITEM_USE={w_hand_kunai:['slash',0xdfe6ee,'苦無一閃，又悄悄收回袖中。'],w_hand_kinchaku:['raise',0xffd9a0,'晃了晃巾着袋，裡面的小鈴鐺叮噹作響。'],w_hand_uchiwa:['fan',0xffffff,'搖著團扇，夏夜的風涼了一點。'],w_hand_shakujo:['ring',0xffe08a,'錫杖頓地，金環鏘然作響。'],w_hand_hiogi:['fan',0xffd9a0,'緩緩展開檜扇，五色絲線隨之搖曳。'],w_hand_parasol:['spin',0xe9c9e8,'轉了一圈蕾絲陽傘。'],w_hand_teru:['raise',0xcfe8ff,'舉起晴天娃娃：明天要放晴喔。'],w_hand_catwand:['fan',0xffe9a8,'晃了晃逗貓棒，附近的貓耳朵都豎了起來。'],w_hand_yakiimo:['offer',0xffd27a,'掰開熱騰騰的烤地瓜，分你一半。'],w_hand_holo:['raise',0x7ff3ff,'全息面板亮起，浮出一行行光字。'],w_hand_bottle:['raise',0xbfe6ff,'喝了一大口水，繼續出發。'],w_hand_fan:['fan',0xffffff,'輕輕搧了搧扇子，涼風徐徐。'],w_hand_sakurakagura:['fan',0xffb7c9,'金霞櫻舞扇一揮，花瓣隨風飄散。'],w_hand_umbrella:['spin',0xbfe6ff,'轉了一圈和傘，傘面像風車一樣轉了起來。'],
+var ITEM_USE={w_hand_ukulele:['strum',0xffe08a,'撥了幾個輕快的和弦，像海風一樣。','ukulele'],w_hand_guitar:['strum',0xffd9a0,'刷了一段和弦，旋律在參道上迴盪。','guitar'],w_hand_eguitar:['strum',0xff7a7a,'一記強力和弦，連鳥居都震了一下！','eguitar'],
+ w_hand_shamisen:['strum',0xffe9c0,'撥子一落，三味線錚錚作響。','shamisen'],w_hand_biwa:['strum',0xe9c9a0,'撥弦低吟，琵琶聲訴說著古老的物語。','biwa'],w_hand_violin:['bow',0xffd9e8,'拉了一段悠揚的旋律。','violin'],w_hand_erhu:['fiddle',0xffc9a0,'弓弦一拉，二胡的聲音像在唱歌。','erhu'],
+ w_hand_shakuhachi:['blow',0xd9f0d0,'吹起尺八，蒼涼的音色隨風遠去。','shakuhachi'],w_hand_ryuteki:['flute',0xbfe6ff,'龍笛聲起，像龍在雲間穿行。','ryuteki'],w_hand_ocarina:['pipe',0xbfe0ff,'吹了一小段陶笛，圓潤可愛。','ocarina'],w_hand_trumpet:['horn',0xffe08a,'吹響一段嘹亮的號角！','trumpet'],
+ w_hand_sho:['pipe',0xfff1c0,'笙音響起，像一道從天而降的光。','sho'],w_hand_tsuzumi:['drum',0xffb07a,'「喲——」一聲，小鼓咚、咚地響。','tsuzumi'],w_hand_tambourine:['shake',0xffe08a,'搖著鈴鼓打拍子，鏘鏘鏘！','tambourine'],w_hand_maracas:['shake',0xffc27a,'沙鈴沙沙作響，腳步都跟著輕快起來。','maracas'],
+ w_hand_denden:['twirl',0xff9a9a,'轉動撥浪鼓，咚隆咚隆。','denden'],
+ w_hand_kunai:['slash',0xdfe6ee,'苦無一閃，又悄悄收回袖中。'],w_hand_kinchaku:['raise',0xffd9a0,'晃了晃巾着袋，裡面的小鈴鐺叮噹作響。'],w_hand_uchiwa:['fan',0xffffff,'搖著團扇，夏夜的風涼了一點。'],w_hand_shakujo:['ring',0xffe08a,'錫杖頓地，金環鏘然作響。'],w_hand_hiogi:['fan',0xffd9a0,'緩緩展開檜扇，五色絲線隨之搖曳。'],w_hand_parasol:['spin',0xe9c9e8,'轉了一圈蕾絲陽傘。'],w_hand_teru:['raise',0xcfe8ff,'舉起晴天娃娃：明天要放晴喔。'],w_hand_catwand:['fan',0xffe9a8,'晃了晃逗貓棒，附近的貓耳朵都豎了起來。'],w_hand_yakiimo:['offer',0xffd27a,'掰開熱騰騰的烤地瓜，分你一半。'],w_hand_holo:['raise',0x7ff3ff,'全息面板亮起，浮出一行行光字。'],w_hand_bottle:['raise',0xbfe6ff,'喝了一大口水，繼續出發。'],w_hand_fan:['fan',0xffffff,'輕輕搧了搧扇子，涼風徐徐。'],w_hand_sakurakagura:['fan',0xffb7c9,'金霞櫻舞扇一揮，花瓣隨風飄散。'],w_hand_umbrella:['spin',0xbfe6ff,'轉了一圈和傘，傘面像風車一樣轉了起來。'],
  w_hand_gohei:['purify',0xffffff,'揮動御幣，左、右、左，祓除了四周的穢氣。'],w_hand_suzu:['ring',0xffe08a,'搖響神樂鈴，清脆的鈴聲傳遍參道。'],w_hand_lantern:['raise',0xffb45a,'舉起提燈，暖暖的燈光照亮了腳邊。'],
  w_hand_skyfox:['raise',0x9fd8ff,'狐火琉璃提燈亮起了幽藍的狐火。'],w_hand_katana:['slash',0xffffff,'拔刀一閃，俐落地收了勢。'],w_hand_bag:['raise',0xffe9a8,'翻了翻書包，找到一顆糖。'],w_hand_bouquet:['offer',0xffb7c9,'獻上花束，花香四溢。'],
  w_hand_tray:['offer',0xffffff,'端上一杯熱茶，請慢用。'],w_hand_mic:['sing',0xff9ad5,'拿起麥克風唱了一小段，餘音繞樑。'],w_hand_broom:['sweep',0xd9c7a0,'揮動掃帚，把參道掃得乾乾淨淨。'],w_hand_scepter:['raise',0xffe08a,'高舉權杖，星光灑落。'],
  w_hand_moonforest:['raise',0xcfeec0,'月露靈杖灑下了一圈月光。'],w_hand_candycane:['raise',0xff8f8f,'揮了揮拐杖糖，甜甜的香氣飄了出來。'],
  i_hoe:['slash'],i_axe:['slash'],i_hammer:['slash'],i_rod:['raise'],i_staff:['raise'],i_wrench:['raise'],i_pinwheel:['raise']};
-var ITEM_USE_TIME={fan:2.2,spin:2.4,purify:2.7,ring:2.4,raise:2.2,slash:1.7,offer:2.3,sing:3,sweep:2.6};
+var ITEM_USE_TIME={fan:2.2,spin:2.4,purify:2.7,ring:2.4,raise:2.2,slash:1.7,offer:2.3,sing:3,sweep:2.6,strum:3.4,bow:3.7,fiddle:3.7,blow:3.5,pipe:3.5,flute:3.5,horn:3.1,drum:3,shake:2.8,twirl:2.6};
+var ITEM_MUSIC=new Set(['strum','bow','fiddle','blow','pipe','flute','horn','drum','shake','twirl']);
+// How an item sits in the hand when idle: lean of the grip, 0 = level.
+var ITEM_HOLD={w_hand_broom:-.5,w_hand_umbrella:-.054,w_hand_tray:0,w_hand_lantern:0,w_hand_skyfox:0,w_hand_bag:0,w_hand_trumpet:0,w_hand_tsuzumi:0,w_hand_ocarina:0,w_hand_sho:0,
+ w_hand_guitar:.32,w_hand_ukulele:.2,w_hand_eguitar:.32,w_hand_shamisen:.32,w_hand_biwa:.32,w_hand_erhu:.2,w_hand_violin:.25};
+function itemHold(k){return ITEM_HOLD[k]??-.25}
+// A short phrase for each instrument: [wave, root Hz, attack, release, level, notes]; a note is [semitones or a chord, start, length].
+var ITEM_TUNES={
+ ukulele:['triangle',261.6,.005,.5,.8,[[[0,4,7,12],0,.3],[[0,4,7,12],.3,.2],[[5,9,12,17],.6,.3],[[5,9,12,17],.9,.2],[[7,11,14,17],1.2,.3],[[7,11,14,17],1.5,.2],[[0,4,7,12],1.8,.9]]],
+ guitar:['triangle',196,.005,.7,.8,[[[0,7,12,16],0,.5],[[0,7,12,16],.5,.3],[[5,12,17,21],1,.5],[[7,14,19,23],1.5,.5],[[0,7,12,16,19],2,1.1]]],
+ eguitar:['sawtooth',164.8,.005,.35,.5,[[[0,7,12],0,.3],[[0,7,12],.4,.15],[[3,10,15],.8,.3],[[5,12,17],1.2,.3],[[5,12,17],1.6,.15],[[0,7,12],2,1.1]]],
+ shamisen:['triangle',293.7,.003,.28,1,[[7,0,.2],[8,.25,.2],[7,.5,.2],[5,.75,.2],[1,1,.2],[0,1.25,.3],[-5,1.65,.2],[0,1.95,.2],[[0,7],2.3,.6]]],
+ biwa:['sawtooth',146.8,.004,.5,.6,[[0,0,.5],[7,.5,.3],[5,.9,.3],[1,1.3,.5],[[0,7],1.9,.9]]],
+ violin:['sawtooth',392,.07,.25,.4,[[0,0,.45],[4,.5,.45],[7,1,.45],[12,1.5,.75],[11,2.3,.25],[12,2.6,.8]]],
+ erhu:['sawtooth',293.7,.09,.25,.4,[[7,0,.55],[9,.6,.25],[12,.9,.55],[9,1.5,.25],[7,1.8,.25],[4,2.1,.25],[2,2.4,.9]]],
+ shakuhachi:['sine',293.7,.14,.4,.9,[[0,0,.8],[5,.9,.45],[7,1.4,.8],[5,2.3,.25],[3,2.6,.8]]],
+ ryuteki:['sine',587.3,.05,.2,.7,[[0,0,.45],[2,.5,.2],[5,.75,.45],[7,1.25,.45],[5,1.75,.2],[2,2,.2],[0,2.25,.8]]],
+ ocarina:['sine',523.3,.03,.15,.8,[[0,0,.2],[4,.25,.2],[7,.5,.45],[9,1,.2],[7,1.25,.2],[4,1.5,.45],[2,2,.2],[0,2.25,.7]]],
+ trumpet:['sawtooth',261.6,.02,.12,.45,[[7,0,.15],[7,.2,.15],[12,.4,.35],[16,.8,.35],[19,1.2,.25],[16,1.5,.15],[19,1.7,.9]]],
+ sho:['sine',440,.5,.8,.5,[[[0,2,7,9,14],0,2.4]]],
+ tsuzumi:['pon',250,.004,.22,1.2,[[0,0,.2],[0,.7,.2],[0,1.4,.2],[2,1.75,.2],[0,2.1,.2]]],
+ tambourine:['noise',7000,.003,.09,.7,[0,.3,.6,.75,.9,1.2,1.5,1.65,1.8,2.1].map(t=>[0,t,.08])],
+ maracas:['noise',4500,.003,.06,.6,[0,.2,.4,.5,.6,.8,1,1.2,1.3,1.4,1.6,1.8,2,2.1,2.2].map(t=>[0,t,.05])],
+ denden:['pon',420,.002,.07,.8,Array.from({length:16},(_,j)=>[j%2?5:0,j*.13,.05])]
+};
+var itemNoiseBuf=null;
+function itemNoise(ctx){if(!itemNoiseBuf||itemNoiseBuf.sampleRate!==ctx.sampleRate){const n=Math.floor(ctx.sampleRate*.5);itemNoiseBuf=ctx.createBuffer(1,n,ctx.sampleRate);const d=itemNoiseBuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}return itemNoiseBuf}
+// Plays through the game's own audio, so it follows the music switch and volume. Returns how many voices were scheduled.
+function itemTune(id,ctx){try{
+ const tune=ITEM_TUNES[id];if(!tune)return 0;
+ if(!ctx){ctx=musicCtx;if(!ctx||ctx.state!=='running'||!musicPref.enabled)return 0}
+ const [wave,root,att,rel,level,notes]=tune,t0=ctx.currentTime+.28,vol=Math.max(.0004,.12*level*musicPref.volume);let count=0;
+ for(const [semi,at,len] of notes){
+  const chord=Array.isArray(semi)?semi:[semi];
+  chord.forEach((n,j)=>{
+   const t=t0+at+j*.022,g=ctx.createGain(),peak=vol/Math.sqrt(chord.length),hold=Math.max(att,len);let src;
+   if(wave==='noise'){src=ctx.createBufferSource();src.buffer=itemNoise(ctx);const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=root;src.connect(f).connect(g)}
+   else{src=ctx.createOscillator();const hz=root*Math.pow(2,n/12);
+    if(wave==='pon'){src.type='sine';src.frequency.setValueAtTime(hz*.8,t);src.frequency.exponentialRampToValueAtTime(hz*1.25,t+.09);src.connect(g)}
+    else{src.type=wave;src.frequency.value=hz;if(wave==='sawtooth'){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=Math.min(6000,hz*4);src.connect(f).connect(g)}else src.connect(g)}}
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);
+   if(att<.01)g.gain.exponentialRampToValueAtTime(.0001,t+hold+rel);else{g.gain.setValueAtTime(peak,t+hold);g.gain.exponentialRampToValueAtTime(.0001,t+hold+rel)}
+   g.connect(ctx.destination);src.start(t);src.stop(t+hold+rel+.05);count++
+  })}
+ return count}catch(e){return 0}}
+var noteMats=new Map(),noteMap=null;
+function noteMat(c){if(!noteMats.has(c)){if(!noteMap){const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');g.font='bold 50px system-ui,-apple-system,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=7;g.strokeStyle='rgba(20,24,30,.8)';g.strokeText('♪',32,34);g.fillStyle='#fff';g.fillText('♪',32,34);noteMap=new T.CanvasTexture(cv);noteMap.colorSpace=T.SRGBColorSpace}
+ noteMats.set(c,new T.SpriteMaterial({map:noteMap,color:c,transparent:true,depthWrite:false}))}return noteMats.get(c)}
+function noteSpark(x,y,z,c){const s=new T.Sprite(noteMat(c));s.position.set(x+(Math.random()-.5)*.16,y,z+(Math.random()-.5)*.16);const sz=.2+Math.random()*.07;s.scale.set(sz,sz,1);s.renderOrder=6;scene.add(s);sparks.push({s,v:new T.Vector3((Math.random()-.5)*.3,.45+Math.random()*.3,(Math.random()-.5)*.3),life:1.5+Math.random()*.6,age:0,sz})}
 var figQ=null,figQ2=null,figV=null;
 function figTmp(){if(!figQ){figQ=new T.Quaternion();figQ2=new T.Quaternion();figV=new T.Vector3()}}
-function startItemUse(a,t,fx=true){const u=ITEM_USE?.[a?.item];if(!u||a.use)return null;a.use={t0:t,kind:u[0],dur:ITEM_USE_TIME[u[0]],col:u[1]??0xffffff,fx,next:.25,hit:false};return u}
+function startItemUse(a,t,fx=true){const u=ITEM_USE?.[a?.item];if(!u||a.use)return null;a.use={t0:t,kind:u[0],dur:ITEM_USE_TIME[u[0]],col:u[1]??0xffffff,fx,next:.25,hit:false,tune:u[3]};return u}
 // Ask a figure to use its item; the motion starts on its next animation frame, whatever clock that loop runs on.
 function requestItemUse(a,fx=true){const u=ITEM_USE?.[a?.item];if(!u||a.use||a.useAsk)return null;a.useAsk={fx};return u}
 function itemChime(hz=1560){try{if(!musicCtx||musicCtx.state!=='running'||!musicPref.enabled)return;const t=musicCtx.currentTime;for(const [f,d] of [[hz,0],[hz*1.5,.1],[hz,.22],[hz*1.5,.32]]){const o=musicCtx.createOscillator(),g=musicCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(Math.max(.0002,.05*musicPref.volume),t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+.5);o.connect(g).connect(musicCtx.destination);o.start(t+d);o.stop(t+d+.55)}}catch(e){}}
 function gripUpright(a,tilt){figTmp();const arm=a.arms[1],fo=a.fore?.[1];figQ.copy(arm.quaternion);if(fo)figQ.multiply(fo.quaternion);a.grip.quaternion.copy(figQ).invert();if(tilt)a.grip.rotateZ(tilt)}
 function poseUse(a,t){
  figTmp();const U=a.use,e=Math.max(0,t-U.t0),u=e/U.dur;
- if(u>=1){a.use=null;a.body.rotation.y=0;if(a.mouth)a.mouth.visible=false;return}
+ const bow=a.grip.userData.bow;
+ if(u>=1){a.use=null;a.body.rotation.y=0;if(a.mouth)a.mouth.visible=false;if(bow){bow.rotation.z=bow.userData.rest;bow.position.x=bow.userData.x0;bow.position.y=bow.userData.y0}return}
+ if(U.tune&&!U.sung){U.sung=true;itemTune(U.tune)}
  const env=Math.min(1,u*6,(1-u)*6),arm=a.arms[1],fo=a.fore?.[1],k=U.kind,mix=(x,y)=>x+(y-x)*env;
- let ax=arm.rotation.x,az=arm.rotation.z,fx=fo?fo.rotation.x:0,spin=0,rock=0,flap=0,free=0;
+ let ax=arm.rotation.x,az=arm.rotation.z,fx=fo?fo.rotation.x:0,spin=0,rock=0,flap=0,free=0,gz=0,gx=0,gy=0,left=null;
  if(k==='fan'){ax=mix(ax,-.6);az=mix(az,.22);fx=mix(fx,-1.1+.38*Math.sin(e*15));flap=.45*Math.sin(e*15)*env}
  else if(k==='spin'){ax=mix(ax,-.45);az=mix(az,.55);fx=mix(fx,-.5);spin=e*9;const w=Math.min(1,Math.max(0,(u-.1)/.8));a.body.rotation.y=Math.PI*2*w*w*(3-2*w)}
  else if(k==='purify'){ax=mix(ax,-2);az=mix(az,.35+.75*Math.sin(e*5.2));fx=mix(fx,-.35);rock=.5*Math.sin(e*5.2)*env}
@@ -8394,8 +8624,22 @@ function poseUse(a,t){
  else if(k==='offer'){ax=mix(ax,-1.15);az=mix(az,.12);fx=mix(fx,-.35);a.neck.rotation.x+=.2*env}
  else if(k==='sing'){ax=mix(ax,-.72);az=mix(az,.02);fx=mix(fx,-1.78);a.body.rotation.z+=.06*Math.sin(e*4.2)*env;a.neck.rotation.z+=.07*Math.sin(e*4.2)*env}
  else if(k==='sweep'){ax=mix(ax,-.55);az=mix(az,.1+.5*Math.sin(e*5));fx=mix(fx,-.4);a.body.rotation.y=.3*Math.sin(e*5)*env}
+ // v222 playing an instrument. left = the other arm: [shoulder x, shoulder z, elbow x, elbow z].
+ else if(k==='strum'){ax=mix(ax,-.3);az=mix(az,.85);fx=mix(fx,-1.7);gz=-1.15;left=[-.8,.6,-.55+.25*Math.sin(e*11),0];a.body.rotation.z+=.04*Math.sin(e*5.5)*env;a.neck.rotation.z+=.06*Math.sin(e*2.75)*env}
+ else if(k==='bow'){ax=mix(ax,-1.1);az=mix(az,.5);fx=mix(fx,-.9);gz=-1.7;gy=-1;left=[-1.6,.35+.12*Math.sin(e*5),-.4,0];a.neck.rotation.z+=.12*env;a.body.rotation.z+=.03*Math.sin(e*2.5)*env}
+ else if(k==='fiddle'){ax=mix(ax,-.8);az=mix(az,-.1);fx=mix(fx,-.5);left=[-.5,.3+.3*Math.sin(e*5),-.4,0];a.body.rotation.z+=.05*Math.sin(e*2.5)*env}
+ else if(k==='blow'){ax=mix(ax,-1.1);az=mix(az,-.4);fx=mix(fx,-.5);gz=.59;gx=-.06;a.body.rotation.z+=.03*Math.sin(e*3)*env}
+ else if(k==='pipe'){ax=mix(ax,-1.5);az=mix(az,-.4);fx=mix(fx,-.5);a.body.rotation.z+=.03*Math.sin(e*3)*env}
+ else if(k==='horn'){ax=mix(ax,-.9);az=mix(az,-.2);fx=mix(fx,-1.5);gx=-.25;a.neck.rotation.x-=.12*env;a.body.rotation.x-=.05*env}
+ else if(k==='flute'){ax=mix(ax,-1.7);az=mix(az,-.2);fx=mix(fx,-.5);gz=1.31;gx=.2;a.body.rotation.z+=.03*Math.sin(e*3)*env}
+ else if(k==='drum'){ax=mix(ax,-1.1);az=mix(az,-.4);fx=mix(fx,-.5);left=[-1.1,.3+.25*Math.abs(Math.sin(e*4.5)),-.6,0];a.neck.rotation.x+=.05*Math.sin(e*4.5)*env}
+ else if(k==='shake'){ax=mix(ax,-1.6);az=mix(az,.5);fx=mix(fx,-.7+.35*Math.sin(e*12));rock=.5*Math.sin(e*12)*env;a.body.rotation.z+=.05*Math.sin(e*6)*env}
+ else if(k==='twirl'){ax=mix(ax,-1.5);az=mix(az,.4);fx=mix(fx,-.7);spin=1.3*Math.sin(e*16)*env}
  arm.rotation.x=ax;arm.rotation.z=az;if(fo)fo.rotation.x=fx;
- gripUpright(a,['w_hand_tray','w_hand_lantern','w_hand_skyfox','w_hand_bag'].includes(a.item)?0:a.item==='w_hand_umbrella'?-.054:-.25*(1-env));
+ if(left){const la=a.arms[0],lf=a.fore?.[0];la.rotation.x=mix(la.rotation.x,left[0]);la.rotation.z=mix(la.rotation.z,left[1]);if(lf){lf.rotation.x=mix(lf.rotation.x,left[2]);lf.rotation.z=mix(lf.rotation.z,left[3])}}
+ {const hold=itemHold(a.item);gripUpright(a,a.item==='w_hand_umbrella'?hold:hold*(1-env))}
+ if(gz)a.grip.rotateZ(gz*env);if(gx)a.grip.rotateX(gx*env);if(gy)a.grip.rotateY(gy*env);
+ if(bow){const D=bow.userData,on=k==='bow'||k==='fiddle'?env:0,rz=D.rest+(D.play-D.rest)*on,sl=.04*Math.sin(e*5)*on;bow.rotation.z=rz;bow.position.x=D.x0+Math.cos(rz)*sl;bow.position.y=D.y0+Math.sin(rz)*sl}
  if(free){figQ2.setFromAxisAngle(figV.set(1,0,0),Math.PI*.94);a.grip.quaternion.slerp(figQ2,free)}
  if(spin)a.grip.rotateY(spin);if(rock)a.grip.rotateZ(rock);if(flap)a.grip.rotateX(flap);
  if(a.mouth){a.mouth.visible=env>.55;if(k==='sing')a.mouth.scale.y=.75+.35*Math.abs(Math.sin(e*7))}
@@ -8404,6 +8648,7 @@ function poseUse(a,t){
   else if(k==='sweep'){a.root.getWorldPosition(figV);sparkle(figV.x,figV.y+.06,figV.z,c,3,.16,.4,.25);U.next=e+.22}
   else if(k==='sing'){sparkle(figV.x,figV.y+.25,figV.z,[0xff9ad5,0x9fd8ff,0xffe08a][Math.floor(e*3.3)%3],2,.2,.25,.9);U.next=e+.28}
   else if(k==='ring'){sparkle(figV.x,figV.y+.12,figV.z,c,3,.18,.3,.7);if(!U.hit){U.hit=true;itemChime()}U.next=e+.16}
+  else if(ITEM_MUSIC.has(k)){noteSpark(figV.x,figV.y+.22,figV.z,[c,0xffffff,0xffe08a][Math.floor(e*3)%3]);if(k==='drum'||k==='shake'||k==='twirl')sparkle(figV.x,figV.y+.1,figV.z,c,2,.16,.25,.5);U.next=e+.36}
   else{sparkle(figV.x,figV.y+(k==='raise'?.18:.08),figV.z,c,k==='raise'?4:3,k==='raise'?.24:.16,.32,.6);U.next=e+(k==='raise'?.22:.26)}}
 }
 function poseFigure(a,t,swing=0,mode='idle'){
@@ -8430,7 +8675,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
   }else if(i&&wave){arm.rotation.x=-2.2;arm.rotation.z=.72;fx=-.3;fz=.55*Math.sin(t*7)}
   if(fo){fo.rotation.x=fx;fo.rotation.z=fz}
  }
- if(held&&!a.use)gripUpright(a,held==='w_hand_broom'?-.5:parasol?-.054:tray||held==='w_hand_lantern'||held==='w_hand_skyfox'||held==='w_hand_bag'?0:-.25);
+ if(held&&!a.use)gripUpright(a,itemHold(held));
  if(a.use)poseUse(a,t);else if(a.mouth?.visible)a.mouth.visible=false
 }
 
@@ -8477,7 +8722,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=221;
+ const MORINIWA_RELEASE=222;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -9203,7 +9448,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=221')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=222')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -9211,7 +9456,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=221'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=222'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
