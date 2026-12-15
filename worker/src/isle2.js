@@ -16,6 +16,16 @@ export const M = 15, MID = 7, GAP = 3, LAND_R = 7.2, MAX_ISLES = 4;
 const HOUR = 3600000, DAY = 24 * HOUR, CATCH_UP = 7 * DAY, LOG = 40, MEMORIAL = 16, STOCK = 20;
 export const BRIDGE_COST = 20, LAND_COST = 50, POP_CAP = 12, FAITH_DAILY = 60, FAITH_EXTRA = 30, TAKE_CHANCE = 30, GROW_PER_DAY = 3, OPEN_INCIDENTS = 2, SHIFT_PER_HOUR = 2;
 export const SIDE_NAMES = { E: '東', W: '西', S: '南', N: '北' };
+// v207: link styles. Wood and rope bridges can be broken by storms (and islanders can fall off them); the rest never break.
+export const LINKS = {
+  p: { name: '繩索吊橋', cost: 12, breaks: true, blurb: '最便宜，晃得厲害，颳暴風時容易斷，也比較容易有人落海' },
+  b: { name: '木橋', cost: 20, breaks: true, blurb: '便宜耐用，颳暴風時可能被吹斷' },
+  s: { name: '石橋', cost: 40, blurb: '厚實的石板橋，永遠不會壞' },
+  r: { name: '朱紅太鼓橋', cost: 45, blurb: '神社風格的朱紅拱橋，永遠不會壞' },
+  g: { name: '玻璃光橋', cost: 60, blurb: '夜裡會發光的玻璃橋，永遠不會壞' },
+  l: { name: '陸地', cost: 50, raise: true, blurb: '用升地方塊填出的陸路（沒有時付信仰值），永遠不會壞' },
+};
+const BUILT = new Set(Object.keys(LINKS)), breaks = s => !!LINKS[s]?.breaks;
 const N = C.N;
 export const SIDES = { E: (x, z) => [x, z], W: (x, z) => [N - 1 - x, N - 1 - z], S: (x, z) => [N - 1 - z, x], N: (x, z) => [z, N - 1 - x] };
 const at = (u, v) => v * M + u, inside = (u, v) => u >= 0 && v >= 0 && u < M && v < M;
@@ -24,20 +34,20 @@ const dist = i => Math.hypot(i % M - MID, Math.floor(i / M) - MID);
 
 // Which blocks draw which islanders. Terrain counts with a '*': rice paddies and ponds.
 export const KINDS = {
-  farmer: { name: '農夫', like: ['rice*', 'scarecrow', 'waterwheel', 'well'], gift: 2, names: ['阿稻', '田吉', '秋穗', '米助', '禾子', '豐作'] },
-  fisher: { name: '漁夫', like: ['pier', 'water*', 'waterwheel'], gift: 2, names: ['阿海', '浪助', '潮音', '漁太', '小鰹', '汐見'] },
-  woodcutter: { name: '樵夫', like: ['tree', 'pine', 'bamboo', 'maple'], gift: 2, names: ['阿松', '木助', '竹丸', '杉作', '樵吉', '楓太'] },
-  gardener: { name: '花匠', like: ['flower', 'sakura', 'hydrangea', 'iris', 'camellia', 'wisteria'], gift: 3, names: ['花子', '小菊', '櫻音', '藤乃', '蘭丸', '椿'] },
+  farmer: { name: '農夫', like: ['rice*', 'scarecrow', 'waterwheel', 'well', 'windmill'], gift: 2, names: ['阿稻', '田吉', '秋穗', '米助', '禾子', '豐作'] },
+  fisher: { name: '漁夫', like: ['pier', 'water*', 'waterwheel', 'reeds', 'lotus'], gift: 2, names: ['阿海', '浪助', '潮音', '漁太', '小鰹', '汐見'] },
+  woodcutter: { name: '樵夫', like: ['tree', 'pine', 'bamboo', 'maple', 'ginkgo', 'willow'], gift: 2, names: ['阿松', '木助', '竹丸', '杉作', '樵吉', '楓太'] },
+  gardener: { name: '花匠', like: ['flower', 'sakura', 'hydrangea', 'iris', 'camellia', 'wisteria', 'sunflower', 'lavender', 'cosmos'], gift: 3, names: ['花子', '小菊', '櫻音', '藤乃', '蘭丸', '椿'] },
   mason: { name: '石匠', like: ['rock', 'stonewall', 'lamp', 'jizo', 'zen'], gift: 3, names: ['石松', '岩吉', '砂丸', '石子', '磐太', '玉石'] },
-  merchant: { name: '商人', like: ['shop', 'stall', 'chochin', 'maneki', 'jflantern'], gift: 4, names: ['金助', '錢丸', '商吉', '福太', '阿市', '千兩'] },
-  teamaster: { name: '茶師', like: ['teahouse', 'bench', 'windbell'], gift: 4, names: ['茶々', '抹茶丸', '煎助', '露子', '玉露', '若葉'] },
+  merchant: { name: '商人', like: ['shop', 'stall', 'chochin', 'maneki', 'jflantern', 'ramen', 'vending'], gift: 4, names: ['金助', '錢丸', '商吉', '福太', '阿市', '千兩'] },
+  teamaster: { name: '茶師', like: ['teahouse', 'bench', 'windbell', 'takeakari'], gift: 4, names: ['茶々', '抹茶丸', '煎助', '露子', '玉露', '若葉'] },
   yumori: { name: '湯守', like: ['onsen', 'yuya', 'ashiyu'], gift: 4, names: ['湯太', '泉子', '溫吉', '阿湯', '霧丸', '白湯'] },
-  apprentice: { name: '見習巫女', like: ['torii', 'ema', 'saisen', 'komainu', 'fox', 'basin', 'bell'], gift: 5, names: ['小鈴', '御幸', '千早', '神樂', '鈴音', '巫子'] },
-  monk: { name: '修行僧', like: ['pagoda', 'kagura', 'bell', 'zen', 'jizo'], gift: 5, names: ['了然', '慧心', '覺明', '靜心', '空雲', '圓海'] },
-  child: { name: '孩童', like: ['daruma', 'tanuki', 'snowman', 'giftbox', 'candycane', 'maneki', 'bonfire'], gift: 1, names: ['小丸', '阿福', '豆太', '小梅', '團子', '小桃'] },
-  engineer: { name: '機工', like: ['holotree', 'holoflower', 'holosign', 'cybercity', 'cybershop'], gift: 4, names: ['零號', '電助', '光子', '晶太', '阿光', '迴路'] },
+  apprentice: { name: '見習巫女', like: ['torii', 'ema', 'saisen', 'komainu', 'fox', 'basin', 'bell', 'omamori', 'shimenawa', 'ryubasin', 'senbon'], gift: 5, names: ['小鈴', '御幸', '千早', '神樂', '鈴音', '巫子'] },
+  monk: { name: '修行僧', like: ['pagoda', 'kagura', 'bell', 'zen', 'jizo', 'taiko'], gift: 5, names: ['了然', '慧心', '覺明', '靜心', '空雲', '圓海'] },
+  child: { name: '孩童', like: ['daruma', 'tanuki', 'snowman', 'giftbox', 'candycane', 'maneki', 'bonfire', 'koinobori', 'kagamimochi'], gift: 1, names: ['小丸', '阿福', '豆太', '小梅', '團子', '小桃'] },
+  engineer: { name: '機工', like: ['holotree', 'holoflower', 'holosign', 'cybercity', 'cybershop', 'vending', 'busstop', 'postbox'], gift: 4, names: ['零號', '電助', '光子', '晶太', '阿光', '迴路'] },
 };
-const BIG = new Set(['waterwheel', 'teahouse', 'pagoda', 'kagura', 'yuya', 'onsen', 'shop', 'stall', 'cybercity', 'cybershop']);
+const BIG = new Set(['waterwheel', 'teahouse', 'pagoda', 'kagura', 'yuya', 'onsen', 'shop', 'stall', 'cybercity', 'cybershop', 'windmill', 'senbon', 'shinme', 'ramen']);
 const TERRAIN = new Set(['grass', 'path', 'water', 'rice']);
 // Islanders only carry ordinary blocks home: common and rare draws, never limited, deity or extremely rare ones.
 export const TAKEABLE = new Set([...C.pools[0].items, ...C.pools[1].items]);
@@ -65,6 +75,10 @@ function log(I, t, k, text) { if (I._said) I._said.push(text); I.log.push({ t, k
 export function cap(I) { return Math.min(POP_CAP, 1 + Math.floor(land(I) / 7)); }
 export function addFaith(p, n) { p.faith = Math.min(C.MAX_FAITH ?? 1000000, p.faith + n); }
 function core(I) { return CORES[I.type] || CORES.meadow; }
+// v207 泡湯: a hot spring on the island itself, or on the shrine island once the two are joined.
+const BATHS = new Set(['onsen', 'yuya', 'ashiyu']);
+export function hasBath(p, I) { return I.cells.some(a => a && BATHS.has(a.o)) || (linked(I) && (p.island?.tiles || []).some(a => a && (BATHS.has(a.o) || (a.hs && a.t === 'water')))); }
+const bathed = (x, t) => !!x && Number.isFinite(x.bath) && t - x.bath < DAY;
 export function islandName(I) { return core(I).isle + '（' + SIDE_NAMES[I.side] + '）'; }
 
 // The list of islands; v205 kept a single one in p.isle2.
@@ -97,7 +111,7 @@ function syncLink(p, I) {
   if (uw < L.uw) L.seg.splice(Math.max(0, L.seg.length - (L.uw - uw))); else if (uw > L.uw) L.seg.push(...Array(uw - L.uw).fill(''));
   L.ex = ex; L.uw = uw;
 }
-export function linked(I) { return I.link.seg.every(s => s === 'b' || s === 'l'); }
+export function linked(I) { return I.link.seg.every(s => BUILT.has(s)); }
 // Sides whose edge of the shrine island has land to start a link from.
 export function freeSides(p) { const used = new Set(isles(p).map(I => I.side)); return Object.keys(SIDES).filter(s => !used.has(s) && [8, 10, 12].some(z => mainEdge(p.island, s, z) >= 0)); }
 
@@ -226,18 +240,18 @@ function thank(p, I, x, t, rnd, chance = 35) {
 
 function openIncident(I, k, who, t, extra = {}) {
   const def = INCIDENTS[k], n = { id: nextId(I, 'i'), k, who: who?.id || null, at: t, until: t + def.hours * HOUR, cost: def.cost, sev: 0, ...extra };
-  if (k === 'storm') n.cost = BRIDGE_COST + I.link.seg.filter(s => s === 'b').length * 2;
+  if (k === 'storm') n.cost = BRIDGE_COST + I.link.seg.filter(breaks).length * 2;
   if (who && ['lost', 'tengu', 'kappa', 'sea'].includes(k)) who.st = 'away'; else if (who && ['sick', 'hurt'].includes(k)) who.st = k;
   I.incidents.push(n); log(I, t, 'incident', describe(I, n));
   return n;
 }
 function newIncident(p, I, t, rnd) {
   const ok = alive(I).filter(x => x.st === 'ok' && !I.incidents.some(n => n.who === x.id));
-  const bridge = I.link.seg.some(s => s === 'b'), huts = ok.filter(x => I.cells[x.home]?.o === 'hut');
+  const bridge = I.link.seg.some(breaks), rope = I.link.seg.some(s => s === 'p'), huts = ok.filter(x => I.cells[x.home]?.o === 'hut');
   const farms = alive(I).filter(x => x.kind === 'farmer' || x.kind === 'fisher').length;
   const list = [];
   if (ok.length) list.push(['sick', 4], ['hurt', 3], ['lost', 2], ['tengu', 1.2], ['kappa', 1.5]);
-  if (ok.length && bridge && linked(I)) list.push(['sea', 2.5]);
+  if (ok.length && bridge && linked(I)) list.push(['sea', rope ? 4 : 2.5]);
   if (huts.length) list.push(['fire', 2]);
   if (ok.length >= 2) list.push(['quarrel', 2]);
   if (alive(I).length >= 3 && farms < 2 && !I.incidents.some(n => n.k === 'famine')) list.push(['famine', 1.5]);
@@ -276,18 +290,19 @@ function settleIncident(p, I, n, helped, t, rnd) {
     log(I, t, 'help', def.help + (x ? x.name + ' 平安無事。' : n.k === 'famine' ? '島民們撐過去了。' : '橋保住了。'));
     return { outcome: 'helped', thanks: thank(p, I, x || alive(I)[0], t, rnd) };
   }
-  const table = def.ignore.map(([o, w]) => [o, o === 'die' ? w + n.sev * 15 : w]), o = pickW(table, R(rnd));
+  const soak = bathed(x, t) && (n.k === 'sick' || n.k === 'hurt'); // a recent soak helps the body mend
+  const table = def.ignore.map(([o, w]) => [o, o === 'die' ? Math.max(1, w + n.sev * 15 - (soak ? 8 : 0)) : o === 'recover' && soak ? w + 25 : w]), o = pickW(table, R(rnd));
   const name = x ? x.name : '島民';
   switch (o) {
     case 'recover': case 'back': case 'calm': case 'endure': if (x) x.st = 'ok'; log(I, t, 'ignore', ({ recover: name + ' 自己慢慢好起來了。', back: name + ' 自己回到了家。', calm: '吵架的兩人自己和好了。', endure: '島民們勒緊肚子，撐過了這次。' })[o]); break;
     case 'worse': { if (x) { x.st = 'sick'; openIncident(I, 'sick', x, t, { sev: n.sev + 1 }); } break; }
-    case 'weak': if (x) { x.st = 'hurt'; x.until = t + DAY; } log(I, t, 'ignore', name + ' 回來了，但受了傷，要休養一天。'); break;
+    case 'weak': { const spa = hasBath(p, I); if (x) { x.st = 'hurt'; x.until = t + (spa ? DAY / 2 : DAY); } log(I, t, 'ignore', name + (spa ? ' 回來了，但受了傷；泡泡溫泉，休養半天就好。' : ' 回來了，但受了傷，要休養一天。')); break; }
     case 'gift': { if (x) x.st = 'ok'; const item = n.k === 'tengu' && rnd.int(0, 100) < 30 ? 'tenguFan' : n.k === 'kappa' && rnd.int(0, 100) < 30 ? 'kappaSpring' : null;
       if (item) { p.inventory = { ...p.inventory, [item]: (p.inventory[item] || 0) + 1 }; log(I, t, 'good', name + ' 平安回來了，還帶回妖怪送的「' + C.items[item] + '」！'); }
       else { log(I, t, 'ignore', name + ' 平安回來了。'); thank(p, I, x, t, rnd, 100); }
       break; }
     case 'burned': { const a = x && I.cells[x.home]; if (a) { a.o = 'ash'; delete a.home; x.home = -1; x.st = 'ok'; } log(I, t, 'ignore', name + ' 的小屋燒毀了，只能暫時借住別人家。'); break; }
-    case 'broken': { const ids = I.link.seg.map((s, i) => s === 'b' ? i : -1).filter(i => i >= 0); for (let k = 0; k < Math.min(2, ids.length); k++) { const j = ids.splice(rnd.int(0, ids.length), 1)[0]; I.link.seg[j] = 'x'; } log(I, t, 'ignore', '木橋被暴風吹斷了，要修好才能再走到神社島。'); break; }
+    case 'broken': { const ids = I.link.seg.map((s, i) => breaks(s) ? i : -1).filter(i => i >= 0); for (let k = 0; k < Math.min(2, ids.length); k++) { const j = ids.splice(rnd.int(0, ids.length), 1)[0]; I.link.seg[j] = 'x'; } log(I, t, 'ignore', '木橋被暴風吹斷了，要修好才能再走到神社島。'); break; }
     case 'leave': { const okNow = alive(I).filter(z => z.st === 'ok'), y = n.k === 'quarrel' ? (rnd.int(0, 2) ? x : islander(I, n.with)) || x : okNow[rnd.int(0, okNow.length)]; if (y) { log(I, t, 'leave', y.name + ' 收拾行李，離開了' + islandName(I) + '。'); farewell(I, y, t, 'left'); } break; }
     case 'missing': if (x) { log(I, t, 'leave', name + ' 再也沒有回來……'); farewell(I, x, t, 'missing'); } break;
     case 'die': { const y = x || alive(I)[rnd.int(0, alive(I).length)]; if (y) { log(I, t, 'die', y.name + ' 離開了人世。島民們在海邊為他立了一座慰靈碑。'); farewell(I, y, t, 'died'); } break; }
@@ -310,6 +325,10 @@ function step(p, I, t, rnd) {
       if (placeBlock(I, item, x.home, rnd, t)) log(I, t, 'place', x.name + ' 用帶回的「' + C.items[item] + '」' + (item === 'raise' ? '把島嶼擴大了一格。' : '建設了' + islandName(I) + '。'));
       else { if (I.stock.length < STOCK) I.stock.push(item); log(I, t, 'place', x.name + ' 帶回的「' + C.items[item] + '」暫時收進倉庫，等島嶼長大再用。'); }
     }
+  }
+  if (people.length && t - (I.lastBath || 0) >= 4 * HOUR && rnd.int(0, 100) < 22 && hasBath(p, I)) {
+    const ok = people.filter(x => x.st === 'ok');
+    if (ok.length) { const x = ok[rnd.int(0, ok.length)]; x.bath = t; I.lastBath = t; log(I, t, 'bath', x.name + ' 去泡了溫泉，神清氣爽地回來了。'); }
   }
   if (linked(I)) {
     const came = []; let total = 0;
@@ -348,23 +367,22 @@ export function settle(p, now, rnd, seen = false) {
 }
 
 export function build(p, side, kind, n) {
-  const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); C.ensure(kind === 'b' || kind === 'l', '只能搭木橋或填陸地');
+  const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); C.ensure(Object.hasOwn(LINKS, kind), '沒有這種橋');
   syncLink(p, I);
-  const todo = I.link.seg.map((s, i) => s === 'b' || s === 'l' ? -1 : i).filter(i => i >= 0);
+  const L = LINKS[kind], todo = I.link.seg.map((s, i) => BUILT.has(s) ? -1 : i).filter(i => i >= 0);
   C.ensure(todo.length, '兩座島已經連起來了');
   n = Math.max(1, Math.min(todo.length, Number.isInteger(n) ? n : 1));
   let built = 0, faith = 0, raise = 0;
   for (const i of todo.slice(0, n)) {
-    if (kind === 'b') { if (p.faith < BRIDGE_COST) break; p.faith -= BRIDGE_COST; faith += BRIDGE_COST; }
-    else if ((p.inventory?.raise || 0) > 0) { p.inventory = { ...p.inventory, raise: p.inventory.raise - 1 }; raise++; }
-    else { if (p.faith < LAND_COST) break; p.faith -= LAND_COST; faith += LAND_COST; }
+    if (L.raise && (p.inventory?.raise || 0) > 0) { p.inventory = { ...p.inventory, raise: p.inventory.raise - 1 }; raise++; }
+    else { if (p.faith < L.cost) break; p.faith -= L.cost; faith += L.cost; }
     I.link.seg[i] = kind; built++;
   }
-  C.ensure(built, kind === 'b' ? '搭一格木橋需要 ' + BRIDGE_COST + ' 信仰值' : '填一格陸地需要 1 個升地方塊或 ' + LAND_COST + ' 信仰值');
+  C.ensure(built, L.raise ? '填一格陸地需要 1 個升地方塊或 ' + L.cost + ' 信仰值' : '一格' + L.name + '需要 ' + L.cost + ' 信仰值');
   const done = linked(I);
   if (done) { for (const x of alive(I)) if (x.next < I.at) x.next = I.at + HOUR; log(I, I.at, 'build', islandName(I) + '和神社島連起來了！島民可以走過來參拜了。'); }
   I.rev++;
-  return { side, built, faith, raise, linked: done, left: I.link.seg.filter(s => s !== 'b' && s !== 'l').length };
+  return { side, kind, built, faith, raise, linked: done, left: I.link.seg.filter(s => !BUILT.has(s)).length };
 }
 export function decide(p, id, help, now, rnd) {
   const I = isles(p).find(J => J.incidents.some(m => m.id === id)); C.ensure(I, '這件事已經過去了');
@@ -380,12 +398,12 @@ function islandView(p, I, now) {
   return {
     v: 2, side: I.side, sideName: SIDE_NAMES[I.side], type: I.type, name: islandName(I), coreName: core(I).name, rev: I.rev, M, MID, GAP, row: I.row,
     cells: I.cells.map(a => a ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0), land: land(I), cap: cap(I),
-    shifting: I.cells.filter(a => a && a.b !== I.type).length,
-    people: I.people.map(x => ({ id: x.id, kind: x.kind, kindName: KINDS[x.kind].name, name: x.name, st: x.st, home: x.home, visits: x.visits, faith: x.faith, carry: x.carry || null, why: x.why || null })),
+    shifting: I.cells.filter(a => a && a.b !== I.type).length, bath: hasBath(p, I),
+    people: I.people.map(x => ({ id: x.id, kind: x.kind, kindName: KINDS[x.kind].name, name: x.name, st: x.st, home: x.home, visits: x.visits, faith: x.faith, carry: x.carry || null, why: x.why || null, bathed: bathed(x, now) })),
     incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until })),
     link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I) }, log: I.log.slice(-30), memorial: I.memorial, stock: I.stock, take: I.take !== false,
     growth: { perDay, progress: I.grow || 0, next: I.at + Math.ceil(Math.max(0, 1 - (I.grow || 0)) * 24 / perDay) * HOUR },
-    bridgeCost: BRIDGE_COST, landCost: LAND_COST, takeChance: TAKE_CHANCE,
+    bridgeCost: BRIDGE_COST, landCost: LAND_COST, takeChance: TAKE_CHANCE, links: LINKS,
   };
 }
 export function view(p, now) {
