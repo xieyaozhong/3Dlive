@@ -64,7 +64,10 @@ export const INCIDENTS = {
   homesick: { name: '想離開島嶼', who: true, cost: 20, hours: 12, help: '陪著聊了一整夜，', ignore: [['stay', 45], ['leave', 55]] },
   famine: { name: '糧食短缺', who: false, cost: 50, hours: 16, help: '送去了米糧，', ignore: [['endure', 55], ['leave', 30], ['die', 15]] },
   storm: { name: '暴風吹壞橋', who: false, cost: 30, hours: 6, help: '連夜加固了橋，', ignore: [['broken', 100]] },
+  // v221: a shark closes in on someone at the water's edge.
+  shark: { name: '鯊魚逼近', who: true, cost: 35, hours: 2, help: '敲響警鐘把人叫回岸上，', ignore: [['back', 50], ['weak', 15], ['eaten', 35]] },
 };
+export const SHARKS = { goblin: '哥布林鯊', megalodon: '巨齒鯊' }, SHARK_BIG = 35, BLOOD_DAYS = 2;
 
 // v210 島民生活: every islander has a mood, grows from child to adult to elder, makes friends and may marry, gets
 // better at their trade the more they worship, and now and then wishes for a block from the player's bag.
@@ -332,6 +335,8 @@ function newIncident(p, I, t, rnd) {
   if (ok.length >= 2) list.push(['quarrel', 2]);
   if (alive(I).length >= 3 && farms < 2 && !core(I).nofamine && !I.incidents.some(n => n.k === 'famine')) list.push(['famine', 1.5]);
   if (bridge && !I.incidents.some(n => n.k === 'storm')) list.push(['storm', 1.8]);
+  const beach = ok.filter(x => x.kind !== 'child');
+  if (beach.length) list.push(['shark', 1.2]);
   if (ok.length) list.push(['found', 1.5]);
   if (alive(I).some(x => x.kind === 'farmer')) list.push(['harvest', 1.2]);
   const couples = alive(I).filter(x => x.mate && x.id < x.mate && x.st === 'ok' && islander(I, x.mate)?.st === 'ok');
@@ -345,9 +350,10 @@ function newIncident(p, I, t, rnd) {
   }
   if (k === 'harvest') { const n = 6 + rnd.int(0, 7); addFaith(p, n); log(I, t, 'good', islandName(I) + '豐收了！島民獻上 ' + n + ' 信仰值。'); return; }
   if (k === 'baby') { birth(p, I, couples[rnd.int(0, couples.length)], t, rnd); return; }
-  const pool = k === 'fire' ? huts : ok, who = INCIDENTS[k].who ? pool[rnd.int(0, pool.length)] : null;
+  const pool = k === 'fire' ? huts : k === 'shark' ? beach : ok, who = INCIDENTS[k].who ? pool[rnd.int(0, pool.length)] : null;
   if (INCIDENTS[k].who && !who) return;
-  const extra = {}; if (k === 'quarrel') { const other = ok.filter(x => x !== who); extra.with = other[rnd.int(0, other.length)].id; }
+  const extra = {}; if (k === 'shark') extra.shark = rnd.int(0, 100) < SHARK_BIG ? 'megalodon' : 'goblin';
+  if (k === 'quarrel') { const other = ok.filter(x => x !== who); extra.with = other[rnd.int(0, other.length)].id; }
   openIncident(I, k, who, t, extra);
   if (k === 'quarrel') strain(I, who.id, extra.with, -25);
 }
@@ -365,9 +371,18 @@ export function describe(I, n) {
     sea: name + ' 走在橋上時被浪打落海裡！', fire: name + ' 的小屋冒出了火光！', tengu: name + ' 被天狗帶到山裡去了。',
     homesick: name + ' 悶悶不樂，收拾起行李想離開島嶼。', kappa: name + ' 被河童拉到水邊惡作劇。', quarrel: name + ' 和 ' + (w ? w.name : '鄰居') + ' 吵得不可開交。',
     famine: islandName(I) + '的存糧快吃完了，島民們餓著肚子。', storm: '暴風雨打在' + islandName(I) + '的木橋上，橋快撐不住了。',
+    shark: name + ' 在岸邊時，海面上出現了' + (SHARKS[n.shark] || SHARKS.goblin) + '的背鰭，正朝這裡游來！',
   })[n.k] + (n.sev ? '（病情加重了）' : '');
 }
-function settleIncident(p, I, n, helped, t, rnd) {
+// The stain is left on the shore cell nearest the victim's home.
+function stain(I, x, t) {
+  const u0 = x.home >= 0 ? x.home % M : MID, v0 = x.home >= 0 ? Math.floor(x.home / M) : MID;
+  const shoreCells = I.cells.map((a, i) => i).filter(i => I.cells[i] && I.cells[i].t !== 'water' && shore(I, i));
+  if (!shoreCells.length) return -1;
+  const i = shoreCells.sort((a, b) => Math.hypot(a % M - u0, Math.floor(a / M) - v0) - Math.hypot(b % M - u0, Math.floor(b / M) - v0))[0];
+  I.cells[i].blood = t + BLOOD_DAYS * DAY; return i;
+}
+function settleIncident(p, I, n, helped, t, rnd, force) {
   const def = INCIDENTS[n.k], x = islander(I, n.who);
   I.incidents = I.incidents.filter(m => m !== n);
   if (helped) {
@@ -377,10 +392,10 @@ function settleIncident(p, I, n, helped, t, rnd) {
     return { outcome: 'helped', thanks: thank(p, I, x || alive(I)[0], t, rnd) };
   }
   const soak = bathed(x, t) && (n.k === 'sick' || n.k === 'hurt'); // a recent soak helps the body mend
-  const table = def.ignore.map(([o, w]) => [o, o === 'die' ? Math.max(1, w + n.sev * 15 - (soak ? 8 : 0)) : o === 'recover' && soak ? w + 25 : o === 'gift' && core(I).yokai ? w * 2 : w]), o = pickW(table, R(rnd));
-  const name = x ? x.name : '島民';
+  const table = def.ignore.map(([o, w]) => [o, o === 'die' ? Math.max(1, w + n.sev * 15 - (soak ? 8 : 0)) : o === 'recover' && soak ? w + 25 : o === 'gift' && core(I).yokai ? w * 2 : w]), picked = pickW(table, R(rnd)), o = force && def.ignore.some(([k]) => k === force) ? force : picked;
+  const name = x ? x.name : '島民', fish = SHARKS[n.shark] || SHARKS.goblin;
   switch (o) {
-    case 'recover': case 'back': case 'calm': case 'endure': if (x) x.st = 'ok'; log(I, t, 'ignore', ({ recover: name + ' 自己慢慢好起來了。', back: name + ' 自己回到了家。', calm: '吵架的兩人自己和好了。', endure: '島民們勒緊肚子，撐過了這次。' })[o]); break;
+    case 'recover': case 'back': case 'calm': case 'endure': if (x) x.st = 'ok'; log(I, t, 'ignore', ({ recover: name + ' 自己慢慢好起來了。', back: n.k === 'shark' ? fish + '繞了幾圈就游走了，' + name + ' 平安無事。' : name + ' 自己回到了家。', calm: '吵架的兩人自己和好了。', endure: '島民們勒緊肚子，撐過了這次。' })[o]); break;
     case 'stay': if (x) { cheer(x, 20); log(I, t, 'ignore', name + ' 想了想，還是留了下來。'); } break;
     case 'worse': { if (x) { x.st = 'sick'; openIncident(I, 'sick', x, t, { sev: n.sev + 1 }); } break; }
     case 'weak': { const spa = hasBath(p, I); if (x) { x.st = 'hurt'; x.until = t + (spa ? DAY / 2 : DAY); } log(I, t, 'ignore', name + (spa ? ' 回來了，但受了傷；泡泡溫泉，休養半天就好。' : ' 回來了，但受了傷，要休養一天。')); break; }
@@ -391,6 +406,11 @@ function settleIncident(p, I, n, helped, t, rnd) {
     case 'burned': { const a = x && I.cells[x.home]; if (a) { a.o = 'ash'; delete a.home; x.home = -1; x.st = 'ok'; } log(I, t, 'ignore', name + ' 的小屋燒毀了，只能暫時借住別人家。'); break; }
     case 'broken': { const ids = I.link.seg.map((s, i) => breaks(s) ? i : -1).filter(i => i >= 0); for (let k = 0; k < Math.min(2, ids.length); k++) { const j = ids.splice(rnd.int(0, ids.length), 1)[0]; I.link.seg[j] = 'x'; } log(I, t, 'ignore', '木橋被暴風吹斷了，要修好才能再走到神社島。'); break; }
     case 'leave': { const okNow = alive(I).filter(z => z.st === 'ok'), y = n.k === 'homesick' ? x : n.k === 'quarrel' ? (rnd.int(0, 2) ? x : islander(I, n.with)) || x : okNow[rnd.int(0, okNow.length)]; if (y) { log(I, t, 'leave', y.name + ' 收拾行李，離開了' + islandName(I) + '。'); farewell(I, y, t, 'left'); } break; }
+    case 'eaten': if (x) {
+      const cell = stain(I, x, t); log(I, t, 'die', name + ' 被躍出海面的' + fish + '一口吞下，岸邊只留下一灘血跡。');
+      I.sharkHit = { id: nextId(I, 'k'), kind: n.shark || 'goblin', who: x.id, name: x.name, as: x.kind, cell, t };
+      farewell(I, x, t, 'shark');
+    } break;
     case 'missing': if (x) { log(I, t, 'leave', name + ' 再也沒有回來……'); farewell(I, x, t, 'missing'); } break;
     case 'die': { const y = x || alive(I)[rnd.int(0, alive(I).length)]; if (y) { log(I, t, 'die', y.name + ' 離開了人世。島民們在海邊為他立了一座慰靈碑。'); farewell(I, y, t, 'died'); } break; }
   }
@@ -460,6 +480,7 @@ function festival(p, I, t) {
 }
 // One hour of island life.
 function living(p, I, t, rnd) {
+  for (const a of I.cells) if (a && a.blood && a.blood <= t) delete a.blood;
   if (I.fest && I.fest.until <= t) { delete I.fest; log(I, t, 'fest', islandName(I) + '的祭典結束了，大家心滿意足地回家休息。'); }
   for (const x of alive(I)) {
     life(x, t, rnd);
@@ -603,12 +624,12 @@ export function build(p, side, kind, n) {
   I.rev++;
   return { side, kind, built, faith, raise, pieces, linked: done, left: I.link.seg.filter(s => !BUILT.has(s)).length };
 }
-export function decide(p, id, help, now, rnd) {
+export function decide(p, id, help, now, rnd, force) {
   const I = isles(p).find(J => J.incidents.some(m => m.id === id)); C.ensure(I, '這件事已經過去了');
   const n = I.incidents.find(m => m.id === id);
   if (help) { C.ensure(p.faith >= n.cost, '需要 ' + n.cost + ' 信仰值'); p.faith -= n.cost; }
-  I._said = []; const r = settleIncident(p, I, n, help, now, rnd), said = I._said; delete I._said; I.rev++;
-  return { ...r, side: I.side, k: n.k, cost: help ? n.cost : 0, text: said.join('') };
+  I._said = []; const r = settleIncident(p, I, n, help, now, rnd, force), said = I._said; delete I._said; I.rev++;
+  return { ...r, side: I.side, k: n.k, cost: help ? n.cost : 0, text: said.join(''), ...(n.k === 'shark' ? { shark: n.shark || 'goblin' } : {}) };
 }
 export function setTake(p, side, on) { const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); I.take = !!on; I.rev++; return I.take; }
 
@@ -616,7 +637,8 @@ function islandView(p, I, now) {
   const perDay = GROW_PER_DAY + (core(I).grow || 0) + Math.floor(alive(I).length / 3);
   return {
     v: 2, side: I.side, sideName: SIDE_NAMES[I.side], type: I.type, name: islandName(I), coreName: core(I).name, rev: I.rev, M, MID, GAP, row: I.row,
-    cells: I.cells.map(a => a ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0), land: land(I), cap: cap(I),
+    cells: I.cells.map(a => a ? a.blood > now ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type, 1] : [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0),
+    sharkHit: I.sharkHit && now - I.sharkHit.t < BLOOD_DAYS * DAY ? I.sharkHit : null, land: land(I), cap: cap(I),
     shifting: I.cells.filter(a => a && a.b !== I.type).length, bath: hasBath(p, I), travel: I.travel || 'walk', mode: travelMode(p, I), transports: transports(p),
     people: I.people.map(x => { const sg = stage(x, now), rk = rank(x), mood = Math.round(Number.isFinite(x.mood) ? x.mood : 60), mate = x.mate ? islander(I, x.mate) : null; return {
       id: x.id, kind: x.kind, kindName: KINDS[x.kind].name, name: x.name, st: x.st, home: x.home, visits: x.visits, faith: x.faith, carry: x.carry || null, why: x.why || null, bathed: bathed(x, now),
@@ -625,7 +647,7 @@ function islandView(p, I, now) {
       wish: x.wish ? { item: x.wish.item, until: x.wish.until, have: (p.inventory?.[x.wish.item] || 0) > 0 } : null, gifted: x.gifted === C.day(now), wishes: x.wishes || 0 }; }),
     cats: (I.cats || []).map(c => ({ id: c.id, name: c.name, seed: c.seed, petted: c.pet === C.day(now), pets: c.pets || 0 })), catCap: catCap(I),
     fest: I.fest && I.fest.until > now ? I.fest.until : 0, mood: alive(I).length ? Math.round(alive(I).reduce((n, x) => n + (Number.isFinite(x.mood) ? x.mood : 60), 0) / alive(I).length) : 0,
-    incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until })),
+    incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until, ...(n.shark ? { shark: n.shark } : {}) })),
     link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I) }, log: I.log.slice(-30), memorial: I.memorial, stock: I.stock, take: I.take !== false,
     growth: { perDay, progress: I.grow || 0, next: I.at + Math.ceil(Math.max(0, 1 - (I.grow || 0)) * 24 / perDay) * HOUR },
     bridgeCost: BRIDGE_COST, landCost: LAND_COST, takeChance: TAKE_CHANCE, links: LINKS,
@@ -657,9 +679,10 @@ export function rewind(p, hours) {
 }
 export function forceIncident(p, k, now, side) {
   const I = side ? bySide(p, side) : isles(p)[0], def = INCIDENTS[k]; if (!I || !def) return;
-  const ok = alive(I).filter(x => x.st === 'ok' && !I.incidents.some(n => n.who === x.id)), who = def.who ? ok[0] : null;
+  const ok = alive(I).filter(x => x.st === 'ok' && !I.incidents.some(n => n.who === x.id) && (k !== 'shark' || x.kind !== 'child')), who = def.who ? ok[0] : null;
   if (def.who && !who) return;
   const extra = {}; if (k === 'quarrel') { if (!ok[1]) return; extra.with = ok[1].id; }
+  if (k === 'shark') extra.shark = (I.memorial.length + (I.next || 0)) % 2 ? 'goblin' : 'megalodon';
   openIncident(I, k, who, now, extra); I.rev++;
 }
 export function forceLife(p, what, now, rnd, side) {
