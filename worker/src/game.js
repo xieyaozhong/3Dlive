@@ -262,7 +262,7 @@ export function handle(db, auth, d, now, rnd) {
   switch (action) {
     case 'generate':
       C.ensure(!p.island, '每個帳號僅可免費生成一次');
-      p.island = C.makeIsland(seed(), d.theme, 'normal', !!d._testSky, !!d._testSeabed); p.revision++; p.terrainGift = 0; L.resetLedger(p);
+      p.island = C.makeIsland(seed(), d.theme, 'normal', !!d._testSky, !!d._testSeabed, d._testHidden ? String(d._testHidden) : ''); p.revision++; p.terrainGift = 0; L.resetLedger(p);
       C.normalizeStaff(p.island, now);
       if (rnd.int(0, 100) < START_STAFF_CHANCE) {
         result.bonusStaff = C.addStaff(p.island, rollStaff(STAFF_POOLS.normal, rnd), seed(), now);
@@ -527,7 +527,7 @@ export function handle(db, auth, d, now, rnd) {
       const kind = ['normal', 'silver', 'gold'].includes(d.kind) ? d.kind : 'silver', field = kind === 'normal' ? 'tickets' : kind;
       C.ensure((p[field] || 0) > 0, { normal: '需要神社生成券', silver: '需要白銀生成券', gold: '需要黃金生成券' }[kind]);
       const old = p.island, staff = C.shrineAnchors(old).flatMap(i => (old.tiles[i].residents || []).filter(r => Number.isFinite(r.since)));
-      const isl = kind === 'gold' ? C.makeGoldIsland(seed(), d.theme, !!d._testSky, !!d._testSeabed) : C.makeIsland(seed(), d.theme, kind, !!d._testSky, !!d._testSeabed);
+      const hidden = d._testHidden ? String(d._testHidden) : '', isl = kind === 'gold' ? C.makeGoldIsland(seed(), d.theme, !!d._testSky, !!d._testSeabed, hidden) : C.makeIsland(seed(), d.theme, kind, !!d._testSky, !!d._testSeabed, hidden);
       C.normalizeStaff(isl, now); isl.pets = (old.pets || []).slice(0, C.PET_CAP);
       let refunded = 0;
       for (const r of staff) { const at = C.freeShrine(isl); if (at >= 0) isl.tiles[at].residents.push(r); else { refunded++; p.shards.staff += C.STAFF_SHARDS; } }

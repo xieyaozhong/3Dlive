@@ -27,7 +27,7 @@ function seedRandom(seed){let x=seed>>>0;return ()=>{x=(Math.imul(x,1664525)+101
 const clone=v=>JSON.parse(JSON.stringify(v));
 const cell=(h=0,t='grass',o='')=>({h,t,o});
 // lore.g===2 (v208): the shrine draws its 主神 from the larger roster.
-function shrine(grid,x,z,size,family,seed){const i=key(x+Math.floor(size/2),z+Math.floor(size/2)),h=grid[i].h;for(let dz=0;dz<size;dz++)for(let dx=0;dx<size;dx++){const j=key(x+dx,z+dz),f=grid[j].f,u=grid[j].u,cy=grid[j].cy;grid[j]=j===i?cell(h,'grass','shrine'):{...cell(h,'grass','shrine_part'),owner:i};if(f)grid[j].f=1;if(u)grid[j].u=1;if(cy)grid[j].cy=1}const names={parthenon:'帕德嫩神廟',tutPyramid:'圖坦卡門金字塔',mayaTemple:'瑪雅大神廟',mageTower:'法師塔',sunPhoenix:'日輪鳳凰大社',dragonFalls:'蒼龍瀧宮',foxGates:'千本稻荷大社',sakuraCloud:'八重櫻大社',snowCitadel:'白峰雪宮',lanternFair:'宵祭大神社',thunderDrum:'雷鼓神宮',tideTurtle:'玄武鎮海大社',lotusLake:'蓮華水社',teaSpring:'竹泉茶社',classic:'森守神社',forest:'青葉神社',urban:'天都大神社',cyber:'星環神宮',royal:'白鷺皇城御社',inari:'稻月神社',mountain:'雲峰神社',water:'水鏡神社',mirror:'水鏡神社',bamboo:'竹影神社',snow:'雪見神社',ruin:'苔生古祠',gongen:'金彩權現社',phantom:'幻光神社',fujiCourt:'藤霞神社',starTower:'星巡神宮',crane:'白鶴水宮',windChime:'風鈴神社',jiufen:'九份山城神社',sky:'天空神社',seabed:'海底神社',peak:'險峰神社',volcano:'火山神社',taisha:'八雲大社',shinmei:'神明大宮',heian:'平安朱宮',sanzan:'三山連殿',goshinboku:'御神木社',tsukimi:'月見社',tenmangu:'梅香天滿宮',hachiman:'弓矢八幡宮',onbashira:'御柱神社',sengen:'富士淺間社',benten:'弁天池堂',ebisu:'惠比壽漁社',tanabata:'七夕星願社',ookami:'真神狼社'};const types={parthenon:'plain',tutPyramid:'plain',mayaTemple:'forest',mageTower:'mountain',sunPhoenix:'plain',dragonFalls:'water',foxGates:'rice',sakuraCloud:'forest',snowCitadel:'mountain',lanternFair:'plain',thunderDrum:'mountain',tideTurtle:'sea',lotusLake:'water',teaSpring:'forest',fujiCourt:'forest',starTower:'mountain',crane:'water',windChime:'plain',taisha:'sea',shinmei:'forest',heian:'plain',sanzan:'mountain',goshinboku:'forest',tsukimi:'water',volcano:'mountain',peak:'mountain',seabed:'sea',jiufen:'mountain',forest:'forest',bamboo:'forest',ruin:'forest',inari:'rice',mountain:'mountain',snow:'mountain',water:'water',mirror:'water',tenmangu:'plain',hachiman:'plain',onbashira:'forest',sengen:'mountain',benten:'water',ebisu:'sea',tanabata:'plain',ookami:'forest'};const styles={parthenon:'ornate',tutPyramid:'ornate',mayaTemple:'aged',mageTower:'sacred',sunPhoenix:'ornate',dragonFalls:'sacred',foxGates:'ornate',sakuraCloud:'ornate',snowCitadel:'sacred',lanternFair:'ornate',thunderDrum:'sacred',tideTurtle:'sacred',lotusLake:'sacred',teaSpring:'simple',fujiCourt:'simple',starTower:'sacred',crane:'ornate',windChime:'simple',heian:'ornate',sanzan:'ornate',volcano:'ornate',peak:'ornate',seabed:'sacred',sky:'sacred',cyber:'sacred',phantom:'sacred',royal:'ornate',urban:'ornate',gongen:'ornate',forest:'aged',ruin:'ruin',tenmangu:'ornate',hachiman:'ornate',sengen:'ornate',benten:'ornate',tanabata:'sacred',ookami:'aged'};const a=grid[i];a.complex={size,x,z,style:styles[family]||'simple',family};a.lore={type:types[family]||'plain',seed,name:(names[family]||'月庭神社')+'・'+String(seed%10000).padStart(4,'0'),g:2};a.residents=[];return i}
+function shrine(grid,x,z,size,family,seed){const i=key(x+Math.floor(size/2),z+Math.floor(size/2)),h=grid[i].h;for(let dz=0;dz<size;dz++)for(let dx=0;dx<size;dx++){const j=key(x+dx,z+dz),f=grid[j].f,u=grid[j].u,cy=grid[j].cy;grid[j]=j===i?cell(h,'grass','shrine'):{...cell(h,'grass','shrine_part'),owner:i};if(f)grid[j].f=1;if(u)grid[j].u=1;if(cy)grid[j].cy=1}const names={parthenon:'帕德嫩神廟',tutPyramid:'圖坦卡門金字塔',mayaTemple:'瑪雅大神廟',mageTower:'法師塔',sunPhoenix:'日輪鳳凰大社',dragonFalls:'蒼龍瀧宮',foxGates:'千本稻荷大社',sakuraCloud:'八重櫻大社',snowCitadel:'白峰雪宮',lanternFair:'宵祭大神社',thunderDrum:'雷鼓神宮',tideTurtle:'玄武鎮海大社',lotusLake:'蓮華水社',teaSpring:'竹泉茶社',classic:'森守神社',forest:'青葉神社',urban:'天都大神社',cyber:'星環神宮',royal:'白鷺皇城御社',inari:'稻月神社',mountain:'雲峰神社',water:'水鏡神社',mirror:'水鏡神社',bamboo:'竹影神社',snow:'雪見神社',ruin:'苔生古祠',gongen:'金彩權現社',phantom:'幻光神社',fujiCourt:'藤霞神社',starTower:'星巡神宮',crane:'白鶴水宮',windChime:'風鈴神社',jiufen:'九份山城神社',sky:'天空神社',seabed:'海底神社',alien:'外星神社',stellar:'星際神社',peak:'險峰神社',volcano:'火山神社',taisha:'八雲大社',shinmei:'神明大宮',heian:'平安朱宮',sanzan:'三山連殿',goshinboku:'御神木社',tsukimi:'月見社',tenmangu:'梅香天滿宮',hachiman:'弓矢八幡宮',onbashira:'御柱神社',sengen:'富士淺間社',benten:'弁天池堂',ebisu:'惠比壽漁社',tanabata:'七夕星願社',ookami:'真神狼社'};const types={parthenon:'plain',tutPyramid:'plain',mayaTemple:'forest',mageTower:'mountain',sunPhoenix:'plain',dragonFalls:'water',foxGates:'rice',sakuraCloud:'forest',snowCitadel:'mountain',lanternFair:'plain',thunderDrum:'mountain',tideTurtle:'sea',lotusLake:'water',teaSpring:'forest',fujiCourt:'forest',starTower:'mountain',crane:'water',windChime:'plain',taisha:'sea',shinmei:'forest',heian:'plain',sanzan:'mountain',goshinboku:'forest',tsukimi:'water',volcano:'mountain',peak:'mountain',seabed:'sea',alien:'mountain',stellar:'plain',jiufen:'mountain',forest:'forest',bamboo:'forest',ruin:'forest',inari:'rice',mountain:'mountain',snow:'mountain',water:'water',mirror:'water',tenmangu:'plain',hachiman:'plain',onbashira:'forest',sengen:'mountain',benten:'water',ebisu:'sea',tanabata:'plain',ookami:'forest'};const styles={parthenon:'ornate',tutPyramid:'ornate',mayaTemple:'aged',mageTower:'sacred',sunPhoenix:'ornate',dragonFalls:'sacred',foxGates:'ornate',sakuraCloud:'ornate',snowCitadel:'sacred',lanternFair:'ornate',thunderDrum:'sacred',tideTurtle:'sacred',lotusLake:'sacred',teaSpring:'simple',fujiCourt:'simple',starTower:'sacred',crane:'ornate',windChime:'simple',heian:'ornate',sanzan:'ornate',volcano:'ornate',peak:'ornate',seabed:'sacred',sky:'sacred',alien:'sacred',stellar:'sacred',cyber:'sacred',phantom:'sacred',royal:'ornate',urban:'ornate',gongen:'ornate',forest:'aged',ruin:'ruin',tenmangu:'ornate',hachiman:'ornate',sengen:'ornate',benten:'ornate',tanabata:'sacred',ookami:'aged'};const a=grid[i];a.complex={size,x,z,style:styles[family]||'simple',family};a.lore={type:types[family]||'plain',seed,name:(names[family]||'月庭神社')+'・'+String(seed%10000).padStart(4,'0'),g:2};a.residents=[];return i}
 // Starting islands are nature only. Royal, city and future-city shrines appear later and rarely (generation tickets).
 // Every island also gets its own coastline, terrain style and season, so no two starts look alike.
 const START_THEMES=['forest','mountain','rice','jiufen','city','peaks','volcano'];
@@ -37,11 +37,14 @@ const CITY_FAMILIES=new Set(['urban','cyber']);
 const noCity=list=>list.filter(([k])=>!CITY_FAMILIES.has(k));
 const weighted=(list,R)=>{let r=R()*list.reduce((n,[,w])=>n+w,0);for(const [k,w] of list){r-=w;if(r<0)return k}return list[0][0]};
 // tier: 'normal' (first island and generation-ticket reset), 'silver' (bigger, rarer) or 'gold' (largest, rarest).
-function makeIsland(seed,theme='random',tier='normal',forceSky=false,forceSeabed=false){
+function makeIsland(seed,theme='random',tier='normal',forceSky=false,forceSeabed=false,forceHidden=''){
   // Hidden landscape (v168): a random roll can land on the sky shrine — floating islets joined by rope bridges.
-  if(!START_THEMES.includes(theme)&&(forceSky||seedRandom(seed^0x5bd1e995)()<(SKY_CHANCE[tier]??SKY_CHANCE.normal)))for(let k=0;k<10;k++){const isl=buildSkyIsland(seed+k*7919+k*k*31,tier);if(isl)return isl}
+  if(!START_THEMES.includes(theme)&&(forceSky||!forceHidden&&seedRandom(seed^0x5bd1e995)()<(SKY_CHANCE[tier]??SKY_CHANCE.normal)))for(let k=0;k<10;k++){const isl=buildSkyIsland(seed+k*7919+k*k*31,tier);if(isl)return isl}
   // Hidden landscape (v177): the 海底神社 itself is the main shrine, deep under the waves.
-  if(!START_THEMES.includes(theme)&&(forceSeabed||seedRandom(mixSeed(seed^0x51ab3d))()<(SEABED_CHANCE[tier]??SEABED_CHANCE.normal)))for(let k=0;k<3;k++){const isl=buildSeabedIsland(seed+k*31337,tier);if(isl)return isl}
+  if(!START_THEMES.includes(theme)&&(forceSeabed||!forceHidden&&seedRandom(mixSeed(seed^0x51ab3d))()<(SEABED_CHANCE[tier]??SEABED_CHANCE.normal)))for(let k=0;k<3;k++){const isl=buildSeabedIsland(seed+k*31337,tier);if(isl)return isl}
+  // Hidden landscapes (v224): 外星神社 inside a crater, and 星際神社 on rocks adrift over a sea of stars.
+  if(!START_THEMES.includes(theme)&&(forceHidden==='alien'||!forceHidden&&seedRandom(mixSeed(seed^0x2f6b1d))()<(ALIEN_CHANCE[tier]??ALIEN_CHANCE.normal)))for(let k=0;k<8;k++){const isl=buildAlienIsland(seed+k*104729,tier);if(isl)return isl}
+  if(!START_THEMES.includes(theme)&&(forceHidden==='stellar'||!forceHidden&&seedRandom(mixSeed(seed^0x6c8e9a))()<(STELLAR_CHANCE[tier]??STELLAR_CHANCE.normal)))for(let k=0;k<30;k++){const isl=buildSkyIsland(seed+k*7919+k*k*31,tier,'stellar');if(isl)return isl}
   // Normal islands usually have a 3×3 shrine. Only random, ordinary
   // landscapes can roll a 4×4 wonder. Keep its identity across terrain retries.
   let wonder=null;
@@ -65,9 +68,9 @@ const GRAND_FAMILIES=[...WONDER_FAMILIES,'sunPhoenix','dragonFalls','foxGates','
 const grandWeights=weight=>GRAND_FAMILIES.map(name=>[name,weight]);
 const GOLD_FAMILIES=[...grandWeights(1.5),['royal',2.5],['urban',2],['cyber',2],['gongen',1.5],['phantom',1.5],['starTower',1.4],['crane',1.6],['fujiCourt',1.3],['windChime',1.1],['mirror',1],['taisha',1.8],['shinmei',1.8],['heian',1.7],['sanzan',1.6]];
 const GOLD_DRESSING={city:{chochin:3,bench:2,flower:4},forest:{bamboo:4,flower:4},mountain:{rock:4,bamboo:3},rice:{rice:6,water:3},jiufen:{jflantern:5,chochin:2}};
-function makeGoldIsland(seed,theme='random',forceSky=false,forceSeabed=false){const isl=makeIsland(seed,theme,'gold',forceSky,forceSeabed);isl.gold=true;return isl}
+function makeGoldIsland(seed,theme='random',forceSky=false,forceSeabed=false,forceHidden=''){const isl=makeIsland(seed,theme,'gold',forceSky,forceSeabed,forceHidden);isl.gold=true;return isl}
 // Decoration for a gold island, applied a few kinds at a time (see goldDress) so each request stays light.
-const WONDER_DRESSING={aegean:{flower:8,bench:2},desert:{rock:4,flower:8},rainforest:{tree:9,flower:7},astral:{rock:4,firefly:5}};
+const WONDER_DRESSING={alien:{tree:0,flower:2,jizo:0,fox:0,rock:5,firefly:7,lamp:5},cosmos:{tree:0,flower:2,jizo:0,fox:0,basin:0,firefly:7,lamp:5},aegean:{flower:8,bench:2},desert:{rock:4,flower:8},rainforest:{tree:9,flower:7},astral:{rock:4,firefly:5}};
 function goldDressPlan(isl){const extra=WONDER_DRESSING[isl.terrain]||GOLD_DRESSING[isl.theme];return Object.entries({lamp:6,saisen:1,basin:1,tree:6,flower:6,jizo:2,fox:2,firefly:3,...(extra||{})})}
 // A step that would leave no room for a generation-ticket shrine is undone.
 function goldDress(isl,steps,seed){
@@ -93,7 +96,10 @@ function goldDress(isl,steps,seed){
 // rope bridges. Floating land is marked f:1 and bridge decks b:1 (a deck is a walkable path tile over the void),
 // so walking, reachability and worship work exactly like on any other island.
 const SKY_CHANCE={normal:.05,silver:.08,gold:.12};
-function buildSkyIsland(seed,tierName='normal'){
+// v224: with kind 'stellar' the same floating layout becomes 星際神社 — bare rocks joined by beams of light.
+const STELLAR_CHANCE={normal:.03,silver:.05,gold:.08},ALIEN_CHANCE={normal:.03,silver:.05,gold:.08};
+function buildSkyIsland(seed,tierName='normal',kind='sky'){
+  const stellar=kind==='stellar';
   const R=seedRandom(seed),g=Array.from({length:441},()=>cell()),size=tierName==='gold'?4:3;
   const C0={x:10+Math.round((R()-.5)*2),z:10+Math.round((R()-.5)*2),r:size===4?3.95:3.3,h:7},isl=[C0];
   const n=tierName==='gold'?5:tierName==='silver'?4:3+Math.floor(R()*2),base=R()*Math.PI*2;
@@ -115,20 +121,58 @@ function buildSkyIsland(seed,tierName='normal'){
     if(xFirst){stepTo(tx,s.z);stepTo(tx,tz)}else{stepTo(s.x,tz);stepTo(tx,tz)}
     if(cells.some(i=>foot.has(i)||deck.has(i)||owner[i]>0&&owner[i]!==k))return null;
     const gap=cells.filter(i=>owner[i]<0);if(!gap.length)return null;
-    gap.forEach((i,j)=>{g[i]={h:Math.round(s.h+(C0.h-s.h)*(j+1)/(gap.length+1)),t:'path',o:'',b:1,f:1};deck.add(i)});
+    gap.forEach((i,j)=>{g[i]={h:Math.round(s.h+(C0.h-s.h)*(j+1)/(gap.length+1)),t:'path',o:'',b:1,f:1};if(stellar)g[i].k='beam';deck.add(i)});
     for(let j=1;j<cells.length;j++)if(Math.abs(g[cells[j-1]].h-g[cells[j]].h)>1)return null;
     const back=new Map([[best,-1]]);let end=-1;for(const q=[best];q.length&&end<0;){const i=q.shift();if(apron.includes(i)){end=i;break}for(const [dx,dz] of NB){const x2=i%N+dx,z2=Math.floor(i/N)+dz;if(!valid(x2,z2))continue;const j=key(x2,z2);if(hub.has(j)&&!back.has(j)){back.set(j,i);q.push(j)}}}
     if(end<0)return null;for(let i=back.get(end);i>=0;i=back.get(i))cells.push(i);
     for(const i of cells){g[i].t='path';used.add(i)}}
-  shrine(g,x0,z0,size,'sky',seed);
+  const anchor=shrine(g,x0,z0,size,stellar?'stellar':'sky',seed);if(stellar)g[anchor].complex.realm='cosmos';
   // Landing on the rim of an outer islet, where travellers step off the sky boat.
   const rim=[];for(let i=0;i<441;i++){if(owner[i]<1||used.has(i))continue;const x=i%N,z=Math.floor(i/N);if(NB.some(([dx,dz])=>valid(x+dx,z+dz)&&!g[key(x+dx,z+dz)].h)&&NB.some(([dx,dz])=>valid(x+dx,z+dz)&&used.has(key(x+dx,z+dz))))rim.push(i)}
   if(!rim.length)return null;const landing=rim[Math.floor(R()*rim.length)];g[landing].o='pier';g[landing].t='path';used.add(landing);
   const front=key(C0.x,z0+size+1);if(owner[front]===0&&!used.has(front)){g[front].t='path';g[front].o='torii';used.add(front)}
-  for(let i=0;i<441;i++){const a=g[i];if(!a.h||used.has(i)||a.o)continue;const r=R(),near=Math.hypot(i%N-C0.x,Math.floor(i/N)-C0.z);if(owner[i]===0&&near<=C0.r&&r<.2)a.o='lamp';else if(r<.24)a.o=['sakura','tree','pine','sakura'][Math.floor(R()*4)];else if(r<.36)a.o='flower';else if(r<.4)a.o='rock'}
-  const island={tiles:g,bridges:[],season:'spring',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'sky',theme:'sky',tier:tierName,sky:true};
+  for(let i=0;i<441;i++){const a=g[i];if(!a.h||used.has(i)||a.o)continue;const r=R(),near=Math.hypot(i%N-C0.x,Math.floor(i/N)-C0.z);if(owner[i]===0&&near<=C0.r&&r<.2)a.o='lamp';else if(stellar){if(r<.3){a.o='tree';a.v=r<.25?81:84}else if(r<.42){a.o='rock';a.v=82}else if(r<.54){a.o='flower';a.v=83}}else if(r<.24)a.o=['sakura','tree','pine','sakura'][Math.floor(R()*4)];else if(r<.36)a.o='flower';else if(r<.4)a.o='rock'}
+  const island=stellar?{tiles:g,bridges:[],season:'summer',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'cosmos',feature:'starSea',theme:'stellar',tier:tierName,stellar:true}
+   :{tiles:g,bridges:[],season:'spring',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'sky',theme:'sky',tier:tierName,sky:true};
   const sp=spawn(g);if(sp<0||!allShrinesReachable(g))return null;
   const d=distances(graph(g),sp);if(![...used].every(i=>foot.has(i)||d.has(i))){return null}
+  return island;
+}
+// ---------- 外星神社 (v224) ----------
+// A crater island. The shrine stands on a mesa in the middle of the crater with a pool of glowing water behind it; one
+// pass cut through the rim leads down to the landing beach. Natural scenery carries variants 81–84, drawn by the realm.
+function buildAlienIsland(seed,tierName='normal'){
+  const R=seedRandom(seed),g=Array.from({length:441},()=>cell()),size=tierName==='gold'?4:3;
+  const cx=10,cz=10,rad=tierName==='gold'?8.9:tierName==='silver'?8.6:8.3,p1=R()*6.283,p2=R()*6.283,rimR=rad*.71;
+  for(let z=1;z<=19;z++)for(let x=1;x<=19;x++){
+    const dx=x-cx,dz=z-cz,r=Math.hypot(dx,dz),a=Math.atan2(dz,dx),edge=rad+.55*Math.sin(a*3+p1)+.4*Math.cos(a*5+p2)+(R()-.5)*.45;
+    if(r>edge)continue;
+    let h=r<rimR-1.3?2:2+Math.max(0,Math.round(3.1-Math.abs(r-rimR)*1.3+(R()-.5)*.7));
+    if(r>edge-1.2)h=Math.min(h,r>edge-.6?1:2);
+    g[key(x,z)]=cell(h);
+  }
+  const x0=cx-(size===4?2:1),z0=cz-(size===4?2:1),used=new Set(),mesa=new Set();
+  for(let z=z0-1;z<=z0+size;z++)for(let x=x0-1;x<=x0+size;x++){const i=key(x,z);g[i]=cell(3);mesa.add(i)}
+  for(let x=x0;x<x0+size;x++){const i=key(x,z0+size);g[i].t='path';used.add(i)}
+  // The way out: straight to the beach, never more than one step at a time.
+  const road=[];let prev=3;
+  for(let z=z0+size+1;z<=19&&g[key(cx,z)].h>0;z++){const i=key(cx,z),h=Math.max(prev-1,Math.min(prev+1,Math.min(g[i].h,3)));g[i]={h,t:'path',o:''};prev=h;road.push(i);used.add(i)}
+  if(road.length<4)return null;
+  g[road[road.length-1]].o='pier';
+  if(g[road[2]].h===g[road[1]].h)g[road[2]].o='torii';else g[road[1]].o='torii';
+  // Lanterns flank the foot of the mesa; the walk around the shrine stays open.
+  for(const x of [cx-1,cx+1]){const i=key(x,z0+size+1);if(g[i].h===g[road[0]].h&&g[i].t==='grass'){g[i].o='lamp';used.add(i)}}
+  // The pool fills the crater floor all round the mesa, leaving a dry shoulder on each side of the way out.
+  for(let z=1;z<=19;z++)for(let x=1;x<=19;x++){const i=key(x,z),a=g[i];if(!a.h||mesa.has(i)||used.has(i)||a.h!==2)continue;if(Math.hypot(x-cx,z-cz)<rimR-1.35&&!(Math.abs(x-cx)<=1&&z>cz))a.t='water'}
+  const anchor=shrine(g,x0,z0,size,'alien',seed);g[anchor].complex.realm='alien';
+  for(let i=0;i<441;i++){const a=g[i];if(!a.h||a.t!=='grass'||a.o||used.has(i))continue;const x=i%N,z=Math.floor(i/N);
+    if(mesa.has(i)||Math.abs(x-cx)<=1&&z>cz)continue;
+    const r=R();
+    if(a.h>=4){if(r<.2){a.o='rock';a.v=82}else if(r<.3){a.o='tree';a.v=84}}
+    else if(r<.13){a.o='tree';a.v=81}else if(r<.2){a.o='tree';a.v=84}else if(r<.31){a.o='flower';a.v=83}else if(r<.37){a.o='rock';a.v=82}}
+  const island={tiles:g,bridges:[],season:'summer',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'alien',feature:'crater',theme:'alien',tier:tierName,alien:true};
+  const sp=spawn(g);if(sp<0||!allShrinesReachable(g))return null;
+  const d=distances(graph(g),sp);if(!road.every(i=>d.has(i)))return null;
   return island;
 }
 // ---------- 群峰絕壁 (v176) ----------
@@ -919,4 +963,4 @@ function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 // fx / hostFx: wardrobe set effects of the worshipper and of the shrine's owner. Set bonuses do not count toward the daily cap.
 function rewards(player,owner,self,now,fx={},hostFx={}){resetDay(player,now);const cap=100+(fx.cap||0);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=cap,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;const bonus=(fx.worship||0)+(fx.self||0);addFaith(player,bonus);return {visitor:10+bonus,owner:0,bonus}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=cap,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const bonus=(fx.worship||0)+(fx.visit||0);addFaith(player,bonus);const n=Math.min(15,Math.max(0,100+(hostFx.cap||0)-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;const hostBonus=hostFx.host||0;addFaith(owner,hostBonus);return {visitor:20+bonus,owner:n+hostBonus,bonus,hostBonus}}
-export {FIRE_SECONDS,FIRE_CHANCE,FIRE_COOLDOWN,fireEligible,fireBurning,fireSettle,fireStart,fireExtinguish,fireTag,pools,seaMetro,seabedMetroLegacy,futureCity,futureLegacy,onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,GRAND_FAMILIES,WONDER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {buildAlienIsland,ALIEN_CHANCE,STELLAR_CHANCE,FIRE_SECONDS,FIRE_CHANCE,FIRE_COOLDOWN,fireEligible,fireBurning,fireSettle,fireStart,fireExtinguish,fireTag,pools,seaMetro,seabedMetroLegacy,futureCity,futureLegacy,onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,GRAND_FAMILIES,WONDER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
