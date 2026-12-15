@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="222"><link rel="manifest" href="./manifest.webmanifest?v=222"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="223"><link rel="manifest" href="./manifest.webmanifest?v=223"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
 #autoPanel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #8f9f7855;border-radius:11px;background:#263e34}#autoPanel button,#autoPanel select{font:11px sans-serif;padding:7px 8px;border-radius:8px}#autoPanel select{background:#182f29;color:#e7e6cc;border:1px solid #71826c}#autoStart{background:#d8c59d;color:#26392d;font-weight:bold}#autoProgress{height:4px;flex:1 0 100%;background:#132823;border-radius:6px;overflow:hidden}#autoFill{height:100%;background:#d9bc80;width:0%;transition:width .2s}#tools{grid-template-columns:repeat(6,minmax(0,1fr));max-height:156px;overflow-y:auto;overscroll-behavior:contain}#tools button{min-height:44px}#autoText{font:10px sans-serif;color:#c4d6bd;margin-left:auto}#fireflyToggle.active{background:#d9d9a2;color:#293d2b}@media(min-width:750px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:125px}}@media(max-height:550px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:92px}#autoPanel{padding:4px;margin-bottom:4px}#autoPanel button,#autoPanel select{padding:5px}#message{min-height:0;padding:5px 9px}} 
@@ -271,8 +271,8 @@ button.mail-new{border-color:#ffdf91;color:#ffe9b0}
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=222">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
-<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v222</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v222</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=223">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
+<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v223</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v223</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><optgroup label="4×4 異域神社"><option value="parthenon">帕德嫩神廟</option><option value="tutPyramid">圖坦卡門金字塔</option><option value="mayaTemple">瑪雅大神廟</option><option value="mageTower">法師塔</option></optgroup><optgroup label="4×4 大神社"><option value="sunPhoenix">日輪鳳凰大社</option><option value="dragonFalls">蒼龍瀧宮</option><option value="foxGates">千本稻荷大社</option><option value="sakuraCloud">八重櫻大社</option><option value="snowCitadel">白峰雪宮</option><option value="lanternFair">宵祭大神社</option><option value="thunderDrum">雷鼓神宮</option><option value="tideTurtle">玄武鎮海大社</option></optgroup><optgroup label="庭園神社"><option value="lotusLake">蓮華水社</option><option value="teaSpring">竹泉茶社</option></optgroup><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="fujiCourt">藤霞神社</option><option value="starTower">星巡神宮</option><option value="crane">白鶴水宮</option><option value="windChime">風鈴神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="toolCats" role="group" aria-label="工具分類"></div><div id="tools"></div><p id="toolEmpty" hidden></p><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="guideDialog" class="action-guide" hidden></div><div id="bookContent" class="bookContent"></div></dialog>
 <script src="./vendor/qrcode-generator.js?v=137"></script><script type="module">
@@ -5864,52 +5864,128 @@ try{marineEnabled=localStorage.getItem('moriniwa-marine-enabled')!=='off';const 
 const MARINE_Y=-.21;
 // v221 鯊魚. Two kinds cruise the open water with a fin above the surface. When the server says one is closing in on an
 // islander it circles off that shore; if the islander is swallowed, the leap is played once and the stain stays on the shore.
-const SHARK_INFO={goblin:{name:'哥布林鯊',len:1.3,ride:.09,speed:1.05,top:.5},megalodon:{name:'巨齒鯊',len:2.5,ride:.4,speed:.8,top:.8}};
+const SHARK_INFO={goblin:{name:'哥布林鯊',len:1.3,ride:.09,speed:1.05,top:.5},megalodon:{name:'巨齒鯊',len:2.9,ride:.5,speed:.8,top:.9}};
 let sharks=[],sharkNext=45+Math.random()*70,sharkLastT=0,sharkWatchAt=0,sharkNow='',sharkBack=null,sharkLog={goblin:0,megalodon:0};const sharkSeen=new Set(),sharkTold=new Set();
 try{const q=JSON.parse(localStorage.getItem('moriniwa-shark-seen')||'[]');if(Array.isArray(q))for(const id of q)sharkSeen.add(String(id));const n=JSON.parse(localStorage.getItem('moriniwa-shark-sightings')||'{}');for(const k of ['goblin','megalodon'])if(Number.isFinite(n?.[k]))sharkLog[k]=n[k]}catch(e){}
+var sharkPaintMat=null,SHARK_TOOTH=null;
+// Sections between the given ones, so the outline curves instead of kinking. Rows: [z, half width, up, down, centre y].
+function sharkSmooth(S,n=3){
+ const out=[],at=i=>S[Math.max(0,Math.min(S.length-1,i))];
+ for(let i=0;i<S.length-1;i++)for(let k=0;k<n;k++){const t=k/n,a=at(i-1),b=at(i),c=at(i+1),d=at(i+2);
+  out.push(b.map((_,q)=>{const p0=a[q]??0,p1=b[q]??0,p2=c[q]??0,p3=d[q]??0,v=.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t);return q&&q<4?Math.max(.002,Math.min(Math.max(p1,p2)*1.04,v)):v}))}
+ out.push(S[S.length-1].slice());return out
+}
+function sharkAt(S,z,q){for(let i=0;i<S.length-1;i++)if(z<=S[i][0]&&z>=S[i+1][0]){const t=(S[i][0]-z)/((S[i][0]-S[i+1][0])||1);return (S[i][q]??0)+((S[i+1][q]??0)-(S[i][q]??0))*t}return (z>S[0][0]?S[0]:S[S.length-1])[q]??0}
+// A body lofted from nose to tail along Z. ang(z) lists the angles of one side from the spine (0) to the belly (PI); paint colours each point.
+function sharkLoft(S,ang,paint){
+ const pos=[],col=[],idx=[],c=new T.Color();let R=0;
+ S.forEach(([z,w,up,dn,yc=0],j)=>{const A=ang(z),K=A.length-1;R=2*K;
+  for(let i=0;i<R;i++){const a=i<=K?A[i]:A[2*K-i],sd=i<=K?1:-1,cs=Math.cos(a);pos.push(sd*w*Math.sin(a),yc+(cs>0?up:dn)*cs,z);paint(c,z,a,sd);col.push(c.r,c.g,c.b)}
+  if(j)for(let i=0;i<R;i++){const p=(j-1)*R+i,q=(j-1)*R+(i+1)%R,r=j*R+i,t=j*R+(i+1)%R;idx.push(p,q,r,q,t,r)}});
+ const last=(S.length-1)*R;for(let i=1;i<R-1;i++){idx.push(0,i+1,i);idx.push(last,last+i,last+i+1)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();g.userData.paint=col;return g
+}
+// A fin cut from a flat outline [u,v] (u along the root, v out from the body) and swollen in the middle. O = start of the root; U, V = those directions in the body.
+function sharkFin(out,t,O,U,V,paint){
+ const n=out.length,pos=[],col=[],idx=[],c=new T.Color(),o=new T.Vector3(...O),u3=new T.Vector3(...U).normalize(),v3=new T.Vector3(...V).normalize(),W=new T.Vector3().crossVectors(u3,v3).normalize(),p=new T.Vector3();
+ let cu=0,cv=0,top=0;for(const [u,v] of out){cu+=u/n;cv+=v/n;top=Math.max(top,Math.abs(v))}
+ const at=(u,v,w)=>{p.copy(o).addScaledVector(u3,u).addScaledVector(v3,v).addScaledVector(W,w);pos.push(p.x,p.y,p.z);paint(c,Math.abs(v)/top,u);col.push(c.r,c.g,c.b)};
+ for(const sd of [1,-1]){const b=pos.length/3;
+  for(const [u,v] of out)at(u,v,0);
+  for(const [u,v] of out)at(cu+(u-cu)*.55,cv+(v-cv)*.55,sd*t);
+  at(cu,cv,sd*t*1.12);
+  for(let i=0;i<n;i++){const k=(i+1)%n,e0=b+i,e1=b+k,i0=b+n+i,i1=b+n+k,m=b+2*n;if(sd>0)idx.push(e0,e1,i0,e1,i1,i0,i0,i1,m);else idx.push(e0,i0,e1,e1,i0,i1,i0,m,i1)}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();g.userData.paint=col;return g
+}
 function buildShark(kind){
- const big=kind==='megalodon',studio=figureStudio(),{M,shape}=studio,root=new T.Group(),pitch=new T.Group(),turn=new T.Group(),body=new T.Group(),jaw=new T.Group(),tail=new T.Group();
- // Modelled nose-down along -Y with the back toward +Z, then laid flat: in the world the nose points along +Z and the back is up.
- root.add(pitch);pitch.add(turn);turn.rotation.x=-Math.PI/2;turn.add(body);body.add(jaw,tail);
- const B=(...a)=>M(body,...a),up=Math.PI/2,down=-Math.PI/2;
+ const big=kind==='megalodon',studio=figureStudio(),{M}=studio,root=new T.Group(),pitch=new T.Group(),body=new T.Group(),jaw=new T.Group(),lower=new T.Group();
+ root.add(pitch);pitch.add(body);body.add(jaw);
+ if(!SHARK_TOOTH){SHARK_TOOTH=new T.ConeGeometry(1,1,4,1);sharkPaintMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.46,metalness:.04,side:T.DoubleSide})}
+ const C=h=>new T.Color(h),put=(g,to=body)=>M(to,g,0xffffff,0,0,0,1,1,1),clamp01=x=>Math.min(1,Math.max(0,x));
+ // A blade of a tooth standing on (x,y,z): w wide along the jaw line (turned by yaw), h long, pointing down or up, leaning forward by lean.
+ const tooth=(to,x,y,z,w,h,yaw,down,lean=0,thick=.3,col=0xfffdf2)=>M(to,SHARK_TOOTH,col,x,y+(down?-h/2:h/2),z,thick*w,h,w,0,0,down?Math.PI-lean:lean,down?-yaw:yaw);
+ const fin=(out,t,O,U,V,c0,c1,to=body)=>put(sharkFin(out,t,O,U,V,(c,k)=>c.copy(c0).lerp(c1,clamp01(k*1.15))),to);
+ let z1,z0,sway;
  if(big){
-  const back=0x55616c,dark=0x434e58,belly=0xe9eef0;
-  shape(body,back,[[-1.25,.02,.02,0,0],[-1.17,.13,.10,0,-.01],[-1.0,.25,.20,0,0],[-.75,.34,.30,0,.01],[-.4,.38,.36,0,.02],[0,.36,.35,0,.02],[.4,.28,.28,0,.02],[.75,.17,.18,0,.03],[1.0,.09,.10,0,.04],[1.15,.05,.07,0,.05]],18);
-  shape(body,belly,[[-1.12,.10,.08,0,-.06],[-.95,.22,.18,0,-.07],[-.7,.31,.27,0,-.07],[-.35,.35,.32,0,-.07],[.05,.33,.31,0,-.07],[.45,.25,.24,0,-.06],[.8,.13,.14,0,-.04],[.98,.07,.08,0,-.02]],18);
-  B('ball',0x7a1f2a,0,-.95,-.12,.2,.22,.1);
-  for(let j=-4;j<=4;j++){const a=j*.3;B('pine',0xffffff,Math.sin(a)*.22,-1.0-Math.cos(a)*.13,-.12,.032,.085,.032,0,0,down)}
-  for(const t of [-1,1]){
-   B('ball',0x101216,t*.215,-.98,.09,.03,.03,.03);
-   for(let j=0;j<5;j++)B('leaf',0x39434c,t*(.352+j*.005),-.6+j*.05,.02,.006,.012,.11);
-   B('leaf',dark,t*.5,-.28,-.16,.26,.15,.03,t*.5,0,.3)
+  // 巨齒鯊: a heavy mackerel shark — conical snout, deep chest, crescent tail, slate back over a white belly.
+  const back=C(0x4f5b67),spine=C(0x36414b),flank=C(0x657381),belly=C(0xeff3f2),red=C(0x7d1d28),pink=C(0xc56476),dark=C(0x2f3942);
+  const fat=([z,w,u,d,y])=>{const k=Math.max(0,1-Math.abs(z-.1)/1.15);return [z,w*(1+.16*k),u*(1+.1*k),d*(1+.16*k),y]};
+  const S=[...sharkSmooth([[1.25,.012,.012,.008,.03],[1.2,.062,.05,.024,.028],[1.1,.125,.098,.04,.022],[.98,.19,.155,.052,.014],[.86,.245,.205,.066,.006],[.8,.268,.228,.074,0]].map(fat),3),
+   ...sharkSmooth([[.785,.274,.234,.205,0],[.7,.3,.258,.24,0],[.52,.338,.298,.288,0],[.25,.358,.33,.31,0],[-.1,.335,.312,.285,0],[-.42,.265,.252,.222,0],[-.68,.185,.172,.15,0],[-.88,.115,.1,.088,.004],[-1,.08,.056,.05,.008],[-1.09,.058,.036,.034,.01],[-1.14,.02,.02,.02,.01]].map(fat),3)];
+  const edge=z=>Math.max(1.38,1.84+.09*Math.sin(z*11)+.05*Math.sin(z*23+1)-clamp01((z-.88)*1.3)*.36);
+  put(sharkLoft(S,z=>{const e=edge(z),r=Math.PI-e-.05;return [0,.35,.7,1,1.25,e-.05,e+.05,e+.05+r*.3,e+.05+r*.6,e+.05+r*.85,Math.PI]},(c,z,a)=>{
+   const e=edge(z);
+   if(a<e){c.copy(spine).lerp(back,clamp01(a/.8));c.lerp(flank,clamp01((a-.9)/(e-.9))*.75);c.multiplyScalar(1+.05*Math.sin(z*37+a*5))}
+   else if(z>.795&&z<1.19&&a>2.05)c.copy(red).lerp(pink,clamp01((a-2.05)/1.1)*.45);
+   else c.copy(belly)
+  }));
+  const W=z=>sharkAt(S,z,1),UP=z=>sharkAt(S,z,2),DN=z=>sharkAt(S,z,3),YC=z=>sharkAt(S,z,4);
+  // Fins: tall first dorsal, long sickle pectorals, small pelvics, second dorsal and anal, and a tail of two near-equal lobes.
+  fin([[0,0],[.1,.19],[.2,.33],[.285,.42],[.325,.435],[.335,.4],[.315,.28],[.32,.15],[.36,.06],[.42,.035],[.38,0]],.022,[0,UP(.27)-.03,.27],[0,0,-1],[0,1,0],back,dark);
+  for(const sd of [-1,1]){
+   fin([[0,0],[.06,.19],[.15,.37],[.235,.5],[.27,.525],[.285,.5],[.265,.37],[.25,.21],[.275,.08],[.29,0]],.022,[sd*(W(.56)-.045),-.19,.56],[-sd*.1,0,-1],[sd*.78,-.5,-.38],back,dark);
+   fin([[0,0],[.06,.1],[.11,.13],[.135,.11],[.125,.04],[.14,0]],.012,[sd*.12,-DN(-.52)+.03,-.52],[0,0,-1],[sd*.55,-.83,0],flank,back);
+   M(body,'ball',back,sd*.073,.008,-1.0,.022,.01,.09);
+   // Eye, nostril, five gill slits.
+   M(body,'ball',0x0a0c0f,sd*(W(.975)*.985-.004),.078,.975,.014,.026,.026);M(body,'dot',0xdfe7ee,sd*(W(.975)*.985+.008),.09,.985,.003,.006,.006);
+   M(body,'dot',0x1d252c,sd*.062,.004,1.165,.008,.005,.012);
+   for(let k=0;k<5;k++){const z=.75-k*.042;M(body,'leaf',0x2a333b,sd*(W(z)*.985+.001),.015-k*.004,z,.005,.1-k*.006,.007,sd*.1,0,-.22)}
+   for(let k=0;k<7;k++){const z=1.02+((k*37)%19)/19*.17,a=.5+((k*53)%17)/17*.8;M(body,'dot',0x27313a,sd*W(z)*Math.sin(a)*.99,YC(z)+UP(z)*Math.cos(a)*.99,z,.0045,.0045,.0045)}
   }
-  B('pine',dark,0,.06,.56,.04,.5,.26,0,0,1.13);B('pine',dark,0,.78,.28,.025,.16,.1,0,0,1.2);B('pine',dark,0,.72,-.2,.025,.14,.09,0,0,-1.1);
-  jaw.position.set(0,-.72,-.13);
-  M(jaw,'ball',belly,0,-.2,-.03,.24,.26,.075);M(jaw,'ball',0x8f2a36,0,-.19,.012,.2,.22,.04);
-  for(let j=-3;j<=3;j++){const a=j*.34;M(jaw,'pine',0xffffff,Math.sin(a)*.2,-.24-Math.cos(a)*.14,.05,.028,.07,.028,0,0,up)}
-  tail.position.set(0,1.15,.05);
-  M(tail,'pine',dark,0,.167,.26,.035,.62,.2,0,0,1.0);M(tail,'pine',dark,0,.1,-.18,.03,.42,.16,0,0,-1.04)
+  fin([[0,0],[.04,.06],[.075,.085],[.09,.075],[.085,.03],[.11,.01],[.09,0]],.008,[0,UP(-.74)-.012,-.74],[0,0,-1],[0,1,0],back,dark);
+  fin([[0,0],[.04,.055],[.07,.075],[.085,.065],[.08,.025],[.1,.01],[.085,0]],.008,[0,-DN(-.8)+.012,-.8],[0,0,-1],[0,-1,0],flank,back);
+  fin([[0,.05],[.09,.19],[.2,.37],[.3,.5],[.335,.535],[.35,.5],[.325,.42],[.25,.24],[.2,.1],[.17,-.01],[0,-.03]],.02,[0,.01,-1.02],[0,0,-1],[0,1,0],back,dark);
+  fin([[0,.03],[.17,.01],[.2,-.12],[.26,-.3],[.285,-.385],[.27,-.4],[.21,-.3],[.1,-.14],[0,-.05]],.018,[0,.01,-1.02],[0,0,-1],[0,1,0],back,dark);
+  // Old scars on one flank.
+  for(const [z,y,r] of [[.2,.16,.3],[.13,.12,.22],[-.3,.1,-.2]])M(body,'leaf',0x8f9ca7,W(z)*Math.sin(1.05)*1.002,y,z,.004,.006,.075,0,0,r);
+  // Upper teeth hang from the lip; the lower jaw is its own piece, hinged at the corner of the mouth.
+  for(const sd of [-1,1])for(const [k,z] of [.855,.895,.935,.975,1.015,1.055,1.095,1.13,1.16].entries())tooth(body,sd*(W(z)-.02),YC(z)-DN(z)+.012,z,.036-(k<2?.012:0),k<2?.045:.078-Math.abs(k-5)*.004,Math.atan2(sd*(W(z+.01)-W(z-.01)),.02),true,.12);
+  tooth(body,0,YC(1.185)-DN(1.185)+.01,1.185,.034,.07,Math.PI/2,true,.2);
+  jaw.position.set(0,-.085,.8);
+  const J=sharkSmooth([[.36,.02,.008,.012,-.006],[.32,.07,.012,.03,-.004],[.25,.125,.014,.062,0],[.16,.175,.016,.095,0],[.07,.212,.016,.118,0],[-.02,.232,.016,.125,0],[-.09,.2,.01,.1,-.012]].map(([z,w,u,d,y])=>{const k=Math.max(0,1-Math.abs(z+.8-.1)/1.15);return [z,w*(1+.16*k),u,d*(1+.2*k),y]}),3);
+  put(sharkLoft(J,()=>[0,.5,1,1.35,1.6,1.85,2.2,2.55,2.9,Math.PI],(c,z,a)=>{if(a<1.2)c.copy(pink).lerp(red,clamp01(a/1.1));else if(a<1.7)c.copy(red).lerp(belly,(a-1.2)/.5);else c.copy(belly)}),jaw);
+  for(const sd of [-1,1])for(const [k,z] of [.05,.095,.14,.185,.23,.27,.305].entries())tooth(jaw,sd*(sharkAt(J,z,1)-.016),.008,z,.026,.05+(k>2?.012:0),Math.atan2(sd*(sharkAt(J,z+.01,1)-sharkAt(J,z-.01,1)),.02),false,.1);
+  tooth(jaw,0,.006,.34,.026,.055,Math.PI/2,false,.15);
+  z1=.5;z0=-1.4;sway=.3;pitch.scale.setScalar(1.16)
  }else{
-  const back=0xd9a3a8,pale=0xf3dcd8,fin=0xa9a2c8;
-  shape(body,back,[[-.65,.01,.01,0,0],[-.6,.05,.04,0,0],[-.5,.10,.09,0,0],[-.3,.14,.13,0,.005],[0,.14,.14,0,.005],[.25,.11,.11,0,.01],[.45,.07,.07,0,.015],[.6,.04,.05,0,.02]],16);
-  shape(body,pale,[[-.58,.04,.03,0,-.03],[-.45,.09,.08,0,-.035],[-.25,.125,.115,0,-.035],[.05,.125,.12,0,-.035],[.3,.09,.09,0,-.03],[.5,.05,.05,0,-.02]],16);
-  // The long flat blade over the jaws.
-  B('soft',0xe2b4b6,0,-.74,.055,.1,.36,.03);B('soft',pale,0,-.74,.04,.085,.33,.012);
-  for(const t of [-1,1]){
-   B('ball',0x101216,t*.085,-.52,.05,.014,.014,.014);
-   for(let j=0;j<4;j++)B('leaf',0xb97f88,t*(.128+j*.003),-.36+j*.03,.01,.004,.008,.05);
-   B('leaf',fin,t*.17,-.2,-.07,.09,.07,.015,t*.5,0,.3)
+  // 哥布林鯊: soft pink body, a long flat blade of a snout, small rounded fins, a long low tail, and jaws that sling forward.
+  const back=C(0xd596a2),flank=C(0xe6b0b3),belly=C(0xf7e1dd),blade=C(0xecc7c5),red=C(0x7a1c26),gum=C(0xd4808d),blue=C(0x8a94bd),bluish=C(0xb7a9c6);
+  const S=[...sharkSmooth([[.86,.012,.006,.004,.032],[.83,.04,.009,.006,.032],[.74,.06,.013,.008,.033],[.62,.074,.02,.01,.034],[.54,.088,.042,.016,.03],[.47,.103,.078,.03,.02],[.4,.115,.1,.04,.01],[.33,.123,.112,.046,.004]],3),
+   ...sharkSmooth([[.315,.125,.114,.1,.002],[.2,.134,.124,.122,0],[.02,.133,.126,.134,0],[-.16,.112,.11,.118,0],[-.3,.08,.082,.08,0],[-.42,.05,.054,.046,.002],[-.5,.03,.036,.026,.004],[-.56,.012,.016,.012,.006]],3)];
+  put(sharkLoft(S,()=>[0,.35,.7,1.05,1.4,1.7,2,2.3,2.6,2.9,Math.PI],(c,z,a)=>{
+   if(z>.325&&z<.55&&a>2.3)c.copy(red).lerp(gum,clamp01((a-2.3)/.85)*.5);
+   else{c.copy(back).lerp(flank,clamp01(a/1.3));c.lerp(belly,clamp01((a-1.3)/.9));if(z>.56)c.lerp(blade,clamp01((z-.56)/.1)*.8);if(z<-.3)c.lerp(bluish,clamp01((-.3-z)/.25)*.45);c.multiplyScalar(1+.035*Math.sin(z*41+a*4))}
+  }));
+  const W=z=>sharkAt(S,z,1),UP=z=>sharkAt(S,z,2),DN=z=>sharkAt(S,z,3),YC=z=>sharkAt(S,z,4);
+  fin([[0,0],[.025,.05],[.06,.082],[.1,.085],[.13,.06],[.14,.02],[.125,0]],.008,[0,UP(.03)-.012,.03],[0,0,-1],[0,1,0],flank,blue);
+  fin([[0,0],[.02,.04],[.05,.066],[.082,.068],[.105,.046],[.112,.015],[.1,0]],.007,[0,UP(-.26)-.01,-.26],[0,0,-1],[0,1,0],flank,blue);
+  fin([[0,0],[.03,.05],[.065,.07],[.095,.055],[.105,.015],[.09,0]],.007,[0,-DN(-.31)+.01,-.31],[0,0,-1],[0,-1,0],flank,blue);
+  fin([[0,.03],[.1,.07],[.22,.125],[.34,.185],[.43,.235],[.455,.24],[.465,.22],[.445,.185],[.42,.18],[.34,.125],[.22,.06],[.1,.005],[.05,-.035],[.02,-.035],[0,-.026]],.008,[0,.004,-.5],[0,0,-1],[0,1,0],bluish,blue);
+  for(const sd of [-1,1]){
+   fin([[0,0],[.015,.06],[.045,.11],[.08,.125],[.1,.1],[.1,.045],[.085,0]],.008,[sd*(W(.22)-.018),-.07,.22],[0,0,-1],[sd*.74,-.5,-.45],flank,blue);
+   fin([[0,0],[.03,.06],[.07,.09],[.11,.08],[.125,.035],[.115,0]],.008,[sd*.055,-DN(-.15)+.014,-.15],[0,0,-1],[sd*.4,-.92,0],flank,blue);
+   M(body,'ball',0xf4e3df,sd*(W(.47)*.97),.052,.47,.008,.016,.016);M(body,'ball',0x0a0c0f,sd*(W(.47)*.97+.003),.052,.47,.007,.0115,.0115);
+   for(let k=0;k<5;k++){const z=.3-k*.024;M(body,'leaf',0xb86f7f,sd*(W(z)*.985+.001),-.004,z,.003,.05-k*.003,.004,sd*.1,0,-.2)}
+   // Pores dot the blade.
+   for(let k=0;k<9;k++){const z=.6+((k*37)%19)/19*.22;M(body,'dot',0xbf8a93,sd*W(z)*(.25+((k*53)%17)/17*.6),YC(z)+UP(z)*.9,z,.0035,.002,.0035)}
   }
-  B('pine',fin,0,-.02,.2,.02,.16,.11,0,0,1.2);B('pine',fin,0,.32,.14,.015,.09,.07,0,0,1.25);
-  // Jaws that shoot forward out of the head.
-  jaw.position.set(0,-.5,-.075);
-  M(jaw,'ball',pale,0,-.02,0,.075,.1,.05);M(jaw,'ball',0x7a1f2a,0,-.075,0,.055,.05,.034);
-  for(let j=-3;j<=3;j++){const a=j*.36;M(jaw,'pine',0xffffff,Math.sin(a)*.05,-.09-Math.cos(a)*.035,.03,.007,.05,.007,0,0,down);M(jaw,'pine',0xffffff,Math.sin(a)*.045,-.085-Math.cos(a)*.03,-.03,.007,.045,.007,0,0,up)}
-  tail.position.set(0,.6,.02);
-  M(tail,'pine',back,0,.2,.1,.02,.5,.1,0,0,.52);M(tail,'leaf',fin,0,.13,-.03,.012,.16,.05,0,0,.2)
+  // The jaws ride on their own sled under the head: both rows of needle teeth go forward together, then the lower one drops.
+  jaw.position.set(0,-.048,.34);jaw.add(lower);lower.position.set(0,-.016,-.01);
+  M(jaw,'ball',0xf0c6c4,0,.006,-.055,.066,.03,.14);M(jaw,'ball',0xf2cfcb,0,.01,.05,.084,.022,.088);M(jaw,'ball',gum,0,-.002,.058,.072,.014,.078);M(jaw,'ball',red,0,-.016,.05,.062,.014,.07);
+  M(lower,'ball',0xf5dad6,0,-.012,.06,.072,.018,.08);M(lower,'ball',gum,0,-.002,.066,.062,.011,.07);
+  for(let k=-4;k<=4;k++){const f=k*.32,h=.042-Math.abs(k)*.004;
+   M(jaw,SHARK_TOOTH,0xfffdf2,Math.sin(f)*.066,-.006-h/2*.95,.056+Math.cos(f)*.074+h*.15,.0052,h,.0052,0,0,Math.PI-.32);
+   M(lower,SHARK_TOOTH,0xfffdf2,Math.sin(f)*.058,.002+h/2*.9,.064+Math.cos(f)*.066+h*.13,.0048,h*.92,.0048,0,0,.3)}
+  z1=.22;z0=-.98;sway=.2
  }
- const geos=studio.bake();
- return {root,pitch,body,jaw,tail,big,kind,dispose(){for(const g of geos)g.dispose()}}
+ const geos=studio.bake(),mesh=body.children.find(o=>o.isMesh),P=mesh.geometry.attributes.position,base=P.array.slice();
+ root.traverse(o=>{if(o.isMesh){o.material=sharkPaintMat;o.frustumCulled=false}});
+ const m={root,pitch,body,jaw,big,kind,open:0,
+  // The body bends in a wave that grows from behind the gills to the tip of the tail; the head barely moves.
+  swim(ph,power=1){const a=P.array,A=sway*power;for(let i=0;i<a.length;i+=3){const k=(z1-base[i+2])/(z1-z0);a[i]=k>0?base[i]+A*(.12*k+.88*k*k)*Math.sin(ph-2.4*k):base[i]}P.needsUpdate=true;body.rotation.y=-.035*power*Math.sin(ph-.6)},
+  gape(g){m.open=g;if(big)jaw.rotation.x=.6*g;else{jaw.position.set(0,-.048-.036*g,.34+.15*g);lower.rotation.x=.55*g}},
+  dispose(){for(const g of geos)g.dispose()}};
+ return m
 }
 // Open water: clear of the shrine island and of every satellite island.
 function sharkSea(x,z,r=.5){
@@ -5923,7 +5999,7 @@ function sharkRipple(x,z,r=1.1,life=1.2){try{isleAssets();const w=new T.Mesh(ISL
 function sharkSighted(kind,text){sharkLog[kind]++;try{localStorage.setItem('moriniwa-shark-sightings',JSON.stringify(sharkLog))}catch(e){}if(text&&!sharkTold.has(kind+text)){sharkTold.add(kind+text);message(text)}}
 // A straight pass through open water, somewhere around the islands.
 function sharkPatrol(kind=Math.random()<.35?'megalodon':'goblin'){
- const info=SHARK_INFO[kind],r=kind==='megalodon'?.95:.55,half=19;
+ const info=SHARK_INFO[kind],r=kind==='megalodon'?1.1:.55,half=19;
  for(let k=0;k<50;k++){
   const th=Math.random()*Math.PI*2,d=10.5+Math.random()*13,nx=Math.cos(th),nz=Math.sin(th),tx=-nz,tz=nx;let clear=true;
   for(let q=-half;q<=half&&clear;q+=.55)clear=sharkSea(nx*d+tx*q,nz*d+tz*q,r);
@@ -5985,7 +6061,7 @@ function animateSharks(t){
  if(marineEnabled&&!auto&&!cloudBuilding&&!sharks.length){sharkNext-=dt;if(sharkNext<=0){sharkNext=80+Math.random()*130;sharkPatrol()}}
  for(const sh of [...sharks]){
   const m=sh.m,info=SHARK_INFO[sh.kind],r=m.root;sh.age+=dt;r.visible=true;
-  const swim=Math.sin(t*(m.big?3.2:5)+(sh.ph||0));m.tail.rotation.z=.5*swim;m.body.rotation.z=.06*swim;
+  const beat=t*(m.big?3.2:5)+(sh.ph||0),swim=Math.sin(beat);m.swim(beat,sh.mode==='leap'?1.5:1);
   if(sh.mode==='patrol'){
    const u=sh.age/sh.dur;if(u>=1){sharkDrop(sh);continue}
    const edge=Math.min(1,u*10,(1-u)*10),x=sh.a[0]+(sh.b[0]-sh.a[0])*u,z=sh.a[1]+(sh.b[1]-sh.a[1])*u;
@@ -6004,7 +6080,7 @@ function animateSharks(t){
     dx=2*v*(sh.ctl[0]-sh.a[0])+2*u*(sh.b[0]-sh.ctl[0]),dz=2*v*(sh.ctl[1]-sh.a[1])+2*u*(sh.b[1]-sh.ctl[1]),low=MARINE_Y-info.ride-.1,arc=Math.sin(Math.PI*u),y=low+(sh.top-low)*arc;
    r.position.set(x,y,z);r.rotation.y=Math.atan2(dx,dz);m.pitch.rotation.x=-Math.atan2((sh.top-low)*Math.PI*Math.cos(Math.PI*u),Math.hypot(dx,dz))*.8;
    const gape=u<.5?kamiSmooth((u-.12)/.26):1-kamiSmooth((u-.5)/.05);
-   if(m.big)m.jaw.rotation.x=.75*gape;else{m.jaw.position.y=-.5-.16*gape;m.jaw.rotation.x=.25*gape}
+   m.gape(gape);
    if(!sh.bit&&u>=.5){
     sh.bit=true;dirty=true;if(sh.ghost){scene.remove(sh.ghost);sh.ghost=null}
     sparkle(sh.P[0],sh.P[1]+.3,sh.P[2],0xb3141e,18,.34,.55,.9);sparkle(sh.P[0],sh.P[1]+.12,sh.P[2],0x7a0c14,10,.26,.4,.3)
@@ -6979,11 +7055,12 @@ function figureStudio(lite=false){
   if(!batches.has(parent))batches.set(parent,{pos:[],nor:[],col:[],idx:[]});
   const {pos,nor,col,idx}=batches.get(parent),base=pos.length/3,a=geo.attributes.position,b=geo.attributes.normal;
   mat.compose(at.set(x,y,z),quat.setFromEuler(angle.set(rx,ry,rz)),size.set(sx,sy,sz));normal.getNormalMatrix(mat);
-  rgb.set(c).multiplyScalar(1+light);
+  rgb.set(c).multiplyScalar(1+light);const own=geo.userData.paint;
   for(let i=0;i<a.count;i++){
    v.fromBufferAttribute(a,i).applyMatrix4(mat);n.fromBufferAttribute(b,i).applyMatrix3(normal).normalize();
    const tint=geo.userData.tints?.[i]??1;
-   pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);col.push(rgb.r*tint,rgb.g*tint,rgb.b*tint)
+   pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);
+   if(own)col.push(own[i*3]*(1+light),own[i*3+1]*(1+light),own[i*3+2]*(1+light));else col.push(rgb.r*tint,rgb.g*tint,rgb.b*tint)
   }
   const indices=geo.index?.array;
   if(indices)for(let i=0;i<indices.length;i++)idx.push(base+indices[i]);
@@ -8722,7 +8799,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=222;
+ const MORINIWA_RELEASE=223;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -9448,7 +9525,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=222')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=223')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -9456,7 +9533,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=222'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=223'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
