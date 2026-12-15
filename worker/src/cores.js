@@ -69,18 +69,20 @@ export const CORES = {
 // Scenery that only ever grows on a themed island: never a block in the bag.
 export const ISLAND_ONLY = new Set(['catTower', 'fishRack', 'shroomCluster', 'shroomGiant', 'fairyRing', 'shroomHouse', 'candyTree', 'gumdrops', 'lollipop', 'cupcake', 'crystal', 'crystalSpire', 'geode',
   'cloudPuff', 'starLamp', 'moonStone', 'telescope', 'deadTree', 'wisp', 'hokora', 'ghostLantern', 'cactus', 'palm', 'tent', 'jars', 'coral', 'seaGrass', 'shell', 'starfish']);
-export const SHOP_CORES = Object.keys(CORES).filter(k => CORES[k].price > 0);
+// v216: only these four are sold in the shop. Every other core has to be raised from an unknown core by a deity.
+export const SHOP_CORES = ['meadow', 'sakura', 'paddy', 'tide'];
 // Every block a core grows by itself: what a new core may clear away when it reshapes an island.
 export const NATURAL = new Set(Object.values(CORES).flatMap(c => [...c.nature, ...c.finds].map(([k]) => k).filter(k => !k.endsWith('*'))));
 export const UNKNOWN_PRICE = 200, SHARDS_PER_CORE = 10, EGG_SLOTS = 3, EGG_HOURS = 20, CARE_PER_BLOCK = .04;
 // Which cores each side of a deity's personality tends to hatch.
 const HATCH = {
-  nature: { meadow: 3, bamboo: 2, sakura: 2, mushroom: 2 }, festive: { festival: 4, sakura: 1, candy: 2 }, solemn: { bamboo: 2, snow: 1, meadow: 1, divine: 1, starry: 1, yokai: 1 },
-  water: { tide: 3, paddy: 2, cat: 1, coral: 2, oasis: 1 }, stone: { ember: 3, snow: 2, crystal: 2, oasis: 1 }, playful: { festival: 2, tide: 1, sakura: 1, cat: 2, candy: 1, mushroom: 1, yokai: 1 }, tech: { neon: 4, crystal: 1, starry: 1 },
+  nature: { meadow: 1, sakura: 1, bamboo: 3, mushroom: 3 }, festive: { festival: 4, candy: 3, sakura: 1 }, solemn: { bamboo: 2, snow: 2, starry: 2, yokai: 2, divine: 1 },
+  water: { tide: 1, paddy: 1, cat: 2, coral: 3, oasis: 2 }, stone: { ember: 3, snow: 2, crystal: 3, oasis: 1 }, playful: { festival: 2, cat: 3, candy: 2, mushroom: 2, yokai: 2 }, tech: { neon: 4, crystal: 2, starry: 2 },
 };
 const DIVINE_EGG = [3, 5, 9, 14, 20];
 
-export function catalog() { return Object.entries(CORES).map(([k, c]) => ({ k, name: c.name, isle: c.isle, price: c.price, blurb: c.blurb })); }
+// price is 0 for cores the shop does not sell; hatch lists the deity personalities that tend to raise that core.
+export function catalog() { return Object.entries(CORES).map(([k, c]) => ({ k, name: c.name, isle: c.isle, price: SHOP_CORES.includes(k) ? c.price : 0, blurb: c.blurb, hatch: Object.keys(HATCH).filter(t => HATCH[t][k]) })); }
 function owned(p) { return p.cores ||= {}; }
 export function give(p, k, n = 1) { const o = owned(p); o[k] = (o[k] || 0) + n; }
 export function take(p, k) { const o = owned(p); C.ensure((o[k] || 0) > 0, '背包裡沒有「' + (CORES[k]?.name || k) + '」'); o[k]--; if (!o[k]) delete o[k]; }
