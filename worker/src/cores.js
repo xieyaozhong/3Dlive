@@ -38,18 +38,45 @@ export const CORES = {
   cat: { name: '貓島核心', isle: '貓島', price: 450, blurb: '漁村風的小島，到處是曬太陽的貓咪；漁夫、商人和孩子會搬來', empty: .38, find: .34,
     nature: [['flower', 7], ['tree', 5], ['reeds', 4], ['rock', 4], ['pine', 3], ['cosmos', 3], ['water*', 3]],
     finds: [['catTower', 5], ['fishRack', 5], ['pier', 5], ['maneki', 3], ['bench', 3], ['stall', 2], ['lamp', 2], ['well', 1], ['daruma', 1]] },
+  // v215 主題小島. Each has scenery of its own (ISLAND_ONLY) and one small trait that isle2.js reads:
+  // mood (islanders' mood), lost (how often they get lost), fest (festival chance %), pray (extra faith per worship),
+  // wish (extra faith for a granted wish), yokai (tengu and kappa visit more, and bring gifts more), grow (extra land a day), nofamine.
+  mushroom: { name: '蘑菇核心', isle: '蘑菇迷幻島', price: 500, blurb: '會發光的巨大蘑菇與妖精環；孢子讓島民飄飄然（心情 +8），但也更容易在霧裡迷路', empty: .3, find: .36, mood: 8, lost: 2.5,
+    nature: [['shroomCluster', 14], ['flower', 4], ['tree', 3], ['rock', 3], ['reeds', 2], ['water*', 2]],
+    finds: [['shroomGiant', 7], ['fairyRing', 4], ['shroomHouse', 3], ['lamp', 1], ['well', 1], ['bench', 1]] },
+  candy: { name: '糖果核心', isle: '糖果島', price: 500, blurb: '棒棒糖、棉花糖樹和杯子蛋糕的甜點小島，孩子最愛，祭典也辦得特別勤', empty: .34, find: .4, fest: 12,
+    nature: [['candyTree', 10], ['gumdrops', 8], ['flower', 4], ['sakura', 2]],
+    finds: [['lollipop', 7], ['cupcake', 5], ['candycane', 4], ['giftbox', 3], ['stall', 2], ['daruma', 1], ['maneki', 1], ['bench', 1]] },
+  crystal: { name: '水晶核心', isle: '水晶島', price: 550, blurb: '閃著微光的水晶簇與晶洞，石匠和機工會來；島民每次參拜多帶 1 點信仰值', empty: .36, find: .3, pray: 1,
+    nature: [['crystal', 12], ['rock', 8], ['pine', 3], ['water*', 2]],
+    finds: [['crystalSpire', 6], ['geode', 4], ['lamp', 2], ['jizo', 2], ['zen', 1]] },
+  starry: { name: '星雲核心', isle: '星雲島', price: 600, blurb: '深藍夜色的小島，有星燈、月石與望遠鏡；在這裡實現的心願多回贈 5 點信仰值', empty: .38, find: .34, wish: 5,
+    nature: [['cloudPuff', 8], ['pine', 5], ['flower', 4], ['rock', 3], ['lavender', 3]],
+    finds: [['starLamp', 7], ['moonStone', 4], ['telescope', 3], ['ema', 2], ['bell', 1], ['bench', 1], ['torii', 1]] },
+  yokai: { name: '百鬼核心', isle: '百鬼夜行島', price: 550, blurb: '枯樹、鬼火與小祠的妖怪小島；天狗與河童特別愛來，不過牠們送禮物回來的機會也高', empty: .36, find: .34, yokai: 3,
+    nature: [['deadTree', 9], ['reeds', 5], ['rock', 5], ['bamboo', 4], ['camellia', 2]],
+    finds: [['wisp', 7], ['hokora', 5], ['ghostLantern', 5], ['jizo', 3], ['well', 2], ['torii', 1], ['fox', 1]] },
+  oasis: { name: '綠洲核心', isle: '沙漠綠洲島', price: 500, blurb: '金色沙地、仙人掌與椰子樹圍著泉水，商隊帳篷會吸引商人；島嶼每天多長 1 格', empty: .42, find: .3, grow: 1,
+    nature: [['cactus', 10], ['palm', 7], ['rock', 5], ['water*', 5]],
+    finds: [['tent', 6], ['jars', 5], ['well', 3], ['stall', 2], ['bench', 1], ['lamp', 1]] },
+  coral: { name: '珊瑚核心', isle: '珊瑚礁島', price: 500, blurb: '白沙、珊瑚與大貝殼的淺海小島，漁夫和湯守會來；魚獲豐富，不會鬧饑荒', empty: .36, find: .3, nofamine: true,
+    nature: [['coral', 11], ['water*', 8], ['seaGrass', 6], ['rock', 3], ['reeds', 2]],
+    finds: [['shell', 6], ['starfish', 5], ['pier', 5], ['lamp', 1], ['bench', 1], ['well', 1]] },
   divine: { name: '神域核心', isle: '神域島', price: 0, blurb: '只有主神培養才孵得出來：鳥居、狛犬與主神限定的神物', empty: .34, find: .3,
     nature: [['tree', 6], ['sakura', 4], ['flower', 5], ['rock', 3], ['kamiSapling', 1]],
     finds: [['torii', 4], ['komainu', 3], ['fox', 3], ['basin', 2], ['saisen', 2], ['bell', 2], ['kagura', 1], ['kamiLantern', 1], ['kamiDeer', .6], ['kamiTree', .4], ['shimenawa', 2], ['omamori', 2], ['ryubasin', 2], ['shinme', .5], ['senbon', .5]] },
 };
+// Scenery that only ever grows on a themed island: never a block in the bag.
+export const ISLAND_ONLY = new Set(['catTower', 'fishRack', 'shroomCluster', 'shroomGiant', 'fairyRing', 'shroomHouse', 'candyTree', 'gumdrops', 'lollipop', 'cupcake', 'crystal', 'crystalSpire', 'geode',
+  'cloudPuff', 'starLamp', 'moonStone', 'telescope', 'deadTree', 'wisp', 'hokora', 'ghostLantern', 'cactus', 'palm', 'tent', 'jars', 'coral', 'seaGrass', 'shell', 'starfish']);
 export const SHOP_CORES = Object.keys(CORES).filter(k => CORES[k].price > 0);
 // Every block a core grows by itself: what a new core may clear away when it reshapes an island.
 export const NATURAL = new Set(Object.values(CORES).flatMap(c => [...c.nature, ...c.finds].map(([k]) => k).filter(k => !k.endsWith('*'))));
 export const UNKNOWN_PRICE = 200, SHARDS_PER_CORE = 10, EGG_SLOTS = 3, EGG_HOURS = 20, CARE_PER_BLOCK = .04;
 // Which cores each side of a deity's personality tends to hatch.
 const HATCH = {
-  nature: { meadow: 3, bamboo: 2, sakura: 2 }, festive: { festival: 4, sakura: 1 }, solemn: { bamboo: 2, snow: 1, meadow: 1, divine: 1 },
-  water: { tide: 3, paddy: 2, cat: 1 }, stone: { ember: 3, snow: 2 }, playful: { festival: 2, tide: 1, sakura: 1, cat: 2 }, tech: { neon: 4 },
+  nature: { meadow: 3, bamboo: 2, sakura: 2, mushroom: 2 }, festive: { festival: 4, sakura: 1, candy: 2 }, solemn: { bamboo: 2, snow: 1, meadow: 1, divine: 1, starry: 1, yokai: 1 },
+  water: { tide: 3, paddy: 2, cat: 1, coral: 2, oasis: 1 }, stone: { ember: 3, snow: 2, crystal: 2, oasis: 1 }, playful: { festival: 2, tide: 1, sakura: 1, cat: 2, candy: 1, mushroom: 1, yokai: 1 }, tech: { neon: 4, crystal: 1, starry: 1 },
 };
 const DIVINE_EGG = [3, 5, 9, 14, 20];
 
