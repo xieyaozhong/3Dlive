@@ -442,13 +442,15 @@ export function handle(db, auth, d, now, rnd) {
       break;
     }
     case 'yokaiGreet': {
-      const y = p.yokai;
+      const y = p.yokai, last = p.yokaiLast;
+      if (last && typeof d.id === 'string' && last.id === d.id) { result.yokaiGift = { ...last.gift, replayed: true }; break; }
       C.ensure(y && y.id === d.id && now < y.until, '牠已經離開了');
       C.ensure(p.island && !p.session, '請回到自己的島上再打招呼');
       const gift = encounterGift(y.kind, rnd);
       if (gift.item) p.inventory = { ...p.inventory, [gift.item]: (p.inventory?.[gift.item] || 0) + gift.count };
       p.yokai = null; p.yokaiMet = { ...(p.yokaiMet || {}), [y.kind]: ((p.yokaiMet || {})[y.kind] || 0) + 1 };
       result.yokaiGift = { kind: y.kind, name: YOKAI[y.kind].name, faith: 0, ...gift, met: p.yokaiMet[y.kind] };
+      p.yokaiLast = { id: y.id, gift: result.yokaiGift };
       break;
     }
     // v200 主神: offer a block to a shrine's deity; island chores (drain, sweep, light) earn a little faith.
