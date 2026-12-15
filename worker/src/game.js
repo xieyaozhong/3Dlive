@@ -116,7 +116,7 @@ function guestView(p, now) {
     const live = p.guestLive?.[e.uid];
     if (!live || live.t < e.t || now - live.t > 45000) return e;
     if (live.revision !== p.revision) return { ...e, tile: null, kind: 'arrive' };
-    return { ...e, tile: live.tile, t: live.t, look: live.look || e.look, kind: live.tile !== e.tile ? 'walk' : e.kind };
+    return { ...e, tile: live.tile, t: live.t, look: live.look || e.look, kind: live.tile !== e.tile ? 'walk' : e.kind, ...(live.used ? { used: live.used } : {}) };
   });
   const seen = p.guestsSeen || 0, unseen = new Set(log.filter(e => e.t > seen && e.kind !== 'leave').map(e => e.uid)).size;
   return { present, log: log.slice(0, 30), unseen, now };
@@ -163,7 +163,9 @@ function syncVisit(db, uid, d, now) {
   const tag = visitSnapshotTag(host.island), live = host.guestLive || {};
   // Presence is separate from the journal: periodic updates must not create arrivals or rewards.
   for (const k of Object.keys(live)) if (now - live[k].t > 600000 || !host.friendIds.includes(k)) delete live[k];
-  live[uid] = { tile: at, t: now, revision: host.revision, look: W.publicLook(p) }; host.guestLive = live;
+  // v214: when the guest last used their hand item, so the host and other guests can see it acted out.
+  const used = Number.isFinite(d.used) && d.used > now - 60000 && d.used <= now + 5000 ? Math.floor(d.used) : live[uid]?.used;
+  live[uid] = { tile: at, t: now, revision: host.revision, look: W.publicLook(p), ...(used ? { used } : {}) }; host.guestLive = live;
   db.put(p); db.put(host);
   return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now).present.filter(e => e.uid !== uid) } };
 }

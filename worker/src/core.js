@@ -741,9 +741,12 @@ function fireExtinguish(island,i,now){const a=island?.tiles?.[i];if(!Number.isIn
 function fireTag(island){return (island?.tiles||[]).flatMap((a,i)=>fireBurning(a)?[i+':'+a.fireUntil]:a.o==='charred'?[i+':c']:[]).join(',')}
 
 function place(island,inventory,tool,i){ensure(Number.isInteger(i)&&i>=0&&i<441,'無效地格');ensure(tool==='erase'||Object.hasOwn(items,tool),'此工具未在雲端版開放');const g=clone(island),inv={...inventory},a=g.tiles[i];ensure(!fireBurning(a),'請先撲滅火災');ensure(!['shrine','shrine_part'].includes(a.o),'神社為永久建築，不能拆除或直接改建');ensure(!a.l,'熔岩流過的地方無法施工');if(tool==='erase'){ensure(a.o!==''||a.t!=='grass'&&!a.b&&!a.u&&!a.c,'此處已清空');a.o='';a.t=a.b||a.u||a.c?'path':'grass';delete a.v;return {island:g,inventory:inv}}ensure(!a.b&&!a.u&&!a.c,a.u?'海底隧道只能通行，不能放置物塊':a.c?'崖壁石階只能通行，不能放置物塊':'橋面只能通行，不能放置物塊');ensure(!(a.r&&tool==='raise'),'海上鐵道經過這裡，不能升地');ensure(!(a.ur&&tool==='raise'),'海底列車經過這裡，不能升地');ensure((inv[tool]||0)>0,'物塊不足，請至信仰商店抽取');if(tool==='raise'){ensure(!a.o&&a.h<8,'只能升高空地');a.h++}else if(['grass','water','path','rice'].includes(tool)){ensure(a.h>0&&!a.o,'請先準備空地');a.t=tool}else{ensure(a.h>0&&!a.o&&['grass','path'].includes(a.t),'需要乾燥空地');a.o=tool;if(tool.endsWith('shop'))a.v=i%14}inv[tool]--;ensure(allShrinesReachable(g.tiles),'此操作會封閉既有神社參道');return {island:g,inventory:inv}}
-// One draw: 普通 54% blocks ×3 · 核心碎片 6% · 稀有 22% blocks ×2 · 生靈碎片 10% · 神職碎片 5% · 極稀有 3% block ×1
+// One draw: 普通 46% blocks ×3 · 連島橋段 8% · 核心碎片 6% · 稀有 22% blocks ×2 · 生靈碎片 10% · 神職碎片 5% · 極稀有 3% block ×1
+// v214 連島橋段: ready-made segments of the bridges that join a satellite island to the shrine island. Kept with the shards as link_<kind>.
+const LINK_DRAW=[['p',30,3,'普通'],['b',30,3,'普通'],['s',17,2,'稀有'],['r',15,2,'稀有'],['g',8,1,'極稀有']];
 function draw(inv,random,shards={staff:0,pet:0},minRare=false){
   const r=minRare?60+random()*40:random()*100,pickFrom=list=>list[Math.floor(random()*list.length)];
+  if(r>=46&&r<54){let x=random()*100,pick=LINK_DRAW[0];for(const e of LINK_DRAW){x-=e[1];if(x<0){pick=e;break}}const key='link_'+pick[0];return {inventory:{...inv},shards:{...shards,[key]:(shards[key]||0)+pick[2]},kind:'link',item:key,quantity:pick[2],rarity:pick[3]}}
   if(r>=54&&r<60)return {inventory:{...inv},shards:{...shards,core:(shards.core||0)+1},kind:'coreShard',item:'coreShard',quantity:1,rarity:'稀有'}; // v206 島嶼核心碎片
   if(r>=82&&r<92)return {inventory:{...inv},shards:{...shards,pet:(shards.pet||0)+1},kind:'petShard',item:'petShard',quantity:1,rarity:'稀有'};
   if(r>=92&&r<97)return {inventory:{...inv},shards:{...shards,staff:(shards.staff||0)+1},kind:'staffShard',item:'staffShard',quantity:1,rarity:'極稀有'};

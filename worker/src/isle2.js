@@ -587,9 +587,10 @@ export function build(p, side, kind, n) {
   const L = LINKS[kind], todo = I.link.seg.map((s, i) => BUILT.has(s) ? -1 : i).filter(i => i >= 0);
   C.ensure(todo.length, '兩座島已經連起來了');
   n = Math.max(1, Math.min(todo.length, Number.isInteger(n) ? n : 1));
-  let built = 0, faith = 0, raise = 0;
+  let built = 0, faith = 0, raise = 0, pieces = 0; const key = 'link_' + kind;
   for (const i of todo.slice(0, n)) {
     if (L.raise && (p.inventory?.raise || 0) > 0) { p.inventory = { ...p.inventory, raise: p.inventory.raise - 1 }; raise++; }
+    else if ((p.shards?.[key] || 0) > 0) { p.shards = { ...p.shards, [key]: p.shards[key] - 1 }; pieces++; } // v214: segments won in draws go first
     else { if (p.faith < L.cost) break; p.faith -= L.cost; faith += L.cost; }
     I.link.seg[i] = kind; built++;
   }
@@ -597,7 +598,7 @@ export function build(p, side, kind, n) {
   const done = linked(I);
   if (done) { for (const x of alive(I)) if (x.next < I.at) x.next = I.at + HOUR; log(I, I.at, 'build', islandName(I) + '和神社島連起來了！島民可以走過來參拜了。'); }
   I.rev++;
-  return { side, kind, built, faith, raise, linked: done, left: I.link.seg.filter(s => !BUILT.has(s)).length };
+  return { side, kind, built, faith, raise, pieces, linked: done, left: I.link.seg.filter(s => !BUILT.has(s)).length };
 }
 export function decide(p, id, help, now, rnd) {
   const I = isles(p).find(J => J.incidents.some(m => m.id === id)); C.ensure(I, '這件事已經過去了');
@@ -632,7 +633,8 @@ export function view(p, now) {
   const today = p.isleFaith?.day === d ? p.isleFaith.n : 0, limit = dailyLimit(p), inv = p.inventory || {};
   for (const v of list) { v.today = today; v.dailyFaith = limit; }
   return { isles: list, isle2: list[0] || null, isleSides: p.island ? freeSides(p) : [], isleMax: MAX_ISLES, isleGifts: list.length ? Object.keys(inv).filter(k => inv[k] > 0 && TAKEABLE.has(k) && Object.hasOwn(C.items, k)) : [], wishFaith: WISH_FAITH,
-    petFaith: { n: p.catFaith?.day === d ? p.catFaith.n : 0, limit: PET_FAITH_DAILY, every: PET_GIFT_EVERY } };
+    petFaith: { n: p.catFaith?.day === d ? p.catFaith.n : 0, limit: PET_FAITH_DAILY, every: PET_GIFT_EVERY },
+    linkPieces: Object.fromEntries(Object.keys(LINKS).map(k => [k, p.shards?.['link_' + k] || 0])) };
 }
 
 // Emulator tests only: index.js strips every _test field from real requests.
