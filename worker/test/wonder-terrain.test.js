@@ -69,8 +69,11 @@ for(const [family,terrain,feature,height,seeds] of cases){
 }
 
 test('a wonder added to a regular island leaves its original terrain in place',()=>{
-  const original=makeIsland(16119,'forest','normal');
-  const {island,shrine}=expandIsland(original,91,'parthenon');
+  // Not every small island has a free 4×4 plot: take the first one that does.
+  let original,added;
+  for(let seed=16119;seed<16139&&!added;seed++){original=makeIsland(seed,'forest','normal');try{added=expandIsland(original,91,'parthenon')}catch{}}
+  assert.ok(added);
+  const {island,shrine}=added;
   assert.equal(island.terrain,original.terrain);
   assert.equal(island.tiles[shrine].complex.family,'parthenon');
   assert.ok(!island.tiles.some(t=>t.complex?.realm));

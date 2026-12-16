@@ -38,6 +38,14 @@ const noCity=list=>list.filter(([k])=>!CITY_FAMILIES.has(k));
 const weighted=(list,R)=>{let r=R()*list.reduce((n,[,w])=>n+w,0);for(const [k,w] of list){r-=w;if(r<0)return k}return list[0][0]};
 // tier: 'normal' (first island and generation-ticket reset), 'silver' (bigger, rarer) or 'gold' (largest, rarest).
 function makeIsland(seed,theme='random',tier='normal',forceSky=false,forceSeabed=false,forceHidden=''){
+  // Emulator tests can ask for one landform by name: "land:<shape or feature>[:<theme | temple family | sky | alien | stellar>]".
+  if(typeof forceHidden==='string'&&forceHidden.startsWith('land:')){
+    const [,want,how='forest']=forceHidden.split(':');forceHidden='';
+    for(let k=0;k<3000;k++){
+      const s2=seed+k*7919+k*k*3,isl=how==='sky'?makeIsland(s2,'random',tier,true):how==='alien'||how==='stellar'||WONDER_FAMILIES.includes(how)?makeIsland(s2,'random',tier,false,false,how):makeIsland(s2,how,tier);
+      if(isl.terrain===want||isl.feature===want)return isl;
+    }
+  }
   // Hidden landscape (v168): a random roll can land on the sky shrine — floating islets joined by rope bridges.
   if(!START_THEMES.includes(theme)&&(forceSky||!forceHidden&&seedRandom(seed^0x5bd1e995)()<(SKY_CHANCE[tier]??SKY_CHANCE.normal)))for(let k=0;k<10;k++){const isl=buildSkyIsland(seed+k*7919+k*k*31,tier);if(isl)return isl}
   // Hidden landscape (v177): the 海底神社 itself is the main shrine, deep under the waves.
@@ -104,11 +112,19 @@ function buildSkyIsland(seed,tierName='normal',kind='sky'){
   const stellar=kind==='stellar';
   const R=seedRandom(seed),g=Array.from({length:441},()=>cell()),size=tierName==='gold'?4:3;
   const C0={x:10+Math.round((R()-.5)*2),z:10+Math.round((R()-.5)*2),r:size===4?3.95:3.3,h:7},isl=[C0];
-  const n=tierName==='gold'?5:tierName==='silver'?4:3+Math.floor(R()*2),base=R()*Math.PI*2;
-  for(let k=0;k<n;k++){const a=base+k*Math.PI*2/n+(R()-.5)*.5,d=(size===4?7:6.6)+R()*1.1,x=Math.round(C0.x+Math.cos(a)*d),z=Math.round(C0.z+Math.sin(a)*d);if(x<3||x>17||z<3||z>17)continue;isl.push({x,z,r:(size===4?1.7:1.6)+R()*.65,h:5+Math.floor(R()*3)})}
+  // v227 layouts: a ring of islets (the original), a swarm of small ones on two orbits, two long giants, and a stair of
+  // islets each lower than the last. An islet may be stretched (rx along its own axis, at angle t).
+  const layout=weighted([['ring',3],['swarm',2],['giants',2],['stairs',1.6]],R);
+  const n=layout==='swarm'?6+Math.floor(R()*3):layout==='giants'?3+Math.floor(R()*2):tierName==='gold'?5:tierName==='silver'?4:3+Math.floor(R()*2),base=R()*Math.PI*2;
+  for(let k=0;k<n;k++){
+    const a=base+k*Math.PI*2/n+(R()-.5)*(layout==='swarm'?.3:.5),far=size===4?7:6.6;
+    const d=layout==='swarm'?(k%2?far+1.5:far-.7)+R()*.5:far+R()*1.1,x=Math.round(C0.x+Math.cos(a)*d),z=Math.round(C0.z+Math.sin(a)*d);
+    if(x<3||x>17||z<3||z>17)continue;
+    const big=layout==='giants'&&k%2===0,r=layout==='swarm'?1.05+R()*.4:(size===4?1.7:1.6)+R()*.65;
+    isl.push({x,z,r,rx:big?r+1.15:layout==='ring'&&R()<.4?r+.6:r,t:a+Math.PI/2,h:layout==='stairs'?Math.max(4,6-(isl.length-1)%3):5+Math.floor(R()*3)})}
   if(isl.length<3)return null;
   const owner=new Int8Array(441).fill(-1);
-  isl.forEach((s,k)=>{for(let z=1;z<=19;z++)for(let x=1;x<=19;x++){const i=key(x,z);if(owner[i]>=0)continue;if(Math.hypot(x-s.x,z-s.z)+(R()-.5)*.45<=s.r){g[i]={...cell(s.h),f:1};owner[i]=k}}});
+  isl.forEach((s,k)=>{const ca=Math.cos(s.t||0),sa=Math.sin(s.t||0),rx=s.rx||s.r;for(let z=1;z<=19;z++)for(let x=1;x<=19;x++){const i=key(x,z);if(owner[i]>=0)continue;const dx=x-s.x,dz=z-s.z;if(Math.hypot((dx*ca+dz*sa)*s.r/rx,-dx*sa+dz*ca)+(R()-.5)*.45<=s.r){g[i]={...cell(s.h),f:1};owner[i]=k}}});
   // Islets must float apart: two different islets may never touch.
   for(let i=0;i<441;i++)if(owner[i]>=0)for(const [dx,dz] of NB){const x=i%N+dx,z=Math.floor(i/N)+dz;if(valid(x,z)){const o=owner[key(x,z)];if(o>=0&&o!==owner[i])return null}}
   const x0=C0.x-Math.floor(size/2),z0=C0.z-(size===4?2:2),foot=new Set(),apron=[];
@@ -134,8 +150,8 @@ function buildSkyIsland(seed,tierName='normal',kind='sky'){
   if(!rim.length)return null;const landing=rim[Math.floor(R()*rim.length)];g[landing].o='pier';g[landing].t='path';used.add(landing);
   const front=key(C0.x,z0+size+1);if(owner[front]===0&&!used.has(front)){g[front].t='path';g[front].o='torii';used.add(front)}
   for(let i=0;i<441;i++){const a=g[i];if(!a.h||used.has(i)||a.o)continue;const r=R(),near=Math.hypot(i%N-C0.x,Math.floor(i/N)-C0.z);if(owner[i]===0&&near<=C0.r&&r<.2)a.o='lamp';else if(stellar){if(r<.3){a.o='tree';a.v=r<.25?81:84}else if(r<.42){a.o='rock';a.v=82}else if(r<.54){a.o='flower';a.v=83}}else if(r<.24)a.o=['sakura','tree','pine','sakura'][Math.floor(R()*4)];else if(r<.36)a.o='flower';else if(r<.4)a.o='rock'}
-  const island=stellar?{tiles:g,bridges:[],season:'summer',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'cosmos',feature:'starSea',theme:'stellar',tier:tierName,stellar:true}
-   :{tiles:g,bridges:[],season:'spring',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'sky',theme:'sky',tier:tierName,sky:true};
+  const island=stellar?{tiles:g,bridges:[],season:'summer',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'cosmos',feature:{ring:'starSea',swarm:'starSwarm',giants:'starGiants',stairs:'starStairs'}[layout],theme:'stellar',tier:tierName,stellar:true}
+   :{tiles:g,bridges:[],season:'spring',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'sky',feature:{ring:'skyRing',swarm:'skySwarm',giants:'skyGiants',stairs:'skyStairs'}[layout],theme:'sky',tier:tierName,sky:true};
   const sp=spawn(g);if(sp<0||!allShrinesReachable(g))return null;
   const d=distances(graph(g),sp);if(![...used].every(i=>foot.has(i)||d.has(i))){return null}
   return island;
@@ -146,11 +162,16 @@ function buildSkyIsland(seed,tierName='normal',kind='sky'){
 function buildAlienIsland(seed,tierName='normal'){
   const R=seedRandom(seed),g=Array.from({length:441},()=>cell()),size=tierName==='gold'?4:3;
   const cx=10,cz=10,rad=tierName==='gold'?8.9:tierName==='silver'?8.6:8.3,p1=R()*6.283,p2=R()*6.283,rimR=rad*.71;
+  // v227 forms: the whole crater (the original), one whose rim has burst so the pool runs out to sea, and one crowned with spires.
+  // The gap opens anywhere but the south, where the road leaves.
+  const form=weighted([['crater',3],['craterBreach',2],['craterCrown',2]],R),gapA=-Math.PI/2+(R()-.5)*3.4,gapD=(a)=>Math.abs(Math.atan2(Math.sin(a-gapA),Math.cos(a-gapA))),gap=new Set();
   for(let z=1;z<=19;z++)for(let x=1;x<=19;x++){
     const dx=x-cx,dz=z-cz,r=Math.hypot(dx,dz),a=Math.atan2(dz,dx),edge=rad+.55*Math.sin(a*3+p1)+.4*Math.cos(a*5+p2)+(R()-.5)*.45;
     if(r>edge)continue;
     let h=r<rimR-1.3?2:2+Math.max(0,Math.round(3.1-Math.abs(r-rimR)*1.3+(R()-.5)*.7));
     if(r>edge-1.2)h=Math.min(h,r>edge-.6?1:2);
+    if(form==='craterBreach'&&r>rimR-1.6&&gapD(a)*r<1.35){h=2;gap.add(key(x,z))}
+    if(form==='craterCrown'&&Math.abs(r-rimR)<.75&&Math.abs(Math.atan2(Math.sin(a-Math.PI/2),Math.cos(a-Math.PI/2)))>.55&&Math.cos(a*4.5+p1)>.55)h=7;
     g[key(x,z)]=cell(h);
   }
   const x0=cx-(size===4?2:1),z0=cz-(size===4?2:1),used=new Set(),mesa=new Set();
@@ -165,14 +186,14 @@ function buildAlienIsland(seed,tierName='normal'){
   // Lanterns flank the foot of the mesa; the walk around the shrine stays open.
   for(const x of [cx-1,cx+1]){const i=key(x,z0+size+1);if(g[i].h===g[road[0]].h&&g[i].t==='grass'){g[i].o='lamp';used.add(i)}}
   // The pool fills the crater floor all round the mesa, leaving a dry shoulder on each side of the way out.
-  for(let z=1;z<=19;z++)for(let x=1;x<=19;x++){const i=key(x,z),a=g[i];if(!a.h||mesa.has(i)||used.has(i)||a.h!==2)continue;if(Math.hypot(x-cx,z-cz)<rimR-1.35&&!(Math.abs(x-cx)<=1&&z>cz))a.t='water'}
+  for(let z=1;z<=19;z++)for(let x=1;x<=19;x++){const i=key(x,z),a=g[i];if(!a.h||mesa.has(i)||used.has(i)||a.h!==2)continue;if(Math.hypot(x-cx,z-cz)<rimR-1.35&&!(Math.abs(x-cx)<=1&&z>cz)||gap.has(i))a.t='water'}
   const anchor=shrine(g,x0,z0,size,'alien',seed);g[anchor].complex.realm='alien';
   for(let i=0;i<441;i++){const a=g[i];if(!a.h||a.t!=='grass'||a.o||used.has(i))continue;const x=i%N,z=Math.floor(i/N);
     if(mesa.has(i)||Math.abs(x-cx)<=1&&z>cz)continue;
     const r=R();
     if(a.h>=4){if(r<.2){a.o='rock';a.v=82}else if(r<.3){a.o='tree';a.v=84}}
     else if(r<.13){a.o='tree';a.v=81}else if(r<.2){a.o='tree';a.v=84}else if(r<.31){a.o='flower';a.v=83}else if(r<.37){a.o='rock';a.v=82}}
-  const island={tiles:g,bridges:[],season:'summer',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'alien',feature:'crater',theme:'alien',tier:tierName,alien:true};
+  const island={tiles:g,bridges:[],season:'summer',timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:'alien',feature:form,theme:'alien',tier:tierName,alien:true};
   const sp=spawn(g);if(sp<0||!allShrinesReachable(g))return null;
   const d=distances(graph(g),sp);if(!road.every(i=>d.has(i)))return null;
   return island;
@@ -509,10 +530,10 @@ function cityStreets(g,fam,R,ok,density=.32){const blocks=fam==='cyber'?['cyberc
 // plateaus, a shrine on raised ground, stone paths that wind and climb one step at a time, streams, ponds and
 // patchy woods. Tiers scale it: silver islands are larger than normal ones and gold the largest, with taller
 // relief, more paths and rarer shrines (silver 3×3 or 4×4, gold always 4×4).
-const SHAPES=[['round',3],['long',2.5],['twin',2],['crescent',2],['fingers',1.6],['lagoon',1],['atoll',2],['archipelago',1.4],['fjord',1.5],['heart',1.1],['spiral',1.1],['ribbon',1.3],['trefoil',1.4]];
-const SHAPE_NAMES={seabed:'深海群島',rapanui:'復活節島',olympus:'奧林帕斯山',nordic:'北境峽灣',formosa:'福爾摩沙',aegean:'愛琴海',desert:'金砂沙漠',rainforest:'翡翠雨林',astral:'星晶高地',peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島',heart:'心形島',spiral:'螺旋島',ribbon:'蜿蜒長島',trefoil:'三葉島'};
-const FEATURE_NAMES={moaiCoast:'摩艾海岸',craterLake:'拉諾火口湖',quarrySlope:'採石場山坡',cloudPeak:'雲上神峰',marbleStairs:'大理石天階',thunderRidge:'雷霆山脊',fjordFalls:'峽灣瀑布',runeForest:'符文杉林',frostCape:'霜雪海岬',templePond:'廟前埤塘',banyanCourt:'榕樹廟埕',lanternStreet:'燈籠廟街',submarineNetwork:'海底環形通道網',marbleCape:'大理石岬角',blueCove:'蔚藍海灣',duneSea:'風紋沙丘',sandstoneMesa:'砂岩高台',jungleGorge:'雨林深谷',canopyTerraces:'林冠梯地',crystalMesa:'星晶斷崖',starLagoon:'星輝水潭',oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰',ridge:'龍脊山嶺',basin:'環山盆地',valley:'縱谷',slope:'傾斜高地'};
-const SEA_SHAPES=new Set(['atoll','archipelago','fjord','lagoon','spiral']);
+const SHAPES=[['round',3],['long',2.5],['twin',2],['crescent',2],['fingers',1.6],['lagoon',1],['atoll',2],['archipelago',1.4],['fjord',1.5],['heart',1.1],['spiral',1.1],['ribbon',1.3],['trefoil',1.4],['isthmus',1.3],['cross',1.2],['teardrop',1.3],['moat',1],['coves',1.4],['diamond',1.2]];
+const SHAPE_NAMES={seabed:'深海群島',rapanui:'復活節島',olympus:'奧林帕斯山',nordic:'北境峽灣',formosa:'福爾摩沙',aegean:'愛琴海',desert:'金砂沙漠',rainforest:'翡翠雨林',astral:'星晶高地',peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島',heart:'心形島',spiral:'螺旋島',ribbon:'蜿蜒長島',trefoil:'三葉島',isthmus:'地峽島',cross:'十字星島',teardrop:'水滴島',moat:'環中島',coves:'多灣島',diamond:'菱形島'};
+const FEATURE_NAMES={skyRing:'環列浮島',skySwarm:'碎雲浮島群',skyGiants:'雙巨浮島',skyStairs:'登天浮階',starSea:'星海光橋',starSwarm:'星塵碎岩帶',starGiants:'雙巨星岩',starStairs:'登星浮階',crater:'發光隕石坑',craterBreach:'潰口隕坑',craterCrown:'晶柱王冠隕坑',calderaCliffs:'火山口斷崖灣',scatteredIsles:'星散群嶼',wadiCanyon:'乾谷峽道',crescentDune:'新月巨丘',cenotes:'聖井天坑',tepui:'桌山瀑布',shardField:'碎星裂岸',meteorBowl:'星隕晶坑',birdmanCliff:'鳥人斷崖與離島',palmCove:'棕櫚白沙灣',twinSummits:'雙子神峰',godsLake:'眾神之泉',skerries:'岩礁群嶼',glacierLake:'冰河湖谷',teaTerraces:'茶山梯田',marbleGorge:'大理石峽谷',moaiCoast:'摩艾海岸',craterLake:'拉諾火口湖',quarrySlope:'採石場山坡',cloudPeak:'雲上神峰',marbleStairs:'大理石天階',thunderRidge:'雷霆山脊',fjordFalls:'峽灣瀑布',runeForest:'符文杉林',frostCape:'霜雪海岬',templePond:'廟前埤塘',banyanCourt:'榕樹廟埕',lanternStreet:'燈籠廟街',submarineNetwork:'海底環形通道網',marbleCape:'大理石岬角',blueCove:'蔚藍海灣',duneSea:'風紋沙丘',sandstoneMesa:'砂岩高台',jungleGorge:'雨林深谷',canopyTerraces:'林冠梯地',crystalMesa:'星晶斷崖',starLagoon:'星輝水潭',oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰',ridge:'龍脊山嶺',basin:'環山盆地',valley:'縱谷',slope:'傾斜高地',karst:'奇岩石林',sinkholes:'天坑群',spiralMount:'螺旋梯山',amphi:'環灣階地',waves:'波浪丘陵',cliffCoast:'斷崖海岸',plateauLakes:'高原湖群',greatLake:'中央大湖'};
+const SEA_SHAPES=new Set(['atoll','archipelago','fjord','lagoon','spiral','moat','coves','isthmus']);
 const TERRAINS=SHAPES;
 const TIERS={
   normal:{lo:1,hi:19,radius:[8.1,8.8],amp:[1.6,2.6],peaks:[1,2],branches:[2,3],river:.45,pond:.4,shapes:SHAPES.filter(([k])=>k!=='lagoon'),minWalk:45,minLand:135},
@@ -556,7 +577,7 @@ function rollIsland(seed,theme,tierName='normal',safe=false,wonder=null){
   if(!START_THEMES.includes(theme))theme=NATURE_THEMES[Math.floor(R()*NATURE_THEMES.length)];
   const volcano=theme==='volcano',city=theme==='city',cityFam=city?weighted(tierName==='normal'?[['urban',1],['cyber',1.2]]:[['urban',1],['cyber',1]],R):null,future=cityFam==='cyber';
   const span=([a,b])=>a+R()*(b-a),count=([a,b])=>a+Math.floor(R()*(b-a+1));
-  const shape=safe?'round':weighted(volcano?[['round',3],['long',1.2]]:city?T.shapes.filter(([k])=>!['archipelago','atoll','fingers','spiral','ribbon'].includes(k)):T.shapes,R),rad=(safe?T.radius[1]:span(T.radius))*({long:1.06,twin:1.12,crescent:1.1,fingers:1.18,lagoon:1.06,atoll:1.1,archipelago:1.02,fjord:1.12,heart:1.1,spiral:1.14,ribbon:1.12,trefoil:1.08}[shape]||1),cx=10+(R()-.5)*1.4,cz=10+(R()-.5)*1.4,ang=R()*Math.PI*2,ca=Math.cos(ang),sa=Math.sin(ang);
+  const shape=safe?'round':weighted(volcano?[['round',3],['long',1.2],['twin',1.2],['crescent',1],['trefoil',.9],['diamond',.9],['teardrop',.8]]:city?T.shapes.filter(([k])=>!['archipelago','atoll','fingers','spiral','ribbon','cross','moat','isthmus','teardrop'].includes(k)):T.shapes,R),rad=(safe?T.radius[1]:span(T.radius))*({long:1.06,twin:1.12,crescent:1.1,fingers:1.18,lagoon:1.06,atoll:1.1,archipelago:1.02,fjord:1.12,heart:1.1,spiral:1.14,ribbon:1.12,trefoil:1.08,isthmus:1.17,cross:1.2,teardrop:1.13,moat:1.12,coves:1.12,diamond:1.07}[shape]||1),cx=10+(R()-.5)*1.4,cz=10+(R()-.5)*1.4,ang=R()*Math.PI*2,ca=Math.cos(ang),sa=Math.sin(ang);
   const coastN=fbm(R),reliefN=fbm(R),woodN=fbm(R),fingers=3+Math.floor(R()*3),fph=R()*6.283;
   // v170 shapes: an atoll ring with one channel, a scattered archipelago, deep fjord inlets.
   const chan=R()*6.283,angDiff=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
@@ -576,6 +597,13 @@ function rollIsland(seed,theme,tierName='normal',safe=false,wonder=null){
     case 'spiral':{const a=.86,th=((Math.atan2(v,u)+fph)%6.283+6.283)%6.283;let best=9;for(let k=0;k<3;k++)best=Math.min(best,Math.abs(r-a*(th+6.283*k)));return Math.min(r/3.3,Math.max(best/1.85,r/(rad*1.04)))}
     case 'ribbon':return Math.max(Math.abs(v-rad*.36*Math.sin(u*Math.PI/(rad*1.02)))/(rad*.47),Math.abs(u)/(rad*1.04));
     case 'trefoil':{let best=9;for(let k=0;k<3;k++){const a=fph+k*2.0944;best=Math.min(best,Math.hypot(u-Math.cos(a)*rad*.5,v-Math.sin(a)*rad*.5))}return best/(rad*.56)}
+    // v227 shapes: two lands on a neck, a four-pointed star, a teardrop with a curling tail, a ring round its own islet, round coves, a diamond.
+    case 'isthmus':{const o=rad*.56,rr=rad*.5;return Math.min(Math.hypot(u-o,v)/rr,Math.hypot(u+o,v)/rr,Math.abs(u)<o?Math.abs(v)/1.75+.08:9)}
+    case 'cross':return r/(rad*(.68+.32*Math.cos(4*Math.atan2(v,u))));
+    case 'teardrop':{const t=Math.max(0,Math.min(1,(u+rad*1.02)/(rad*1.36)));return Math.min(Math.hypot(u-rad*.34,v)/(rad*.62),Math.hypot(u-(-rad*1.02+t*rad*1.36),v-rad*.24*Math.sin(t*2.4+fph)*(1-t))/(rad*(.11+.42*t)))}
+    case 'moat':return r<rad*.17?r/(rad*.17)*.74:r<rad*.35?2:r/rad;
+    case 'coves':{const n=fingers>4?4:3;for(let k=0;k<n;k++){const b=fph+k*6.283/n;if(Math.hypot(u-Math.cos(b)*rad*.98,v-Math.sin(b)*rad*.98)<rad*(n>3?.3:.36))return 2}return r/rad}
+    case 'diamond':return (Math.abs(u)+Math.abs(v))/(rad*1.1);
     default:return r/rad}};
   const g=Array.from({length:441},()=>cell());
   const half=(T.hi-T.lo)/2,mid=(T.hi+T.lo)/2,edge=(x,z)=>{const e=Math.max(Math.abs(x-mid),Math.abs(z-mid))-(half-2.6);return e>0?(e/2.6)**2*.5:0};
@@ -583,7 +611,7 @@ function rollIsland(seed,theme,tierName='normal',safe=false,wonder=null){
   for(let z=T.lo;z<=T.hi;z++)for(let x=T.lo;x<=T.hi;x++)if(shapeD(x,z)+edge(x,z)+(safe?.08:.27)*coastN(x*1.25,z*1.25)<1)g[key(x,z)]=cell(2);
   // Keep the main landmass and islets of 4+ cells.
   const comp=new Int16Array(441).fill(-1),sizes=[];for(let i=0;i<441;i++){if(!g[i].h||comp[i]>=0)continue;const id=sizes.length,q=[i];comp[i]=id;for(let k=0;k<q.length;k++){const x=q[k]%N,z=Math.floor(q[k]/N);for(const [dx,dz] of NB){if(!valid(x+dx,z+dz))continue;const j=key(x+dx,z+dz);if(g[j].h&&comp[j]<0){comp[j]=id;q.push(j)}}}sizes.push(q.length)}
-  if(!sizes.length)return null;const mainId=sizes.indexOf(Math.max(...sizes));if(!safe&&Math.max(...sizes)<T.minLand*(shape==='archipelago'?(tierName==='gold'?.85:tierName==='silver'?.75:.62):shape==='atoll'||shape==='spiral'?.8:shape==='ribbon'||shape==='heart'?.88:1))return null;for(let i=0;i<441;i++)if(g[i].h&&comp[i]!==mainId&&sizes[comp[i]]<4)g[i]=cell();
+  if(!sizes.length)return null;const mainId=sizes.indexOf(Math.max(...sizes));if(!safe&&Math.max(...sizes)<T.minLand*(shape==='archipelago'?(tierName==='gold'?.85:tierName==='silver'?.75:.62):shape==='atoll'||shape==='spiral'||shape==='moat'||shape==='isthmus'?.8:shape==='ribbon'||shape==='heart'||shape==='cross'||shape==='teardrop'?.88:1))return null;for(let i=0;i<441;i++)if(g[i].h&&comp[i]!==mainId&&sizes[comp[i]]<4)g[i]=cell();
   const main=i=>g[i].h>0&&comp[i]===mainId;
   // Distance to the sea.
   const dc=new Int16Array(441).fill(0),q=[];for(let i=0;i<441;i++){if(!g[i].h)continue;const x=i%N,z=Math.floor(i/N);if(NB.some(([dx,dz])=>!valid(x+dx,z+dz)||!g[key(x+dx,z+dz)].h)){dc[i]=1;q.push(i)}}
@@ -593,8 +621,8 @@ function rollIsland(seed,theme,tierName='normal',safe=false,wonder=null){
   const amp=(safe?1.2:span(T.amp))*(theme==='mountain'?1.35:theme==='rice'?.72:theme==='jiufen'?1.55:city?.5:1),peaks=[],plateaus=[];
   const deep=inner(3);let dcMax=0;for(let i=0;i<441;i++)if(main(i))dcMax=Math.max(dcMax,dc[i]);
   // v170 landforms: a crater lake, a gorge cut in from the sea, stepped terraces, a raised tableland with cliffs, twin peaks.
-  const feature=volcano?'volcano':safe||!deep.length?'none':weighted(city?[['none',4],['mesa',1]]:theme==='jiufen'?[['none',2],['terraces',1.4],['canyon',.8]]:[['none',2.2],['caldera',theme==='mountain'?1.6:1],['canyon',1],['terraces',theme==='rice'?2.6:1],['mesa',1],['twinpeaks',theme==='mountain'?1.2:.6],['ridge',theme==='mountain'?1.4:.8],['basin',.8],['valley',.8],['slope',.7]],R);
-  const fc=deep.length?deep[Math.floor(R()*deep.length)]:0,fx0=fc%N,fz0=Math.floor(fc/N),fang=R()*6.283,coastPts=[];for(let i=0;i<441;i++)if(main(i)&&dc[i]===1)coastPts.push(i);
+  const feature=volcano?'volcano':safe||!deep.length?'none':weighted(city?[['none',4],['mesa',1],['cliffCoast',.8],['amphi',.6]]:theme==='jiufen'?[['none',2],['terraces',1.4],['canyon',.8],['amphi',1.2],['cliffCoast',1],['spiralMount',.8]]:[['none',1.8],['caldera',theme==='mountain'?1.6:1],['canyon',1],['terraces',theme==='rice'?2.6:1],['mesa',1],['twinpeaks',theme==='mountain'?1.2:.6],['ridge',theme==='mountain'?1.4:.8],['basin',.8],['valley',.8],['slope',.7],['karst',theme==='mountain'?1.3:.8],['sinkholes',.7],['spiralMount',theme==='rice'?1.5:.8],['amphi',.8],['waves',.8],['cliffCoast',theme==='mountain'?1.2:.9],['plateauLakes',.8],['greatLake',theme==='rice'?1.2:.8]],R);
+  const fc=deep.length?deep[Math.floor(R()*deep.length)]:0,fx0=fc%N,fz0=Math.floor(fc/N),fang=R()*6.283,coastPts=[],lakeR=2.5+((seed>>>3)%10)/10,pits=new Set();for(let i=0;i<441;i++)if(main(i)&&dc[i]===1)coastPts.push(i);
   const gorgeFrom=coastPts.length?coastPts.map(i=>({i,d:-Math.hypot(i%N-fx0,Math.floor(i/N)-fz0)+R()*3})).sort((a,b)=>a.d-b.d).pop().i:fc,gx=gorgeFrom%N,gz=Math.floor(gorgeFrom/N);
   const segD=(x,z)=>{const vx=fx0-gx,vz=fz0-gz,L=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-gx)*vx+(z-gz)*vz)/L));return Math.hypot(x-gx-t*vx,z-gz-t*vz)};
   if(feature==='twinpeaks')for(const s of [-1,1])peaks.push({x:fx0+Math.cos(fang)*2.2*s,z:fz0+Math.sin(fang)*2.2*s,a:2.6+R()*.8,s:3.2});
@@ -610,10 +638,22 @@ function rollIsland(seed,theme,tierName='normal',safe=false,wonder=null){
     else if(feature==='basin'){if(dc[i]>=2&&dc[i]<=3)h=Math.max(h,4.6);else if(dc[i]>=4)h=Math.min(h,3)}
     else if(feature==='valley'){const ld=Math.abs(-(x-cx)*Math.sin(fang)+(z-cz)*Math.cos(fang));if(ld<1.3)h=Math.min(h,2.4);else if(ld>2.6)h+=2*Math.min(1,inland*1.4)}
     else if(feature==='slope'){const pu=((x-cx)*Math.cos(fang)+(z-cz)*Math.sin(fang))/rad;h=Math.max(2,2+Math.min(1,inland*2)*Math.max(0,Math.min(4.6,(pu+.85)*2.9)))}
+    // v227 landforms: terraces winding up a hill, tiers facing one beach, rolling ridges, a wall of sea cliffs, a lake plateau,
+    // one great lake; stone pillars and sinkholes are cut in after the smoothing below.
+    else if(feature==='spiralMount'){const th=((Math.atan2(z-fz0,x-fx0)-fang)%6.283+6.283)%6.283/6.283;h=2+Math.min(1,inland*1.5)*Math.max(0,Math.min(5,Math.floor((Math.min(7.6,dcMax*1.25+1.2)-fd)/1.8+th)))}
+    else if(feature==='amphi'){h=2+Math.min(1,inland*1.6)*Math.min(4,Math.floor(Math.hypot(x-gx,z-gz)/1.75))+.4*reliefN(x,z)}
+    else if(feature==='waves'){const pu=(x-cx)*Math.cos(fang)+(z-cz)*Math.sin(fang);h=2+Math.min(1,inland*1.4)*(.5+3.6*(.5+.5*Math.sin(pu*1.18+fph)))+.25*reliefN(x,z)}
+    else if(feature==='cliffCoast'){const pu=((x-cx)*Math.cos(fang)+(z-cz)*Math.sin(fang))/rad;if(pu>.05)h=dc[i]<=2?Math.max(h,5+Math.round(reliefN(x,z))):h+1}
+    else if(feature==='plateauLakes'){if(dc[i]>=3)h=5;else if(dc[i]===2)h=Math.max(h,3.4)}
+    else if(feature==='greatLake'){if(fd<lakeR)h=2;else if(fd<lakeR+1.4)h=Math.max(Math.min(h,3),3)}
+    else if(feature==='sinkholes'){if(dc[i]>=2)h=Math.max(h,4.4)}
     if(volcano)h=2+6*Math.pow(Math.min(1,(dc[i]-1)/Math.max(1,dcMax-2)),1.55)+reliefN(x,z)*.35;
     g[i].h=Math.max(2,Math.min(volcano?8:7,Math.round(h)))}
   // Median passes turn noisy speckle into terraces: larger level areas joined by slopes the paths climb.
   for(const r of [1,1,0]){const next=g.map(a=>a.h);for(let i=0;i<441;i++){if(!g[i].h)continue;const x=i%N,z=Math.floor(i/N),hs=[];for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!r&&dx&&dz)continue;if(!valid(x+dx,z+dz))continue;const b=g[key(x+dx,z+dz)];if(b.h)hs.push(b.h)}hs.sort((a,b)=>a-b);next[i]=hs[hs.length>>1]}for(let i=0;i<441;i++)if(g[i].h)g[i].h=next[i]}
+  if(feature==='karst'){const c=inner(2);for(let k=0,n=10+Math.floor(R()*8);k<n&&c.length;k++){const i=c[Math.floor(R()*c.length)],x=i%N,z=Math.floor(i/N),top=Math.min(7,g[i].h+2+Math.floor(R()*2));g[i].h=top;if(R()<.4){const [dx,dz]=NB[Math.floor(R()*4)],j=valid(x+dx,z+dz)?key(x+dx,z+dz):-1;if(j>=0&&main(j)&&dc[j]>=2)g[j].h=Math.max(g[j].h,top-1)}}}
+  if(feature==='greatLake')for(let i=0;i<441;i++)if(main(i)&&Math.hypot(i%N-fx0,Math.floor(i/N)-fz0)<1.05)g[i].h=3;
+  if(feature==='sinkholes'){const c=inner(3).filter(i=>g[i].h>=4);for(let k=0,n=3+Math.floor(R()*3);k<n&&c.length;k++){const i=c[Math.floor(R()*c.length)],x=i%N,z=Math.floor(i/N),wide=R()<.5;for(let dz=-1;dz<=1;dz++)for(let dx=-1;dx<=1;dx++){if(!wide&&dx&&dz)continue;const j=valid(x+dx,z+dz)?key(x+dx,z+dz):-1;if(j>=0&&main(j)&&dc[j]>=3){g[j].h=2;pits.add(j)}}}}
   // Volcano (v177): the summit rim stands two levels above a crater that holds the lava lake.
   const crater=i=>volcano&&dcMax>=4&&main(i)&&dc[i]>=dcMax-(dcMax>=7?1:0);if(volcano)for(let i=0;i<441;i++)if(main(i))g[i].h=Math.max(2,Math.min(8,Math.round(2+6*Math.pow(Math.min(1,(dc[i]-1)/Math.max(1,dcMax-2)),1.45)+reliefN(i%N,Math.floor(i/N))*.3)));
   if(volcano)for(let i=0;i<441;i++)if(crater(i))g[i].h=Math.max(2,Math.max(...NB.map(([dx,dz])=>valid(i%N+dx,Math.floor(i/N)+dz)?g[key(i%N+dx,Math.floor(i/N)+dz)].h:0))-2);
@@ -642,10 +682,12 @@ function rollIsland(seed,theme,tierName='normal',safe=false,wonder=null){
   // A stream running downhill to the sea, and a pond.
   const dry=i=>main(i)&&!foot.has(i)&&!isPath(i)&&!g[i].o&&!near(i);
   for(let flow=0,flows=volcano?(tierName==='gold'?3:2):1;flow<flows;flow++)if(volcano||!safe&&R()<T.river+(theme==='mountain'?.2:0)){const src=(volcano?[...Array(441).keys()].filter(i=>crater(i)&&dry(i)):inner(3).filter(dry)).sort((a,b)=>g[b].h-g[a].h).slice(0,6);if(src.length){let cur=src[Math.floor(R()*src.length)];const seen=new Set();for(let n=0;n<28;n++){seen.add(cur);if(!isPath(cur)){g[cur].t='water';if(volcano){g[cur].l=1;g[cur].o='';delete g[cur].v}}const x=cur%N,z=Math.floor(cur/N);let next=-1,best=Infinity,sea=false;for(const [dx,dz] of NB){if(!valid(x+dx,z+dz)){sea=true;continue}const j=key(x+dx,z+dz);if(!g[j].h){sea=true;continue}if(seen.has(j)||foot.has(j)||apron.includes(j)||g[j].o==='pier')continue;const v=g[j].h+R()*.6+(isPath(j)?.4:0);if(v<best){best=v;next=j}}if(sea||next<0)break;if(!isPath(next))g[next].h=Math.min(g[next].h,g[cur].h);cur=next}}}
-  for(let pk=0,pn=volcano?2:1;pk<pn;pk++)if(!safe&&(volcano||R()<T.pond+(theme==='rice'?.35:0))){const spring=volcano||(theme==='mountain'||theme==='jiufen')&&R()<.3,c=inner(3).filter(dry);if(c.length){const p=c[Math.floor(R()*c.length)],px=p%N,pz=Math.floor(p/N),r=1.1+R()*.9,cells=[];for(let i=0;i<441;i++){if(!dry(i))continue;if(Math.hypot(i%N-px,Math.floor(i/N)-pz)<=r)cells.push(i)}const lvl=Math.min(...cells.map(i=>g[i].h));for(const i of cells){g[i].t='water';g[i].h=lvl;if(spring)g[i].hs=1}}}
+  for(let pk=0,pn=volcano?2:feature==='plateauLakes'?3+Math.floor(R()*2):1;pk<pn;pk++)if(!safe&&(volcano||feature==='plateauLakes'||R()<T.pond+(theme==='rice'?.35:0))){const spring=volcano||(theme==='mountain'||theme==='jiufen')&&R()<.3,c=inner(3).filter(dry);if(c.length){const p=c[Math.floor(R()*c.length)],px=p%N,pz=Math.floor(p/N),r=1.1+R()*.9,cells=[];for(let i=0;i<441;i++){if(!dry(i))continue;if(Math.hypot(i%N-px,Math.floor(i/N)-pz)<=r)cells.push(i)}const lvl=Math.min(...cells.map(i=>g[i].h));for(const i of cells){g[i].t='water';g[i].h=lvl;if(spring)g[i].hs=1}}}
   if(volcano){for(let i=0;i<441;i++)if(crater(i)&&dry(i)){g[i].t='water';g[i].l=1}for(let i=0;i<441;i++){const a=g[i];if(!main(i)||a.t!=='grass')continue;const x=i%N,z=Math.floor(i/N);if(a.h>=6||NB.some(([dx,dz])=>valid(x+dx,z+dz)&&g[key(x+dx,z+dz)].l))a.sc=1}}
   if(feature==='caldera'){const cells=[];for(let i=0;i<441;i++)if(dry(i)&&Math.hypot(i%N-fx0,Math.floor(i/N)-fz0)<1.75)cells.push(i);if(cells.length>=2){const lvl=Math.min(...cells.map(i=>g[i].h));for(const i of cells){g[i].t='water';g[i].h=lvl}}}
   if(feature==='canyon')for(let i=0;i<441;i++)if(dry(i)&&segD(i%N,Math.floor(i/N))<.75)g[i].t='water';
+  if(feature==='greatLake')for(let i=0;i<441;i++){const fd=Math.hypot(i%N-fx0,Math.floor(i/N)-fz0);if(dry(i)&&g[i].h<=2&&fd<lakeR&&fd>1.05)g[i].t='water'}
+  if(feature==='sinkholes')for(const i of pits)if(dry(i)&&g[i].h===2&&R()<.8)g[i].t='water';
   // Fields, woods, flowers and rocks in patches rather than scattered evenly.
   const open=i=>main(i)&&g[i].t==='grass'&&!g[i].o&&!foot.has(i)&&!near(i);
   for(let i=0;i<441;i++){if(!g[i].h||!open(i)&&comp[i]===mainId)continue;if(g[i].t!=='grass'||g[i].o||foot.has(i))continue;const x=i%N,z=Math.floor(i/N),w=woodN(x,z),r=R(),h=g[i].h;
@@ -671,7 +713,9 @@ function rollIsland(seed,theme,tierName='normal',safe=false,wonder=null){
   if(future)futureCity(g,R,i=>foot.has(i)||near(i));
   const island={tiles:g,bridges:[],season,timeOfDay:'day',weatherMode:'auto',weatherKind:'clear',fireflyEnabled:true,pilgrimageSlots:[],terrain:shape,feature,theme,tier:tierName};
   const sp=spawn(g);if(sp<0||!allShrinesReachable(g))return null;
-  if(distances(graph(g),sp).size<(safe?20:T.minWalk))return null;
+  {const dd=distances(graph(g),sp);if(dd.size<(safe?20:T.minWalk))return null;
+   // The landing must really lead to the shrine (a district or a street could cut it off).
+   if(!dd.has(landing))return null}
   // Leave room for at least one more shrine from a generation ticket.
   if(!safe)try{expandIsland(island,seed^0x2545f491,'land');if(theme==='jiufen')for(const k of [1,2,3])expandIsland(island,seed*31+k,'land')}catch(e){return null}
   return island;
