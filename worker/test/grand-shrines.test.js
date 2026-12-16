@@ -6,6 +6,7 @@ import { handle } from '../src/game.js';
 
 const names = {
   parthenon:'帕德嫩神廟',tutPyramid:'圖坦卡門金字塔',mayaTemple:'瑪雅大神廟',mageTower:'法師塔',
+  moai:'復活島巨石陣',olympus:'奧林帕斯山神殿',valhalla:'北歐神話神殿',taiwanTemple:'台灣廟宇',
   sunPhoenix:'日輪鳳凰大社', dragonFalls:'蒼龍瀧宮', foxGates:'千本稻荷大社', sakuraCloud:'八重櫻大社',
   snowCitadel:'白峰雪宮', lanternFair:'宵祭大神社', thunderDrum:'雷鼓神宮', tideTurtle:'玄武鎮海大社',
   lotusLake:'蓮華水社', teaSpring:'竹泉茶社'

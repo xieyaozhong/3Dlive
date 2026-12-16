@@ -4,14 +4,22 @@ const lands = {
   parthenon:  {terrain:'aegean',feature:'oliveCliffs',summit:5,season:'spring'},
   tutPyramid: {terrain:'desert',feature:'oasis',summit:4,season:'summer'},
   mayaTemple: {terrain:'rainforest',feature:'cascades',summit:5,season:'summer'},
-  mageTower:  {terrain:'astral',feature:'crystalRift',summit:6,season:'autumn'}
+  mageTower:  {terrain:'astral',feature:'crystalRift',summit:6,season:'autumn'},
+  // v226: each new land borrows the relief of an older one (like) and has its own name, palette and scenery.
+  moai:        {terrain:'rapanui',like:'aegean',feature:'moaiCoast',summit:4,season:'summer'},
+  olympus:     {terrain:'olympus',like:'astral',feature:'cloudPeak',summit:6,season:'spring'},
+  valhalla:    {terrain:'nordic',like:'rainforest',feature:'fjordFalls',summit:5,season:'winter'},
+  taiwanTemple:{terrain:'formosa',like:'desert',feature:'templePond',summit:4,season:'summer'}
 };
+export const WONDER_FEATURES={aegean:['oliveCliffs','marbleCape','blueCove'],desert:['oasis','duneSea','sandstoneMesa'],rainforest:['cascades','jungleGorge','canopyTerraces'],astral:['crystalRift','crystalMesa','starLagoon'],
+  rapanui:['moaiCoast','craterLake','quarrySlope'],olympus:['cloudPeak','marbleStairs','thunderRidge'],nordic:['fjordFalls','runeForest','frostCape'],formosa:['templePond','banyanCourt','lanternStreet']};
+export const WONDER_LIKE={rapanui:'aegean',olympus:'astral',nordic:'rainforest',formosa:'desert'};
+export const WONDER_REALM=Object.fromEntries(Object.entries(lands).map(([k,v])=>[k,v.terrain]));
 
 export function wonderTerrain(family,tier,R,N,cell) {
-  const {terrain,feature:defaultFeature,summit,season}=lands[family];
-  const variants={aegean:['oliveCliffs','marbleCape','blueCove'],desert:['oasis','duneSea','sandstoneMesa'],rainforest:['cascades','jungleGorge','canopyTerraces'],astral:['crystalRift','crystalMesa','starLagoon']};
-  const variant=Math.floor(R()*3),feature=variants[terrain]?.[variant]||defaultFeature;
-  const greek=terrain==='aegean',sand=terrain==='desert',jungle=terrain==='rainforest',magic=terrain==='astral';
+  const {terrain,feature:defaultFeature,summit,season,like}=lands[family],shape=like||terrain;
+  const variant=Math.floor(R()*3),feature=WONDER_FEATURES[terrain]?.[variant]||defaultFeature;
+  const greek=shape==='aegean',sand=shape==='desert',jungle=shape==='rainforest',magic=shape==='astral';
   const mid=(N-1)/2,dir=R()<.5?-1:1,cx=mid+Math.floor(R()*3)-1,front=mid+Math.floor(R()*2);
   const x=cx-(dir===1?2:1),z=front-4;
   const grid=Array.from({length:N*N},()=>cell());
@@ -160,7 +168,29 @@ export function wonderTerrain(family,tier,R,N,cell) {
     if(!a?.h||a.t!=='grass'||(u>=-3&&u<=2&&v>=-5&&v<=0))continue;
     if(u>=-6&&u<=-3&&v>=1&&v<=4)continue;
     const r=R();
-    if(greek){
+    if(terrain==='rapanui'){
+      // Almost treeless grassland: tussocks, basalt, a few palms and lone statues.
+      if(r<.045)decorate(u,v,'tree',81);
+      else if(r<.075)decorate(u,v,'tree',82);
+      else if(r<.125)decorate(u,v,'rock',84);
+      else if(r<.30)decorate(u,v,'flower',83);
+      else if(r<.37)decorate(u,v,'rock',82);
+    }else if(terrain==='olympus'){
+      if(r<.13)decorate(u,v,'tree',81);
+      else if(r<.19)decorate(u,v,'tree',82);
+      else if(r<.31)decorate(u,v,'flower',83);
+      else if(r<.39)decorate(u,v,'rock',82);
+    }else if(terrain==='nordic'){
+      if(r<(v<=0?.40:.24))decorate(u,v,'tree',81);
+      else if(r<(v<=0?.46:.31))decorate(u,v,'tree',82);
+      else if(r<.57)decorate(u,v,'flower',83);
+      else if(r<.65)decorate(u,v,'rock',82);
+    }else if(terrain==='formosa'){
+      if(r<(waterside(u,v)?.34:.10))decorate(u,v,'tree',81);
+      else if(r<(waterside(u,v)?.44:.20))decorate(u,v,'tree',82);
+      else if(r<.36)decorate(u,v,'flower',83);
+      else if(r<.40)decorate(u,v,'rock',82);
+    }else if(greek){
       if(r<.156)decorate(u,v,'tree',81);
       else if(r<.218)decorate(u,v,'tree',82);
       else if(r<.302)decorate(u,v,'flower',83);
@@ -184,7 +214,10 @@ export function wonderTerrain(family,tier,R,N,cell) {
     if(!a.h)a.h=2;
     a.o=o;a.v=n
   };
-  if(greek){
+  if(terrain==='formosa'){
+    for(const [u,v] of [[3,1],[6,3],[2,4]])accent(u,v,'tree',81);
+    for(const u of [-1,2])accent(u,2,'rock',84);
+  }else if(greek){
     for(const [u,v] of [[-4,-2],[3,-2],[3,0],[6,4]])accent(u,v,'rock',84);
     for(const [u,v] of [[-5,-1],[2,1],[-1,2]])accent(u,v,'tree',81);
   }else if(sand){

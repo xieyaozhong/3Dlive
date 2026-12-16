@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="225"><link rel="manifest" href="./manifest.webmanifest?v=225"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="226"><link rel="manifest" href="./manifest.webmanifest?v=226"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
 #autoPanel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #8f9f7855;border-radius:11px;background:#263e34}#autoPanel button,#autoPanel select{font:11px sans-serif;padding:7px 8px;border-radius:8px}#autoPanel select{background:#182f29;color:#e7e6cc;border:1px solid #71826c}#autoStart{background:#d8c59d;color:#26392d;font-weight:bold}#autoProgress{height:4px;flex:1 0 100%;background:#132823;border-radius:6px;overflow:hidden}#autoFill{height:100%;background:#d9bc80;width:0%;transition:width .2s}#tools{grid-template-columns:repeat(6,minmax(0,1fr));max-height:156px;overflow-y:auto;overscroll-behavior:contain}#tools button{min-height:44px}#autoText{font:10px sans-serif;color:#c4d6bd;margin-left:auto}#fireflyToggle.active{background:#d9d9a2;color:#293d2b}@media(min-width:750px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:125px}}@media(max-height:550px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:92px}#autoPanel{padding:4px;margin-bottom:4px}#autoPanel button,#autoPanel select{padding:5px}#message{min-height:0;padding:5px 9px}} 
@@ -271,9 +271,9 @@ button.mail-new{border-color:#ffdf91;color:#ffe9b0}
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=225">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
-<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v225</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v225</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
-<div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><optgroup label="4×4 異域神社"><option value="parthenon">帕德嫩神廟</option><option value="tutPyramid">圖坦卡門金字塔</option><option value="mayaTemple">瑪雅大神廟</option><option value="mageTower">法師塔</option></optgroup><optgroup label="4×4 大神社"><option value="sunPhoenix">日輪鳳凰大社</option><option value="dragonFalls">蒼龍瀧宮</option><option value="foxGates">千本稻荷大社</option><option value="sakuraCloud">八重櫻大社</option><option value="snowCitadel">白峰雪宮</option><option value="lanternFair">宵祭大神社</option><option value="thunderDrum">雷鼓神宮</option><option value="tideTurtle">玄武鎮海大社</option></optgroup><optgroup label="庭園神社"><option value="lotusLake">蓮華水社</option><option value="teaSpring">竹泉茶社</option></optgroup><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="fujiCourt">藤霞神社</option><option value="starTower">星巡神宮</option><option value="crane">白鶴水宮</option><option value="windChime">風鈴神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="toolCats" role="group" aria-label="工具分類"></div><div id="tools"></div><p id="toolEmpty" hidden></p><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=226">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
+<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v226</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v226</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
+<div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><optgroup label="4×4 異域神社"><option value="parthenon">帕德嫩神廟</option><option value="tutPyramid">圖坦卡門金字塔</option><option value="mayaTemple">瑪雅大神廟</option><option value="mageTower">法師塔</option><option value="moai">復活島巨石陣</option><option value="olympus">奧林帕斯山神殿</option><option value="valhalla">北歐神話神殿</option><option value="taiwanTemple">台灣廟宇</option></optgroup><optgroup label="4×4 大神社"><option value="sunPhoenix">日輪鳳凰大社</option><option value="dragonFalls">蒼龍瀧宮</option><option value="foxGates">千本稻荷大社</option><option value="sakuraCloud">八重櫻大社</option><option value="snowCitadel">白峰雪宮</option><option value="lanternFair">宵祭大神社</option><option value="thunderDrum">雷鼓神宮</option><option value="tideTurtle">玄武鎮海大社</option></optgroup><optgroup label="庭園神社"><option value="lotusLake">蓮華水社</option><option value="teaSpring">竹泉茶社</option></optgroup><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="fujiCourt">藤霞神社</option><option value="starTower">星巡神宮</option><option value="crane">白鶴水宮</option><option value="windChime">風鈴神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="toolCats" role="group" aria-label="工具分類"></div><div id="tools"></div><p id="toolEmpty" hidden></p><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="guideDialog" class="action-guide" hidden></div><div id="bookContent" class="bookContent"></div></dialog>
 <script src="./vendor/qrcode-generator.js?v=137"></script><script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
@@ -444,11 +444,15 @@ let visitor=null,homeVisitBackup=null,visitorBusy=false;let tool='view',season='
 const get=(x,z)=>valid(x,z)?tiles[key(x,z)]:{h:0,t:'grass',o:''};
 // v174 undersea tiles (u) are walkable at logical height 1 but sit below the waves.
 const SEABED_Y=-1.95,TUNNEL_Y=-1.05;function baseY(a){return a.u?SEABED_Y:a.h?a.h*.56:.04}
-const TERRAIN_NAMES={seabed:'深海群島',aegean:'愛琴海',desert:'金砂沙漠',rainforest:'翡翠雨林',astral:'星晶高地',peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島',alien:'異星隕坑',cosmos:'星海浮岩',heart:'心形島',spiral:'螺旋島',ribbon:'蜿蜒長島',trefoil:'三葉島'},FEATURE_NAMES={crater:'發光隕石坑',starSea:'星海光橋',submarineNetwork:'海底環形通道網',marbleCape:'大理石岬角',blueCove:'蔚藍海灣',duneSea:'風紋沙丘',sandstoneMesa:'砂岩高台',jungleGorge:'雨林深谷',canopyTerraces:'林冠梯地',crystalMesa:'星晶斷崖',starLagoon:'星輝水潭',oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰',ridge:'龍脊山嶺',basin:'環山盆地',valley:'縱谷',slope:'傾斜高地'};
+const TERRAIN_NAMES={seabed:'深海群島',rapanui:'復活節島',olympus:'奧林帕斯山',nordic:'北境峽灣',formosa:'福爾摩沙',aegean:'愛琴海',desert:'金砂沙漠',rainforest:'翡翠雨林',astral:'星晶高地',peaks:'群峰絕壁',round:'圓島',long:'長島',twin:'雙子島',crescent:'新月島',fingers:'岬角島',lagoon:'潟湖島',atoll:'環礁',archipelago:'群島',fjord:'峽灣',sky:'浮空群島',alien:'異星隕坑',cosmos:'星海浮岩',heart:'心形島',spiral:'螺旋島',ribbon:'蜿蜒長島',trefoil:'三葉島'},FEATURE_NAMES={moaiCoast:'摩艾海岸',craterLake:'拉諾火口湖',quarrySlope:'採石場山坡',cloudPeak:'雲上神峰',marbleStairs:'大理石天階',thunderRidge:'雷霆山脊',fjordFalls:'峽灣瀑布',runeForest:'符文杉林',frostCape:'霜雪海岬',templePond:'廟前埤塘',banyanCourt:'榕樹廟埕',lanternStreet:'燈籠廟街',crater:'發光隕石坑',starSea:'星海光橋',submarineNetwork:'海底環形通道網',marbleCape:'大理石岬角',blueCove:'蔚藍海灣',duneSea:'風紋沙丘',sandstoneMesa:'砂岩高台',jungleGorge:'雨林深谷',canopyTerraces:'林冠梯地',crystalMesa:'星晶斷崖',starLagoon:'星輝水潭',oliveCliffs:'橄欖白崖',oasis:'月牙綠洲',cascades:'階瀑河谷',crystalRift:'浮岩裂谷',volcano:'火山',caldera:'火口湖',canyon:'峽谷溪流',terraces:'階梯台地',mesa:'斷崖台地',twinpeaks:'雙峰',ridge:'龍脊山嶺',basin:'環山盆地',valley:'縱谷',slope:'傾斜高地'};
 function terrainText(isl,lead=false){if(!isl)return '';const t=[TERRAIN_NAMES[isl.terrain],FEATURE_NAMES[isl.feature]].filter(Boolean),extra=[];if((isl.tiles||[]).some(a=>a?.u))extra.push('海底神社');if((isl.tiles||[]).some(a=>a?.r))extra.push('海上列車');if(!t.length&&!extra.length)return '';const txt='地貌：'+t.join('・')+(extra.length?'（'+extra.join('、')+'）':'');return lead?txt+' · ':' '+txt}
 function rng(n){let v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)}
 // Footprints are owned by one anchor; every other occupied cell stores its owner index.
 const shrineFamilies={
+moai:{"rare":"傳說級","name":"復活島巨石陣","type":"sea","style":"aged","form":"摩艾石像祭壇","feature":"成排的摩艾石像背海而立，頭頂紅石髮髻，白珊瑚的眼睛望著島上的子民；祭壇前的石圈終年燃著火。","visit":"日出","legend":"傳說石像會在無人的夜裡自己走到海邊。島民說，那是祖靈在替遠航的獨木舟引路。","festival":"鳥人祭 · 9月","offer":"一顆海鳥蛋形的白石","custom":"站進石像的影子裡，把心願說給祖先聽。","wish":"祖靈庇佑、遠航平安、豐收","grand":true},
+olympus:{"rare":"傳說級","name":"奧林帕斯山神殿","type":"mountain","style":"ornate","form":"雲上黃金神殿","feature":"雲海之上，白色柱廊托著金色屋頂；雷霆在山牆上方靜靜盤旋，階前的聖火終年不滅，一對金鷹守著天階。","visit":"清晨","legend":"傳說十二根巨柱各屬一位神祇。雲散開的那天，站在階前能聽見眾神的宴席。","festival":"雷霆祭 · 7月","offer":"一杯蜂蜜酒與月桂枝","custom":"登上天階，在聖火前舉杯敬天空。","wish":"勇氣、勝利、公正","grand":true},
+valhalla:{"rare":"傳說級","name":"北歐神話神殿","type":"mountain","style":"sacred","form":"英靈長屋殿","feature":"三重陡峭的木造屋頂以龍首收尾，金盾排滿屋簷；雙狼守門，渡鴉停在屋脊，彩虹橋在殿後橫跨天際。","visit":"黃昏","legend":"相傳屋脊上的兩隻渡鴉每天飛遍世界，傍晚回來，把見聞說給殿裡的主人聽。","festival":"冬至火祭 · 12月","offer":"一角杯蜜酒","custom":"在盧恩石前許下一個不後悔的誓言。","wish":"勇武、智慧、榮譽","grand":true},
+taiwanTemple:{"rare":"傳說級","name":"台灣廟宇","type":"sea","style":"ornate","form":"燕尾脊三川殿","feature":"燕尾翹脊上雙龍搶珠，剪黏五彩繽紛；廟埕的天公爐香煙裊裊，紅燈籠成排高掛，石獅與龍柱守著三川門。","visit":"夜晚","legend":"相傳討海人出港前都會來擲筊。連得三個聖筊的船，再大的風浪也平安回家。","festival":"遶境進香 · 農曆三月","offer":"三炷清香與一盤鮮果","custom":"先拜天公爐，再入殿參拜，最後擲筊請示。","wish":"闔家平安、出入順利、事業興旺","grand":true},
 parthenon:{"rare":"傳說級","name":"帕德嫩神廟","type":"plain","style":"ornate","form":"大理石列柱神殿","feature":"白色石柱環繞內殿，三角山牆上嵌著金色日輪。","visit":"夕陽","legend":"傳說夕陽照過柱廊時，石階上最後一縷金光會指向旅人思念的家。","festival":"橄欖花祭 · 5月","offer":"一枝橄欖葉","custom":"沿柱廊漫步，在日輪下為遠行的人祝禱。","wish":"智慧、技藝、旅途平安","grand":true},
 tutPyramid:{"rare":"傳說級","name":"圖坦卡門金字塔","type":"plain","style":"ornate","form":"黃金冠頂金字塔","feature":"金色塔尖映照砂岩階層，青金石面具與一對胡狼守衛入口。","visit":"夕陽","legend":"森庭的沙海傳說裡，守門的胡狼每夜輪流醒來，替迷航的船點亮塔尖。","festival":"金砂祭 · 10月","offer":"青金石珠","custom":"站在兩方尖碑之間，把想要守護的記憶留在心中。","wish":"守護、安眠、重逢","grand":true},
 mayaTemple:{"rare":"傳說級","name":"瑪雅大神廟","type":"forest","style":"aged","form":"雨林九層石殿","feature":"石階越過九層臺基，羽蛇守在長階兩側，頂殿鑲有翠玉日輪。","visit":"雨天","legend":"相傳第一滴雨水落在石階上，羽蛇就會甦醒，把雨季帶回林間。","festival":"迎雨祭 · 6月","offer":"可可豆與玉米","custom":"面向頂殿，聆聽雨水落在石階上的回聲。","wish":"雨水、豐收、萬物生長","grand":true},
@@ -1658,6 +1662,296 @@ function wonderLeaves(u,t,b,r,colors){
  }
 }
 switch(family){
+case 'moai':{
+ const basalt=0x4a4541,rubble=0x5a534c,night=0x3a3532,tuff=0x8a8073,scoria=0xa5412e;
+ // Turf, then the ahu: a long rubble platform with a cobbled ramp on its landward face.
+ slab(0,.067,0,.976,.977,0x8c9a52);
+ A('box',basalt,0,.135,-.27,.92,.1,.26);
+ A('box',rubble,0,.21,-.28,.86,.06,.2);
+ for(let j=0;j<17;j++)A('box',j%2?rubble:0x3e3a38,-.432+j*.054,.165,-.137,.05,.045,.03);
+ for(let r=0;r<4;r++)for(let j=0;j<18;j++)
+  A('ball',pick([0x6a6058,0x7f7362,0x5a534c,0x8d7f6c],i+j+r*7),-.43+j*.0505+(r%2?.02:0),.165-r*.022,-.118+r*.027,.027,.03,.02);
+ function stand(u,t,b,H,hat,eyes,tone,sink=0,ry=0){
+  const q=H/hr,cs=Math.cos(ry),sn=Math.sin(ry);
+  for(const [g,c,px,py,pz,sx,sy,sz] of moaiParts(hat,eyes,tone)){
+   const yy=py*H-sink;if(yy+sy*H/2<.01)continue;
+   A(g,c,u+(px*cs+pz*sn)*q,b+yy,t+(-px*sn+pz*cs)*q,sx*q,sy*H,sz*q,0,ry,0)
+  }
+ }
+ // Five ancestors with their backs to the sea. The tallest has had its coral eyes set back in.
+ for(const [k,[H,hat,eyes]] of [[.5,true,false],[.58,false,false],[.68,true,true],[.6,true,false],[.5,false,false]].entries())
+  stand((k-2)*.172,-.285,.24,H,hat,eyes,k);
+ // The dance ground: a ring of low stones round a fire that is never let go out.
+ for(let j=0;j<12;j++){const a=tau*j/12;A('rock',j%3?rubble:tuff,.02+.17*Math.sin(a),.1,.2+.17*Math.cos(a),.03,.035+.02*rng(i+j),.026,0,a)}
+ A('cyl',night,.02,.085,.2,.06,.025,.06);
+ for(let j=0;j<5;j++){const a=tau*j/5;A('rock',0x2a2523,.02+.045*Math.sin(a),.1,.2+.045*Math.cos(a),.018,.02,.016,0,a)}
+ const flame=moving('votive',.02,.105,.2,i);flame.userData.rest=height;
+ jewel(flame,'leaf',0xff9932,0,.05,0,.034,.07,.034,.7);jewel(flame,'gem',0xffe194,-.005,.085,.004,.02,.09,.02,.8,0,0,-.19);
+ glow(x+.02*w,y+.2*height,z+.2*w,.8);
+ // One that fell on its face, its topknot rolled away; two more left unfinished in the slope.
+ A('box',tuff,-.3,.115,.34,.2,.06,.1,0,.35);A('box',0x7d7468,-.2,.117,.305,.09,.07,.085,0,.35);A('box',0x4f4841,-.33,.15,.352,.15,.012,.03,0,.35);
+ A('cyl',scoria,-.1,.125,.42,.036,.07,.036,Math.PI/2,0,.5);
+ stand(.34,.3,.07,.62,false,false,1,.3,-.5);stand(.2,.4,.07,.46,false,false,2,.22,.3);
+ A('rock',rubble,.39,.09,.22,.06,.05,.05,0,1);A('rock',basalt,.27,.085,.44,.04,.03,.04,0,2);
+ // Reed torches, and a boulder cut with the bird-man.
+ for(const s of sides){
+  A('cyl',0x7a5a3a,s*.42,.2,.06,.008,.26,.008);A('trunk',0xb08f52,s*.42,.34,.06,.016,.04,.016,Math.PI);
+  A('gem',0xff8a2a,s*.42,.39,.06,.014,.05,.014,0,0,0,.85);glow(x+s*.42*w,y+.39*height,z+.06*w,.5)
+ }
+ A('rock',0x6a6058,-.4,.12,.16,.07,.1,.06,0,.4);
+ for(const [du,dh,len,rz] of [[0,.0,.05,.4],[.012,.03,.03,-.7],[-.015,.035,.025,1.2],[.02,-.03,.03,1.4]])A('box',0xc9c0ae,-.4+du,.14+dh,.218,len,.008,.004,0,.2,rz);
+ for(let j=0;j<10;j++){const u=(rng(i+j*13)-.5)*.9,t=.02+rng(i+j*17)*.44;if(Math.hypot(u-.02,t-.2)<.2)continue;for(let k=0;k<3;k++)A('leaf',k%2?0xc2b45a:0x9aa046,u+(k-1)*.012,.1,t,.008,.05+.02*k,.008,0,0,(k-1)*.3)}
+ break
+}
+case 'olympus':{
+ const marble=0xfffaf0,veined=0xeee6d6,shade=0xcfc7b6,aureate=0xe2b84c,ormolu=0xc79a3c,azure=0x3f6fc4,cloud=0xffffff,mist=0xf1f5fb;
+ const mid=-.07,W=.25,D=.27;
+ slab(0,.067,0,.976,.977,0xe9e2d0);
+ // A bank of cloud laps at a three-stepped podium.
+ for(let j=0;j<3;j++)A('box',j===1?veined:marble,0,.116+j*.05,mid,.84-j*.07,.052,.82-j*.07);
+ for(let j=0;j<22;j++){
+  const a=tau*j/22+.1,sq=Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a))),u=.46*Math.cos(a)/sq,t=mid+.45*Math.sin(a)/sq;
+  if(Math.abs(u)<.2&&t>.3)continue;
+  for(let k=0;k<3;k++)A('ball',k===1?cloud:mist,u+(k-1)*.045+(rng(i+j)-.5)*.03,.105+.03*(k%2)+.03*rng(i+j*5),Math.min(.47,t+(rng(i+j+k)-.5)*.04),.062+.02*rng(i+j+k*3),.05,.045)
+ }
+ // The cella, behind doors of blue and gold.
+ A('box',0xf3ead8,0,.5,mid,.36,.5,.4);
+ A('box',azure,0,.47,mid+.202,.13,.4,.012);
+ for(const d of sides){
+  A('box',ormolu,d*.031,.46,mid+.21,.054,.37,.01);
+  for(let k=0;k<4;k++)A('box',aureate,d*.031,.31+k*.1,mid+.217,.036,.07,.006);
+  A('box',veined,d*.08,.48,mid+.205,.03,.43,.03)
+ }
+ A('box',veined,0,.7,mid+.207,.2,.04,.03);
+ function column(a,b){
+  A('cyl',shade,a,.256,b,.03,.03,.03);
+  A('doric',marble,a,.27,b,.0235,.47,.0235);
+  A('cyl',veined,a,.747,b,.025,.02,.025);
+  A('capital',marble,a,.775,b,.034,.042,.034);
+  A('box',veined,a,.808,b,.066,.026,.066)
+ }
+ // Twelve great columns to a side of the sky: six across, and the flanks between.
+ for(const s of sides){
+  for(let k=0;k<6;k++)column(W*(2*k/5-1),mid+s*D);
+  for(let k=1;k<7;k++)column(s*W,mid+D*(2*k/7-1))
+ }
+ for(const [h,q,r,c] of [[.842,.044,.6,marble],[.874,.022,.612,aureate],[.9,.034,.64,veined]])A('box',c,0,h,mid,r,q,r+.06);
+ for(const s of sides){
+  for(let j=-6;j<=6;j++)A('box',azure,j*.045,.874,mid+s*.337,.018,.024,.012);
+  const t=mid+s*.335;
+  A('pediment',veined,0,.917,t,.318,.25,.036);
+  A('pediment',azure,0,.93,t+s*.02,.272,.205,.014);
+  for(const d of sides)rod(aureate,[d*.33,.925,t+s*.028],[0,1.178,t+s*.028],.011,'box');
+  // An eagle spreads its wings in the gable.
+  disc(0,1.0,t+s*.03,.04,aureate,.02,.25);
+  for(const d of sides){A('leaf',aureate,d*.07,1.0,t+s*.034,.05,.022,.008,0,0,d*.35);A('leaf',ormolu,d*.12,.985,t+s*.034,.04,.016,.008,0,0,d*.2)}
+  A('gem',aureate,0,1.21,t,.016,.07,.012);
+  for(const d of sides)A('leaf',aureate,d*.325,.95,t,.018,.045,.012,0,0,-d*.5)
+ }
+ const slope=Math.atan2(.25,.325*hr),run=Math.hypot(.325,.25/hr);
+ for(const s of sides){
+  for(let k=0;k<22;k++)A('box',k%2?aureate:ormolu,s*.162,1.045,mid+(k-10.5)*.0312,run,.04,.032,0,0,-s*slope);
+  A('box',aureate,s*.326,.925,mid,.02,.03,.69)
+ }
+ A('box',aureate,0,1.178,mid,.03,.04,.7);
+ // The thunderbolt keeps its own weather above the ridge.
+ const bolt=moving('bolt',0,1.44,mid);
+ jewel(bolt,'boltSeal',0xfff3a0,0,0,-.012,.105,.29,.1,.78);
+ glow(x,y+1.44*height,z+mid*w,1.1);
+ for(const [du,dh,dt,r] of [[-.11,1.3,.02,.07],[.1,1.32,-.03,.08],[0,1.27,.05,.06],[-.04,1.29,-.06,.06],[.16,1.27,.03,.045],[-.17,1.28,-.02,.045]])
+  A('ball',r>.06?cloud:mist,du,dh,mid+dt,r,.06,r*.72);
+ stairsTo(0,.475,.27,.3,.09,.241,6,marble);
+ for(const s of sides){
+  A('box',veined,s*.168,.17,.375,.03,.16,.215);
+  // Eagles on their pillars, and the fires that are never let die.
+  A('box',veined,s*.27,.11,.42,.07,.05,.07);
+  A('doric',marble,s*.27,.135,.42,.02,.27,.02);A('capital',marble,s*.27,.42,.42,.03,.035,.03);A('box',veined,s*.27,.445,.42,.058,.02,.058);
+  A('leaf',aureate,s*.27,.505,.42,.017,.05,.02);A('ball',aureate,s*.27,.565,.428,.012,.02,.012);A('pine',ormolu,s*.27,.562,.447,.005,.02,.005,Math.PI/2);
+  A('box',ormolu,s*.27,.468,.408,.016,.02,.03,.5);
+  for(const d of sides){A('leaf',aureate,s*.27+d*.04,.548,.414,.036,.014,.012,0,0,d*.75);A('leaf',ormolu,s*.27+d*.066,.585,.414,.026,.012,.01,0,0,d*1.0)}
+  brazier(s*.2,mid+.3,.241,veined,ormolu);
+  // Laurels at the back corners.
+  A('trunk',0x6a5140,s*.4,.17,-.4,.012,.18,.012);
+  for(let k=0;k<4;k++)A('leaf',k%2?0x4f7f45:0x66934d,s*.4+.03*Math.cos(k*1.6),.29+.025*(k%2),-.4+.03*Math.sin(k*1.6),.045,.06,.045);
+  A('ball',0xf2c23c,s*.4+.04,.27,-.37,.009,.014,.009,0,0,0,.25)
+ }
+ break
+}
+case 'valhalla':{
+ const tar=0x3f2e24,timber=0x6e4a30,carve=0x9a6a3c,shingle=0x4a3a32,slate=0x5a4638,shield=0xe0b040,blood=0xa8322a,iron=0x3a3d44,snow=0xf2f6f8,granite=0x7d848a;
+ const mid=-.1;
+ slab(0,.067,0,.976,.977,0xdfe6ea);
+ // Bifröst rises behind the hall.
+ for(const [b,col] of [0xe8463a,0xf08a2e,0xf2d23c,0x4fbf5a,0x3fa8e0,0x4a5fd0,0x8a55c8].entries()){
+  const Ru=.47-b*.014,Rv=1.62-b*.027;
+  for(let k=0;k<30;k++){
+   const a=Math.PI*(k+.5)/30,du=-Ru*w*Math.sin(a),dv=Rv*height*Math.cos(a);
+   A('box',col,Ru*Math.cos(a),.08+Rv*Math.sin(a),-.455,Math.hypot(du,dv)*Math.PI/30/w*1.08,.014*hr,.012,0,0,Math.atan2(dv,du),.5)
+  }
+ }
+ // Stone footing, tarred staves, and three steep roofs one above another.
+ A('box',granite,0,.12,mid,.86,.08,.5);
+ A('box',timber,0,.26,mid,.76,.2,.42);
+ for(const s of sides){
+  for(let j=0;j<17;j++){const u=-.37+j*.04625;if(s>0&&Math.abs(u)<.07)continue;A('box',tar,u,.26,mid+s*.212,.012,.2,.01)}
+  for(let j=0;j<9;j++)A('box',tar,s*.382,.26,mid-.2+j*.05,.01,.2,.012)
+ }
+ gable(0,.355,mid,.86,.54,.22,shingle);
+ A('box',timber,0,.6,mid,.6,.26,.24);
+ for(const s of sides)for(let j=0;j<13;j++)A('box',tar,-.288+j*.048,.6,mid+s*.122,.012,.26,.01);
+ gable(0,.715,mid,.7,.36,.25,slate);
+ A('box',timber,0,.98,mid,.28,.14,.11);
+ gable(0,1.04,mid,.36,.2,.2,shingle);
+ A('pine',slate,0,1.245,mid,.03,.2,.03);A('pine',shield,0,1.44,mid,.012,.1,.012);A('ball',shield,0,1.5,mid,.012,.02,.012,0,0,0,.3);
+ // A dragon rears from each end of every ridge.
+ function dragon(u0,h0,s,q=1){
+  rod(carve,[u0,h0,mid],[u0+s*.04*q,h0+.07*q,mid],.011*q,'box');
+  rod(carve,[u0+s*.04*q,h0+.07*q,mid],[u0+s*.075*q,h0+.1*q,mid],.011*q,'box');
+  A('box',carve,u0+s*.09*q,h0+.108*q,mid,.045*q,.036*q,.022*q,0,0,s*.25);
+  A('box',blood,u0+s*.118*q,h0+.092*q,mid,.03*q,.01*q,.012*q,0,0,-s*.2);
+  A('gem',shield,u0+s*.07*q,h0+.145*q,mid,.007*q,.03*q,.007*q,0,0,s*.5);
+  for(const d of sides)A('ball',shield,u0+s*.095*q,h0+.118*q,mid+d*.012*q,.005*q,.008*q,.004*q,0,0,0,.6)
+ }
+ for(const s of sides){dragon(s*.43,.575,s,1.15);dragon(s*.35,.965,s);dragon(s*.18,1.24,s,.8)}
+ // The roof of Valhalla is laid with golden shields.
+ const lay=(u,h,t,r,col,tilt,e)=>{A('shrineDisc',col,u,h,t,r,.014,r,tilt,0,0,e);A('ball',iron,u,h+.012,t+Math.sign(tilt)*.003,r*.3,.012,r*.3)};
+ for(const s of sides){
+  const a1=Math.atan2(.22*height,.27*w),a2=Math.atan2(.25*height,.18*w),a3=Math.atan2(.2*height,.1*w);
+  for(let j=-8;j<=8;j++){if(s>0&&Math.abs(j)<3)continue;lay(j*.048,.355+.22*.2+.062,mid+s*.27*.8,.021,j%2?shield:blood,s*a1,j%2?.22:0)}
+  for(let j=-6;j<=6;j++)lay(j*.05,.715+.25*.2+.062,mid+s*.18*.8,.021,j%2?blood:shield,s*a2,j%2?0:.22);
+  for(let j=-3;j<=3;j++)lay(j*.048,1.04+.2*.22+.06,mid+s*.1*.78,.018,j%2?shield:blood,s*a3,j%2?.22:0)
+ }
+ // Porch: a carved door under crossed gable boards.
+ const P=mid+.31,pa=Math.atan2(.17*height,.115*w),pl=Math.hypot(.115,.17/hr);
+ for(const s of sides){
+  A('box',carve,s*.1,.27,P+.07,.022,.24,.022);A('box',tar,s*.1,.27,P-.02,.02,.24,.02);
+  A('box',slate,s*.057,.475,P+.02,pl*1.12,.03,.22,0,0,-s*pa);
+  if(season==='winter')A('box',snow,s*.057,.5,P+.02,pl,.02,.2,0,0,-s*pa);
+  rod(carve,[s*.125,.385,P+.135],[-s*.03,.615,P+.135],.011,'box');
+  A('box',blood,-s*.04,.63,P+.135,.03,.022,.012,0,0,s*.6)
+ }
+ A('pediment',timber,0,.39,P+.12,.108,.165,.012);
+ disc(0,.45,P+.13,.028,shield,.012,.25);A('ball',iron,0,.45,P+.138,.009,.014,.004);
+ A('box',tar,0,.265,mid+.222,.11,.21,.014);
+ for(const [h,ww] of [[.19,.11],[.27,.11],[.345,.11]])A('box',shield,0,h,mid+.231,ww,.012,.005);
+ for(const d of sides){A('box',carve,d*.064,.27,mid+.228,.016,.24,.016);A('shrineHoop',shield,d*.02,.27,mid+.236,.01,.01*hr,.01)}
+ A('box',carve,0,.385,mid+.228,.15,.02,.016);
+ stairsTo(0,.3,P-.02,.2,.07,.16,3,granite);
+ // Huginn and Muninn on the ridge.
+ for(const s of sides){
+  const u=s*.13,h=.985;
+  A('leaf',0x1c1c22,u,h,mid,.02,.022,.012,0,0,s*.3);A('ball',0x1c1c22,u+s*.018,h+.022,mid,.011,.016,.01);
+  A('gem',0x3a3d44,u+s*.034,h+.02,mid,.01,.007,.005);A('box',0x1c1c22,u-s*.026,h-.004,mid,.03,.008,.012,0,0,s*.35)
+ }
+ // Geri and Freki sit either side of the steps.
+ for(const s of sides){
+  const u=s*.2,t=.31,fur=s>0?0x9aa0a6:0x6f757b;
+  A('box',granite,u,.095,t,.07,.05,.09);
+  A('leaf',fur,u,.19,t-.012,.026,.075,.034,-.25);A('leaf',fur,u,.25,t+.012,.022,.04,.024);
+  A('box',fur,u,.275,t+.03,.03,.03,.03);A('box',0xcfd4d8,u,.265,t+.052,.016,.016,.024);A('ball',0x1c1c22,u,.268,t+.066,.006,.008,.004);
+  for(const d of sides){A('gem',fur,u+d*.011,.305,t+.022,.006,.022,.006);A('box',fur,u+d*.014,.14,t+.022,.01,.07,.012);A('ball',0xf2d23c,u+d*.009,.282,t+.046,.003,.005,.002,0,0,0,.6)}
+  A('leaf',fur,u+s*.02,.135,t-.045,.01,.02,.04,0,s*.6)
+ }
+ // Rune stones and watch fires.
+ for(const s of sides){
+  const u=s*.4,t=.36;
+  A('rock',0x5c6268,u,.09,t,.05,.04,.04,0,s);A('box',granite,u,.24,t,.07,.3,.022,0,-s*.25,s*.05);A('box',0x8c9399,u,.395,t,.05,.03,.022,0,-s*.25,s*.05);
+  for(let j=0;j<5;j++)A('box',0x79d8ff,u+(j%2?.012:-.012)-s*.003,.15+j*.045,t+.013,.006,.03,.004,0,-s*.25,j%3?.5:-.5,.8);
+  if(season==='winter')A('leaf',snow,u,.412,t,.03,.012,.014,0,-s*.25);
+  glow(x+u*w,y+.25*height,z+(t+.03)*w,.45);
+  brazier(s*.3,.42,.07,granite,iron)
+ }
+ for(const s of sides)pineTree(s*.43,-.36,.07,.62,season==='winter');
+ break
+}
+case 'taiwanTemple':{
+ const brick=0xa63c2c,cinnabar=0xb8322a,tile=0xd0602e,jade=0x2e8a5a,aureate=0xf0c040,granite=0xb9bcb8,chalk=0xe9e2d2,azure=0x2f6fb0,soot=0x2b1e1c,bronze=0x9a7a3a,paper=0xe2382c;
+ slab(0,.067,0,.976,.977,0xa94c36);
+ for(let j=-4;j<=4;j++){A('box',0x8f3d2b,j*.105,.104,.33,.004,.004,.3);if(j>-2)A('box',0x8f3d2b,0,.104,.33+j*.035,.94,.004,.004)}
+ A('box',granite,0,.105,-.12,.92,.06,.64);
+ // 正殿, with a second eave, behind 三川殿.
+ const B=-.27,F=.03;
+ palace(0,B,.3,.1,.16,.34,cinnabar,tile,brick,jade);
+ A('box',brick,0,.9,B,.38,.18,.13);
+ for(const s of sides)for(let k=-2;k<=2;k++)A('box',k%2?azure:jade,k*.07,.9,B+s*.067,.05,.1,.006);
+ longRoof(0,.985,B,.29,.115,.2,tile,jade);
+ palace(0,F,.25,.075,.16,.24,cinnabar,tile,brick,jade);
+ // Swallowtail ridges set with cut porcelain: two dragons contend for the pearl.
+ function swallow(h,t,half,rise){
+  const n=10,cols=[jade,0xe8372f,aureate,azure,chalk];
+  for(let k=-n;k<=n;k++){
+   const a=k/n,m=Math.abs(a),y=h+rise*Math.pow(m,2.6),rz=Math.sign(a)*Math.atan(rise*2.6*Math.pow(m,1.6)/(half*hr));
+   A('box',jade,half*a,y,t,half/n*1.12,.04,.03,0,0,rz);
+   if(k%2&&m<.86)A('gem',cols[(k+n)%5],half*a,y+.035,t,.012,.022,.008,0,0,rz)
+  }
+  for(const s of sides)for(const d of sides)rod(jade,[s*half,h+rise,t+d*.004],[s*(half+.07),h+rise+.11,t+d*.016],.006,'box')
+ }
+ function dragons(h,t,q){
+  A('cyl',aureate,0,h+.02,t,.014*q,.03,.014*q);A('ball',0xff6a3a,0,h+.062*q+.02,t,.02*q,.03*q,.02*q,0,0,0,.6);
+  for(const s of sides){
+   let last=null;
+   for(let k=0;k<9;k++){
+    const pth=k/8,u=s*(.045+.2*pth)*q,y=h+.03+(.035*Math.sin(pth*7+1)+.035*pth+.02)*q,pt=[u,y,t];
+    if(last)rod(k%2?0x2e9c6a:0x3fb37f,last,pt,.012*q*(1-.5*pth),'box');
+    if(k&&k%2===0)A('gem',aureate,u,y+.022*q,t,.006*q,.018*q,.004*q);
+    last=pt
+   }
+   A('box',0x2e9c6a,s*.04*q,h+.075*q+.03,t,.034*q,.034*q,.016*q,0,0,s*.3);A('box',0xe8372f,s*.022*q,h+.062*q+.03,t,.02*q,.008*q,.01*q);
+   for(const d of sides)A('gem',aureate,s*.05*q,h+.105*q+.03,t+d*.006,.004*q,.022*q,.004*q,0,0,-s*.5)
+  }
+ }
+ swallow(1.2,B,.29,.1);dragons(1.215,B,.85);
+ swallow(.685,F,.335,.11);dragons(.7,F,1);
+ // The 三川殿 front: plaque, couplets, door gods, dragon pillars and a row of lanterns.
+ const face=F+.075;
+ A('box',aureate,0,.435,face+.012,.11,.058,.01);A('box',azure,0,.435,face+.018,.096,.044,.008);
+ for(let k=-1;k<=1;k++)A('box',aureate,k*.026,.435,face+.023,.014,.026,.004);
+ for(const s of sides){
+  A('box',cinnabar,s*.105,.27,face+.008,.02,.19,.008);for(let k=0;k<5;k++)A('box',aureate,s*.105,.2+k*.035,face+.013,.01,.016,.003);
+  A('box',azure,s*.036,.27,face-.002,.03,.1,.006);A('ball',0xf6d2bc,s*.036,.335,face,.011,.016,.004);A('box',aureate,s*.036,.31,face+.001,.036,.012,.004);
+  for(const u of [.085,.2]){
+   post(s*u,face+.05,.155,.24,.013,granite);
+   for(let k=0;k<8;k++){const a=k*1.15;A('ball',k%2?jade:0x3fb37f,s*u+.017*Math.cos(a),.18+k*.026,face+.05+.017*Math.sin(a),.008,.012,.008)}
+   A('box',jade,s*u+.012,.39,face+.062,.022,.02,.014)
+  }
+ }
+ for(let j=-4;j<=4;j++)lamp(j*.062,.452-.008*Math.abs(j%2),face+.066,paper,j?.017:.024);
+ stairsTo(0,.25,.2,.3,.07,.135,3,granite);
+ // 天公爐: a three-legged censer, its smoke turning in the air.
+ const C=.335;
+ for(let k=0;k<3;k++)A('cyl',bronze,.032*Math.sin(k*2.094),.1,C+.032*Math.cos(k*2.094),.009,.06,.009);
+ A('ball',bronze,0,.185,C,.058,.07,.058);A('cyl',aureate,0,.185,C,.06,.012,.06);A('cyl',aureate,0,.235,C,.064,.014,.064);A('cyl',0xd9d2c4,0,.244,C,.054,.006,.054);
+ for(const s of sides){A('box',aureate,s*.068,.25,C,.01,.06,.022);A('box',aureate,s*.062,.285,C,.022,.012,.022)}
+ for(let k=-2;k<=2;k++){A('cyl',0x8a5a3a,k*.012,.29,C+.004*(k%2),.0025,.09,.0025);A('ball',0xff6a3a,k*.012,.337,C+.004*(k%2),.005,.007,.005,0,0,0,.95)}
+ const smoke=moving('fireflies',0,.4,C,i*.3);
+ for(let k=0;k<7;k++)jewel(smoke,'ball',k%2?0xcfd0d6:0xdfe0e4,.014*Math.cos(k*1.3)*(1+k*.25),-.07+k*.04,.014*Math.sin(k*1.3)*(1+k*.25),.005+k*.0022,.014+k*.004,.005+k*.0022,.1);
+ glow(x,y+.3*height,z+C*w,.6);
+ // Stone lions.
+ for(const s of sides){
+  const u=s*.17,t=.25,st=0xc9ccc8;
+  A('box',granite,u,.105,t,.064,.07,.074);A('box',0xa9aeae,u,.145,t,.07,.014,.08);
+  A('leaf',st,u,.2,t-.008,.026,.058,.034,-.2);A('rock',st,u,.262,t+.012,.027,.042,.028,0,s);
+  for(let k=0;k<5;k++)A('ball',0xaeb2ae,u+.024*Math.cos(k*1.26),.262+.03*Math.sin(k*1.26),t-.004,.011,.016,.012);
+  A('box',st,u,.25,t+.036,.018,.018,.014);A('box',cinnabar,u,.242,t+.044,.012,.006,.004);
+  for(const d of sides){A('ball',soot,u+d*.01,.272,t+.036,.003,.005,.002);A('box',st,u+d*.016,.17,t+.022,.011,.05,.012)}
+  A('ball',s>0?paper:st,u-s*.014,.16,t+.036,.011,.016,.011)
+ }
+ // 金爐 for the paper offerings, and a pole of lanterns.
+ const K=.385;
+ A('cyl',granite,K,.1,.36,.058,.05,.058);A('cyl',brick,K,.2,.36,.046,.16,.046);
+ A('box',0x1a1210,K-.03,.19,.36+.03,.03,.075,.03,0,-.785);A('ball',0xff7a2a,K-.026,.175,.36+.026,.014,.018,.014,0,0,0,.95);glow(x+(K-.04)*w,y+.19*height,z+.4*w,.42);
+ canopy(K,.28,.36,.078,.078,.06,tile,true,aureate);A('cyl',brick,K,.36,.36,.032,.09,.032);canopy(K,.4,.36,.056,.056,.05,tile,true,aureate);A('gem',aureate,K,.49,.36,.01,.045,.01);
+ A('cyl',granite,-K,.09,.36,.03,.03,.03);A('cyl',cinnabar,-K,.42,.36,.007,.66,.007);A('ball',aureate,-K,.76,.36,.012,.018,.012,0,0,0,.3);
+ A('box',cinnabar,-K,.7,.36,.1,.012,.008);
+ for(const d of sides)for(let k=0;k<3;k++)lamp(-K+d*.042,.64-k*.085,.36,paper,.018);
+ // Strings of lanterns run from the eaves out to the corner posts.
+ for(const s of sides){
+  const a=[s*.31,.5,face+.06],b=[s*.455,.34,.47];
+  A('cyl',cinnabar,b[0],.2,b[2],.006,.27,.006);rod(soot,a,b,.003);
+  for(let k=1;k<=4;k++){const q=k/5;lamp(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q-.04-.03*Math.sin(q*Math.PI),a[2]+(b[2]-a[2])*q,paper,.014)}
+ }
+ break
+}
 case 'parthenon':{
  const stone=0xf2dfba,marble=0xfff0cf,shadow=0xb8a486,seaBlue=0x294976,ochre=0xc4754b,bronze=0xaf7741;
  const mid=-.022,W=.304,D=.355;
@@ -3275,6 +3569,10 @@ const cityDivineNames={"trade":["千燈商神","商業與繁榮的森庭原創�
 // enshrine. Each borrows one of the twelve figure types for its 3D form and wears its own colours.
 const KAMI_URL='https://d-museum.kokugakuin.ac.jp/eos/';
 const KAMI_EXTRA={
+ makemake:{name:'馬奇馬奇',desc:'復活節島傳說中的創造神，鳥人信仰的主神',url:'#',base:'mountain',title:'鳥人石面之御影',color:0xe8905a,hue:20,pal:[0x7a3b28,0xf4e4c4,0xe0a040,0x2a1c18,0xc99672,0xb5452f,0xfff0d0],oracles:['大海再寬，也有一隻鳥先飛了過去。','祖先看著你，不是為了責備，是為了陪你。','石頭很慢，可是它記得一切。']},
+ zeus:{name:'宙斯',desc:'希臘神話的眾神之王，掌管天空與雷霆',url:'#',base:'mountain',title:'雷霆王座之御影',color:0xffe08a,hue:45,pal:[0xf4f1e8,0xffe9b0,0xe2b84c,0xe6e6ee,0xf0c8a8,0x4a7fd0,0xfff3b0],oracles:['雷聲過後，天空總會更晴朗。','站得越高，越要看得見山腳下的人。','行事公正的人，連閃電都為他讓路。']},
+ odin:{name:'奧丁',desc:'北歐神話的眾神之父，智慧、詩歌與戰士的守護者',url:'#',base:'royalGuardian',title:'渡鴉長槍之御影',color:0x9fc4e8,hue:205,pal:[0x26374f,0xcfd9e6,0xd9b25a,0xdfe3ea,0xe8c4a6,0x4f7fa8,0xbfe3ff],oracles:['智慧要用代價去換，但從來不虧。','今天該做的事，別留給諸神的黃昏。','渡鴉飛得再遠，傍晚也會回家。']},
+ mazu:{name:'天上聖母（媽祖）',desc:'守護航海人與漁民的海上女神',url:'#',base:'water',title:'海上慈光之御影',color:0xff9a7a,hue:10,pal:[0xb8322a,0xfff0d8,0xf0c040,0x2a1d22,0xf6d2bc,0xe8a23a,0xffe9a8],oracles:['風浪再大，燈火都在港口等你。','出門平安，回家就是最大的福氣。','心誠則靈，但該做的準備一樣不能少。']},
  raihoushin:{name:'天外來訪神',desc:'自星空彼方降臨的訪客，森庭原創神明',url:'#',base:'skyTransit',title:'圓盤光輪之御影',color:0x9dffc8,hue:150,pal:[0x3a2f6a,0xe8fff4,0x7dffb0,0x1c1830,0xbfe6d8,0x9a62e6,0xd8fff0],oracles:['你仰望的星星，也正在看著你。','陌生的來客，往往帶著最好的禮物。','世界很大，別急著說不可能。']},
  hoshiwatari:{name:'星海航路神',desc:'銀河、星辰與遠航的森庭原創神明',url:'#',base:'skyTransit',title:'星圖羅盤之御影',color:0xbfd4ff,hue:225,pal:[0x1c2452,0xf0f4ff,0xffe08a,0x10142c,0xf2d2bc,0x6f8fe8,0xdfe8ff],oracles:['再遠的星，也是一步一步靠近的。','迷航的時候，先找到自己的北極星。','出發吧，港口永遠為你亮著燈。']},
  tenjin:{name:'天神（菅原道真公）',desc:'學問、書法與誠心的神明',base:'plain',title:'梅香之御影',color:0xf2a7c0,hue:300,pal:[0x6a2f5a,0xfff0f4,0xe8c06a,0x2b2530,0xffd9c0,0xd8749a,0xff9ac0],oracles:['筆下一字一句，都是走向明日的路。','梅花不爭春，卻最先開。','誠心所至，學無止境。']},
@@ -3303,7 +3601,7 @@ const KAMI_EXTRA={
  sukunahikona:{name:'少名毘古那神',desc:'醫藥、溫泉與釀酒的小小神明',base:'plain',scale:.74,title:'藥湯之御影',color:0xa8e0c8,hue:120,pal:[0x3a8a6a,0xf0fff4,0xf0d070,0xe8e8e0,0xf0c0a0,0x7ac8a0,0xc8ffe0],oracles:['泡一泡湯，病去一半。','身體小，本事不必小。','一杯好酒，一夜好眠。']},
 };
 for(const [id,d] of Object.entries(KAMI_EXTRA))d.id=id;
-const FAMILY_KAMI={alien:'raihoushin',stellar:'hoshiwatari',tenmangu:'tenjin',hachiman:'hachimanGod',onbashira:'takeminakata',sengen:'sakuya',benten:'benzaiten',ebisu:'ebisuGod',tanabata:'tanabataGod',ookami:'makami'};
+const FAMILY_KAMI={moai:'makemake',olympus:'zeus',valhalla:'odin',taiwanTemple:'mazu',alien:'raihoushin',stellar:'hoshiwatari',tenmangu:'tenjin',hachiman:'hachimanGod',onbashira:'takeminakata',sengen:'sakuya',benten:'benzaiten',ebisu:'ebisuGod',tanabata:'tanabataGod',ookami:'makami'};
 const KAMI_ROSTER={sea:['sumiyoshi','munakata','shiotsuchi'],water:['takaokami','seoritsu'],rice:['toyouke','ukemochi'],mountain:['iwanaga','shirayama','sarutahiko'],forest:['kayano','itakeru'],plain:['ubusuna','uzume','omoikane','sukunahikona']};
 function extraKami(a,seed){const f=a.complex?.family;if(FAMILY_KAMI[f])return KAMI_EXTRA[FAMILY_KAMI[f]];if(a.lore?.g>=2&&!cityDivineType(f,seed)){const list=KAMI_ROSTER[a.lore.type]||[],j=Math.floor(rng(seed+977)*(list.length+1));return j?KAMI_EXTRA[list[j-1]]:null}return null}
 function kamiExtraOf(e){return e&&e.deity?KAMI_EXTRA[e.deity]||null:null}
@@ -4496,8 +4794,12 @@ function openAnimal(id){const a=faunaPlan(tiles).find(p=>p.id===id);if(!a)return
 $('animalBook').onclick=showAnimals;
 // A full landscape belongs to a newly generated main wonder. A later
 // shrine has a small garden, drawn without changing the player's map.
-const realmByFamily={parthenon:'aegean',tutPyramid:'desert',mayaTemple:'rainforest',mageTower:'astral',alien:'alien',stellar:'cosmos'};
+const realmByFamily={moai:'rapanui',olympus:'olympus',valhalla:'nordic',taiwanTemple:'formosa',parthenon:'aegean',tutPyramid:'desert',mayaTemple:'rainforest',mageTower:'astral',alien:'alien',stellar:'cosmos'};
 const realmPalette={
+ rapanui:{soil:[0x9aa35a,0xa9ac62,0x8c9a52],rim:[0x4a4541,0x5a534c,0x3e3a38],base:0x3a3532,path:[0x8d7f6c,0x7f7362,0x9a8a74],trim:0xb5452f,pool:0x3aa5b0,sea:0x1b5f8a,surf:0x58c8d0},
+ olympus:{soil:[0xa9c27c,0xb9cc8a,0x9dbb78],rim:[0xf4f1e8,0xe6e2d6,0xd8d6cc],base:0xc9c7bd,path:[0xfffaf0,0xf5efe0,0xe9e2d0],trim:0xe2b84c,pool:0x5fc4e0,sea:0x2a6fb5,surf:0x8fd8f0},
+ nordic:{soil:[0x5f7f5a,0x6b8a62,0x557552],rim:[0x6f757b,0x80868c,0x5c6268],base:0x474c52,path:[0x9a8f80,0x8c8274,0xa39888],trim:0x3f6f96,pool:0x4f9ec0,sea:0x1f4a66,surf:0x7fb6c8},
+ formosa:{soil:[0x6f9f4a,0x7fae52,0x639444],rim:[0x8a7a66,0x9a8a74,0x77695a],base:0x5c5046,path:[0xb5553c,0xa94c36,0xc06246],trim:0xa9aeae,pool:0x3fb09a,sea:0x1d6f8f,surf:0x5fd0c0},
  aegean:{soil:[0x97aa69,0xb6b878,0xa5ae72],rim:[0xefe5c9,0xe0d5be,0xd3c7aa],base:0xc4b99e,path:[0xffefd2,0xf6e5c4,0xdccdaa],trim:0x4278a3,pool:0x42b8ba,sea:0x1d709c,surf:0x4cd8d4},
  desert:{soil:[0xe7b96d,0xe0ac60,0xeebf75],rim:[0xbd783e,0xdb9049,0xdfac69],base:0xb76a38,path:[0xf3d290,0xeec17e,0xe5af6d],trim:0x296a83,pool:0x23b4ae,sea:0x246988,surf:0x5fcbbb},
  rainforest:{soil:[0x608438,0x6e923e,0x548440],rim:[0x616345,0x657054,0x4f6548],base:0x3c5041,path:[0xb2a470,0xa4986a,0xb1a575],trim:0x268574,pool:0x3bb7a8,sea:0x1c5a63,surf:0x58b58e},
@@ -4547,7 +4849,7 @@ function sandCrest(){
 }
 G.sandCrest=sandCrest();
 function landscapeGround(realm,x,z,a,n,X,Y,Z){
- const P=realmPalette[realm],sand=realm==='desert',white=realm==='aegean',magic=realm==='astral',alien=realm==='alien',cosmos=realm==='cosmos';
+ const P=realmPalette[realm],sand=realm==='desert',olymp=realm==='olympus',white=realm==='aegean'||olymp,magic=realm==='astral',alien=realm==='alien',cosmos=realm==='cosmos',rapa=realm==='rapanui',nordic=realm==='nordic',formosa=realm==='formosa';
  const water=a.t==='water',shore=near(x,z,b=>b.t==='water',1);
  const grass=water?P.pool:a.t==='path'?P.path[2]:a.t==='rice'?0x7b774c:sand&&shore?pick([0x929b4d,0xb3ae5c],n):pick(P.soil,n);
  if(a.f)cosmosBase(x,z,n,X,Y,Z);else landPiece('box',P.base,X,Y/2-.12,Z,S-.009,Y+.24,S-.009);
@@ -4559,18 +4861,22 @@ function landscapeGround(realm,x,z,a,n,X,Y,Z){
   if(a.t==='path'&&b.t==='path'&&b.h===a.h-1)continue;
   if(water&&(b.t==='water'||!b.h)){waterfall(X,Y+.01,Z,diff,dx,dz,n,b);continue}
   if(a.f&&!b.h){const k=31*n+5*dx+dz;landPiece('rock',pick(P.rim,k),X+dx*.415+(dz?(rng(k+9)-.5)*.45:0),Y-.22,Z+dz*.415+(dx?(rng(k+4)-.5)*.45:0),.17+rng(k)*.14,.25,.23,0,rng(k+3)*4,.13);continue}
-  const cliff=white||sand,rows=cliff?a.h-b.h:Math.min(5,Math.ceil(diff/.47));
+  const cliff=white||sand||rapa,rows=cliff?a.h-b.h:Math.min(5,Math.ceil(diff/.47));
   for(let j=0;j<rows;j++){
    const k=31*n+5*dx+dz+7*j,dy=diff/rows;
    if(cliff){
     const depth=.136+rng(k)*.138,shift=(rng(k+2)-.5)*.071,xx=X+dx*.434+dz*shift,zz=Z+dz*.434+dx*shift;
     landPiece('box',pick(P.rim,k),xx,Y-(j+.5)*dy-.025,zz,dx?depth:.855,dy*.95,dz?depth:.855);
-    if(sand||rng(k+6)>.43)landPiece('box',sand?0xe9b16b:0xf3ebd5,xx,Y-j*dy-.127,zz,dx?depth+.024:.873,.083,dz?depth+.024:.873);
-    if(!j&&white&&rng(k+7)>.35)landPiece('rock',0xeee3cd,xx,Y-.216,zz,.234,.266,.238,0,k)
+    if(sand||rng(k+6)>.43)landPiece('box',sand?0xe9b16b:rapa?0x6a6058:0xf3ebd5,xx,Y-j*dy-.127,zz,dx?depth+.024:.873,.083,dz?depth+.024:.873);
+    if(!j&&(white||rapa)&&rng(k+7)>.35)landPiece('rock',rapa?0x4a4541:0xeee3cd,xx,Y-.216,zz,.234,.266,.238,0,k);
+    // 奧林帕斯: cloud gathers under the high ledges.
+    if(olymp&&j===rows-1&&a.h>=4&&a.h-b.h>=2&&rng(k+17)>.38)for(let q=0;q<3;q++)landPiece('ball',q===1?0xffffff:0xf1f5fb,X+dx*(.62+q*.05)+dz*(q-1)*.3,Y-diff+.2+rng(k+q)*.16,Z+dz*(.62+q*.05)+dx*(q-1)*.3,.24+rng(k+q+3)*.1,.1,.2,0,k+q)
    }else{
     const ox=(rng(k+9)-.5)*.379;
     landPiece('rock',pick(P.rim,k),X+dx*.424+dz*ox,Y-(j+.5)*dy,Z+dz*.424+dx*ox,.236,dy*.755,.298,.11,k,.096);
-    if(!j&&rng(k+8)>.36)landPiece('leaf',grass,X+dx*.43,Y-.041,Z+dz*.43,.261,.088,.254)
+    if(!j&&rng(k+8)>.36)landPiece('leaf',nordic&&!water?0xf2f6f8:grass,X+dx*.43,Y-.041,Z+dz*.43,.261,.088,.254);
+    // 北境: icicles under the snow lip of a tall drop.
+    if(nordic&&!j&&diff>.9&&rng(k+18)>.5)for(let q=-1;q<=1;q++)landPiece('pine',0xdcebf2,X+dx*.47+dz*q*.2,Y-.2-rng(k+q)*.08,Z+dz*.47+dx*q*.2,.022,-.2-rng(k+q+2)*.16,.022)
    }
   }
   if(realm==='rainforest'&&diff>.91&&rng(n+dx*5+dz)>.34){
@@ -4598,6 +4904,8 @@ function landscapeGround(realm,x,z,a,n,X,Y,Z){
   for(let j=0;j<2;j++)if(rng(n+40+j)>.5)landPiece('rock',pick(P.rim,n+j),X+(rng(n+50+j)-.5)*.7,Y+.03,Z+(rng(n+60+j)-.5)*.7,.05,.035,.05,0,n+j);
   return
  }
+ if(rapa&&rng(n+13)>.72)for(let j=0;j<3;j++)landPiece('rock',P.rim[j],X-.3+.3*rng(n+j),Y+.035,Z-.3+.6*rng(n+j+7),.05+.03*rng(n+j+3),.04,.055,0,n+j);
+ if(nordic&&rng(n+33)>.42)for(let j=0;j<2;j++)landPiece('leaf',0xf2f6f8,X+(rng(n+j+70)-.5)*.5,Y+.02,Z+(rng(n+j+80)-.5)*.5,.2+.12*rng(n+j),.022,.17+.1*rng(n+j+5),0,n+j);
  if(magic&&rng(n+33)>.64){
   for(let j=0;j<3;j++)landPiece('gem',j%2?0x7be5ef:0xbaa1ff,X-.27+j*.096,Y+.097,Z-.24+.13*rng(n+j),.041,.09+.11*rng(n+j*3),.041,0,0,(1-j)*.25,.32);
   return
@@ -4605,7 +4913,7 @@ function landscapeGround(realm,x,z,a,n,X,Y,Z){
  startPlant(X,Y,Z,.59);
  for(let j=0;j<5;j++){
   const k=n*27+j;
-  landPiece('leaf',pick(magic?[0x9280ce,0x888cc0]:alien?[0x6fc7a8,0x8a6fd0]:white?[0x808c47,0xb5b151]:[0x478542,0x86ad3a],k),X+(rng(k)-.5)*.73,Y+.073,Z+(rng(k+62)-.5)*.72,.032,.104,.034,0,k,(rng(k+11)-.5)*.92)
+  landPiece('leaf',pick(magic?[0x9280ce,0x888cc0]:alien?[0x6fc7a8,0x8a6fd0]:rapa?[0xc2b45a,0x9aa046]:olymp?[0x9dbb78,0xd8d6a0]:nordic?[0x5a7a56,0x8f6f9f]:formosa?[0x4f9a3e,0x8fc24a]:white?[0x808c47,0xb5b151]:[0x478542,0x86ad3a],k),X+(rng(k)-.5)*.73,Y+.073,Z+(rng(k+62)-.5)*.72,.032,.104,.034,0,k,(rng(k+11)-.5)*.92)
  }
  endPlant()
 }
@@ -4729,8 +5037,207 @@ function cosmosScenery(a,n,X,Y,Z){
  for(let i=0;i<3;i++)put('box',0xff9a4a,Math.sin(turn+i*2)*.17,.17+i*.06,Math.cos(turn+i*2)*.17,.02,.1,.02,rng(n+i),turn+i,.4,.8);
  return true
 }
+// 摩艾: one list of parts serves the temple and the lone statues in the grass. Front is +Z;
+// x and z are in statue widths (q), y in statue heights (H).
+function moaiParts(hat,eyes,tone=0){
+ const c=[0x8a8073,0x7d7468,0x93897b][tone%3],d=0x4f4841,l=0xa89d8d,out=[],P=(...a)=>out.push(a);
+ P('box',c,0,.26,0,.38,.52,.25);P('box',l,0,.3,.105,.3,.34,.06);
+ for(const s of [-1,1]){P('box',d,s*.185,.25,.03,.05,.4,.2);P('box',d,s*.1,.07,.135,.17,.035,.03)}
+ P('box',c,0,.55,0,.25,.07,.2);
+ P('box',c,0,.77,.005,.3,.4,.27);
+ P('box',l,0,.875,.15,.32,.05,.07);
+ for(const s of [-1,1]){
+  P('box',d,s*.078,.826,.133,.1,.05,.02);
+  if(eyes){P('ball',0xfff6e4,s*.078,.826,.146,.04,.02,.012);P('ball',0x2a2523,s*.078,.826,.156,.017,.01,.008)}
+  P('box',c,s*.168,.75,-.02,.036,.27,.1)
+ }
+ P('box',c,0,.735,.17,.07,.2,.075);P('box',c,0,.66,.175,.115,.036,.07);
+ P('box',d,0,.615,.148,.15,.02,.03);P('box',c,0,.582,.125,.2,.05,.07);
+ if(hat){P('cyl',0xa5412e,0,1.035,0,.2,.13,.2);P('cyl',0x8f3626,0,1.125,0,.1,.055,.1)}
+ return out
+}
+function rapanuiScenery(a,n,X,Y,Z){
+ const put=(g,c,x,y,z,...rest)=>landPiece(g,c,X+x,Y+y,Z+z,...rest),r=rng(n),turn=n*2.4;
+ if(a.o==='tree'){
+  startPlant(X,Y,Z,.16);
+  if(a.v===82){
+   // Toromiro: a low, twisted little tree with yellow blossom.
+   put('trunk',0x5b4433,0,.16,0,.05,.32,.05,0,0,.2);put('trunk',0x5b4433,.07,.36,0,.035,.22,.035,0,0,-.5);
+   for(let j=0;j<4;j++){const t=turn+j*1.6;put('leaf',pick([0x6f8a3c,0x86993f,0x5d7a36],n+j),.06+.14*Math.sin(t),.46+.05*j,.14*Math.cos(t),.17,.1,.16,0,t);if(j%2)put('ball',0xf0c93e,.06+.2*Math.sin(t),.5+.05*j,.2*Math.cos(t),.03,.03,.03)}
+  }else{
+   // The island's vanished palm: a stout bottle trunk under a full crown.
+   const h=1.0+r*.4;
+   for(let i=0;i<6;i++){const t=(i+.5)/6;put('trunk',i%2?0x8a6f55:0x7a614b,0,h*t,0,.13-.035*Math.abs(t-.4),h*.19,.13-.035*Math.abs(t-.4))}
+   for(let i=0;i<9;i++)put('frond',pick([0x44702f,0x5b8a35,0x74993a],i+n),0,h-.02,0,.62,.62,.62,0,turn+i*2.398,0)
+  }
+  endPlant();return true
+ }
+ if(a.o==='flower'){
+  // Wind-combed tussock.
+  startPlant(X,Y,Z,.5);
+  for(let j=0;j<9;j++){const t=turn+j*.7,d=.05+.16*rng(n+j);put('leaf',pick([0xc8b85c,0xb1a94e,0x9aa046,0xd8c873],n+j),Math.sin(t)*d,.13,Math.cos(t)*d,.03,.17+.1*rng(n+j+9),.03,.5*Math.cos(t),0,-.5*Math.sin(t)-.25)}
+  for(let j=0;j<3;j++)put('ball',0xe9dc9a,-.1+.1*j,.3+.04*j,.06*j-.05,.018,.035,.018);
+  endPlant();return true
+ }
+ if(a.o!=='rock')return false;
+ if(a.v===84){
+  // A lone statue, sunk to its shoulders in the slope or standing on a few stones.
+  const sunk=r>.55,H=sunk?1.0:.95+r*.4,q=H,ang=turn,cs=Math.cos(ang),sn=Math.sin(ang);
+  put('rock',0x4a4541,0,.05,0,.36,.09,.32,0,turn);
+  for(const [g,c,x,y,z,sx,sy,sz] of moaiParts(!sunk&&r<.2,false,n)){
+   const yy=y*H-(sunk?H*.42:0);if(yy+sy*H/2<.02)continue;
+   put(g,c,(x*cs+z*sn)*q,yy+.06,(-x*sn+z*cs)*q,sx*q,sy*H,sz*q,0,ang,0)
+  }
+  return true
+ }
+ for(let j=0;j<3;j++)put('rock',pick([0x3e3a38,0x4a4541,0x5a534c],n+j),Math.sin(turn+j*2)*.2,.08,Math.cos(turn+j*2)*.19,.24,.13+r*.16,.22,0,turn+j);
+ if(r>.5)put('rock',0x9a3f2c,.05,.2,0,.1,.09,.1,0,turn);
+ return true
+}
+function olympusScenery(a,n,X,Y,Z){
+ const put=(g,c,x,y,z,...rest)=>landPiece(g,c,X+x,Y+y,Z+z,...rest),r=rng(n),turn=n*2.4;
+ if(a.o==='tree'){
+  startPlant(X,Y,Z,.15);
+  if(a.v===82){
+   const h=1.5+r*.7;put('trunk',0x5e4a3c,0,h*.2,0,.06,h*.4,.06);
+   for(let j=0;j<3;j++)put('leaf',[0x2f5236,0x3f683d,0x55784a][j],0,h*(.42+j*.19),0,.22-j*.05,h*(.33-j*.05),.21-j*.045,0,turn+j)
+  }else{
+   // Laurel with golden apples.
+   const h=.8+r*.3;put('trunk',0x6a5140,.03,h*.36,0,.1,h*.8,.1,0,0,-.12);
+   for(let j=0;j<5;j++){
+    const t=turn+j*1.257,x=Math.sin(t),z=Math.cos(t),w=j<4?.34:.3,dy=j<4?h*.86+.05*(j%2):h*1.1;
+    put('leaf',pick([0x4f7f45,0x66934d,0x7fa85a],n+j),.04+(j<4?x*.26:0),dy,j<4?z*.26:0,w,w*.72,w,0,t);
+    if(j<4&&rng(n+j+5)>.35)put('ball',0xf2c23c,.04+x*.42,dy-.1,z*.42,.045,.045,.045,0,0,0,.25)
+   }
+  }
+  endPlant();return true
+ }
+ if(a.o==='flower'){
+  startPlant(X,Y,Z,.48);
+  for(let j=0;j<7;j++){
+   const t=turn+j*.9,d=.07+.16*rng(n+j),x=Math.sin(t)*d,z=Math.cos(t)*d,h=.16+.14*rng(n+j+20);
+   put('cyl',0x7f9a55,x,h/2,z,.01,h,.01);put('leaf',0x8aa75c,x,.06,z,.07,.03,.03,0,t);
+   for(let k=0;k<5;k++)put('leaf',j%3?0xffffff:0xfff0b0,x+.035*Math.sin(k*1.257),h,z+.035*Math.cos(k*1.257),.028,.012,.02,0,k*1.257);
+   put('ball',0xf2c23c,x,h+.012,z,.018,.018,.018,0,0,0,.2)
+  }
+  endPlant();return true
+ }
+ if(a.o!=='rock')return false;
+ if(a.v===84){
+  // A lone column that still carries a sacred flame.
+  const h=.75+r*.55;
+  put('box',0xd8d2c2,0,.05,0,.5,.1,.5);put('box',0xf2ecdc,0,.13,0,.4,.07,.4);
+  put('doric',0xf6f1e4,0,.165,0,.15,h,.15);put('capital',0xfffaf0,0,h+.2,0,.2,.08,.2);put('box',0xf2ecdc,0,h+.27,0,.4,.06,.4);
+  put('capital',0xc79a3c,0,h+.35,0,.16,.1,.16);put('gem',0xff9a3a,0,h+.5,0,.07,.16,.07,0,turn,0,.85);put('gem',0xffe08a,0,h+.46,0,.04,.1,.04,0,turn+1,0,.9);
+  glow(X,Y+h+.5,Z,.9);return true
+ }
+ // Marble boulders with a scrap of cloud caught on them.
+ for(let j=0;j<3;j++)put('rock',pick([0xf4f1e8,0xe6e2d6,0xd8d6cc],n+j),Math.sin(turn+j*2)*.2,.09,Math.cos(turn+j*2)*.19,.25,.15+r*.2,.23,0,turn+j);
+ for(let j=0;j<3;j++)put('ball',j?0xf3f6fb:0xffffff,-.2+.2*j,.36+.05*(j%2)+r*.1,.05*(j-1),.2,.085,.16);
+ return true
+}
+function nordicScenery(a,n,X,Y,Z){
+ const put=(g,c,x,y,z,...rest)=>landPiece(g,c,X+x,Y+y,Z+z,...rest),r=rng(n),turn=n*2.4;
+ if(a.o==='tree'){
+  startPlant(X,Y,Z,.12);
+  if(a.v===82){
+   // Birch: a white trunk, bare twigs and the last gold leaves.
+   const h=1.3+r*.5;put('trunk',0xe9e6dc,0,h*.4,0,.055,h*.8,.055,0,0,.05);
+   for(let j=0;j<4;j++)put('box',0x3a3533,.002,h*(.12+j*.17),.04,.05,.018,.03);
+   for(let j=0;j<6;j++){const t=turn+j*1.05,x=Math.sin(t),z=Math.cos(t),y=h*(.62+.07*j);put('trunk',0xd9d5c9,x*.1,y,z*.1,.016,.3,.016,.9*z,0,-.9*x);put('leaf',pick([0xd9b43c,0xe6c95a,0xbfa23a],n+j),x*.24,y+.1,z*.24,.13,.1,.12,0,t)}
+  }else{
+   const h=1.5+r*.9;put('trunk',0x4d3a2c,0,h*.14,0,.075,h*.28,.075);
+   for(let j=0;j<5;j++){
+    const w=.42-j*.07,y=h*(.2+j*.165);
+    put('pine',[0x1f4034,0x27503e,0x2f5c46,0x386a4f,0x427857][j],0,y+h*.11,0,w,h*.27,w,0,turn+j);
+    put('pine',0xeaf2f5,0,y+h*.155,0,w*.82,h*.19,w*.82,0,turn+j+.4)
+   }
+  }
+  endPlant();return true
+ }
+ if(a.o==='flower'){
+  // Heather in the snow.
+  startPlant(X,Y,Z,.46);
+  put('leaf',0xf2f6f8,.02,.03,0,.3,.035,.26,0,turn);
+  for(let j=0;j<8;j++){const t=turn+j*.8,d=.06+.17*rng(n+j),x=Math.sin(t)*d,z=Math.cos(t)*d,h=.12+.1*rng(n+j+4);put('cyl',0x5a6a48,x,h/2,z,.012,h,.012);put('leaf',pick([0xa56fb8,0xc48ad0,0x8f5aa6,0xd9a3df],n+j),x,h+.02,z,.035,.07,.035,0,t)}
+  endPlant();return true
+ }
+ if(a.o!=='rock')return false;
+ if(a.v===84){
+  // A rune stone: the carved band glows faintly after dark.
+  const h=.9+r*.5,lean=(r-.5)*.16,ry=turn;
+  put('rock',0x5c6268,0,.06,0,.36,.1,.3,0,turn);
+  put('box',0x7d848a,0,h/2+.08,0,.36,h,.1,0,ry,lean);put('box',0x8c9399,0,h+.1,0,.26,.09,.1,0,ry,lean);
+  const fx=Math.sin(ry)*.053,fz=Math.cos(ry)*.053,rx=Math.cos(ry),rz=-Math.sin(ry);
+  for(let j=0;j<6;j++){const y=.2+j*(h-.2)/6,u=(j%2?.07:-.07)-lean*y;put('box',0x79d8ff,fx+rx*u,y+.08,fz+rz*u,.02,.1,.012,0,ry,j%3?.5:-.5,.75)}
+  for(const s of [-1,1])put('box',0x79d8ff,fx+rx*s*.14,h/2+.08,fz+rz*s*.14,.012,h*.8,.012,0,ry,lean,.55);
+  put('leaf',0xf2f6f8,0,h+.15,0,.14,.03,.06,0,ry);
+  glow(X+fx*2,Y+h*.55,Z+fz*2,.55);return true
+ }
+ for(let j=0;j<3;j++){const x=Math.sin(turn+j*2)*.2,z=Math.cos(turn+j*2)*.19,h=.14+r*.2;put('rock',pick([0x6f757b,0x80868c,0x5c6268],n+j),x,.09,z,.25,h,.23,0,turn+j);put('leaf',0xf2f6f8,x,.09+h*.72,z,.19,.05,.17,0,turn+j)}
+ return true
+}
+function formosaScenery(a,n,X,Y,Z){
+ const put=(g,c,x,y,z,...rest)=>landPiece(g,c,X+x,Y+y,Z+z,...rest),r=rng(n),turn=n*2.4;
+ if(a.o==='tree'){
+  startPlant(X,Y,Z,.13);
+  if(a.v===82){
+   // Betel palm.
+   const h=1.7+r*.6;
+   for(let i=0;i<7;i++){const t=(i+.5)/7;put('trunk',i%2?0x8f8a78:0x7e7a6a,.05*Math.sin(t*2),h*t,0,.05,h/6.6,.05)}
+   put('trunk',0x5f8a3a,.05*Math.sin(2),h+.08,0,.045,.2,.045);
+   for(let i=0;i<8;i++)put('frond',pick([0x3f7a34,0x559239,0x6ba541],i+n),.05*Math.sin(2),h+.12,0,.48,.5,.48,0,turn+i*.785,0);
+   for(let i=0;i<5;i++)put('ball',0xe08a2e,.05+.05*Math.sin(i*1.3),h-.06-.02*i,.05*Math.cos(i*1.3),.025,.03,.025)
+  }else{
+   // An old banyan with hanging roots and a red cloth round the trunk.
+   const h=.62+r*.2;
+   put('trunk',0x6a5444,0,h*.5,0,.2,h,.2);
+   for(let j=0;j<5;j++){const t=turn+j*1.257;put('trunk',0x6a5444,Math.sin(t)*.17,.13,Math.cos(t)*.17,.07,.3,.07,-.5*Math.cos(t),0,.5*Math.sin(t))}
+   put('cyl',0xc8342a,0,h*.55,0,.185,.07,.185);put('box',0xc8342a,.02,h*.42,.19,.05,.16,.012);
+   for(let j=0;j<7;j++){
+    const t=turn+j*.898,d=j<6?.36:0,x=Math.sin(t)*d,z=Math.cos(t)*d,w=j<6?.36:.4;
+    put('leaf',pick([0x2f6b33,0x3d7d3a,0x4b8c40,0x5a9a47],n+j),x,h+.2+(j<6?.04*(j%2):.2),z,w,w*.62,w,0,t);
+    if(j<6){const len=.3+.3*rng(n+j+31);put('cyl',0x8a7560,x*1.15,h+.1-len/2,z*1.15,.008,len,.008)}
+   }
+  }
+  endPlant();return true
+ }
+ if(a.o==='flower'){
+  // Hibiscus.
+  startPlant(X,Y,Z,.44);
+  for(let j=0;j<6;j++){
+   const t=turn+j*1.05,d=.05+.14*rng(n+j),x=Math.sin(t)*d,z=Math.cos(t)*d,h=.16+.16*rng(n+j+9);
+   put('leaf',pick([0x3d7d3a,0x4f9344,0x2f6b33],n+j),x,h*.6,z,.1,.09,.1,0,t);
+   if(j<4){for(let k=0;k<5;k++)put('leaf',j%2?0xe8372f:0xf06a8f,x+.04*Math.sin(k*1.257),h+.05,z+.04*Math.cos(k*1.257),.035,.016,.028,0,k*1.257);put('cyl',0xf7d24a,x,h+.08,z,.007,.05,.007)}
+  }
+  endPlant();return true
+ }
+ if(a.o!=='rock')return false;
+ if(a.v===84){
+  // A roadside shrine of the Earth God.
+  const cs=Math.cos(turn*0),red=0xb8322a;
+  put('box',0xa9aeae,0,.06,0,.62,.12,.56);put('box',0xc9c4b6,0,.15,-.03,.5,.06,.44);
+  put('box',red,0,.36,-.06,.42,.36,.3);put('box',0x2b1e1c,0,.32,.095,.2,.26,.012);put('ball',0xf0c040,0,.33,.1,.05,.075,.02,0,0,0,.3);
+  for(const s of [-1,1]){put('box',0xf0c040,s*.15,.34,.1,.035,.28,.012);put('box',0x8f2620,s*.215,.36,.08,.03,.38,.05)}
+  put('box',0x2f5f9a,0,.52,.1,.2,.05,.012);
+  for(const s of [-1,1])put('box',0xc8552d,s*.14,.62,-.06,.34,.035,.42,0,0,-s*.42);
+  for(let j=-4;j<=4;j++){const q=j/4;put('box',0x2e8a5a,q*.3,.69+.07*q*q*Math.abs(q),-.06,.08,.03,.03,0,0,Math.sign(q)*.5*q*q)}
+  for(const s of [-1,1])put('leaf',0x2e8a5a,s*.33,.79,-.06,.05,.012,.012,0,0,s*1.0);
+  put('ball',0xf0c040,0,.73,-.06,.03,.03,.03,0,0,0,.3);
+  put('cyl',0x9a7a3a,0,.21,.2,.07,.07,.07);put('cyl',0xd9d2c4,0,.25,.2,.06,.01,.06);
+  for(let j=-1;j<=1;j++){put('cyl',0x8a5a3a,j*.02,.31,.2,.004,.12,.004);put('ball',0xff6a3a,j*.02,.375,.2,.008,.008,.008,0,0,0,.9)}
+  glow(X,Y+.34,Z+.16,.5);return true
+ }
+ for(let j=0;j<3;j++)put('rock',realmPalette.formosa.rim[j],Math.sin(turn+j*2)*.2,.09,Math.cos(turn+j*2)*.19,.25,.15+r*.2,.23,0,turn+j);
+ put('frond',0x5a9a47,0,.1,0,.32,.36,.3,0,turn);put('frond',0x3d7d3a,0,.1,0,.3,.3,.28,0,turn+2.4);
+ return true
+}
 function landscapeScenery(realm,a,n,X,Y,Z){
  if(![81,82,83,84].includes(a.v))return false;
+ if(realm==='rapanui')return rapanuiScenery(a,n,X,Y,Z);
+ if(realm==='olympus')return olympusScenery(a,n,X,Y,Z);
+ if(realm==='nordic')return nordicScenery(a,n,X,Y,Z);
+ if(realm==='formosa')return formosaScenery(a,n,X,Y,Z);
  if(realm==='alien')return alienScenery(a,n,X,Y,Z);
  if(realm==='cosmos')return cosmosScenery(a,n,X,Y,Z);
  const greek=realm==='aegean',sand=realm==='desert',jungle=realm==='rainforest',magic=realm==='astral';
@@ -4869,10 +5376,37 @@ function landscapeCourt(){
   for(let j=0;j<16;j++)realmCourtCells.add(key(x+j%4,z+Math.floor(j/4)));
   const X=(x+1.5-10)*S,Y=3*.56+.019,Z=(z+1.5-10)*S;
   const put=(g,col,u,h,v,...rest)=>landPiece(g,col,X+u,Y+h,Z+v,...rest);
-  const magic=primaryRealm==='astral',greek=primaryRealm==='aegean';
-  if(greek||magic){
-   const edge=magic?0x95e2f6:0x34628b,cloud=magic?0xe9bbff:0xffe4a7,light=magic?.49:0;
-   put('box',magic?0x544671:0xe1d2ae,0,.014,0,3.17,.038,3.17);
+   const magic=primaryRealm==='astral',olymp=primaryRealm==='olympus',greek=primaryRealm==='aegean'||olymp;
+   if(primaryRealm==='rapanui'){
+    // A paved dance ground ringed with sea-worn stones, round an earth oven.
+    put('cyl',0x6a6058,0,.012,0,1.5,.03,1.5);put('cyl',0x7f7362,0,.02,0,1.1,.03,1.1);
+    for(let j=0;j<22;j++){const t=j*Math.PI*2/22;put('rock',pick([0x4a4541,0x5a534c,0x8a8073],j),Math.sin(t)*1.42,.05,Math.cos(t)*1.42,.13,.06,.1,0,t)}
+    for(let j=0;j<8;j++){const t=j*Math.PI/4;put('rock',0x3e3a38,Math.sin(t)*.3,.05,Math.cos(t)*.3,.09,.05,.08,0,t)}
+    put('cyl',0x2a2523,0,.035,0,.24,.02,.24);put('gem',0xff8a3a,0,.08,0,.06,.07,.06,0,0,0,.8);glow(X,Y+.12,Z,.7);
+    for(let j=0;j<5;j++){const t=.6+j*1.257;put('box',0xb5452f,Math.sin(t)*.75,.04,Math.cos(t)*.75,.22,.012,.05,0,t+.6);put('box',0xb5452f,Math.sin(t)*.82,.04,Math.cos(t)*.82,.05,.012,.16,0,t)}
+    return
+   }
+   if(primaryRealm==='nordic'){
+    // A stone ship: low boulders set out in the shape of a hull, a fire amidships.
+    put('box',0xe9eff2,0,.012,0,3.1,.03,3.1);
+    for(let j=0;j<=14;j++)for(const s of [-1,1]){const q=j/14*2-1,wd=1.05*(1-q*q)+.06;put('rock',pick([0x6f757b,0x80868c,0x5c6268],j),s*wd,.06+.05*Math.abs(q)*Math.abs(q),q*1.45,.1,.07+.09*q*q,.1,0,j)}
+    for(const q of [-1,1])put('box',0x7d848a,0,.22,q*1.5,.12,.44,.07,0,0,0);
+    put('cyl',0x3a3533,0,.03,0,.2,.03,.2);for(let j=0;j<3;j++)put('trunk',0x5b4433,0,.07,0,.03,.3,.03,Math.PI/2,j*1.05,0);
+    put('gem',0xff8a3a,0,.13,0,.06,.09,.06,0,0,0,.8);glow(X,Y+.16,Z,.7);
+    return
+   }
+   if(primaryRealm==='formosa'){
+    // The temple square: red brick with an eight-sided border.
+    put('box',0xa94c36,0,.014,0,3.17,.034,3.17);
+    for(let j=-5;j<=5;j++){put('box',0x8f3d2b,j*.29,.033,0,.012,.006,3.1);put('box',0x8f3d2b,0,.033,j*.29,3.1,.006,.012)}
+    for(let j=0;j<8;j++){const t=j*Math.PI/4+Math.PI/8;put('box',0xd9d2c4,Math.sin(t)*1.22,.04,Math.cos(t)*1.22,1.02,.012,.07,0,t);put('box',0xd9d2c4,Math.sin(t)*.62,.04,Math.cos(t)*.62,.52,.012,.05,0,t)}
+    put('cyl',0xd9d2c4,0,.04,0,.3,.012,.3);put('cyl',0xb8322a,0,.046,0,.24,.012,.24);put('cyl',0xf0c040,0,.052,0,.08,.012,.08);
+    for(const sx of [-1,1])for(const sz of [-1,1])put('box',0xd9d2c4,sx*1.42,.04,sz*1.42,.2,.012,.2,0,.785);
+    return
+   }
+   if(greek||magic){
+    const edge=magic?0x95e2f6:olymp?0xd9a93c:0x34628b,cloud=magic?0xe9bbff:olymp?0xfff6dc:0xffe4a7,light=magic?.49:0;
+    put('box',magic?0x544671:olymp?0xf5efe0:0xe1d2ae,0,.014,0,3.17,.038,3.17);
    for(const side of [-1,1])for(const d of [1.358,1.525]){
     put('box',edge,d*side,.04,0,.048,.015,2*d,0,0,0,light);
     put('box',edge,0,.04,d*side,2*d,.015,.048,0,0,0,light)
@@ -4889,7 +5423,7 @@ function landscapeCourt(){
     put('gem',long?edge:cloud,dx*.611,.052,dz*.611,magic?.14:.103,.02,long?.311:.217,0,t,0,light);
     if(magic)put('gem',cloud,dx*1.085,.086,dz*1.085,.096,.116,.096,0,t,0,.78)
    }
-   put('cyl',magic?0x9683ef:0xd18b30,0,.042,0,.261,.034,.261,0,0,0,light)
+   put('cyl',magic?0x9683ef:olymp?0xe2b84c:0xd18b30,0,.042,0,.261,.034,.261,0,0,0,light)
   }else if(primaryRealm==='desert'){
    for(let j=0;j<3;j++){
     const u=(j-1)*1.04;
@@ -5119,9 +5653,9 @@ function node(tag,value,cls){const e=document.createElement(tag);if(value!==unde
 function bookField(title,value){book.append(node('h4',title),node('p',value))}
 function showBook(){showPilgrimage()}
 function openShrine(i){worship=null;if(!auto){syncShrines();save()}else syncShrines();const d=shrineDetails(i);if(!d)return;book.replaceChildren();$('bookTitle').textContent='神社由緒';book.append(node('span',variantName[d.type],'stamp'),node('h3',d.name),node('p',d.form+' · 地格 '+(d.x+1)+' / '+(d.z+1)+(d.current!==d.type?' · 現今環境：'+variantName[d.current]:''),'sub'));
-const worshipButton=node('button',undefined,'worshipStart');iconLabel(worshipButton,'torii',d.complex.family==='royal'?'外苑遙拜':'前往參拜');worshipButton.onclick=()=>startWorship(i);book.append(worshipButton);if(cloudMode&&!visitor&&cloudPlayer?.generated){const ed=node('button',(Array.isArray(tiles[i].fortunes)&&tiles[i].fortunes.length?'編輯籤詩（自訂 '+tiles[i].fortunes.length+' 支）':'編輯籤詩'));ed.onclick=()=>showFortuneEditor(i);book.append(ed)}appendPilgrimageControl(i);const vdata=visitData(tiles[i]);if(vdata.count){book.append(node('p','參拜 '+vdata.count+' 次 · 御朱印已收藏'+(vdata.last?' · 上次 '+vdata.last.slice(0,10):''),'visitHistory'));const history=node('button','查看參拜紀錄');history.onclick=()=>showVisits(i);book.append(history)}const family=familyInfo(d.complex);if(isCaveFamily(d.complex.family)){const enter=node('button','欣賞岩壁神殿','kamiLink');enter.onclick=()=>{pilgrimageCamera(i);shrineDialog.close()};const cut=node('button','洞窟剖視 · 查看內部','kamiLink');cut.onclick=()=>focusCave(i);book.append(enter,cut);bookField('洞內景觀',caveProfile(d.complex.family).story);bookField('參道','石階通往岩壁神殿；遇合適低地時沿山坡向下延伸。')}appendShrineKami(i);appendDeityPanel(i);renderResidentList(i);bookField('神社流派',family.name+' · '+family.rare);if(d.complex.family==='royal')bookField('御用身分',royalTitle(tiles[i].lore.seed)+'專屬內苑（森庭虛構王室）；外苑開放遙拜。');bookField('流派特色',family.feature);if(d.complex.realm&&Object.hasOwn(TERRAIN_NAMES,d.complex.realm))bookField('專屬地形',TERRAIN_NAMES[d.complex.realm]+' · '+({aegean:'橄欖白崖',desert:'月牙綠洲',rainforest:'階瀑河谷',astral:'浮岩裂谷'})[d.complex.realm]);bookField('推薦參拜時段',family.visit);bookField('建築規模',(['','小型','中型','大型','巨大神社'][d.complex.size])+' · '+d.complex.size+'×'+d.complex.size+' 格（'+d.complex.size*d.complex.size+'格）');bookField('建築風格與保存狀態',styleLabel(d.complex.style)+' · '+conditionLabel(d.complex.style));bookField('境內景觀',d.intro+styleStory(d.complex.style));book.append(node('h4','主祭神'),kamiPortraitPanel({type:d.divineType||d.type,kami:d.kami[0]}),node('div',d.kami[0],'deity'),node('p',d.kami[1]));bookField('祈願主題',d.wish);bookField('由緒傳說（森庭原創）',d.legend);bookField('可能的供奉',d.offer);bookField('地方習俗（森庭原創）',d.custom);bookField('年度祭典（森庭原創）',d.festival);bookField('一般參拜禮節','若設有手水鉢，可先潔手漱口，再於拜殿前行二拜二拍手一拜。真實神社可能有不同規則。');
+const worshipButton=node('button',undefined,'worshipStart');iconLabel(worshipButton,'torii',d.complex.family==='royal'?'外苑遙拜':'前往參拜');worshipButton.onclick=()=>startWorship(i);book.append(worshipButton);if(cloudMode&&!visitor&&cloudPlayer?.generated){const ed=node('button',(Array.isArray(tiles[i].fortunes)&&tiles[i].fortunes.length?'編輯籤詩（自訂 '+tiles[i].fortunes.length+' 支）':'編輯籤詩'));ed.onclick=()=>showFortuneEditor(i);book.append(ed)}appendPilgrimageControl(i);const vdata=visitData(tiles[i]);if(vdata.count){book.append(node('p','參拜 '+vdata.count+' 次 · 御朱印已收藏'+(vdata.last?' · 上次 '+vdata.last.slice(0,10):''),'visitHistory'));const history=node('button','查看參拜紀錄');history.onclick=()=>showVisits(i);book.append(history)}const family=familyInfo(d.complex);if(isCaveFamily(d.complex.family)){const enter=node('button','欣賞岩壁神殿','kamiLink');enter.onclick=()=>{pilgrimageCamera(i);shrineDialog.close()};const cut=node('button','洞窟剖視 · 查看內部','kamiLink');cut.onclick=()=>focusCave(i);book.append(enter,cut);bookField('洞內景觀',caveProfile(d.complex.family).story);bookField('參道','石階通往岩壁神殿；遇合適低地時沿山坡向下延伸。')}appendShrineKami(i);appendDeityPanel(i);renderResidentList(i);bookField('神社流派',family.name+' · '+family.rare);if(d.complex.family==='royal')bookField('御用身分',royalTitle(tiles[i].lore.seed)+'專屬內苑（森庭虛構王室）；外苑開放遙拜。');bookField('流派特色',family.feature);if(d.complex.realm&&Object.hasOwn(TERRAIN_NAMES,d.complex.realm))bookField('專屬地形',TERRAIN_NAMES[d.complex.realm]+' · '+({aegean:'橄欖白崖',desert:'月牙綠洲',rainforest:'階瀑河谷',astral:'浮岩裂谷',rapanui:'摩艾海岸',olympus:'雲上神峰',nordic:'峽灣瀑布',formosa:'廟前埤塘'})[d.complex.realm]);bookField('推薦參拜時段',family.visit);bookField('建築規模',(['','小型','中型','大型','巨大神社'][d.complex.size])+' · '+d.complex.size+'×'+d.complex.size+' 格（'+d.complex.size*d.complex.size+'格）');bookField('建築風格與保存狀態',styleLabel(d.complex.style)+' · '+conditionLabel(d.complex.style));bookField('境內景觀',d.intro+styleStory(d.complex.style));book.append(node('h4','主祭神'),kamiPortraitPanel({type:d.divineType||d.type,kami:d.kami[0]}),node('div',d.kami[0],'deity'),node('p',d.kami[1]));bookField('祈願主題',d.wish);bookField('由緒傳說（森庭原創）',d.legend);bookField('可能的供奉',d.offer);bookField('地方習俗（森庭原創）',d.custom);bookField('年度祭典（森庭原創）',d.festival);bookField('一般參拜禮節','若設有手水鉢，可先潔手漱口，再於拜殿前行二拜二拍手一拜。真實神社可能有不同規則。');
 const row=node('div',undefined,'actionsBook'),back=node('button','← 神社圖鑑'),focus=node('button','前往神社');back.onclick=showBook;focus.onclick=()=>{if(isCaveFamily(d.complex.family)){pilgrimageCamera(i);shrineDialog.close();return}shrineDialog.close();const a=tiles[i];pan.set((d.complex.x+(d.complex.size-1)/2-10)*S,(baseY(a))+.5,(d.complex.z+(d.complex.size-1)/2-10)*S);zoom=Math.max(3.2,d.complex.size*1.05/viewAspect());updateCamera();selectTool('view');message('來到 '+d.name)};row.append(back,focus);book.append(row);
-const note=node('div',undefined,'disclaimer');note.append(node('p','此社為虛構神社；供品為可能的象徵性設定，並非真實祭祀規範。文化參考：'));for(const [label,url] of [...(Object.hasOwn(cityDivineNames,d.divineType)?[]:[['祭神資料 · 國學院大學',d.kami[2]]]),['一般參拜禮節 · 國學院大學','https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9876']]){const link=node('a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';note.append(link,node('div',''))}book.append(note);if(!shrineDialog.open)shrineDialog.showModal();shrineDialog.scrollTop=0}
+const note=node('div',undefined,'disclaimer');note.append(node('p','此社為虛構神社；供品為可能的象徵性設定，並非真實祭祀規範。文化參考：'));for(const [label,url] of [...(Object.hasOwn(cityDivineNames,d.divineType)||d.kami[2]==='#'?[]:[['祭神資料 · 國學院大學',d.kami[2]]]),['一般參拜禮節 · 國學院大學','https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9876']]){const link=node('a',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';note.append(link,node('div',''))}book.append(note);if(!shrineDialog.open)shrineDialog.showModal();shrineDialog.scrollTop=0}
 $('shrineBook').onclick=showBook;$('bookQuick').onclick=showBook;$('bookClose').onclick=()=>shrineDialog.close();shrineDialog.addEventListener('click',e=>{if(e.target===shrineDialog){const b=shrineDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)shrineDialog.close()}});
 // Worship is a local, fictional game interaction. No payment or personal prayer text is required.
 const worshipSteps=[
@@ -9123,7 +9657,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=225;
+ const MORINIWA_RELEASE=226;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -9849,7 +10383,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=225')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=226')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -9857,7 +10391,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=225'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=226'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
