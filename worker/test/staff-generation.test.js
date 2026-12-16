@@ -121,22 +121,23 @@ test('a lone profession is excluded for all five roles and gold dressing retains
 
 test('wandering staff respect cooldowns, a lone profession and the previous visit', () => {
   const run = fixture(['monk']);
-  const a = run('wander', [0, 0, 99]);
+  // Since v228 each poll ends with one more roll, for a visiting deity; 99 means none comes.
+  const a = run('wander', [0, 0, 99, 99]);
   assert.equal(a.wanderer.role, 'miko');
   run('wanderLeave', [], { id: a.wanderer.id }, now + 500);
-  assert.equal(run('wander', [99], {}, now + 90000).wanderer, null);
-  const b = run('wander', [0, 0, 99], {}, now + 86400000);
+  assert.equal(run('wander', [99, 99], {}, now + 90000).wanderer, null);
+  const b = run('wander', [0, 0, 99, 99], {}, now + 86400000);
   assert.equal(b.wanderer.role, 'negi');
   const c = run('recruit', [], { id: b.wanderer.id, role: 'monk' }, now + 86401000);
   assert.equal(c.hired.role, 'negi');
-  const d = run('wander', [0, 0, 99], {}, now + 172800000);
+  const d = run('wander', [0, 0, 99, 99], {}, now + 172800000);
   assert.notEqual(d.wanderer.role, c.hired.role);
 });
 
 test('an old visit is remembered across the upgrade, and a second reset stops adding staff', () => {
   const run = fixture([], { wanderer: { id: 'previous', role: 'miko', until: now + 300 } });
   run('wanderLeave', [], { id: 'previous' });
-  assert.notEqual(run('wander', [0, 0, 99], {}, now + 86400000).wanderer.role, 'miko');
+  assert.notEqual(run('wander', [0, 0, 99, 99], {}, now + 86400000).wanderer.role, 'miko');
   const regen = fixture(['monk']);
   const first = regen('regen', [0], { kind: 'silver', theme: 'rice' });
   const second = regen('regen', [], { kind: 'gold', theme: 'rice' }, now + 500);

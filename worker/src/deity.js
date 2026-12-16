@@ -27,6 +27,7 @@ export const CHORES = {
   drain: { name: '排水', faith: 1, cooldown: 0, daily: 30 },
   sweep: { name: '掃落葉', faith: 1, cooldown: 0, daily: 30 },
   light: { name: '點燈', faith: 2, cooldown: 0, daily: 24 },
+  bride: { name: '白無垢的祝福', faith: 20, cooldown: 0, daily: 1 }, // v229: greeting the bride who walks in the fog
 };
 export const LIGHTABLE = new Set(['lamp', 'chochin', 'jflantern', 'kamiLantern', 'bonfire', 'xcandle']);
 const TIERS = [[90, 10, 0], [75, 22, 3], [60, 32, 8], [45, 40, 15], [30, 45, 25]];
@@ -134,7 +135,7 @@ export function claim(p, ids) {
   p.deityGifts = list.filter(g => !take.includes(g));
   return take.map(({ id, item, grade }) => ({ id, item, grade }));
 }
-function choreReset(p, now) { const d = C.day(now); if (p.chores?.day !== d) p.chores = { day: d, drain: { n: 0, last: 0 }, sweep: { n: 0, last: 0 }, light: { n: 0, last: 0 } }; }
+function choreReset(p, now) { const d = C.day(now); if (p.chores?.day !== d) p.chores = { day: d }; for (const k of Object.keys(CHORES)) p.chores[k] ||= { n: 0, last: 0 }; }
 export function choreView(p, now) {
   choreReset(p, now);
   return Object.fromEntries(Object.entries(CHORES).map(([k, c]) => [k, { done: p.chores[k].n, daily: c.daily, faith: c.faith, wait: Math.max(0, c.cooldown - (now - p.chores[k].last)) }]));
