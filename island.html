@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="224"><link rel="manifest" href="./manifest.webmanifest?v=224"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="225"><link rel="manifest" href="./manifest.webmanifest?v=225"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
 #autoPanel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #8f9f7855;border-radius:11px;background:#263e34}#autoPanel button,#autoPanel select{font:11px sans-serif;padding:7px 8px;border-radius:8px}#autoPanel select{background:#182f29;color:#e7e6cc;border:1px solid #71826c}#autoStart{background:#d8c59d;color:#26392d;font-weight:bold}#autoProgress{height:4px;flex:1 0 100%;background:#132823;border-radius:6px;overflow:hidden}#autoFill{height:100%;background:#d9bc80;width:0%;transition:width .2s}#tools{grid-template-columns:repeat(6,minmax(0,1fr));max-height:156px;overflow-y:auto;overscroll-behavior:contain}#tools button{min-height:44px}#autoText{font:10px sans-serif;color:#c4d6bd;margin-left:auto}#fireflyToggle.active{background:#d9d9a2;color:#293d2b}@media(min-width:750px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:125px}}@media(max-height:550px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:92px}#autoPanel{padding:4px;margin-bottom:4px}#autoPanel button,#autoPanel select{padding:5px}#message{min-height:0;padding:5px 9px}} 
@@ -271,8 +271,8 @@ button.mail-new{border-color:#ffdf91;color:#ffe9b0}
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=224">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
-<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v224</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v224</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=225">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
+<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v225</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v225</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><optgroup label="4×4 異域神社"><option value="parthenon">帕德嫩神廟</option><option value="tutPyramid">圖坦卡門金字塔</option><option value="mayaTemple">瑪雅大神廟</option><option value="mageTower">法師塔</option></optgroup><optgroup label="4×4 大神社"><option value="sunPhoenix">日輪鳳凰大社</option><option value="dragonFalls">蒼龍瀧宮</option><option value="foxGates">千本稻荷大社</option><option value="sakuraCloud">八重櫻大社</option><option value="snowCitadel">白峰雪宮</option><option value="lanternFair">宵祭大神社</option><option value="thunderDrum">雷鼓神宮</option><option value="tideTurtle">玄武鎮海大社</option></optgroup><optgroup label="庭園神社"><option value="lotusLake">蓮華水社</option><option value="teaSpring">竹泉茶社</option></optgroup><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="fujiCourt">藤霞神社</option><option value="starTower">星巡神宮</option><option value="crane">白鶴水宮</option><option value="windChime">風鈴神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="toolCats" role="group" aria-label="工具分類"></div><div id="tools"></div><p id="toolEmpty" hidden></p><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="guideDialog" class="action-guide" hidden></div><div id="bookContent" class="bookContent"></div></dialog>
 <script src="./vendor/qrcode-generator.js?v=137"></script><script type="module">
@@ -808,9 +808,10 @@ function isleTitle(I){return I.name||('翠綠島（'+(ISLE_SIDE[I.side||'E'])+'�
 function isleLinkCells(I){const g=isleGeo(I),L=I.link||{},ex=L.ex??-1;if(ex<0||!Array.isArray(L.seg)||!L.seg.length)return [];const [mx,mz]=g.main(ex,g.row),a=valid(mx,mz)?tiles[key(mx,mz)]:null,hm=a?.h||1,end=isleCell(I,L.uw??g.MID,g.MID),hi=end?.h||1,n=L.seg.length;
  return L.seg.map((s,j)=>{const lx=ex+1+j,f=(j+1)/(n+1),h=hm+(hi-hm)*f,[X,Z]=g.W(lx,g.row);return {s,j,X,Z,Y:h*.56,h:Math.max(1,Math.round(h))}})}
 
-function renderIsle2(){isleActors=[];isleCores=[];isleCats=[];isleFx=[];const list=isleList();
+function renderIsle2(){isleActors=[];isleCores=[];isleCats=[];isleFx=[];isleVehicles=new Map();const list=isleList();
  if(!list.length){if(cloudMode&&cloudPlayer?.generated&&!visitor)renderIsleDormant();isleLast=new Map();return}
- const owner=visitor?'v:'+(visitor.id||''):'me';for(const I of list){try{renderIsle(I,owner)}catch(e){console.error('isle',I.side,e)}}}
+ const owner=visitor?'v:'+(visitor.id||''):'me';for(const I of list){try{renderIsle(I,owner)}catch(e){console.error('isle',I.side,e)}}
+ for(const I of list){try{isleVehicleSetup(I)}catch(e){console.error('isle ride',I.side,e)}}}
 function renderIsle(I,owner){const g=isleGeo(I),season0=palettes[season]||palettes.summer,fresh=[],lk=owner+':'+g.side,last=isleLast.get(lk),flip=[];
  for(let v=0;v<g.M;v++)for(let u=0;u<g.M;u++){const i=v*g.M+u,c=isleCell(I,u,v),[X,Z]=g.P(u,v);
   if(!c){if(ISLE_NB.some(([du,dv])=>isleCell(I,u+du,v+dv)))add('box',0x86c2bb,X,-.203,Z,S*.98,.01,S*.98);continue}
@@ -987,7 +988,7 @@ function isleFigure(kind,seed,st,look={}){const g=new T.Group(),elder=look.stage
  if(look.wish){M('ball',0xffffff,.11,top+.08,0,.055,.046,.032,.5);M('ball',0xffffff,.07,top+.02,0,.014,.014,.014,.5);M('ball',0xffc24a,.11,top+.08,.026,.02,.02,.011,1.3)}
  else if(look.mood<25&&st==='ok'){M('ball',0x6f7f95,0,top+.06,0,.055,.026,.04);M('ball',0x8fb5e6,.014,top+.015,0,.009,.015,.009,.6)}
  poseFigure(av,0);av.eyes.scale.y=1;g.userData.av=av;g.userData.arms=[];return g}
-function isleFigPose(a,t){const av=a.fig.userData.av;if(!av)return;const walking=a.path.length>0&&!['rest','bath','pray'].includes(a.mode);
+function isleFigPose(a,t){const av=a.fig.userData.av;if(!av)return;const walking=a.path.length>0&&!['rest','bath','pray','wait','ride'].includes(a.mode);
  if(!walking&&a.mode==='idle'&&a.p.st==='ok'&&!av.use&&!a.I.fest&&t>(a.useAt||(a.useAt=t+6+Math.random()*30))){a.useAt=t+18+Math.random()*40;startItemUse(av,t,false)}else if(walking&&av.use){av.use=null;av.body.rotation.y=0}
  poseFigure(av,t,walking?Math.sin(t*9+a.phase)*.85:0,a.mode==='pray'?'pray':a.I.fest&&a.p.st==='ok'&&!walking&&a.mode==='idle'?'wave':'idle')}
 function isleWalkable(I,i){const c=I.cells[i];return !!c&&c[1]!=='water'&&c[1]!=='rice'&&ISLE_WALK.has(c[2]||'')}
@@ -1030,11 +1031,13 @@ function isleShrineRoute(sx,sz,target=a=>['shrine','shrine_part'].includes(a.o))
 // v209 交通: how an islander gets across. On foot they follow the link; by boat they sail along it at sea level;
 // by train they board at their shore and step off beside the station on the shrine island.
 function isleMode(I){return I.mode!==undefined?I.mode:I.link?.linked?'walk':''}
-function isleCross(I){const g=isleGeo(I),L=I.link,mode=isleMode(I),[mx,mz]=g.main(L.ex,g.row);
+function isleCross(I){const g=isleGeo(I),L=I.link,mode=isleMode(I),[mx,mz]=g.main(L.ex,g.row),V=isleVehicles.get(I.side);
+ if(V&&V.kind===mode)return {mode,over:[],sx:V.cell%N,sz:Math.floor(V.cell/N),warp:false,ride:V};
  if(mode==='train'){const st=tiles.findIndex(t=>t.r===2||t.ur===2);if(st>=0){const x=st%N,z=Math.floor(st/N),nb=ISLE_NB.map(([dx,dz])=>[x+dx,z+dz]).find(([u,v])=>valid(u,v)&&tiles[key(u,v)].h>0&&!tiles[key(u,v)].u);if(nb)return {mode,over:[],sx:nb[0],sz:nb[1],warp:true}}return {mode,over:[],sx:mx,sz:mz,warp:true}}
  return {mode,sx:mx,sz:mz,warp:false,over:isleLinkCells(I).reverse().map(c=>mode==='boat'?[c.X,-.13,c.Z]:[c.X,(c.s==='l'?c.h*.56:c.s==='s'?c.Y+.05:c.Y+.035),c.Z])}}
 function isleTrip(a,I,X,toEntry,mainPts,goal){const out=toEntry.slice(1).map(i=>isleCellPos(I,i)),entry=isleCellPos(I,toEntry[toEntry.length-1]),start=isleCellPos(I,toEntry[0]),home=isleCellPos(I,a.home);if(!mainPts.length)return false;
- if(X.warp){a.path=[...out,[...mainPts[0],'warp'],...mainPts.slice(1)];a.back=[...mainPts].reverse().slice(1).concat([[...entry,'warp'],start,home])}
+ if(X.ride){a.path=[...out,[...X.ride.stops.main,'ride'],...mainPts];a.back=[...mainPts].reverse().slice(1).concat([[...entry,'ride'],start,home])}
+ else if(X.warp){a.path=[...out,[...mainPts[0],'warp'],...mainPts.slice(1)];a.back=[...mainPts].reverse().slice(1).concat([[...entry,'warp'],start,home])}
  else{const pts=[...out,...X.over,...mainPts];a.path=pts;a.back=[...pts].reverse().slice(1).concat([start,home])}
  a.mode='go';a.goal=goal;a.seg=null;a.cell=a.home;return true}
 function isleMainPos(i){return [(i%N-10)*S,baseY(tiles[i])+.012,(Math.floor(i/N)-10)*S]}
@@ -1049,14 +1052,172 @@ function isleBathTrip(a){const I=a.I,g=isleGeo(I),own=I.cells.map((c,i)=>c&&ISLE
  const toEntry=isleToEntry(a,I);if(!toEntry)return false;const X=isleCross(I),main=isleShrineRoute(X.sx,X.sz,bath);if(!main.length)return false;
  const last=main[main.length-1],lx=last%N,lz=Math.floor(last/N),nb=ISLE_NB.map(([dx,dz])=>[lx+dx,lz+dz]).find(([x,z])=>valid(x,z)&&bath(tiles[key(x,z)]));if(!nb)return false;
  return isleTrip(a,I,X,toEntry,[...main.map(isleMainPos),isleMainPos(key(nb[0],nb[1]))],'bath')}
+// ---------- v225 交通: one ferry or railcar per island ----------
+var isleVehicles=new Map();
+const ISLE_SEA_Y=-.15,isleSeatV=new T.Vector3();
+function isleGrid(X,Z){return [Math.round(X/S)+10,Math.round(Z/S)+10]}
+// Every cell a boat cannot sail through: the shrine island's ground, every satellite island, and filled-in links.
+function isleSeaBlocked(){
+ const B=new Set(),k=(x,z)=>x*1000+z;
+ for(let i=0;i<tiles.length;i++){const a=tiles[i];if(a.h&&!a.f)B.add(k(i%N,Math.floor(i/N)))}
+ for(const J of isleList()){const g=isleGeo(J);for(let i=0;i<J.cells.length;i++)if(J.cells[i]){const [X,Z]=g.P(i%g.M,Math.floor(i/g.M)),[x,z]=isleGrid(X,Z);B.add(k(x,z))}
+  for(const c of isleLinkCells(J))if(c.s==='l'){const [x,z]=isleGrid(c.X,c.Z);B.add(k(x,z))}}
+ return {has:(x,z)=>B.has(k(x,z))}
+}
+// The ferry's course: from the water beside the island's landing to the nearest pier or harbour it can reach, round whatever is in the way.
+function isleFerryRoute(I,g,stopI){
+ const B=isleSeaBlocked(),LO=-22,HI=42,inb=(x,z)=>x>=LO&&x<=HI&&z>=LO&&z<=HI,id=(x,z)=>(x-LO)*100+(z-LO),[ex,ez]=isleGrid(stopI[0],stopI[2]);
+ const starts=ISLE_NB.map(([dx,dz])=>[ex+dx,ez+dz]).filter(([x,z])=>!B.has(x,z)).sort((a,b)=>Math.hypot(a[0]-10,a[1]-10)-Math.hypot(b[0]-10,b[1]-10));if(!starts.length)return null;
+ // A pier is boarded from its own planks; a harbour from the ground beside it.
+ const goals=new Map();
+ for(let i=0;i<tiles.length;i++){const a=tiles[i];if(!a.h||(a.o!=='pier'&&a.o!=='harbor'))continue;const x=i%N,z=Math.floor(i/N);let stop=i;
+  if(a.o==='harbor'){stop=-1;for(const [dx,dz] of ISLE_NB){if(!valid(x+dx,z+dz))continue;const j=key(x+dx,z+dz),b=tiles[j];if(b.h&&(b.t==='path'||b.t==='grass')&&ISLE_WALK.has(b.o||'')&&Math.abs(b.h-a.h)<=1){stop=j;break}}if(stop<0)continue}
+  for(const [dx,dz] of a.o==='harbor'?[coastDir(i)]:ISLE_NB){const wx=x+dx,wz=z+dz;if(B.has(wx,wz)||(valid(wx,wz)&&tiles[key(wx,wz)].h))continue;if(!goals.has(id(wx,wz)))goals.set(id(wx,wz),{stop,dock:i})}}
+ if(!goals.size)return null;
+ const [sx,sz]=starts[0],prev=new Map([[id(sx,sz),-1]]),q=[[sx,sz]];let hit=null;
+ for(let k=0;k<q.length;k++){const [x,z]=q[k];if(goals.has(id(x,z))){hit=[x,z];break}for(const [dx,dz] of ISLE_NB){const nx=x+dx,nz=z+dz;if(!inb(nx,nz)||B.has(nx,nz)||prev.has(id(nx,nz)))continue;prev.set(id(nx,nz),id(x,z));q.push([nx,nz])}}
+ if(!hit)return null;
+ const cells=[];for(let c=id(hit[0],hit[1]);c>=0;c=prev.get(c))cells.unshift([Math.floor(c/100)+LO,c%100+LO]);
+ // Straighten the course wherever there is clear water between two of its cells.
+ const clear=(a,b)=>{const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*4)),px=-(b[1]-a[1]),pz=b[0]-a[0],pl=Math.hypot(px,pz)||1;for(let i=0;i<=n;i++){const u=i/n,x=a[0]+(b[0]-a[0])*u,z=a[1]+(b[1]-a[1])*u;for(const o of [-.4,0,.4])if(B.has(Math.round(x+px/pl*o),Math.round(z+pz/pl*o)))return false}return true};
+ const way=[cells[0]];for(let i=0;i<cells.length-1;){let j=cells.length-1;while(j>i+1&&!clear(cells[i],cells[j]))j--;way.push(cells[j]);i=j}
+ const G=goals.get(id(hit[0],hit[1])),dock=tiles[G.dock],W=([x,z])=>[(x-10)*S,(z-10)*S];let pts=way.map(W);
+ // Round the corners once, then draw both ends in toward the landing and the dock.
+ if(pts.length>2){const r=[pts[0]];for(let i=1;i<pts.length-1;i++){const a=pts[i-1],b=pts[i],c=pts[i+1];r.push([b[0]+(a[0]-b[0])*.25,b[1]+(a[1]-b[1])*.25],[b[0]+(c[0]-b[0])*.25,b[1]+(c[1]-b[1])*.25])}r.push(pts[pts.length-1]);pts=r}
+ const dx0=(G.dock%N-10)*S,dz0=(Math.floor(G.dock/N)-10)*S,L=pts.length-1;
+ pts[L]=[pts[L][0]+(dx0-pts[L][0])*.06,pts[L][1]+(dz0-pts[L][1])*.06];pts[0]=[pts[0][0]+(stopI[0]-pts[0][0])*.1,pts[0][1]+(stopI[2]-pts[0][1])*.1];
+ if(pts.length<2)pts.push([...pts[0]]);
+ // A dock on floating ground is reached by rising gently over the last stretch.
+ let len=0;const cum=[0];for(let i=1;i<pts.length;i++){len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);cum.push(len)}
+ const top=dock.f?dock.h*.56-.1:ISLE_SEA_Y,ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+ return {pts:pts.map((q,i)=>[q[0],ISLE_SEA_Y+(top-ISLE_SEA_Y)*ease((cum[i]-(len-4.5))/4.5),q[1]]),stop:isleMainPos(G.stop),cell:G.stop}
+}
+// The railcar's track: along the link, on the deck where a bridge stands and on its own trestle where there is none.
+function isleRailCells(I){return isleLinkCells(I).map(c=>({...c,top:(c.s==='l'?c.h*.56:c.Y)+.05}))}
+function isleRailRoute(I,g){
+ const C=isleRailCells(I),L=I.link||{},[mx,mz]=g.main(L.ex,g.row);if(!C.length||!valid(mx,mz)||!(tiles[key(mx,mz)].h>0))return null;
+ const pts=[...C].reverse().map(c=>[c.X,c.top+.03,c.Z]);if(pts.length<2)pts.push([...pts[0]]);
+ return {pts,stop:isleMainPos(key(mx,mz)),cell:key(mx,mz)}
+}
+function isleRailRender(I){
+ const g=isleGeo(I),C=isleRailCells(I);if(!C.length)return;
+ const along=g.side==='E'||g.side==='W',neo=futureIsland,rail=neo?0x9fd8ff:0x8f969a,tie=neo?0xdfe6f2:0x5a4a3c,post=neo?0xc9d2e2:0x6b5845,at=c=>along?c.X:c.Z,cells=[...C].sort((a,b)=>at(a)-at(b));
+ cells.forEach((c,k)=>{
+  const prev=cells[k-1],next=cells[k+1],y0=prev?(prev.top+c.top)/2:c.top,y1=next?(next.top+c.top)/2:c.top,th=Math.atan2(y1-y0,S),len=Math.hypot(S,y1-y0)+.012,ym=(y0+y1)/2;
+  const box=(col,a,y,b,sa,sy,sb,tilt=0,e=0)=>along?add('box',col,c.X+a,y,c.Z+b,sa,sy,sb,0,0,tilt,e):add('box',col,c.X+b,y,c.Z+a,sb,sy,sa,-tilt,0,0,e);
+  for(const sd of [-1,1])box(rail,0,ym+.012,sd*.1,len,.022,.022,th,neo?.6:0);
+  for(let q=-1;q<=1;q++)box(tie,q*.29,ym-.008+(y1-y0)*q*.33,0,.07,.022,.32,th);
+  if(!(c.s&&c.s!=='x')){
+   box(post,0,ym-.05,0,len,.05,.2,th);
+   for(const sd of [-1,1]){const h=ym-.07+.34;add('cyl',post,along?c.X:c.X+sd*.11,ym-.07-h/2,along?c.Z+sd*.11:c.Z,.028,h,.028)}
+   box(post,0,ym-.24,0,.03,.03,.3)
+  }
+  // A short platform, a name board and a lamp at each end of the line.
+  if(c===C[0]||c===C[C.length-1]){const sd=c===C[0]?1:-1;
+   box(0x9b7a54,0,c.top-.015,sd*.33,.62,.04,.2);for(const q of [-1,1])box(post,q*.26,c.top-.2,sd*.33,.04,.36,.04);
+   box(post,.24,c.top+.2,sd*.4,.03,.42,.03);box(0xf3f0e6,.24,c.top+.36,sd*.4,.22,.1,.02);box(neo?0x8fd0ff:0x2f6f73,.24,c.top+.335,sd*.4,.22,.03,.024,0,neo?.6:0);
+   box(post,-.26,c.top+.17,sd*.4,.025,.36,.025);const [lx,lz]=along?[c.X-.26,c.Z+sd*.4]:[c.X+sd*.4,c.Z-.26];add('ball',0xffe2a0,lx,c.top+.38,lz,.04,.045,.04,0,0,0,.9);glow(lx,c.top+.38,lz,.45);
+   const out=along?(c===cells[0]?-1:1):(c===cells[0]?-1:1);box(0xb0452f,out*.4,c.top+.07,0,.05,.12,.3)}
+ })
+}
+function isleVehicleMesh(kind){
+ const group=new T.Group(),body=new T.Group();group.add(body);let seats;
+ const M=(g,c,x,y,z,sx,sy,sz,e=0,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(G[g],material(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);body.add(m);return m};
+ if(kind==='boat'){
+  // A wooden ferry: open deck forward for the passengers, a red canopy aft where the boatman stands with his pole.
+  const wood=0x8a5a2a,dark=0x6a4020;
+  M('box',wood,0,0,.02,.36,.13,1.02);M('box',wood,0,0,.57,.255,.13,.255,0,0,Math.PI/4);M('box',wood,0,0,-.52,.3,.13,.1);
+  M('box',dark,0,.07,.02,.38,.02,1.04);M('box',dark,0,.07,.57,.27,.02,.27,0,0,Math.PI/4);M('box',0xc9a36a,0,.068,.04,.3,.012,.96);
+  for(const z of [.3,.02])M('box',0xa9814f,0,.1,z,.3,.03,.07);
+  for(const sx of [-1,1])for(const z of [-.3,-.5])M('cyl',dark,sx*.15,.24,z,.012,.34,.012);
+  M('box',0xb0452f,0,.42,-.4,.36,.025,.27);M('box',0xe9c46a,0,.405,-.4,.37,.012,.28);
+  M('box',0x3a5a8a,0,.17,-.42,.1,.18,.08);M('ball',0xf0c8a0,0,.31,-.42,.045,.05,.045);M('pine',0xd8c08a,0,.37,-.42,.1,.06,.1);M('cyl',0x7a5a3a,.17,.2,-.5,.008,.74,.008,0,.3,0,-.22);
+  M('cyl',dark,0,.17,.6,.008,.2,.008);M('ball',0xffd88a,0,.29,.6,.035,.045,.035,.9);
+  group.scale.setScalar(1.12);
+  seats=[[-.08,.076,.36],[.08,.076,.2],[-.08,.076,.04],[.08,.076,-.12]]
+ }else{
+  // An open-sided railcar in the colours of the sea train (or a pale pod on a future island): low walls, four posts, a roof.
+  const neo=futureIsland,side=neo?0xe8edf5:0x2f6f73,band=neo?0x8fd0ff:0xeee6d0,dark=0x24282b;
+  M('box',dark,0,.05,0,.26,.06,.78);for(const sx of [-1,1])for(const z of [-.26,.26])M('cyl',0x3d4246,sx*.105,.045,z,.045,.03,.045,0,0,0,Math.PI/2);
+  M('box',0x9b7a54,0,.092,0,.36,.02,.86);
+  for(const sx of [-1,1]){M('box',side,sx*.175,.17,0,.02,.14,.86);M('box',band,sx*.177,.235,0,.022,.03,.86,neo?.5:0)}
+  for(const z of [-.425,.425]){M('box',side,0,.17,z,.36,.14,.02);M('ball',0xfff2c0,0,.17,z+Math.sign(z)*.014,.035,.035,.012,1)}
+  for(const sx of [-1,1])for(const z of [-.4,.4])M('box',dark,sx*.165,.41,z,.02,.36,.02);
+  M('box',neo?0xc5cedd:0x6b7073,0,.6,0,.42,.03,.94);M('box',neo?0x9fd8ff:0x7c8285,0,.622,0,.3,.02,.84,neo?.5:0);
+  seats=[[-.08,.105,.2],[.08,.105,-.2],[-.08,.105,-.02],[.08,.105,.26]]
+ }
+ return {group,body,seats}
+}
+function isleVehicleSetup(I){
+ const mode=isleMode(I);if(mode!=='boat'&&mode!=='train')return;
+ const g=isleGeo(I),entry=g.MID*g.M+((I.link||{}).uw??g.MID);if(!I.cells[entry])return;
+ const stopI=isleCellPos(I,entry),route=mode==='train'?isleRailRoute(I,g):isleFerryRoute(I,g,stopI);if(!route)return;
+ let len=0;const cum=[0];for(let i=1;i<route.pts.length;i++){len+=Math.hypot(route.pts[i][0]-route.pts[i-1][0],route.pts[i][1]-route.pts[i-1][1],route.pts[i][2]-route.pts[i-1][2]);cum.push(len)}
+ const V={I,kind:mode,pts:route.pts,cum,len,s:0,state:'islet',pax:[],out:[],queue:{islet:[],main:[]},away:new Set(),dwell:0,idle:0,gap:0,fx:0,ph:Math.random()*6,speed:mode==='boat'?1.15:1.7,stops:{islet:stopI,main:route.stop},cell:route.cell,...isleVehicleMesh(mode)};
+ if(mode==='train')isleRailRender(I);
+ else{
+  // A few planks out to where the ferry lies, and a mooring post with a lamp.
+  const [bx,,bz]=V.pts[0],[x0,y0,z0]=stopI,wide=Math.abs(bx-x0)>Math.abs(bz-z0);
+  for(const u of [.42,.58,.74])add('box',0x9b7a54,x0+(bx-x0)*u*1.25,y0-.03+(ISLE_SEA_Y+.1-y0)*u,z0+(bz-z0)*u*1.25,wide?.13:.5,.04,wide?.5:.13);
+  const px=x0+(bx-x0)*.95+(wide?0:.3),pz=z0+(bz-z0)*.95+(wide?.3:0);add('cyl',0x6b5845,px,-.05,pz,.03,.5,.03);add('ball',0xffd88a,px,.24,pz,.04,.045,.04,0,0,0,.9);glow(px,.24,pz,.4)
+ }
+ const p=isleVehicleAt(V,0);V.yaw=p.yaw;world.add(V.group);isleVehicles.set(I.side||'E',V);isleVehiclePlace(V,0,0)
+}
+function isleVehicleAt(V,s){const P=V.pts,C=V.cum;let i=1;while(i<P.length-1&&C[i]<s)i++;const a=P[i-1],b=P[i],u=Math.min(1,Math.max(0,(s-C[i-1])/Math.max(.0001,C[i]-C[i-1]))),flat=Math.hypot(b[0]-a[0],b[2]-a[2]);
+ return {x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u,z:a[2]+(b[2]-a[2])*u,yaw:flat>.001?Math.atan2(b[0]-a[0],b[2]-a[2]):V.yaw||0,pitch:Math.atan2(b[1]-a[1],Math.max(.001,flat))}}
+function isleVehiclePlace(V,t,dt){
+ const p=isleVehicleAt(V,V.s),boat=V.kind==='boat',back=boat&&(V.state==='toIslet'||V.state==='islet'&&V.turned),want=p.yaw+(back?Math.PI:0),turn=Math.atan2(Math.sin(want-V.yaw),Math.cos(want-V.yaw));
+ V.yaw+=turn*Math.min(1,dt*(boat?2.4:6));
+ V.group.position.set(p.x,p.y+(boat?.012*Math.sin(t*1.6+V.ph):0),p.z);V.group.rotation.y=V.yaw;
+ V.body.rotation.x=boat?.02*Math.sin(t*1.1+V.ph):-p.pitch*Math.cos(V.yaw-p.yaw);V.body.rotation.z=boat?.035*Math.sin(t*1.3+V.ph):0;
+ V.group.updateMatrixWorld(true);
+ for(const a of [...V.pax,...V.out]){const q=isleSeatV.set(...V.seats[a.seat]);V.body.localToWorld(q);a.board=Math.min(1,(a.board||0)+dt/.4);
+  const k=a.board*a.board*(3-2*a.board),f=a.fig;f.position.set(a.from.x+(q.x-a.from.x)*k,a.from.y+(q.y-a.from.y)*k+Math.sin(Math.PI*k)*.12,a.from.z+(q.z-a.from.z)*k);f.rotation.set(0,V.yaw+(a.seat%2?.25:-.25),0)}
+}
+// Docked: let people off one at a time, then take on whoever is waiting, and leave once everyone expected is aboard.
+function isleVehicleStep(V,t,dt){
+ const end=V.state==='islet'||V.state==='main'?V.state:null;
+ for(const a of [...V.away])if(a.mode==='idle'||a.mode==='rest'||!isleActors.includes(a))V.away.delete(a);
+ if(end){
+  if(V.out.length){V.gap-=dt;if(V.gap<=0){const a=V.out.shift(),q=a.path[0];V.gap=.45;if(q)a.path[0]=[q[0],q[1],q[2]];a.mode=a.hold||'return';a.seg=null;if(end==='main')V.away.add(a)}}
+  else{
+   const q=V.queue[end];
+   while(q.length&&V.pax.length<V.seats.length){const a=q.shift();if(!isleActors.includes(a))continue;a.mode='ride';a.seat=V.seats.findIndex((_,k)=>!V.pax.some(b=>b.seat===k));a.board=0;a.from=a.fig.position.clone();V.pax.push(a);V.away.delete(a);V.dwell=1.6}
+   V.dwell-=dt;V.idle+=dt;
+   const other=end==='islet'?'main':'islet',full=V.pax.length>=V.seats.length;let go=false;
+   if(V.pax.length)go=V.dwell<=0&&(end==='islet'||full||!V.away.size||V.idle>150);
+   else if(V.queue[other].length)go=V.dwell<=0;
+   else if(end==='main'&&!V.away.size&&V.idle>6)go=true;
+   if(go){V.state=end==='islet'?'toMain':'toIslet';V.idle=0;V.turned=false}
+  }
+ }else{
+  const dir=V.state==='toMain'?1:-1,ramp=Math.min(1,(V.s+.3)/1.2,(V.len-V.s+.3)/1.2);
+  V.s+=dir*V.speed*Math.max(.25,ramp)*dt;
+  if(dir>0?V.s>=V.len:V.s<=0){V.s=dir>0?V.len:0;V.state=dir>0?'main':'islet';V.turned=dir<0;V.out=V.pax;V.pax=[];V.gap=.5;V.dwell=1.2;V.idle=0}
+  else if(V.kind==='boat'&&(V.fx-=dt)<=0){V.fx=.5;const g=V.group.position;sharkRipple(g.x-Math.sin(V.yaw)*.45,g.z-Math.cos(V.yaw)*.45,.55,.9)}
+ }
+ isleVehiclePlace(V,t,dt)
+}
+// An islander reaches a stop: join the queue there and stand facing the berth. With no vehicle after all, arrive as before.
+function isleRideAsk(a){
+ const V=isleVehicles.get(a.I.side||'E');if(!V){const q=a.path[0];a.path[0]=[q[0],q[1],q[2],'warp'];return}
+ a.end=a.mode==='go'?'islet':'main';a.hold=a.mode;a.mode='wait';a.waited=0;a.fig.rotation.x=0;V.queue[a.end].push(a)
+}
+function isleRideWait(a,t,dt){
+ if(a.mode!=='wait')return;
+ const V=isleVehicles.get(a.I.side||'E'),f=a.fig;a.waited+=dt;
+ if(!V||a.waited>240){if(V){const q=V.queue[a.end],k=q.indexOf(a);if(k>=0)q.splice(k,1)}const q=a.path[0];if(q)a.path[0]=[q[0],q[1],q[2],'warp'];a.mode=a.hold||'return';return}
+ const g=V.group.position,want=Math.atan2(g.x-f.position.x,g.z-f.position.z),turn=Math.atan2(Math.sin(want-f.rotation.y),Math.cos(want-f.rotation.y));f.rotation.y+=turn*Math.min(1,dt*3)
+}
 function isleBoat(a,on){if(!on){if(a.boat)a.boat.visible=false;return}if(!a.boat){const b=new T.Group(),hull=new T.Mesh(G.box,material(0x8a5a2a)),rim=new T.Mesh(G.box,material(0x6a4020)),bow=new T.Mesh(G.pine,material(0x8a5a2a));
   hull.scale.set(.2,.06,.42);hull.position.y=-.03;rim.scale.set(.22,.02,.44);rim.position.y=.005;bow.scale.set(.1,.14,.03);bow.rotation.x=Math.PI/2;bow.position.set(0,-.03,.27);b.add(hull,rim,bow);a.fig.add(b);a.boat=b}a.boat.visible=true}
 function isleStep(a,t,dt){const f=a.fig,arms=f.userData.arms;isleFigPose(a,t);
+ if(a.mode==='wait'||a.mode==='ride'){isleRideWait(a,t,dt);return}
  if(a.mode==='rest'){f.position.y=a.baseY+Math.sin(t*1.3+a.phase)*.004;return}
  if(a.mode==='bath'){a.wait-=dt;f.position.y=a.bathY-.11+Math.sin(t*2+a.phase)*.006;for(const j of arms)j.rotation.x=-.5;if((a.steam-=dt)<=0){a.steam=1.1;sparkle(f.position.x,f.position.y+.42,f.position.z,0xffffff,3,.3,.25,.5)}if(a.wait<=0){f.position.y=a.bathY;a.mode='return';a.path=a.back||[];a.back=null;a.seg=null}return}
  if(a.mode==='pray'){a.wait-=dt;f.rotation.x=-.4*Math.min(1,(3-a.wait)*2.5);if(a.wait<=0){f.rotation.x=0;sparkle(f.position.x,f.position.y+.35,f.position.z,0xffe1a0,6,.3,.25,.6);a.mode='return';a.path=a.back||[];a.back=null;a.seg=null}return}
  if(!a.path.length){if(a.mode!=='idle'){a.mode='idle';a.wait=2+Math.random()*4;a.cell=a.home}if(a.I.fest&&a.p.st==='ok')f.rotation.y+=dt*1.2;if(a.p.mate&&Math.random()<dt*.06)sparkle(f.position.x,f.position.y+.4,f.position.z,0xff8fb0,3,.18,.2,.6);a.wait-=dt;if(a.wait<=0)isleWander(a);return}
- const [nx,ny,nz,tag]=a.path[0];if(tag==='warp'){sparkle(f.position.x,f.position.y+.3,f.position.z,0xbfe6ff,8,.3,.3,.6);f.position.set(nx,ny,nz);sparkle(nx,ny+.3,nz,0xbfe6ff,8,.3,.3,.6);a.path.shift();a.seg=null;if(!a.path.length&&a.mode==='go'){a.mode=a.goal==='bath'?'bath':'pray';a.wait=a.goal==='bath'?9:3;a.bathY=ny;a.steam=0}return}
+ const [nx,ny,nz,tag]=a.path[0];if(tag==='ride'){isleRideAsk(a);return}if(tag==='warp'){sparkle(f.position.x,f.position.y+.3,f.position.z,0xbfe6ff,8,.3,.3,.6);f.position.set(nx,ny,nz);sparkle(nx,ny+.3,nz,0xbfe6ff,8,.3,.3,.6);a.path.shift();a.seg=null;if(!a.path.length&&a.mode==='go'){a.mode=a.goal==='bath'?'bath':'pray';a.wait=a.goal==='bath'?9:3;a.bathY=ny;a.steam=0}return}
  isleBoat(a,ny<-.05||f.position.y<-.05);if(!a.seg)a.seg={fy:f.position.y,len:Math.max(.001,Math.hypot(nx-f.position.x,nz-f.position.z))};
  const dx=nx-f.position.x,dz=nz-f.position.z,d=Math.hypot(dx,dz),stepLen=a.speed*dt;
  if(d<=stepLen){f.position.set(nx,ny,nz);a.path.shift();a.seg=null;if(!a.path.length&&a.mode==='go'){if(a.goal==='bath'){a.mode='bath';a.wait=9;a.bathY=ny;a.steam=0;f.rotation.x=0}else{a.mode='pray';a.wait=3}}return}
@@ -1067,6 +1228,7 @@ function animateIsle2(t){const dt=Math.min(.1,Math.max(0,t-(isleClock||t)));isle
  for(const w of [...isleWaves]){w.age+=dt;const k=w.age/w.life;if(k>=1){world.remove(w.mesh);w.mesh.material.dispose();isleWaves.splice(isleWaves.indexOf(w),1);continue}w.mesh.scale.setScalar(.6+k*w.r);w.mesh.material.opacity=.75*(1-k)}
  if(isleCam){const k=Math.min(1,dt*3.2);let turn=0;if(isleCam.az!=null){turn=Math.atan2(Math.sin(isleCam.az-az),Math.cos(isleCam.az-az));az+=turn*k}pan.lerp(isleCam.pan,k);zoom+=(isleCam.zoom-zoom)*k;updateCamera(true);if(pan.distanceTo(isleCam.pan)<.02&&Math.abs(zoom-isleCam.zoom)<.02&&Math.abs(turn)<.02)isleCam=null}
  for(const a of isleCats||[])isleCatStep(a,t,dt);
+ for(const V of isleVehicles.values())isleVehicleStep(V,t,dt);
  if(!document.hidden)for(const f of isleFx||[])if(Math.random()<f.rate*dt)sparkle(f.x+(Math.random()-.5)*f.spread,f.y,f.z+(Math.random()-.5)*f.spread,f.cols[Math.floor(Math.random()*f.cols.length)],1,f.size,.08,f.rise);
  if(!isleActors.length)return;
  if(t>islePilgrimAt){islePilgrimAt=t+30+Math.random()*40;const idle=isleActors.filter(a=>a.mode==='idle'&&!a.path.length&&isleMode(a.I));if(idle.length)islePilgrim(idle[Math.floor(Math.random()*idle.length)])}
@@ -8961,7 +9123,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=224;
+ const MORINIWA_RELEASE=225;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -9687,7 +9849,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=224')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=225')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -9695,7 +9857,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=224'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=225'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
