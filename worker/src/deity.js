@@ -12,6 +12,7 @@ const TRAIT_ITEMS = {
   playful: ['fox', 'daruma', 'tanuki', 'maneki', 'scarecrow', 'windbell', 'bench', 'snowman', 'reindeer', 'xpenguin', 'tenguFan', 'kamiFox', 'kamiDeer', 'windmill', 'postbox'],
   tech: ['city', 'cybercity', 'shop', 'cybershop', 'holotree', 'holoflower', 'holosign', 'kamiHalo', 'vending', 'busstop', 'giftCube', 'giftGate', 'giftWard'],
 };
+export const TRAIT_SETS = TRAIT_ITEMS;
 const TRAIT_OF = Object.fromEntries(Object.entries(TRAIT_ITEMS).flatMap(([t, list]) => list.map(k => [k, t])));
 export const EXCLUSIVE = { nature: 'kamiSapling', festive: 'kamiLantern', solemn: 'kamiGohei', water: 'kamiOrb', stone: 'kamiIwakura', playful: 'kamiFox', tech: 'kamiHalo' };
 export const BAD = ['kareeda', 'yabureChochin'];
@@ -55,14 +56,14 @@ function calm(g, now) { if (g.last && now - g.last > 3600000) g.mood = Math.roun
 function describe(g, faith, i) {
   const r = ranked(g.taste), dislike = dislikeOf(r), lv = level(faith), [c, rr, e] = TIERS[lv - 1];
   return { i, trait: r[0], persona: PERSONA[r[0]], likes: r.slice(0, 2), dislike, mood: g.mood, offered: g.offered,
-    fav: g.known.includes('fav') ? g.fav : null, taboo: g.known.includes('taboo') ? g.taboo : null, level: lv, gift: { count: lv, rare: rr, epic: e, common: c } };
+    fav: g.known.includes('fav') ? g.fav : null, taboo: g.known.includes('taboo') ? g.taboo : null, level: lv, best: g.best || 0, works: g.works || 0, gift: { count: lv, rare: rr, epic: e, common: c } };
 }
 // v206: what a shrine's deity is like, for raising unknown island cores.
 export function profile(p, i) { const a = p.island?.tiles?.[i], g = a ? p.deities?.[a.lore?.name || 'shrine'] || fresh(a) : null, r = g ? ranked(g.taste) : ['solemn']; return { taste: g ? { ...g.taste } : {}, trait: r[0], persona: PERSONA[r[0]], level: level(p.faith || 0), mood: g?.mood || 0 }; }
 export function view(p, now) {
   const out = {}; reset(p, now);
   for (const i of (p.island ? C.shrineAnchors(p.island) : [])) { const a = p.island.tiles[i], g = p.deities?.[a.lore?.name || 'shrine']; out[i] = describe(g || fresh(a), p.faith || 0, i); }
-  return { deities: out, offers: { today: p.offerCount || 0, limit: OFFER_DAILY }, chores: choreView(p, now), deityGifts: (p.deityGifts || []).map(({ id, item, grade, i }) => ({ id, item, grade, i })) };
+  return { deities: out, offers: { today: p.offerCount || 0, limit: OFFER_DAILY, traits: TRAIT_SETS, bad: BAD }, chores: choreView(p, now), deityGifts: (p.deityGifts || []).map(({ id, item, grade, i }) => ({ id, item, grade, i })) };
 }
 // A pleased deity generates blocks: as many as its 神威 level, graded by that level; they wait at the shrine until tapped.
 function generate(p, lv, n, i, now, rnd, room, out) {
@@ -74,10 +75,53 @@ function generate(p, lv, n, i, now, rnd, room, out) {
     out.gifts.push({ id: now.toString(36) + '-' + rnd.int(0, 1e9).toString(36) + '-' + out.gifts.length, item, grade, i, at: now });
   }
 }
+// v233 供台: blocks stacked on a 5×5 stand, up to 5 high, each resting on the plate or on a block below.
+// The page runs the same judgeWork to show completeness while the player builds; this copy decides the reward.
+export const WORK_SIZE = 5, WORK_HIGH = 5, WORK_MAX = 30;
+export const WORK_GRADES = [['divine', .88], ['fine', .72], ['earnest', .52], ['plain', .32], ['crude', -1]];
+export const WORK_BONUS = { divine: { like: 1.4, faith: [8, 4], mood: .6 }, fine: { like: .9, faith: [4, 2], mood: .4 }, earnest: { like: .45, faith: [2, 1], mood: .2 }, plain: { like: 0, faith: [0, 0], mood: 0 }, crude: { like: -.5, faith: [0, 0], mood: -.4 } };
+export function judgeWork(build, likes, traitOf) {
+  const n = build.length; if (!n) return null;
+  const r2 = v => Math.round(v * 100) / 100, at = new Map(), cols = new Map();
+  for (const [x, y, z, k] of build) { at.set(x + ',' + y + ',' + z, traitOf(k)); const c = x + ',' + y; cols.set(c, Math.max(cols.get(c) || 0, z + 1)); }
+  let h = 0; for (const v of cols.values()) h = Math.max(h, v);
+  const seen = new Set(); let big = 0;
+  for (const c of cols.keys()) {
+    if (seen.has(c)) continue; let m = 0; const st = [c]; seen.add(c);
+    while (st.length) { const [x, y] = st.pop().split(',').map(Number); m++; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (x + dx) + ',' + (y + dy); if (cols.has(q) && !seen.has(q)) { seen.add(q); st.push(q); } } }
+    big = Math.max(big, m);
+  }
+  let x0 = 99, x1 = -1, y0 = 99, y1 = -1; for (const [x, y] of build) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const mirror = fx => { let shape = 0, same = 0; for (const [x, y, z] of build) { const [mx, my] = fx(x, y), t = at.get(mx + ',' + my + ',' + z); if (t !== undefined) { shape++; if (t === at.get(x + ',' + y + ',' + z)) same++; } } return .6 * shape / n + .4 * same / n; };
+  const sym = Math.max(mirror((x, y) => [x0 + x1 - x, y]), mirror((x, y) => [x, y0 + y1 - y]));
+  const height = [0, .35, .7, .9, 1][Math.min(h, 5) - 1], top = build.filter(b => b[2] === h - 1).length, crown = h >= 2 && top === 1 ? 1 : h >= 3 && top <= 2 ? .5 : 0;
+  const traits = build.map(b => traitOf(b[3])), liked = traits.filter(t => likes.includes(t)).length / n, kinds = new Set(traits).size, bad = traits.filter(t => t === 'bad').length;
+  const harmony = Math.max(0, .7 * liked + .3 * (kinds <= 3 ? 1 : kinds === 4 ? .6 : .3) - bad / n), size = Math.min(1, n / 16), conn = big / cols.size;
+  const form = .28 * sym + .12 * conn + .3 * height + .1 * crown + .2 * harmony, score = r2(Math.pow(size, .6) * (.25 + .75 * form));
+  const grade = WORK_GRADES.find(g => score >= g[1])[0];
+  const short = { size: (1 - Math.pow(size, .6)) * .6, sym: (1 - sym) * .28, conn: (1 - conn) * .12, height: (1 - height) * .3, crown: (1 - crown) * .1, harmony: (1 - harmony) * .2 };
+  const tip = grade === 'divine' ? null : Object.entries(short).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+  return { score, grade, tip, parts: { size: r2(size), sym: r2(sym), conn: r2(conn), height: r2(height), crown: r2(crown), harmony: r2(harmony) } };
+}
+function readWork(p, build) {
+  C.ensure(Array.isArray(build) && build.length > 0, '供台上還沒有物塊');
+  C.ensure(build.length <= WORK_MAX, '供台最多放 ' + WORK_MAX + ' 個物塊');
+  const cells = new Set(), want = {}, out = [];
+  for (const b of build) {
+    C.ensure(Array.isArray(b) && b.length === 4, '供台資料不符');
+    const [x, y, z, k] = b;
+    C.ensure([x, y].every(v => Number.isInteger(v) && v >= 0 && v < WORK_SIZE) && Number.isInteger(z) && z >= 0 && z < WORK_HIGH && typeof k === 'string' && Object.hasOwn(C.items, k), '供台資料不符');
+    const key = x + ',' + y + ',' + z; C.ensure(!cells.has(key), '供台資料不符'); cells.add(key);
+    want[k] = (want[k] || 0) + 1; out.push([x, y, z, k]);
+  }
+  for (const [x, y, z] of out) C.ensure(z === 0 || cells.has(x + ',' + y + ',' + (z - 1)), '有物塊懸在半空中，請從底層往上疊');
+  return { want, cells: out };
+}
 const RANK = { exclusive: 6, gift: 5, faith: 4, happy: 3, angry: 2, bad: 1, wrath: 0 };
-export function offer(p, i, req, now, rnd) {
+export function offer(p, i, req, now, rnd, build) {
   C.ensure(p.island && Number.isInteger(i) && p.island.tiles[i]?.o === 'shrine', '請在自己的神社供奉');
-  const want = typeof req === 'string' ? { [req]: 1 } : req && typeof req === 'object' && !Array.isArray(req) ? req : {}, list = [];
+  const work = build ? readWork(p, build) : null;
+  const want = work ? work.want : typeof req === 'string' ? { [req]: 1 } : req && typeof req === 'object' && !Array.isArray(req) ? req : {}, list = [];
   for (const [k, n] of Object.entries(want)) {
     C.ensure(Object.hasOwn(C.items, k) && Number.isInteger(n) && n > 0 && n <= 100, '供品資料不符');
     C.ensure((p.inventory?.[k] || 0) >= n, '背包裡的「' + C.items[k] + '」不夠');
@@ -94,12 +138,14 @@ export function offer(p, i, req, now, rnd) {
   const out = { i, count: list.length, outcomes: {}, faith: 0, gifts: [], revealed: [], level: lv };
   // The deity's mood at the start counts for the whole batch; its change is applied once at the end, so a big batch cannot snowball.
   const mood0 = g.mood; let likeSum = 0, dm = 0, gotExclusive = false;
+  // The piece is judged before the blocks change the deity's tastes: what it liked when it saw the piece is what counts.
+  const judged = work ? judgeWork(work.cells, ranked(g.taste).slice(0, 2), traitOf) : null, bonus = judged ? WORK_BONUS[judged.grade] : null;
   for (const item of list) {
     const trait = traitOf(item), tier = tierOf(item), total = Object.values(g.taste).reduce((n, v) => n + v, 0) || 1, r = ranked(g.taste), dislike = dislikeOf(r);
     let like;
     if (trait === 'bad') like = -2.2 + (rnd.int(0, 201) - 100) / 100;
     else {
-      like = .5 + g.taste[trait] / total * 3 + tier * .4 + mood0 * .4 + (rnd.int(0, 241) - 120) / 100 - (trait === dislike ? 1.8 : 0);
+      like = .5 + g.taste[trait] / total * 3 + tier * .4 + mood0 * .4 + (rnd.int(0, 241) - 120) / 100 - (trait === dislike ? 1.8 : 0) + (bonus ? bonus.like : 0);
       if (item === g.fav) { like += 2.5; if (!g.known.includes('fav')) { g.known.push('fav'); out.revealed.push({ kind: 'fav', item }); } }
       if (item === g.taboo) { like -= 4; if (!g.known.includes('taboo')) { g.known.push('taboo'); out.revealed.push({ kind: 'taboo', item }); } }
     }
@@ -116,6 +162,13 @@ export function offer(p, i, req, now, rnd) {
     else if (like >= -1.3) { o = 'bad'; if (out.gifts.length < room) out.gifts.push({ id: now.toString(36) + '-' + rnd.int(0, 1e9).toString(36) + '-b' + out.gifts.length, item: BAD[rnd.int(0, BAD.length)], grade: -1, i, at: now }); dm -= 1; }
     else { o = 'wrath'; out.faith -= 3 + lv * 2; dm -= 1.2; }
     out.outcomes[o] = (out.outcomes[o] || 0) + 1;
+  }
+  if (judged) {
+    out.faith += bonus.faith[0] + bonus.faith[1] * lv; dm += bonus.mood;
+    // A masterpiece of twelve blocks or more always earns the deity's own block.
+    if (judged.grade === 'divine' && list.length >= 12 && !gotExclusive && out.gifts.length < room) { gotExclusive = true; out.outcomes.exclusive = (out.outcomes.exclusive || 0) + 1; out.gifts.push({ id: now.toString(36) + '-' + rnd.int(0, 1e9).toString(36) + '-w', item: EXCLUSIVE[ranked(g.taste)[0]], grade: 3, i, at: now }); }
+    g.best = Math.max(g.best || 0, judged.score); g.works = (g.works || 0) + 1;
+    out.work = { ...judged, n: list.length, best: g.best };
   }
   g.mood = Math.round(Math.max(-3, Math.min(3, mood0 + Math.max(-1.5, Math.min(1.5, dm)))) * 100) / 100;
   out.faith = Math.max(-(p.faith || 0), out.faith);
