@@ -152,15 +152,40 @@ export function bySide(p, side) { return isles(p).find(I => I.side === side); }
 function mainAt(island, side, lx, lz) { if (lx < 0 || lz < 0 || lx >= N || lz >= N) return null; const [x, z] = SIDES[side](lx, lz); return island?.tiles?.[z * N + x] || null; }
 function mainEdge(island, side, row) { let ex = -1; for (let x = 0; x < N; x++) { const a = mainAt(island, side, x, row); if (a && a.h > 0 && !a.u) ex = x; } return ex; }
 function plainSea(a) { return a && !a.h && !a.o && !a.r && !a.ur && !a.u && !a.b && !a.c && !a.l && !a.f; }
+// v231: rows 2–18 may carry a lane (a 海底神社 island has land only near its corners), but the middle ones are preferred.
+const ROWS = Array.from({ length: 17 }, (_, i) => i + 2);
+// What a lane along row z would run over after leaving the shrine island: sea works it would cross, and those beside it.
+function laneCost(island, side, z) {
+  const ex = mainEdge(island, side, z); if (ex < 0) return null;
+  let cross = 0, beside = 0;
+  for (let x = ex + 1; x < N; x++) {
+    if (!plainSea(mainAt(island, side, x, z))) cross++;
+    for (const d of [-1, 1]) { const b = mainAt(island, side, x, z + d); if (b && !b.h && (b.u || b.ur || b.r || b.o)) beside++; }
+  }
+  return { ex, cross, beside };
+}
 function pickRow(island, side) {
   let best = 10, score = -Infinity;
-  for (let z = 6; z <= 14; z++) {
-    const ex = mainEdge(island, side, z); if (ex < 0) continue;
-    let clean = true; for (let x = ex + 1; x < N; x++) if (!plainSea(mainAt(island, side, x, z))) clean = false;
-    const s = ex * 2 + (clean ? 20 : 0) - Math.abs(z - 10) * 1.5;
+  for (const z of ROWS) {
+    const c = laneCost(island, side, z); if (!c) continue;
+    const s = c.ex * 2 + (c.cross ? 0 : 20) - c.cross * 40 - c.beside * 6 - Math.abs(z - 10) * 1.5 - (z < 6 || z > 14 ? 30 : 0);
     if (s > score) { score = s; best = z; }
   }
   return best;
+}
+// An existing isle whose lane has no land to start from, or runs over sea works, moves to the clearest lane on its side.
+// Bridge sections already built go with it.
+function reRow(p, I) {
+  const now = laneCost(p.island, I.side, I.row);
+  if (now && !now.cross) return false;
+  const z = pickRow(p.island, I.side), c = laneCost(p.island, I.side, z);
+  if (!c || z === I.row || now && c.cross >= now.cross) return false;
+  const built = (I.link?.seg || []).filter(s => BUILT.has(s));
+  I.row = z; I.link = { seg: [] }; syncLink(p, I);
+  for (let i = 0; i < Math.min(built.length, I.link.seg.length); i++) I.link.seg[i] = built[i];
+  I.rev = (I.rev || 0) + 1;
+  log(I, I.at, 'build', islandName(I) + '移到了一條開闊的水道，不再擋住海底設施；已經搭好的橋也一起搬了過來。');
+  return true;
 }
 function westLand(I) { let u = MID; for (let k = 1; k <= MID; k++) { if (I.cells[at(MID - k, MID)]) u = MID - k; else break; } return u; }
 function syncLink(p, I) {
@@ -188,7 +213,7 @@ export function setTravel(p, side, mode) {
   return { side, travel: mode, mode: now };
 }
 // Sides whose edge of the shrine island has land to start a link from.
-export function freeSides(p) { const used = new Set(isles(p).map(I => I.side)); return Object.keys(SIDES).filter(s => !used.has(s) && [6, 7, 8, 9, 10, 11, 12, 13, 14].some(z => mainEdge(p.island, s, z) >= 0)); }
+export function freeSides(p) { const used = new Set(isles(p).map(I => I.side)); return Object.keys(SIDES).filter(s => !used.has(s) && ROWS.some(z => mainEdge(p.island, s, z) >= 0)); }
 
 function growOne(I, rnd, t, why = 'core') {
   let best = -1, score = Infinity;
@@ -600,7 +625,7 @@ export function settle(p, now, rnd, seen = false) {
   for (const I of [...list]) {
     if (!Array.isArray(I.cells) || I.cells.length !== M * M || !SIDES[I.side]) { p.isles = p.isles.filter(x => x !== I); changed = true; continue; }
     if (now - I.at > CATCH_UP) I.at = now - CATCH_UP;
-    const before = I.at; syncLink(p, I);
+    const before = I.at; reRow(p, I); syncLink(p, I);
     while (I.at + HOUR <= now) { I.at += HOUR; step(p, I, I.at, rnd); }
     if (seen) I.seen = now;
     if (I.at !== before) { I.rev = (I.rev || 0) + 1; changed = true; }

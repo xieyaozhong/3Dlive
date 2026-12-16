@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="230"><link rel="manifest" href="./manifest.webmanifest?v=230"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="231"><link rel="manifest" href="./manifest.webmanifest?v=231"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
 #autoPanel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #8f9f7855;border-radius:11px;background:#263e34}#autoPanel button,#autoPanel select{font:11px sans-serif;padding:7px 8px;border-radius:8px}#autoPanel select{background:#182f29;color:#e7e6cc;border:1px solid #71826c}#autoStart{background:#d8c59d;color:#26392d;font-weight:bold}#autoProgress{height:4px;flex:1 0 100%;background:#132823;border-radius:6px;overflow:hidden}#autoFill{height:100%;background:#d9bc80;width:0%;transition:width .2s}#tools{grid-template-columns:repeat(6,minmax(0,1fr));max-height:156px;overflow-y:auto;overscroll-behavior:contain}#tools button{min-height:44px}#autoText{font:10px sans-serif;color:#c4d6bd;margin-left:auto}#fireflyToggle.active{background:#d9d9a2;color:#293d2b}@media(min-width:750px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:125px}}@media(max-height:550px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:92px}#autoPanel{padding:4px;margin-bottom:4px}#autoPanel button,#autoPanel select{padding:5px}#message{min-height:0;padding:5px 9px}} 
@@ -113,6 +113,17 @@ body.clean{grid-template-rows:minmax(0,1fr)}body.clean #view{grid-row:1}body.cle
 #isleWatchText span{opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #isleWatch button{width:auto;flex:none;min-height:0;margin:0;padding:7px 11px;border-radius:10px;font-size:12px}
 #dock #isleQuick{color:#cfeee6;border-color:#7fb8ae;background:#284843}
+#top,#bottom{transition:opacity .35s ease}
+body.immerse #top,body.immerse #bottom{opacity:0;transition:opacity 1.3s ease}
+body.immerse #top,body.immerse #top *,body.immerse #bottom,body.immerse #bottom *{pointer-events:none!important}
+body.immerse-full{grid-template-rows:minmax(0,1fr)}
+body.immerse-full #view{grid-row:1}
+body.immerse-full #top{position:fixed;top:0;left:0;right:0;z-index:4}
+body.immerse-full #bottom{position:fixed;left:0;right:0;bottom:0;z-index:4}
+#vignette{position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 80% 72% at 50% 47%,transparent 50%,var(--vig,rgba(8,26,24,.42)) 100%);opacity:.7;transition:opacity 2s ease,background 3s ease}
+body.immerse #vignette{opacity:1}
+#immerseHint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%);z-index:30;padding:8px 16px;border-radius:20px;background:#0f2220cc;border:1px solid #d7c18366;color:#f3e0ae;font:13px sans-serif;pointer-events:none;opacity:1;transition:opacity 1.2s ease;white-space:nowrap}
+#immerseHint.fade{opacity:0}#immerseHint[hidden]{display:none}
 /* v230: a long status line is cut with an ellipsis instead of stretching the bottom bar past the edge of a phone */
 #bottom{min-width:0}#bottom>*{min-width:0;max-width:100%}
 .pilgrimSlot{padding:10px 12px;margin:8px 0;border:1px solid #a8b49d55;border-radius:12px;background:#233c35}.pilgrimSlot h3{margin:5px 0;color:#e7d6ad;font-size:16px}.pilgrimSlot p{margin:5px 0;line-height:1.55}.pilgrimActions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pilgrimActions button{flex:1 1 80px;font-size:12px;min-height:36px}.pilgrimEmpty{border-style:dashed;opacity:.78}.pilgrimAdd{margin:8px 0;width:100%}.pilgrimReplace{border:1px solid #c3a87b80;padding:9px;border-radius:10px;margin:8px 0}.pilgrimReplace button{display:block;width:100%;margin:5px 0}@media(max-width:380px){#dock{gap:3px}#dock button{font-size:11px;padding:6px 2px}}
@@ -298,8 +309,8 @@ button.mail-new{border-color:#ffdf91;color:#ffe9b0}
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=230">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
-<div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v230</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v230</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪與天氣聲隨環境變化</span></div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=231">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load">森庭<br>正在生成島嶼…</div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v231</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v231</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="motionToggle" aria-pressed="false">動作感測</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="blessChip" hidden role="status"></div><div id="isleWatch" hidden role="status"></div><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><button id="isleQuick" hidden aria-label="島嶼與島民">島嶼</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><optgroup label="4×4 異域神社"><option value="parthenon">帕德嫩神廟</option><option value="tutPyramid">圖坦卡門金字塔</option><option value="mayaTemple">瑪雅大神廟</option><option value="mageTower">法師塔</option><option value="moai">復活島巨石陣</option><option value="olympus">奧林帕斯山神殿</option><option value="valhalla">北歐神話神殿</option><option value="taiwanTemple">台灣廟宇</option></optgroup><optgroup label="4×4 大神社"><option value="sunPhoenix">日輪鳳凰大社</option><option value="dragonFalls">蒼龍瀧宮</option><option value="foxGates">千本稻荷大社</option><option value="sakuraCloud">八重櫻大社</option><option value="snowCitadel">白峰雪宮</option><option value="lanternFair">宵祭大神社</option><option value="thunderDrum">雷鼓神宮</option><option value="tideTurtle">玄武鎮海大社</option></optgroup><optgroup label="庭園神社"><option value="lotusLake">蓮華水社</option><option value="teaSpring">竹泉茶社</option></optgroup><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="fujiCourt">藤霞神社</option><option value="starTower">星巡神宮</option><option value="crane">白鶴水宮</option><option value="windChime">風鈴神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="toolCats" role="group" aria-label="工具分類"></div><div id="tools"></div><p id="toolEmpty" hidden></p><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="guideDialog" class="action-guide" hidden></div><div id="bookContent" class="bookContent"></div></dialog>
 <script src="./vendor/qrcode-generator.js?v=137"></script><script type="module">
@@ -6214,7 +6225,7 @@ let musicCtx=null,musicMaster=null,musicLimiter=null,musicReverb=null,musicWet=n
 const musicHz=m=>440*Math.pow(2,(m-69)/12);
 function musicScene(day,wx,ritual){if(ritual)return 'worship';if(day==='sunset'||day==='night')return day;if(wx==='drizzle'||wx==='rain'||wx==='thunder')return 'rain';if(wx==='snow')return 'snow';if(wx==='fog')return 'fog';return 'day'}
 function wantedMusic(){if(!worship&&!sunsetViewActive&&caveCutaway&&nearestCaveDistance()<1.8)return 'cavern';return musicScene(timeOfDay,weatherKind,!!worship)}
-function musicStatus(){const running=!!(musicPref.enabled&&musicCtx?.state==='running'&&musicTimer!==null&&!document.hidden);iconLabel($('musicToggle'),running?'music':'mute',musicBusy?'啟動中':running?'配樂':'開聲音');$('musicToggle').setAttribute('aria-pressed',String(running));$('musicToggle').setAttribute('aria-label',running?'關閉聲音':'開啟聲音');$('musicToggle').title=running?'關閉聲音 · '+musicScores[wantedMusic()].title:'開啟聲音';$('musicVolume').value=Math.round(musicPref.volume*100);$('musicPercent').textContent=Math.round(musicPref.volume*100)+'%';$('musicTitle').textContent=musicError||(musicBusy?'正在啟用音訊…':running?(musicPref.volume===0?'配樂音量為 0%':'播放中 · '+musicScores[wantedMusic()].title):musicPref.enabled?'點擊「開聲音」恢復播放':'原創島嶼配樂 · 尚未開啟');$('weatherVolume').value=Math.round(musicPref.weatherVolume*100);$('weatherPercent').textContent=Math.round(musicPref.weatherVolume*100)+'%';iconLabel($('weatherSound'),musicPref.weatherEnabled?'music':'mute',musicPref.weatherEnabled?'環境音效 · 開':'環境音效 · 關');$('weatherSound').setAttribute('aria-pressed',String(musicPref.weatherEnabled));$('weatherSoundTitle').textContent=musicWeatherError|| (running&&musicPref.weatherEnabled?'海浪、風雨、遠雷與流水 · 自動混音':'海浪與天氣聲隨環境變化')}
+function musicStatus(){const running=!!(musicPref.enabled&&musicCtx?.state==='running'&&musicTimer!==null&&!document.hidden);iconLabel($('musicToggle'),running?'music':'mute',musicBusy?'啟動中':running?'配樂':'開聲音');$('musicToggle').setAttribute('aria-pressed',String(running));$('musicToggle').setAttribute('aria-label',running?'關閉聲音':'開啟聲音');$('musicToggle').title=running?'關閉聲音 · '+musicScores[wantedMusic()].title:'開啟聲音';$('musicVolume').value=Math.round(musicPref.volume*100);$('musicPercent').textContent=Math.round(musicPref.volume*100)+'%';$('musicTitle').textContent=musicError||(musicBusy?'正在啟用音訊…':running?(musicPref.volume===0?'配樂音量為 0%':'播放中 · '+musicScores[wantedMusic()].title):musicPref.enabled?'點擊「開聲音」恢復播放':'原創島嶼配樂 · 尚未開啟');$('weatherVolume').value=Math.round(musicPref.weatherVolume*100);$('weatherPercent').textContent=Math.round(musicPref.weatherVolume*100)+'%';iconLabel($('weatherSound'),musicPref.weatherEnabled?'music':'mute',musicPref.weatherEnabled?'環境音效 · 開':'環境音效 · 關');$('weatherSound').setAttribute('aria-pressed',String(musicPref.weatherEnabled));$('weatherSoundTitle').textContent=musicWeatherError|| (running&&musicPref.weatherEnabled?'海浪、風雨、鳥鳴蟲聲與遠方鐘聲 · 隨地點與時辰變化':'海浪、天氣、鳥鳴蟲聲隨環境變化')}
 function saveMusic(){try{localStorage.setItem(musicKey,JSON.stringify(musicPref))}catch(e){}}
 function masterVolume(){if(musicMaster&&musicCtx)musicMaster.gain.setTargetAtTime(musicPref.enabled?musicPref.volume*.85:0,musicCtx.currentTime,.09);if(weatherAudio&&musicCtx)weatherAudio.master.gain.setTargetAtTime(musicPref.enabled&&musicPref.weatherEnabled?musicPref.weatherVolume*.58:0,musicCtx.currentTime,.13)}
 function audioNoise(ctx,seconds=5){const n=Math.floor(ctx.sampleRate*seconds),buf=ctx.createBuffer(2,n,ctx.sampleRate);for(let ch=0;ch<2;ch++){const a=buf.getChannelData(ch);for(let i=0;i<n;i++)a[i]=Math.random()*2-1}return buf}
@@ -6244,7 +6255,7 @@ function musicEvents(score,step,mode){const i=step%score.notes.length,bar=Math.f
  if(k===7&&bar%2===1)add(ch[1]+12,.40,2.4,.027,'bell');
  if(i%16===0&&(mode==='night'||mode==='snow'||mode==='worship'))add(ch[2]+12,.38,3.2,.035,'bell');
  return notes}
-function scheduleMusic(){if(!musicPref.enabled||!musicCtx||musicCtx.state!=='running'||document.hidden)return;musicLastTick=performance.now();try{const mode=wantedMusic();if(mode!==musicMode||!musicVoice)switchMusic(mode);const score=musicScores[mode],now=musicCtx.currentTime;if(musicNext<now+.015)musicNext=now+.04;let guard=0;while(musicNext<now+.65&&guard++<8){const t=musicNext;for(const e of musicEvents(score,musicStep,mode))playMusicNote(musicVoice,e.m,t+e.delay,e.dur,e.amp,e.voice);musicNext+=score.beat;musicStep++}if(musicError){musicError='';musicStatus()}}catch(e){musicError='配樂排程異常，請點擊重新啟用聲音';console.warn('Moriniwa score',e);musicStatus();retireMusicVoice();musicMode=''}try{updateWeatherAudio()}catch(e){if(!musicWeatherError){musicWeatherError='環境音效暫停，配樂仍可播放';console.warn('Moriniwa ambient',e);musicStatus()}}}
+function scheduleMusic(){if(!musicPref.enabled||!musicCtx||musicCtx.state!=='running'||document.hidden)return;musicLastTick=performance.now();try{const mode=wantedMusic();if(mode!==musicMode||!musicVoice)switchMusic(mode);const score=musicScores[mode],now=musicCtx.currentTime;if(musicNext<now+.015)musicNext=now+.04;let guard=0;while(musicNext<now+.65&&guard++<8){const t=musicNext;for(const e of musicEvents(score,musicStep,mode))playMusicNote(musicVoice,e.m,t+e.delay,e.dur,e.amp,e.voice);musicNext+=score.beat;musicStep++}if(musicError){musicError='';musicStatus()}}catch(e){musicError='配樂排程異常，請點擊重新啟用聲音';console.warn('Moriniwa score',e);musicStatus();retireMusicVoice();musicMode=''}try{ambienceTick()}catch(e){console.warn('Moriniwa soundscape',e)}try{updateWeatherAudio()}catch(e){if(!musicWeatherError){musicWeatherError='環境音效暫停，配樂仍可播放';console.warn('Moriniwa ambient',e);musicStatus()}}}
 function stopMusicTimer(){if(musicTimer!==null){clearInterval(musicTimer);musicTimer=null}}
 function startMusicTimer(){if(musicTimer===null)musicTimer=setInterval(scheduleMusic,100);scheduleMusic()}
 function audioUnlock(ctx){try{const buffer=ctx.createBuffer(1,1,ctx.sampleRate),src=ctx.createBufferSource();src.buffer=buffer;src.connect(ctx.destination);src.onended=()=>src.disconnect();src.start(0)}catch(e){}}
@@ -10280,7 +10291,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=230;
+ const MORINIWA_RELEASE=231;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -11088,7 +11099,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=230')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=231')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -11096,7 +11107,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=230'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=231'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=showCloudShop;$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
@@ -11111,8 +11122,305 @@ if(pageLogin&&!inAppBrowser()){const alt=$('cloudAlt');alt.hidden=false;alt.text
 // Back from Google: the token must carry the nonce this browser made and be issued to this game, then Firebase checks it for real.
 const loginBack=(async()=>{const r=loginReturn;if(!r)return;if(!r.keep||!(Date.now()-r.keep.t<9e5)){loginNote='登入沒有完成，請再按一次登入。';return}if(r.error){loginNote=r.error==='access_denied'?'已取消 Google 登入，可以再按一次。':'Google 登入沒有完成（'+r.error.slice(0,40)+'），請再按一次。';return}let claims=null;try{claims=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){}if(!gid||!claims||claims.nonce!==r.keep.nonce||claims.aud!==gid){loginNote='登入資料不符，請再按一次登入。';return}loginBusy=true;try{await U.signInWithCredential(auth,U.GoogleAuthProvider.credential(r.token))}catch(e){loginNote='登入未完成（'+(e?.code||e?.message||'')+'），請再按一次登入。'}finally{loginBusy=false}})();
 loginBack.then(()=>{if(loginNote&&!auth.currentUser&&!inAppBrowser())cloudGate(loginNote)});
-U.onAuthStateChanged(auth,async user=>{if(!user){cloudPlayer=null;cloudSession=null;if(loginBusy){cloudGate('正在完成 Google 登入…');return}if(inAppBrowser()){cloudInAppGate(inAppBrowser());return}cloudGate(loginNote||(cloudRequired?'請使用 Google 帳號登入後進入森庭。每個帳號擁有一座永久雲端島嶼。':'使用 Google 帳號登入，建立永久雲端島嶼。'));return}cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap');await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;if(home.player?.dressLeft)out.island=await finishGoldDress(out.island,home.player.dressLeft);cloudGate('',false);if(out.island){applyCloudIsland(out.island);setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}})}catch(e){cloudGate(e.message||'雲端連線失敗');$('cloudGoogle').disabled=true}}
+U.onAuthStateChanged(auth,async user=>{if(!user){cloudPlayer=null;cloudSession=null;if(loginBusy){cloudGate('正在完成 Google 登入…');return}if(inAppBrowser()){cloudInAppGate(inAppBrowser());return}cloudGate(loginNote||(cloudRequired?'請使用 Google 帳號登入後進入森庭。每個帳號擁有一座永久雲端島嶼。':'使用 Google 帳號登入，建立永久雲端島嶼。'));return}cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap');await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;if(home.player?.dressLeft)out.island=await finishGoldDress(out.island,home.player.dressLeft);cloudGate('',false);if(out.island){applyCloudIsland(out.island);setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}})}catch(e){cloudGate(e.message||'雲端連線失敗');$('cloudGoogle').disabled=true}}
 
-function animate(now){requestAnimationFrame(animate);restoreWeatherLighting();autoStep(now);if(dirty)rebuild();const t=now*.001;animateSea(t);animateSky(t);animateWeather(t);if(primaryRealm==='cosmos'&&timeOfDay!=='night')seaU.uFog.value.set(timeOfDay==='sunset'?0x2a2050:0x0e1236);animateShrineMotions(t);animateIslandFires(t);animateFlies(t);animateResidents(t);animateFauna(t);animateKami(t);animateWaterfalls(t);animateMarine(t);try{animateSharks(t)}catch(e){for(const sh of [...sharks])try{sharkDrop(sh)}catch(x){sharks=[]}}animateCaves(t);animateBridges(t);animateChores();animateIsle2(t);animateCyber(t);animateHolo(t);animateAirTraffic(t);animateVessels(t);animateTrain(t);animateTrain(t,metroRun);animateVolcano(t);animateVisitor(t);animateGuests(t);animateWanderer(t);try{animateYokai(t)}catch(e){try{dropYokai()}catch(x){yokai=null}}try{animateBride(t)}catch(e){try{dropBride()}catch(x){bride=null}}animateSunsetFlare(t);audioFrameWatch();renderer.render(scene,viewCamera());renderResidentSpeech()}
+// ── v231 環境音景 ────────────────────────────────────────────────────────────────────────────
+// Birds, insects, frogs, bells, chimes and the hum of a place, synthesised on the fly and mixed into the 環境音效 bus.
+// What plays depends on what lies near the middle of the view, the hour, the season and the weather; zooming in
+// brings the small sounds closer. Every voice takes (ctx, destination, start time) so it can also be rendered offline.
+let ambBoost=1,amb=null,ambScene=null,ambSceneAt=-1e9,ambNext={},ambStats={},ambLastDay='',ambBellAt=0;
+const ambR=(a,b)=>a+Math.random()*(b-a);
+function ambPan(c,dest,p){if(!c.createStereoPanner)return dest;const n=c.createStereoPanner();n.pan.value=Math.max(-1,Math.min(1,p));n.connect(dest);return n}
+function ambEnv(c,g,t,amp,att,dur,curve=1){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),t+att);g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(att+.01,dur*curve))}
+function ambDone(nodes,end,stop){stop.stop(end+.05);stop.onended=()=>{for(const x of nodes)try{x.disconnect()}catch(e){}}}
+// One voice: an oscillator whose pitch follows a path of [seconds, Hz], with an envelope and optional vibrato.
+function ambTone(c,dest,t,{type='sine',path,dur,amp,att=.008,vib=0,vibHz=6,pan=0,filter=null}){
+ const o=c.createOscillator(),g=c.createGain(),out=ambPan(c,dest,pan),nodes=[o,g];o.type=type;
+ o.frequency.setValueAtTime(path[0][1],t);for(let i=1;i<path.length;i++)o.frequency.exponentialRampToValueAtTime(Math.max(20,path[i][1]),t+path[i][0]);
+ let last=g;if(filter){const f=c.createBiquadFilter();f.type=filter[0];f.frequency.value=filter[1];f.Q.value=filter[2]||1;g.connect(f);last=f;nodes.push(f)}
+ o.connect(g);last.connect(out);if(out!==dest)nodes.push(out);ambEnv(c,g,t,amp,att,dur);
+ if(vib){const l=c.createOscillator(),d=c.createGain();l.frequency.value=vibHz;d.gain.value=vib;l.connect(d).connect(o.frequency);l.start(t);l.stop(t+dur+.05);nodes.push(l,d)}
+ o.start(t);ambDone(nodes,t+dur,o)
+}
+const AMB_VOICE={
+ sparrow(c,d,t,p,a){for(let i=0,n=2+Math.floor(Math.random()*4);i<n;i++){const f=ambR(3600,4600);ambTone(c,d,t+i*ambR(.09,.15),{path:[[0,f],[.07,f*.78]],dur:.08,amp:a*.09,pan:p})}},
+ tit(c,d,t,p,a){for(let i=0,n=2+Math.floor(Math.random()*3);i<n;i++){const s=t+i*.32;ambTone(c,d,s,{path:[[0,5200],[.06,4600]],dur:.07,amp:a*.07,pan:p});ambTone(c,d,s+.12,{path:[[0,3400],[.1,3300]],dur:.12,amp:a*.065,pan:p})}},
+ uguisu(c,d,t,p,a){ambTone(c,d,t,{path:[[0,1080],[.75,1240]],dur:.95,amp:a*.063,att:.12,pan:p});
+  ambTone(c,d,t+1.1,{path:[[0,1900],[.08,2350]],dur:.1,amp:a*.056,pan:p});ambTone(c,d,t+1.24,{path:[[0,2650],[.1,2200]],dur:.12,amp:a*.056,pan:p});ambTone(c,d,t+1.42,{path:[[0,2450],[.32,1800]],dur:.38,amp:a*.06,vib:60,vibHz:9,pan:p})},
+ kite(c,d,t,p,a){ambTone(c,d,t,{path:[[0,2500],[.9,1650]],dur:1,amp:a*.05,att:.06,vib:90,vibHz:7,pan:p});for(let i=0;i<3;i++)ambTone(c,d,t+1.1+i*.17,{path:[[0,2050],[.12,1700]],dur:.14,amp:a*.04,pan:p})},
+ crow(c,d,t,p,a){for(let i=0,n=2+Math.floor(Math.random()*2);i<n;i++)ambTone(c,d,t+i*ambR(.42,.55),{type:'sawtooth',path:[[0,680],[.3,560]],dur:.34,amp:a*.09,att:.02,pan:p,filter:['bandpass',1150,2.2]})},
+ raven(c,d,t,p,a){for(let i=0;i<2;i++)ambTone(c,d,t+i*.38,{type:'sawtooth',path:[[0,400],[.22,330]],dur:.25,amp:a*.14,att:.015,pan:p,filter:['bandpass',800,2]})},
+ gull(c,d,t,p,a){for(let i=0,n=1+Math.floor(Math.random()*3);i<n;i++)ambTone(c,d,t+i*.5,{type:'triangle',path:[[0,1600],[.12,1750],[.42,950]],dur:.45,amp:a*.06,att:.03,pan:p})},
+ owl(c,d,t,p,a){ambTone(c,d,t,{path:[[0,430],[.24,400]],dur:.3,amp:a*.07,att:.05,pan:p});ambTone(c,d,t+.55,{path:[[0,410],[.5,380]],dur:.6,amp:a*.07,att:.06,pan:p,vib:6,vibHz:5})},
+ tropical(c,d,t,p,a){if(Math.random()<.6)ambTone(c,d,t,{path:[[0,700],[.3,1500],[.6,900]],dur:.62,amp:a*.16,att:.04,pan:p});else for(let i=0;i<3;i++)ambTone(c,d,t+i*.14,{type:'sawtooth',path:[[0,1900],[.08,1500]],dur:.1,amp:a*.12,pan:p,filter:['bandpass',1800,3]})},
+ hawk(c,d,t,p,a){ambTone(c,d,t,{path:[[0,2900],[.8,2000]],dur:.85,amp:a*.05,att:.03,vib:70,vibHz:11,pan:p})},
+ higurashi(c,d,t,p,a){for(let i=0,n=10+Math.floor(Math.random()*7);i<n;i++){const k=i/n;ambTone(c,d,t+i*.11,{path:[[0,4350-k*420],[.06,4200-k*420]],dur:.07,amp:a*.07*(1-k*.6),pan:p})}},
+ cricket(c,d,t,p,a){const f=ambR(3900,4700);for(let r=0,n=2+Math.floor(Math.random()*3);r<n;r++)for(let i=0;i<7;i++)ambTone(c,d,t+r*.55+i*.035,{path:[[0,f],[.02,f]],dur:.022,amp:a*.05,pan:p})},
+ frog(c,d,t,p,a){const f=ambR(360,560);for(let k=0,n=2+Math.floor(Math.random()*3);k<n;k++)for(let i=0;i<3;i++)ambTone(c,d,t+k*ambR(.2,.28)+i*.028,{type:'triangle',path:[[0,f],[.02,f*.92]],dur:.02,amp:a*.09,pan:p})},
+ chime(c,d,t,p,a){const base=[2093,2349,2637,3136,3520][Math.floor(Math.random()*5)];for(let k=0,n=1+Math.floor(Math.random()*3);k<n;k++){const s=t+k*ambR(.08,.3);for(const [r,v,len] of [[1,1,1.6],[2.76,.32,.9],[5.4,.14,.5]])ambTone(c,d,s,{path:[[0,base*r],[len,base*r]],dur:len,amp:a*.04*v,att:.003,pan:p})}},
+ // 梵鐘: a deep, slowly beating bell from somewhere across the water.
+ bell(c,d,t,p,a){const f=ambR(128,150),out=ambPan(c,d,p*.4);for(const [r,v,len] of [[.5,.5,9],[1,1,7.5],[1.19,.45,5],[1.56,.32,4.2],[2,.38,4],[2.66,.22,3],[3,.18,2.6],[4.1,.1,2]])for(const det of [1,1.0035]){const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*r*det;o.connect(g).connect(out);ambEnv(c,g,t,a*.027*v*(det===1?1:.6),.012,len);o.start(t);ambDone([o,g],t+len,o)}
+  const n=c.createBufferSource(),lp=c.createBiquadFilter(),g=c.createGain();n.buffer=amb?.noise||audioNoise(c,1);lp.type='lowpass';lp.frequency.value=900;n.connect(lp).connect(g).connect(out);ambEnv(c,g,t,a*.025,.004,.09);n.start(t);ambDone([n,lp,g],t+.12,n)},
+ lavaPop(c,d,t,p,a){ambTone(c,d,t,{path:[[0,130],[.22,45]],dur:.25,amp:a*.09,att:.01,pan:p});if(Math.random()<.4){const n=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain(),out=ambPan(c,d,p);n.buffer=amb?.noise||audioNoise(c,1);hp.type='highpass';hp.frequency.value=2200;n.connect(hp).connect(g).connect(out);ambEnv(c,g,t+.05,a*.03,.002,.03);n.start(t+.05,Math.random()*2);ambDone([n,hp,g,out],t+.1,n)}},
+ swish(c,d,t,p,a){const n=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain(),out=ambPan(c,d,p);n.buffer=amb?.noise||audioNoise(c,1);n.loop=true;bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(380,t);bp.frequency.exponentialRampToValueAtTime(1100,t+1.2);bp.frequency.exponentialRampToValueAtTime(380,t+2.4);n.connect(bp).connect(g).connect(out);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a*.045,t+1.2);g.gain.exponentialRampToValueAtTime(.0001,t+2.5);n.start(t,Math.random()*3);ambDone([n,bp,g,out],t+2.6,n)},
+ bike(c,d,t,p,a){for(let i=0;i<2;i++)for(const [f,v] of [[2800,1],[4150,.5]])ambTone(c,d,t+i*.16,{path:[[0,f],[.4,f]],dur:.4,amp:a*.03*v,att:.002,pan:p})},
+ blip(c,d,t,p,a){for(let i=0,n=2+Math.floor(Math.random()*2);i<n;i++){const f=[1320,1760,1980,2640][Math.floor(Math.random()*4)];ambTone(c,d,t+i*.085,{type:'square',path:[[0,f],[.05,f]],dur:.05,amp:a*.024,pan:p,filter:['lowpass',3200,.7]})}},
+ bubble(c,d,t,p,a){for(let i=0,n=1+Math.floor(Math.random()*4);i<n;i++)ambTone(c,d,t+i*ambR(.05,.16),{path:[[0,ambR(280,420)],[.07,ambR(900,1400)]],dur:.08,amp:a*.05,pan:p})},
+ crystal(c,d,t,p,a){const f=[1047,1175,1397,1568,1760,2093][Math.floor(Math.random()*6)];ambTone(c,d,t,{path:[[0,f],[2.4,f]],dur:2.5,amp:a*.04,att:.006,pan:p});ambTone(c,d,t,{path:[[0,f*2.01],[1.2,f*2.01]],dur:1.3,amp:a*.012,att:.006,pan:p})},
+ warble(c,d,t,p,a){ambTone(c,d,t,{path:[[0,ambR(500,800)],[.8,ambR(400,1000)]],dur:.85,amp:a*.05,att:.08,vib:220,vibHz:ambR(5,9),pan:p})}
+};
+// Steady beds under the calls: cicadas, the night chorus, lava, traffic, a hum, the deep, a whistling wind.
+function ambLayers(c,dest,noise){
+ const layer=(type,hz,q,amHz=0,depth=0)=>{const src=c.createBufferSource(),f=c.createBiquadFilter(),am=c.createGain(),g=c.createGain();src.buffer=noise;src.loop=true;f.type=type;f.frequency.value=hz;f.Q.value=q;g.gain.value=0;
+  if(amHz){const o=c.createOscillator(),dd=c.createGain();o.frequency.value=amHz;dd.gain.value=depth;am.gain.value=1-depth*.5;o.connect(dd).connect(am.gain);o.start()}
+  src.connect(f).connect(am).connect(g).connect(dest);src.start(0,Math.random()*4);return {g,f}};
+ const hum=c.createGain();hum.gain.value=0;hum.connect(dest);for(const [hz,v] of [[55,1],[110.6,.6],[165.2,.25]]){const o=c.createOscillator(),g=c.createGain();o.frequency.value=hz;g.gain.value=v;o.connect(g).connect(hum);o.start()}
+ return {cicada:layer('bandpass',5100,3.2,41,.85),chorus:layer('bandpass',4350,9,27,.7),lava:layer('lowpass',95,.8,.32,.6),city:layer('lowpass',230,.7,.09,.3),deep:layer('lowpass',320,.9,.11,.5),whistle:layer('bandpass',1250,11,.07,.4),hum:{g:hum}}
+}
+// What surrounds the middle of the view, sampled every couple of seconds.
+const AMB_TREES=new Set(['tree','pine','sakura','maple','bamboo','ginkgo','willow','palm','camellia','wisteria']);
+function ambSample(){
+ const cx=pan.x/S+10,cz=pan.z/S+10,R=6,out={trees:0,water:0,rice:0,lava:0,onsen:0,city:0,coast:0,shrine:0,chimes:0};let tot=0;
+ for(let z=Math.max(0,Math.floor(cz-R));z<=Math.min(N-1,Math.ceil(cz+R));z++)for(let x=Math.max(0,Math.floor(cx-R));x<=Math.min(N-1,Math.ceil(cx+R));x++){
+  const d2=(x-cx)**2+(z-cz)**2;if(d2>R*R)continue;const w=1/(1+d2/6),a=get(x,z);tot+=w;if(!a.h)continue;
+  if(AMB_TREES.has(a.o))out.trees+=w;if(a.t==='water'&&!a.l&&!a.hs)out.water+=w;if(a.t==='rice')out.rice+=w;if(a.l)out.lava+=w;if(a.hs)out.onsen+=w;if(a.sc||isCityObject(a.o))out.city+=w;if(a.o==='shrine')out.shrine+=w;
+  if(near(x,z,b=>!b.h,1))out.coast+=w}
+ for(const k of Object.keys(out))out[k]=Math.min(1,tot?out[k]/tot*3:0);
+ out.chimes=tiles.some(a=>a.o==='windbell'||a.complex?.family==='windChime')?1:0;out.lavaAny=tiles.some(a=>a.l)?1:0;
+ out.kind=detailKind;out.realm=primaryRealm||'';out.future=futureIsland;
+ out.near=Math.max(.25,Math.min(1,(15-zoom)/9));return out
+}
+// Calls per second and bed levels for this moment.
+function ambPlan(sc,w,tod,ssn,hour){
+ const rain=Math.min(1,(w.rain||0)*1.6),snow=Math.min(1,(w.snow||0)*1.5),wind=w.wind||0,fog=weatherKind==='fog',hush=(1-rain)*(1-snow),
+  realm=sc.realm,space=realm==='cosmos'||realm==='astral',alien=realm==='alien',sea=sc.kind==='seabed',fut=sc.future,wild=!fut&&!space&&!alien&&!sea,
+  day=tod==='day',dusk=tod==='sunset',night=tod==='night',lush=Math.min(1.3,.3+sc.trees*1.2),dawn=day&&hour>=5&&hour<8?1.8:1,
+  sf={spring:1.2,summer:.85,autumn:.6,winter:.35}[ssn]||1,rate={},bed={};
+ const tropic=realm==='rainforest',desert=realm==='desert',north=realm==='nordic',warm=['aegean','olympus','formosa'].includes(realm);
+ if(wild){
+  const birds=(desert?.1:north?.4:1)*hush*(fog?.6:1);
+  if(day){rate.sparrow=.35*lush*sf*dawn*birds;rate.tit=(ssn==='winter'?.05:.12)*lush*birds;if(ssn==='spring'&&!desert)rate.uguisu=.05*lush*birds;
+   if(['mountain','peaks'].includes(sc.kind)||sc.coast>.3)rate.kite=.03*hush}
+  if(dusk){rate.sparrow=.12*lush*birds;rate.crow=.07*hush}
+  if(night&&sc.trees>.15&&!desert)rate.owl=.03*hush;
+  if((day||dusk)&&sc.coast>.15)rate.gull=sc.coast*.12*hush*(realm==='rapanui'?2:warm?1.5:1);
+  if(tropic)rate.tropical=(day?.25:night?.08:.15)*hush;
+  if(desert&&day)rate.hawk=.03;if(north)rate.raven=.06*(1-rain);
+  if(ssn==='summer'&&!desert&&!north&&(day||dusk))bed.cicada=(dusk?.5:1)*.11*hush*(.55+.45*Math.min(1,sc.trees*2))*(warm?1.3:1);
+  if(tropic&&!night)bed.cicada=Math.max(bed.cicada||0,.07*hush);
+  if(ssn==='summer'&&(dusk||day&&hour>=5&&hour<7))rate.higurashi=.12*hush;
+  if(night&&(ssn==='summer'||ssn==='autumn')&&!desert)bed.chorus=(ssn==='autumn'?.05:.03)*hush;if(tropic&&night)bed.chorus=.05*hush;
+  if(!desert&&!north){const ins={spring:.1,summer:.4,autumn:.9,winter:0}[ssn]||0;rate.cricket=(night?ins:dusk?ins*.3:0)*hush}
+  const wet=Math.min(1,sc.water+sc.rice*.8+(tropic?.5:0)+rain*.45),frogS=tropic?1:({spring:.8,summer:1,autumn:.3,winter:0}[ssn]||0);
+  rate.frog=wet*frogS*(night?1:dusk?.5:rain>.2?.4:.05)*(1+Math.min(1,rain)*1.5)*(desert?.2:1)*(1-snow)*1.6;
+  if(ssn==='summer')rate.chime=(.05+wind*.6)*(sc.chimes?1.5:1);else if(sc.chimes)rate.chime=.04+wind*.4;
+  if(desert)bed.whistle=.03+wind*.12;else if(north||sc.kind==='peaks')bed.whistle=(.015+wind*.08)*(1-rain*.5)
+ }
+ if(sc.lava>0||sc.lavaAny){bed.lava=(sc.lava*.14+sc.lavaAny*.02);rate.lavaPop=sc.lava*1.2}
+ if(sc.city>0&&!fut){bed.city=sc.city*.06;rate.swish=sc.city*.25;if(day)rate.bike=sc.city*.02}
+ if(fut){bed.hum=.006+.009*sc.city;bed.city=.02+.03*sc.city;rate.blip=.25}
+ if(sea){bed.deep=.06;rate.bubble=1;if(day)rate.gull=.04}
+ if(sc.onsen>0)rate.bubble=(rate.bubble||0)+sc.onsen*3*sc.near;
+ if(space)rate.crystal=.35;if(alien){rate.warble=.15;rate.crystal=.12}
+ return {rate,bed}
+}
+function ambienceTick(){
+ if(!musicCtx||musicCtx.state!=='running'||!weatherAudio||!musicPref.enabled||!musicPref.weatherEnabled||document.hidden)return;
+ const c=musicCtx,t=c.currentTime;
+ if(amb&&(amb.c!==c||amb.wa!==weatherAudio))amb=null;
+ if(!amb){amb={c,wa:weatherAudio,noise:weatherAudio.noise,...ambLayers(c,weatherAudio.master,weatherAudio.noise)};ambNext={};ambLastDay=timeOfDay;ambBellAt=t+ambR(60,150)}
+ if(t-ambSceneAt>1.8||!ambScene){ambSceneAt=t;ambScene=ambSample()}
+ const sc=ambScene,hour=new Date().getHours(),{rate,bed}=ambPlan(sc,weatherCurrent,timeOfDay,season,hour),near=sc.near,swell=.55+.45*Math.sin(t*2*Math.PI/38);
+ for(const k of ['cicada','chorus','lava','city','deep','whistle','hum']){let v=bed[k]||0;if(k==='cicada')v*=swell;if(k!=='deep'&&k!=='hum')v*=.55+.45*near;amb[k].g.gain.setTargetAtTime(v,t,1.4)}
+ if(amb.whistle)amb.whistle.f.frequency.setTargetAtTime(1050+400*Math.sin(t*.4)+(weatherCurrent.wind||0)*500,t,.8);
+ for(const [k,r] of Object.entries(rate)){
+  if(!(r>0)||!AMB_VOICE[k])continue;const rr=r*ambBoost;
+  if(ambNext[k]===undefined){ambNext[k]=t+ambR(.5,4)/Math.max(rr,.05);continue}
+  if(t<ambNext[k])continue;
+  ambNext[k]=t+Math.max(.15,-Math.log(1-Math.random())/rr);
+  const loud=['bell','kite','crow','gull','hawk','raven'].includes(k)?.75+.25*near:near;
+  try{AMB_VOICE[k](c,weatherAudio.master,t+ambR(.03,.4),ambR(-.75,.75),loud);ambStats[k]=(ambStats[k]||0)+1}catch(e){}
+ }
+ for(const k of Object.keys(ambNext))if(!(rate[k]>0))delete ambNext[k];
+ // 梵鐘: rung when the day turns to dusk, and now and then from some temple out of sight.
+ const wild=!sc.future&&!['cosmos','astral','alien'].includes(sc.realm)&&sc.kind!=='seabed';
+ if(timeOfDay!==ambLastDay){if(timeOfDay==='sunset'&&wild){AMB_VOICE.bell(c,weatherAudio.master,t+.5,ambR(-.5,.5),1);ambStats.bell=(ambStats.bell||0)+1;ambBellAt=t+ambR(200,360)}ambLastDay=timeOfDay}
+ if(wild&&t>ambBellAt){ambBellAt=t+ambR(240,420);AMB_VOICE.bell(c,weatherAudio.master,t+.2,ambR(-.6,.6),timeOfDay==='night'?.7:.85);ambStats.bell=(ambStats.bell||0)+1}
+}
+function ambienceStop(){if(!amb||!musicCtx)return;for(const k of ['cicada','chorus','lava','city','deep','whistle','hum'])amb[k]?.g.gain.setTargetAtTime(0,musicCtx.currentTime,.3)}
+// ── v231 流星與流星雨 ──────────────────────────────────────────────────────────────────────────
+// On a clear night a meteor now and then streaks across the sky over the island; sometimes a shower begins and for a
+// minute or two they come thick and fast from one quarter of the sky. Now and then a slow, bright fireball.
+const METEOR_MAX=28,meteorGeo=new T.PlaneGeometry(1,1),meteorList=[];
+const meteorMat=()=>new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{color:{value:new T.Color(0xdfeeff)},alpha:{value:0}},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:'varying vec2 vUv;uniform vec3 color;uniform float alpha;void main(){float along=pow(vUv.x,1.6),across=1.0-abs(vUv.y-.5)*2.0;float a=min(1.0,along*across*alpha*1.7);gl_FragColor=vec4(mix(color,vec3(1.0),pow(vUv.x,8.0)),a);}'});
+const meteorR=new T.Vector3(),meteorU=new T.Vector3(),meteorV=new T.Vector3();
+let meteorNext=-1,meteorShower=null,meteorNight=false,meteorStats={single:0,shower:0,fireball:0,showers:0};
+const meteorX=new T.Vector3(),meteorY=new T.Vector3(),meteorZ=new T.Vector3(),meteorM=new T.Matrix4(),meteorCam=new T.Vector3();
+function meteorSky(){const w=weatherCurrent;return timeOfDay==='night'&&skyRich&&(w.cloud||0)<.6&&(w.rain||0)<.08&&(w.snow||0)<.08&&weatherKind!=='fog'&&!auto&&!document.hidden}
+function meteorLaunch(t,kind,radiant){
+ let m=meteorList.find(x=>!x.live);if(!m){if(meteorList.length>=METEOR_MAX)return;const mesh=new T.Mesh(meteorGeo,meteorMat()),head=new T.Sprite(glowMat.clone());mesh.frustumCulled=false;mesh.renderOrder=20;head.renderOrder=21;head.material.depthWrite=false;head.material.depthTest=false;scene.add(mesh,head);m={mesh,head};meteorList.push(m)}
+ // Screen axes in the world, and half the view's size in world units.
+ camera.updateMatrixWorld();meteorR.setFromMatrixColumn(camera.matrixWorld,0);meteorU.setFromMatrixColumn(camera.matrixWorld,1);meteorV.setFromMatrixColumn(camera.matrixWorld,2);
+ const hw=zoom*viewAspect(),hh=zoom,fire=kind==='fireball';
+ let sx=(Math.random()*2-1)*hw*.85,sy=(.05+Math.random()*.85)*hh,ang;
+ if(radiant){sx=radiant.x+(Math.random()-.5)*hw*.9;sy=radiant.y-(.1+Math.random()*.7)*hh;ang=Math.atan2(sy-radiant.y,sx-radiant.x)}
+ else{const slant=.25+Math.random()*.6;ang=Math.random()<.5?-slant:Math.PI+slant}
+ m.dir=meteorR.clone().multiplyScalar(Math.cos(ang)).addScaledVector(meteorU,Math.sin(ang)).normalize();
+ // Placed toward the camera from the middle of the view so the island never hides it.
+ m.p=pan.clone().addScaledVector(meteorR,sx).addScaledVector(meteorU,sy).addScaledVector(meteorV,8);
+ m.speed=zoom*(fire?.55:1.3+Math.random()*1.0);m.len=zoom*(fire?.6:.26+Math.random()*.26);m.width=zoom*(fire?.03:.015+Math.random()*.008);m.glow=zoom*(fire?.14:.07);
+ m.t0=t;m.life=fire?2.4:.55+Math.random()*.55;m.live=true;m.fire=fire;m.mesh.visible=m.head.visible=true;
+ m.mesh.material.uniforms.color.value.set(fire?0xb8ffd0:pick([0xdfeeff,0xfff4d8,0xd8e4ff],Math.floor(Math.random()*9)));m.head.material.color.set(fire?0xc8ffe0:0xf4f8ff);
+ meteorStats[kind]=(meteorStats[kind]||0)+1;
+ if((fire||kind==='shower'&&Math.random()<.25)&&musicCtx?.state==='running'&&weatherAudio&&musicPref.enabled&&musicPref.weatherEnabled)try{ambTone(musicCtx,weatherAudio.master,musicCtx.currentTime+.05,{path:[[0,3300],[fire?1.6:.5,1700]],dur:fire?1.8:.55,amp:fire?.03:.012,att:.02,pan:(Math.random()-.5)*1.2})}catch(e){}
+}
+function meteorShowerStart(t,secs=70+Math.random()*60){const hw=zoom*viewAspect();meteorShower={until:t+secs,radiant:{x:(Math.random()<.5?-1:1)*hw*(.7+Math.random()*.5),y:zoom*1.1},rate:1.4+Math.random()*1.6};meteorStats.showers++;message('流星雨開始了！趁現在許個願吧。')}
+function animateMeteors(t,dt){
+ const sky=meteorSky();
+ if(sky&&!meteorNight){meteorNight=true;meteorNext=t+8+Math.random()*25;if(Math.random()<.12)meteorShower={pending:t+40+Math.random()*200}}
+ if(!sky){meteorNight=false;meteorShower=null}
+ if(sky){
+  const space=primaryRealm==='cosmos'||primaryRealm==='astral';
+  if(meteorShower?.pending&&t>meteorShower.pending)meteorShowerStart(t);
+  if(meteorShower&&!meteorShower.pending&&meteorShower.radiant){if(t>meteorShower.until){meteorShower=null;message('流星雨漸漸停了。')}else if(Math.random()<meteorShower.rate*dt)meteorLaunch(t,'shower',meteorShower.radiant)}
+  if(t>meteorNext){meteorNext=t+(space?6:18)+Math.random()*(space?18:45);meteorLaunch(t,Math.random()<.07?'fireball':'single');
+   // A shower now and then, a few minutes into a clear night.
+   if(!meteorShower&&Math.random()<.05)meteorShower={pending:t+20+Math.random()*60}}
+ }
+ camera.getWorldPosition(meteorCam);
+ for(const m of meteorList){
+  if(!m.live)continue;const k=(t-m.t0)/m.life;
+  if(k>=1){m.live=false;m.mesh.visible=m.head.visible=false;continue}
+  m.p.addScaledVector(m.dir,m.speed*dt);
+  const fade=Math.min(1,k*6)*Math.min(1,(1-k)*3.5),len=m.len*Math.min(1,.3+k*1.6);
+  // A ribbon along the path, turned to face the camera, its bright end at the head.
+  meteorX.copy(m.dir);meteorZ.copy(meteorCam).sub(m.p).normalize();meteorY.crossVectors(meteorZ,meteorX).normalize();meteorZ.crossVectors(meteorX,meteorY);
+  meteorM.makeBasis(meteorX,meteorY,meteorZ);m.mesh.quaternion.setFromRotationMatrix(meteorM);
+  m.mesh.position.copy(m.p).addScaledVector(m.dir,-len/2);m.mesh.scale.set(len,m.width,1);m.mesh.material.uniforms.alpha.value=fade*(m.fire?1:.9);
+  m.head.position.copy(m.p);const hs=m.glow*(.6+.4*fade);m.head.scale.set(hs,hs,1);m.head.material.opacity=fade
+ }
+}
+// ── v231 沉浸模式 ────────────────────────────────────────────────────────────────────────────
+// After a while with no touch the menus fade, the island takes the whole screen and the camera drifts slowly round.
+// One tap brings everything back (that tap does nothing else). The view keeps the island's size and place on screen
+// across the switch, so nothing jumps.
+const IMMERSE_IDLE=25;
+let immersePref=(()=>{try{return localStorage.getItem('moriniwa-immerse')!=='off'}catch(e){return true}})(),immersed=false,immerseFull=false,immerseInputAt=performance.now(),immerseFullAt=0,immerseLast=0,immerseTint='',immerseWokeAt=-1e9,immerseDrift=.026;
+function immerseSettings(){const b=$('immerseToggle');if(!b)return;iconLabel(b,'view',immersePref?'沉浸模式 · 開':'沉浸模式 · 關');b.setAttribute('aria-pressed',String(immersePref));b.classList.toggle('active',immersePref)}
+function immerseBlocked(){
+ return !immersePref||visitor||auto||cloudBuilding||worship||tool!=='view'||!document.body.classList.contains('tools-closed')||!!document.querySelector('dialog[open]')||!$('moreMenu').hidden||
+  cloudMode&&(!$('cloudGate').hidden||!cloudPlayer)||document.body.classList.contains('clean')||!$('buildBanner').hidden
+}
+// Switch between the three-row layout and a full-screen view without moving the island on screen.
+function immerseLayout(on){
+ if(immerseFull===on)return;immerseFull=on;
+ const v=$('view'),r0=v.getBoundingClientRect(),z0=zoom;document.body.classList.toggle('immerse-full',on);
+ const r1=v.getBoundingClientRect();if(!r0.height||!r1.height){resize();return}
+ resize();if(sunsetViewActive)return;
+ zoom=z0*r1.height/r0.height;updateCamera(true);
+ const up=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,1),c0=r0.top+r0.height/2,c1=r1.top+r1.height/2;
+ pan.addScaledVector(up,(c0-c1)*2*zoom/r1.height);updateCamera(true);
+ if(isleWatch)isleWatch.last=pan.clone()
+}
+function immerseEnter(){
+ if(immersed)return;immersed=true;document.body.classList.add('immerse');immerseFullAt=performance.now()+1500;
+ let n=0;try{n=Number(localStorage.getItem('moriniwa-immerse-hint'))||0}catch(e){}
+ if(n<3){const h=$('immerseHint');h.hidden=false;h.classList.remove('fade');setTimeout(()=>h.classList.add('fade'),3800);setTimeout(()=>{h.hidden=true},5200);try{localStorage.setItem('moriniwa-immerse-hint',String(n+1))}catch(e){}}
+}
+function immerseWake(){
+ immerseInputAt=performance.now();if(!immersed)return false;
+ immersed=false;immerseWokeAt=performance.now();immerseLayout(false);document.body.classList.remove('immerse');$('immerseHint').hidden=true;return true
+}
+// The first touch while immersed only wakes the menus; it is not passed on to the island.
+// A touch can arrive as touchstart before pointerdown, so a tap just after waking is swallowed too.
+window.addEventListener('pointerdown',e=>{if(immerseWake()||performance.now()-immerseWokeAt<400){e.stopPropagation();e.preventDefault()}},true);
+window.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&(Math.abs(e.movementX)+Math.abs(e.movementY))>3)immerseWake();else if(e.pointerType!=='mouse')immerseInputAt=performance.now()},true);
+for(const ev of ['wheel','keydown','touchstart'])window.addEventListener(ev,()=>immerseWake(),{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)immerseInputAt=performance.now()});
+// A soft darkening at the edges, tinted by the hour and the weather. It sits just above the island's canvas.
+{const vg=document.createElement('div');vg.id='vignette';$('view').appendChild(vg)}
+function immerseVignette(){
+ const v=$('vignette');if(!v)return;const w=weatherKind,tod=timeOfDay;
+ const c=w==='fog'?'rgba(214,224,226,.42)':w==='snow'?'rgba(222,232,242,.34)':['rain','thunder','drizzle'].includes(w)?'rgba(10,20,30,.55)':tod==='night'?'rgba(3,7,24,.66)':tod==='sunset'?'rgba(74,30,10,.5)':'rgba(8,26,24,.42)';
+ if(c!==immerseTint){immerseTint=c;v.style.setProperty('--vig',c)}
+}
+function immerseTick(t,dt){
+ const now=performance.now();
+ if(now-immerseLast>500){immerseLast=now;immerseVignette();
+  if(immersed&&immerseBlocked())immerseWake();
+  else if(!immersed&&!immerseBlocked()&&now-immerseInputAt>IMMERSE_IDLE*1000)immerseEnter()}
+ if(immersed&&!immerseFull&&now>immerseFullAt)immerseLayout(true);
+ // The camera drifts round the island, a full turn in about four minutes.
+ if(immersed&&!sunsetViewActive&&!isleCam&&dt>0&&immerseDrift){az-=dt*immerseDrift;updateCamera(true);if(isleWatch)isleWatch.last=pan.clone()}
+}
+// ── 空氣：季節飄落物 ──
+// Petals in spring, seed fluff in summer, leaves in autumn, a few loose flakes on a clear winter day; embers over lava,
+// blown sand in the desert, star motes, spores and drifting data on the islands that have them. They gather round
+// the middle of the view and are lost under the ground or past the edge.
+const AIR_MAX=90,airFlat=new T.InstancedMesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide,transparent:true,opacity:.95,depthWrite:false}),AIR_MAX);
+airFlat.instanceMatrix.setUsage(T.DynamicDrawUsage);airFlat.frustumCulled=false;airFlat.count=0;scene.add(airFlat);
+const airPGeo=new T.BufferGeometry(),airPPos=new Float32Array(AIR_MAX*3),airPCol=new Float32Array(AIR_MAX*3),airPA=new Float32Array(AIR_MAX);
+airPGeo.setAttribute('position',new T.BufferAttribute(airPPos,3).setUsage(T.DynamicDrawUsage));airPGeo.setAttribute('color',new T.BufferAttribute(airPCol,3).setUsage(T.DynamicDrawUsage));airPGeo.setAttribute('aA',new T.BufferAttribute(airPA,1).setUsage(T.DynamicDrawUsage));airPGeo.setDrawRange(0,0);
+const airPMat=(add)=>new T.ShaderMaterial({transparent:true,depthWrite:false,blending:add?T.AdditiveBlending:T.NormalBlending,vertexColors:true,uniforms:{pixel:{value:Math.min(devicePixelRatio,1.5)},size:{value:5}},
+ vertexShader:'attribute float aA;varying float vA;varying vec3 vC;uniform float pixel,size;void main(){vA=aA;vC=color;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_Position=projectionMatrix*mv;gl_PointSize=pixel*size;}',
+ fragmentShader:'varying float vA;varying vec3 vC;void main(){float r=length(gl_PointCoord-vec2(.5))*2.;float a=(1.-smoothstep(.45,1.,r))*vA;if(a<.01)discard;gl_FragColor=vec4(vC,a);}'});
+const airGlowMat=airPMat(true),airDustMat=airPMat(false),airPoints=new T.Points(airPGeo,airGlowMat);airPoints.frustumCulled=false;scene.add(airPoints);
+const AIR_KINDS={
+ petals:{flat:true,cols:[0xffd7df,0xf7c1d0,0xffffff,0xf4b6c6],size:.085,fall:.11,sway:.35,spin:2.2,n:42},
+ leaves:{flat:true,cols:[0xc17c43,0xb55b3e,0xdca65b,0xd9a441,0x9a6a3a],size:.11,fall:.2,sway:.3,spin:2.8,n:34},
+ ash:{flat:true,cols:[0x6b6460,0x8a827c,0x4f4a47],size:.035,fall:.09,sway:.2,spin:1.6,n:18},
+ fluff:{flat:false,cols:[0xfffbe8,0xffffff,0xf7f0c8],size:5,fall:-.01,sway:.25,n:26,add:false,alpha:.8},
+ flakes:{flat:false,cols:[0xffffff,0xeef6ff],size:6,fall:.16,sway:.2,n:30,add:false,alpha:.9},
+ embers:{flat:false,cols:[0xff7a2a,0xffb04a,0xff5a1a],size:5,fall:-.32,sway:.18,n:40,add:true,alpha:1,lava:true},
+ sand:{flat:false,cols:[0xe7c48a,0xd9b06c,0xf0d39a],size:4,fall:.02,sway:.1,n:46,add:false,alpha:.75,blow:1.4},
+ stars:{flat:false,cols:[0xbfe0ff,0xffffff,0xd9c9ff],size:6,fall:-.03,sway:.2,n:40,add:true,alpha:1},
+ spores:{flat:false,cols:[0x7dffb0,0x6fe8ff,0xd9a8ff],size:6,fall:-.06,sway:.3,n:36,add:true,alpha:.9},
+ data:{flat:false,cols:[0x5fe6ff,0x28e6e7,0xf448ca],size:4,fall:-.09,sway:.05,n:30,add:true,alpha:.9}
+};
+let airKind='',airList=[],airPlanAt=-1e9,airLava=[];
+const airM=new T.Matrix4(),airQ=new T.Quaternion(),airE=new T.Euler(),airV=new T.Vector3(),airSc=new T.Vector3(),airC=new T.Color();
+function airChoose(){
+ const w=weatherCurrent,wet=['drizzle','rain','thunder','snow'].includes(weatherKind)||(w.rain||0)>.15||(w.snow||0)>.2,r=primaryRealm;airLava=[];tiles.forEach((a,i)=>{if(a.l&&a.h)airLava.push(i)});
+ if(airLava.length)return 'embers';if(futureIsland)return 'data';if(r==='cosmos'||r==='astral')return 'stars';if(r==='alien')return 'spores';
+ if(wet||detailKind==='seabed')return '';if(r==='desert')return 'sand';
+ if(season==='spring')return 'petals';if(season==='autumn')return 'leaves';if(season==='winter')return 'flakes';return timeOfDay==='day'?'fluff':''
+}
+function airGround(x,z){const a=get(Math.round(x/S+10),Math.round(z/S+10));return a.h?baseY(a)+.02:-.2}
+function airSpawn(p,K,first){
+ const R=Math.max(1.6,Math.min(9,zoom*.85)),a=Math.random()*6.283,d=Math.sqrt(Math.random())*R;
+ p.x=pan.x+Math.cos(a)*d;p.z=pan.z+Math.sin(a)*d;p.y=pan.y+(K.fall<0?-.4+Math.random()*.6:.8+Math.random()*2.4);
+ if(K.lava&&airLava.length){const i=airLava[Math.floor(Math.random()*airLava.length)];p.x=(i%N-10)*S+(Math.random()-.5)*.6;p.z=(Math.floor(i/N)-10)*S+(Math.random()-.5)*.6;p.y=tiles[i].h*.56+.05}
+ if(first&&K.fall>0)p.y=pan.y-1+Math.random()*3.6;
+ p.age=0;p.life=6+Math.random()*8;p.ph=Math.random()*6.283;p.sp=(Math.random()-.5)*2;p.c=K.cols[Math.floor(Math.random()*K.cols.length)];p.ax=Math.random()*6.283;p.az=Math.random()*6.283;p.s=.7+Math.random()*.6
+}
+function animateAir(t,dt){
+ if(t-airPlanAt>2.5){airPlanAt=t;const k=skyRich&&!auto?airChoose():'';if(k!==airKind){airKind=k;const K=AIR_KINDS[k];airList=K?Array.from({length:K.n},()=>{const p={};airSpawn(p,K,true);return p}):[];airPoints.material=K&&!K.add?airDustMat:airGlowMat}}
+ const K=AIR_KINDS[airKind];if(!K||!airList.length||document.hidden){airFlat.count=0;airPGeo.setDrawRange(0,0);return}
+ const w=weatherCurrent,wind=.12+(w.wind||0)*.9,wx=Math.cos(t*.05)*wind*(K.blow||1),wz=Math.sin(t*.05)*.4*wind*(K.blow||1),R=Math.max(1.6,Math.min(9,zoom*.85))*1.3,
+  light=timeOfDay==='night'?.32:timeOfDay==='sunset'?.72:1,fogA=weatherKind==='fog'?.5:1,amount=K.add?1:light;
+ let flat=0,pts=0;
+ for(const p of airList){
+  p.age+=dt;const sway=Math.sin(t*1.3+p.ph)*K.sway;
+  p.x+=(wx+sway*.6)*dt;p.z+=(wz+Math.cos(t*1.1+p.ph)*K.sway*.5)*dt;p.y-=K.fall*dt*(K.flat?(.7+.5*Math.abs(Math.sin(t*2+p.ph))):1);
+  if(p.age>p.life||Math.hypot(p.x-pan.x,p.z-pan.z)>R||(K.fall>0&&p.y<airGround(p.x,p.z))||p.y>pan.y+4.5||p.y<pan.y-3.5)airSpawn(p,K,false);
+  const fade=Math.min(1,p.age/1.2,(p.life-p.age)/1.5)*fogA;
+  if(K.flat){
+   airE.set(p.ax+t*K.spin*p.sp,p.ph+t*.7,p.az+t*K.spin*.6);airQ.setFromEuler(airE);const s=K.size*p.s*Math.max(.05,fade)*(.55+zoom/11);airSc.set(s,s*.62,s);
+   airM.compose(airV.set(p.x,p.y,p.z),airQ,airSc);airFlat.setMatrixAt(flat,airM);airC.set(p.c).multiplyScalar(light);airFlat.setColorAt(flat,airC);flat++
+  }else{
+   airPPos[pts*3]=p.x;airPPos[pts*3+1]=p.y;airPPos[pts*3+2]=p.z;airC.set(p.c).multiplyScalar(amount);airPCol[pts*3]=airC.r;airPCol[pts*3+1]=airC.g;airPCol[pts*3+2]=airC.b;
+   airPA[pts]=fade*(K.alpha||1)*(K.add?.55+.45*Math.sin(t*3+p.ph):1);pts++
+  }
+ }
+ airFlat.count=flat;if(flat){airFlat.instanceMatrix.needsUpdate=true;if(airFlat.instanceColor)airFlat.instanceColor.needsUpdate=true}
+ airPGeo.setDrawRange(0,pts);if(pts){airPoints.material.uniforms.size.value=K.size||5;airPGeo.attributes.position.needsUpdate=true;airPGeo.attributes.color.needsUpdate=true;airPGeo.attributes.aA.needsUpdate=true}
+}
+// The switch in the ⋯ menu; wired here, once everything it touches exists.
+$('immerseToggle').onclick=()=>{immersePref=!immersePref;try{localStorage.setItem('moriniwa-immerse',immersePref?'on':'off')}catch(e){}immerseSettings();closeMore();immerseWake();message(immersePref?'沉浸模式開啟：一段時間不操作，選單會淡出、鏡頭緩緩環繞；輕點畫面就會回來。':'沉浸模式關閉：選單會一直顯示。')};immerseSettings();
+let immerseClock=0;
+function animateImmerse(t){const dt=immerseClock?Math.min(.1,Math.max(0,t-immerseClock)):0;immerseClock=t;immerseTick(t,dt);animateAir(t,dt);animateMeteors(t,dt)}
+function animate(now){requestAnimationFrame(animate);restoreWeatherLighting();autoStep(now);if(dirty)rebuild();const t=now*.001;animateSea(t);animateSky(t);animateWeather(t);if(primaryRealm==='cosmos'&&timeOfDay!=='night')seaU.uFog.value.set(timeOfDay==='sunset'?0x2a2050:0x0e1236);animateShrineMotions(t);animateIslandFires(t);animateFlies(t);animateResidents(t);animateFauna(t);animateKami(t);animateWaterfalls(t);animateMarine(t);try{animateSharks(t)}catch(e){for(const sh of [...sharks])try{sharkDrop(sh)}catch(x){sharks=[]}}animateCaves(t);animateBridges(t);animateChores();animateIsle2(t);animateCyber(t);animateHolo(t);animateAirTraffic(t);animateVessels(t);animateTrain(t);animateTrain(t,metroRun);animateVolcano(t);animateVisitor(t);animateGuests(t);animateWanderer(t);try{animateYokai(t)}catch(e){try{dropYokai()}catch(x){yokai=null}}try{animateBride(t)}catch(e){try{dropBride()}catch(x){bride=null}}try{animateImmerse(t)}catch(e){console.error('immerse',e)}animateSunsetFlare(t);audioFrameWatch();renderer.render(scene,viewCamera());renderResidentSpeech()}
 for(const [id,k,label] of [['undo','undo','復原'],['fireflyToggle','firefly','螢火蟲'],['shot','camera','截圖'],['record','video','錄影'],['fit','fit','重設取景'],['reset','reset','新島'],['shrineBook','book','神社圖鑑'],['animalBook','rabbit','島上生靈'],['marineBook','water','海洋生靈'],['kamiBook','stamp','神明顯現錄'],['autoStop','stop','停止'],['more','more','']])iconLabel($(id),k,label);$('more').setAttribute('aria-label','更多功能');iconLabel($('toolToggle'),'plus','建造工具');animalSettings();seaSettings();fallSettings();kamiSettings();marineSettings();skySettings();weatherUI();caveSettings();autoUI('待命');repairComplexes(tiles);syncShrines();syncResidents();rebuild();$('load').hidden=true;const outfitGalleryId=new URLSearchParams(location.search).get('outfit');if(outfitGalleryId){showOutfitGallery(outfitGalleryId)}else{save();requestAnimationFrame(animate);loadFriendHash();initMoriniwaPWA();initCloud();}
 </script><script>setTimeout(()=>{const l=document.getElementById('load');if(!l.hidden)l.textContent='無法載入 3D 引擎，請確認網路或使用 Safari / Chrome 重新開啟。'},12000)</script></body></html>
