@@ -3,13 +3,17 @@ import assert from 'node:assert/strict';
 import {makeIsland, makeGoldIsland, TIERS, expandIsland, graph, distances, spawn, entrances,
   goldDressPlan, goldDress, spotSize, allShrinesReachable, key} from '../src/core.js';
 
+// v237: wonder landscapes now come in several variants (v227), so the seeds are looked up rather than pinned,
+// and every one of the eight exotic temples is covered. What must hold for every variant is checked below.
 const cases=[
-  ['parthenon', 'aegean',     'oliveCliffs', 5, [656399,2321127,848483]],
-  ['tutPyramid','desert',     'oasis',       4, [16119,1136609,4418044]],
-  ['mayaTemple','rainforest', 'cascades',    5, [1136609,1616819,1040567]],
-  ['mageTower', 'astral',     'crystalRift', 6, [288238,48133,48133]]
+  ['parthenon','aegean',5],['tutPyramid','desert',4],['mayaTemple','rainforest',5],['mageTower','astral',6],
+  ['moai','rapanui',4],['olympus','olympus',6],['valhalla','nordic',5],['taiwanTemple','formosa',4]
 ];
-
+const make=(seed,tier)=>tier==='gold'?makeGoldIsland(seed):makeIsland(seed,'random',tier);
+function seedFor(family,tier){
+  for(let s=1;s<400000;s+=7){const isl=make(s,tier);if(isl.tiles.find(a=>a.o==='shrine')?.complex?.family===family)return s}
+  throw Error('no '+tier+' island with '+family);
+}
 function checkRoutes(island,tier){
   const t=island.tiles,root=t.findIndex(a=>a.o==='shrine'),gr=graph(t);
   const fromDock=distances(gr,t.findIndex(a=>a.o==='pier'));
@@ -20,19 +24,19 @@ function checkRoutes(island,tier){
   assert.equal(spotSize(t),4);
 }
 
-for(const [family,terrain,feature,height,seeds] of cases){
+for(const [family,terrain,height] of cases){
   test(family+' has its own terrain, walkable circuit and expansion space at every tier',()=>{
     const shores=new Set();
     for(const [j,tier] of ['normal','silver','gold'].entries()){
-      const seed=seeds[j];
-      const island=tier==='gold'?makeGoldIsland(seed):makeIsland(seed,'random',tier);
+      const seed=seedFor(family,tier);
+      const island=make(seed,tier);
       const g=island.tiles,main=g.find(a=>a.o==='shrine');
       assert.equal(main.complex.family,family);
       assert.equal(main.complex.realm,terrain);
       assert.equal(main.h,height);
       assert.equal(island.terrain,terrain);
-      assert.equal(island.feature,feature);
-      assert.deepEqual(g,makeIsland(seed,'random',tier).tiles);
+      assert.ok(typeof island.feature==='string'&&island.feature.length>0);
+      assert.deepEqual(g,make(seed,tier).tiles);
       shores.add(g.map(a=>Number(a.h>0)).join(''));
       assert.ok(g.some(a=>a.o==='tree'&&a.v===81));
       assert.ok(g.some(a=>a.o==='rock'&&a.v===84));

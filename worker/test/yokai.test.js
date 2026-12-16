@@ -33,7 +33,11 @@ for (const [kind, special] of [['kappa', 'kappaSpring'], ['tengu', 'tenguFan']])
       if (gift.item) expected[gift.item] = (expected[gift.item] || 0) + 1;
       assert.equal(gift.count, gift.item ? 1 : 0);
       assert.deepEqual(player.inventory, expected);
-      assert.throws(() => call({}, now + 250), /離開/);
+      // A retried greeting (a dropped reply) gets the same gift back instead of an error, and nothing is given twice.
+      const again = call({}, now + 250);
+      assert.equal(again.yokaiGift.replayed, true);
+      assert.equal(again.yokaiGift.item, gift.item);
+      assert.deepEqual(again.player.inventory, expected);
     }
     assert.deepEqual(tally, { exclusive: 15, common: 50, none: 35 });
   });

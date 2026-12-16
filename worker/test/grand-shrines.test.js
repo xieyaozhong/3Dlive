@@ -12,6 +12,8 @@ const names = {
   lotusLake:'蓮華水社', teaSpring:'竹泉茶社'
 };
 const gardens = ['lotusLake','teaSpring'];
+// v237: since v227's landforms, forest island 8271 has no free 4×4 plot; 8275 has room for every family.
+const GRAND_BASE = 8275;
 
 test('the grand families only occupy 4×4 sites',()=>{
   assert.deepEqual(new Set(C.GRAND_FAMILIES),new Set(Object.keys(names).filter(k=>!gardens.includes(k))));
@@ -31,7 +33,7 @@ test('the grand families only occupy 4×4 sites',()=>{
 });
 
 test('generation tickets preserve model, size, name and access through storage',()=>{
-  const base=C.makeIsland(8271,'forest');
+  const base=C.makeIsland(GRAND_BASE,'forest');
   for (const [family,name] of Object.entries(names)) {
     const {island,shrine:i}=C.expandIsland(base,4666,family);
     const a=island.tiles[i],c=a.complex;
@@ -57,7 +59,7 @@ test('generation tickets preserve model, size, name and access through storage',
 });
 
 test('guests can walk to each new shrine and complete worship',()=>{
-  const home=C.makeIsland(8271,'forest');
+  const home=C.makeIsland(GRAND_BASE,'forest');
   const make=(uid,friend,island)=>({uid,name:uid,friendIds:[friend],island,inventory:{},revision:1,
     lastAction:0,faith:10,grant153:1,terrainGift:1,premiumGift:1,shards:{staff:0,pet:0}});
   for (const family of Object.keys(names)) {
