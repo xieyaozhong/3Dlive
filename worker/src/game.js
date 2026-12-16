@@ -4,6 +4,7 @@
 import * as C from './core.js';
 import * as L from './ledger.js';
 import * as W from './wardrobe.js';
+import * as S from './season.js';
 import * as M from './mail.js';
 import * as D from './deity.js';
 import * as I2 from './isle2.js';
@@ -66,7 +67,8 @@ function publicPlayer(p, now) {
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
-    event: (ev => ev && { id: ev.id, name: ev.name, until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy })(C.activeEvent(now)),
+    event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
+    season: S.view(p, now),
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -338,6 +340,21 @@ export function handle(db, auth, d, now, rnd) {
       p.faith -= price; p.inventory = { ...p.inventory, [item]: (p.inventory[item] || 0) + 1 }; result.bought = { item, price };
       break;
     }
+    // v235 新春福袋: once a day, a handful of festival blocks with a few rare ones guaranteed.
+    case 'eventBag': {
+      const ev = C.activeEvent(now); C.ensure(ev?.bag, '目前沒有福袋');
+      C.ensure(p.island && p.faith >= ev.bag.price, '需要 ' + ev.bag.price + ' 信仰值');
+      const dd = C.day(now); C.ensure(p.bagDay !== dd, '今天的福袋已經買過了，明天再來');
+      const random = () => rnd.int(0, 1000000) / 1000000, list = [];
+      for (let k = 0; k < ev.bag.count; k++) {
+        const x = C.eventDraw(p.inventory, random, ev, k < ev.bag.rare); p.inventory = x.inventory;
+        const got = x.kind === 'wear' ? W.gain(p, x.item) : null;
+        list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, ...(got ? { dup: got.dup, refund: got.refund } : {}) });
+      }
+      p.faith -= ev.bag.price; p.bagDay = dd; result.bag = list;
+      break;
+    }
+    case 'santa': { result.santa = S.santa(p, now, rnd); break; }
     case 'buyTicket':
       C.ensure(p.island && p.faith >= C.COST_GENERATE, '需要 120 信仰值');
       p.faith -= C.COST_GENERATE; p.tickets++;
@@ -639,6 +656,7 @@ export function handle(db, auth, d, now, rnd) {
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
       if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }
       result.reward = { ...reward, notice };
+      result.hatsumode = S.hatsumode(p, reward, now, rnd);
       if (host !== p) { p.noteTicket = { host: host.uid, shrine: host.island.tiles[w.i].lore.name, until: now + NOTE_WINDOW }; result.canNote = true; }
       result.omen = grantOmen(p, host.island, host.uid, w.i, 'visit', now, rnd, d._testOmenChance ?? OMEN_CHANCE.visit);
       break;

@@ -50,6 +50,7 @@ export class World extends DurableObject {
     };
   }
   run(auth, data, now, extra = {}) {
+    if (data?._testClock > 0) now = data._testClock;
     if (!this.granted) { // one-time backfill in its own transaction, so a failing action can't roll it back
       try { const g = this.ctx.storage.transactionSync(() => grantPending(this.db)); if (g) console.log('credited waiting mail attachments', JSON.stringify(g)); this.granted = true; }
       catch (e) { console.error('mail backfill failed', e && e.stack); }
@@ -86,7 +87,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 234, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 235, configured: !!env.FIREBASE_PROJECT_ID });
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 
@@ -110,6 +111,7 @@ export default {
     if (emulator && request.headers.get('x-test-life')) data._testLife = String(request.headers.get('x-test-life')).slice(0, 12);
     if (emulator && request.headers.get('x-test-outcome')) data._testOutcome = String(request.headers.get('x-test-outcome')).slice(0, 12);
     if (emulator && request.headers.get('x-test-omen')) data._testOmenChance = Number(request.headers.get('x-test-omen'));
+    if (emulator && request.headers.get('x-test-clock')) data._testClock = Number(request.headers.get('x-test-clock')); // game time only; sign-in keeps real time
     const testNow = emulator ? Number(request.headers.get('x-test-now')) : NaN;
     const now = Number.isFinite(testNow) && testNow > 0 ? testNow : Date.now();
     const bearer = /^Bearer (.+)$/.exec(request.headers.get('authorization') || '')?.[1];

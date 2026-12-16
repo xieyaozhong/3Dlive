@@ -8,6 +8,7 @@ import * as C from './core.js';
 
 const LEN = C.N * C.N, LAYERS = 8, STORE_CAP = 40, RECEIPTS = 40;
 export const RECYCLE_RATES = Object.freeze({
+  shimekazari: 2, hagoita: 3, takoage: 3, etoGoat: 5,
   raise: 1, path: 1, grass: 1, water: 1, rice: 1, tree: 1, bamboo: 1, flower: 1, lamp: 2, rock: 1, stonewall: 1, torii: 2,
   basin: 2, jizo: 2, fox: 2, firefly: 2, pier: 2, city: 3, cybercity: 5, shop: 3, cybershop: 5, saisen: 3,
   sakura: 1, maple: 1, hydrangea: 1, bench: 2, ema: 2, well: 2, chochin: 2, bell: 2, stall: 3, pagoda: 5, teahouse: 5,
