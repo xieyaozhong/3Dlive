@@ -10,7 +10,7 @@ const TRAIT_ITEMS = {
   solemn: ['lamp', 'torii', 'saisen', 'ema', 'bell', 'pagoda', 'kagura', 'teahouse', 'kamiGohei', 'kamiToriiLight', 'kamiCloud', 'omamori', 'senbon', 'shinme'],
   festive: ['chochin', 'stall', 'bonfire', 'jflantern', 'jfhouse', 'yuya', 'xmastree', 'giftbox', 'candycane', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'kamiLantern', 'kamiPhoenix', 'taiko', 'ramen', 'kadomatsu', 'kagamimochi', 'takeakari', 'koinobori'],
   playful: ['fox', 'daruma', 'tanuki', 'maneki', 'scarecrow', 'windbell', 'bench', 'snowman', 'reindeer', 'xpenguin', 'tenguFan', 'kamiFox', 'kamiDeer', 'windmill', 'postbox'],
-  tech: ['city', 'cybercity', 'shop', 'cybershop', 'holotree', 'holoflower', 'holosign', 'kamiHalo', 'vending', 'busstop'],
+  tech: ['city', 'cybercity', 'shop', 'cybershop', 'holotree', 'holoflower', 'holosign', 'kamiHalo', 'vending', 'busstop', 'giftCube', 'giftGate', 'giftWard'],
 };
 const TRAIT_OF = Object.fromEntries(Object.entries(TRAIT_ITEMS).flatMap(([t, list]) => list.map(k => [k, t])));
 export const EXCLUSIVE = { nature: 'kamiSapling', festive: 'kamiLantern', solemn: 'kamiGohei', water: 'kamiOrb', stone: 'kamiIwakura', playful: 'kamiFox', tech: 'kamiHalo' };

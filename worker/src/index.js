@@ -79,14 +79,14 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome' : ''),
+      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome' : ''),
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
     };
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 227, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 228, configured: !!env.FIREBASE_PROJECT_ID });
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 
@@ -99,6 +99,8 @@ export default {
     if (emulator && request.headers.get('x-test-gift')) data._testGift = true;
     if (emulator && request.headers.get('x-test-wander')) data._testWanderChance = Number(request.headers.get('x-test-wander'));
     if (emulator && request.headers.get('x-test-yokai')) data._testYokaiChance = Number(request.headers.get('x-test-yokai'));
+    if (emulator && request.headers.get('x-test-kguest')) data._testKGuest = String(request.headers.get('x-test-kguest')).slice(0, 24);
+    if (emulator && request.headers.get('x-test-parley')) data._testParley = String(request.headers.get('x-test-parley')).slice(0, 12);
     if (emulator && request.headers.get('x-test-sky')) data._testSky = true;
     if (emulator && request.headers.get('x-test-seabed')) data._testSeabed = true;
     if (emulator && request.headers.get('x-test-hidden')) data._testHidden = String(request.headers.get('x-test-hidden')).slice(0, 48);

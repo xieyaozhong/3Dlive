@@ -66,6 +66,8 @@ export const INCIDENTS = {
   storm: { name: '暴風吹壞橋', who: false, cost: 30, hours: 6, help: '連夜加固了橋，', ignore: [['broken', 100]] },
   // v221: a shark closes in on someone at the water's edge.
   shark: { name: '鯊魚逼近', who: true, cost: 35, hours: 2, help: '敲響警鐘把人叫回岸上，', ignore: [['back', 50], ['weak', 15], ['eaten', 35]] },
+  // v228: a visiting deity, angered by a failed parley, strikes an islander down. It never happens by itself.
+  wrath: { name: '神怒降災', who: true, cost: 45, hours: 6, help: '主神出面賠罪、獻上供品，', ignore: [['recover', 40], ['weak', 30], ['die', 30]] },
 };
 export const SHARKS = { goblin: '哥布林鯊', megalodon: '巨齒鯊' }, SHARK_BIG = 35, BLOOD_DAYS = 2;
 
@@ -319,7 +321,7 @@ function thank(p, I, x, t, rnd, chance = 35) {
 function openIncident(I, k, who, t, extra = {}) {
   const def = INCIDENTS[k], n = { id: nextId(I, 'i'), k, who: who?.id || null, at: t, until: t + def.hours * HOUR, cost: def.cost, sev: 0, ...extra };
   if (k === 'storm') n.cost = BRIDGE_COST + I.link.seg.filter(breaks).length * 2;
-  if (who && ['lost', 'tengu', 'kappa', 'sea'].includes(k)) who.st = 'away'; else if (who && ['sick', 'hurt'].includes(k)) who.st = k;
+  if (who && ['lost', 'tengu', 'kappa', 'sea'].includes(k)) who.st = 'away'; else if (who && ['sick', 'hurt'].includes(k)) who.st = k; else if (who && k === 'wrath') who.st = 'sick';
   I.incidents.push(n); log(I, t, 'incident', describe(I, n));
   return n;
 }
@@ -372,6 +374,7 @@ export function describe(I, n) {
     homesick: name + ' 悶悶不樂，收拾起行李想離開島嶼。', kappa: name + ' 被河童拉到水邊惡作劇。', quarrel: name + ' 和 ' + (w ? w.name : '鄰居') + ' 吵得不可開交。',
     famine: islandName(I) + '的存糧快吃完了，島民們餓著肚子。', storm: '暴風雨打在' + islandName(I) + '的木橋上，橋快撐不住了。',
     shark: name + ' 在岸邊時，海面上出現了' + (SHARKS[n.shark] || SHARKS.goblin) + '的背鰭，正朝這裡游來！',
+    wrath: name + ' 被來訪神明的怒氣掃中，倒在小屋裡高燒不退。',
   })[n.k] + (n.sev ? '（病情加重了）' : '');
 }
 // The stain is left on the shore cell nearest the victim's home.
@@ -676,6 +679,15 @@ export function rewind(p, hours) {
   if (p.isleFaith) p.isleFaith.day = null;
   if (p.catFaith) p.catFaith.day = null;
   for (const e of p.coreEggs || []) e.at -= d;
+}
+// A calamity sent by an angered deity: one healthy islander falls ill. Returns the victim's name, or null if no one can be struck.
+export function wrath(p, now, rnd) {
+  for (const I of isles(p)) {
+    const ok = alive(I).filter(x => x.st === 'ok' && !I.incidents.some(n => n.who === x.id));
+    if (!ok.length) continue;
+    const who = ok[rnd.int(0, ok.length)]; openIncident(I, 'wrath', who, now); I.rev++; return who.name;
+  }
+  return null;
 }
 export function forceIncident(p, k, now, side) {
   const I = side ? bySide(p, side) : isles(p)[0], def = INCIDENTS[k]; if (!I || !def) return;

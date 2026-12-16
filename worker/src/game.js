@@ -8,6 +8,9 @@ import * as M from './mail.js';
 import * as D from './deity.js';
 import * as I2 from './isle2.js';
 import * as K from './cores.js';
+import * as G from './kguest.js';
+// A blessing won from a visiting deity adds to whatever the wardrobe set gives.
+const FX = (p, now) => G.effects(p, now, W.effects(p));
 
 export class GameError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -60,9 +63,9 @@ function publicPlayer(p, now) {
     staff, staffPreview: staffPreview(!!p.island, staff), pendingFaith: staff.reduce((n, r) => n + r.pending, 0), shards: p.shards || { staff: 0, pet: 0 },
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
-    guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
+    guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
-    drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (W.effects(p).drawDiscount || 0)))),
+    drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy })(C.activeEvent(now)),
   };
 }
@@ -95,7 +98,7 @@ function kamiReset(p, now) { const d = C.day(now); if (p.kamiDay !== d) { p.kami
 function grantOmen(p, island, owner, i, trigger, now, rnd, chance = OMEN_CHANCE[trigger]) {
   kamiReset(p, now);
   if (p.omen && !p.omen.observed && now < p.omen.expires) return null; // one at a time
-  if (p.kamiGranted >= OMEN_DAILY || rnd.int(0, 100) >= chance * (W.effects(p).omen || 1)) return null;
+  if (p.kamiGranted >= OMEN_DAILY || rnd.int(0, 100) >= chance * (FX(p, now).omen || 1)) return null;
   p.kamiGranted++;
   p.omen = { id: rnd.hex(8), i, owner, seed: island.tiles[i].lore?.seed ?? 0, trigger, started: now, expires: now + OMEN_TTL, observed: false };
   return { id: p.omen.id, i, trigger, reward: OMEN_REWARD[trigger] };
@@ -155,7 +158,7 @@ function syncVisit(db, uid, d, now) {
   let at = ss.liveAt ?? ss.at;
   if (!reset && Number.isInteger(d.at) && gr.nodes.has(d.at)) {
     const dist = C.distances(gr, at).get(d.at), fromStart = C.distances(gr, ss.at).get(d.at);
-    const speed = W.effects(p).speed || 1, elapsed = Math.max(0, now - (ss.liveTime ?? ss.entered));
+    const speed = FX(p, now).speed || 1, elapsed = Math.max(0, now - (ss.liveTime ?? ss.entered));
     if (Number.isInteger(dist) && Number.isInteger(fromStart) && dist * 350 / speed <= elapsed + 350 && fromStart * 350 / speed <= now - ss.entered + 350) at = d.at;
   }
   const moved = ss.liveAt !== at; ss.liveAt = at;
@@ -275,7 +278,7 @@ export function handle(db, auth, d, now, rnd) {
       break;
     case 'draw': case 'eventDraw': {
       // One draw, or ten at once; ten always hold at least one rare-or-better result.
-      const n = d.count === 10 ? 10 : 1, cost = Math.round(C.COST_DRAW * n * (1 - (W.effects(p).drawDiscount || 0))), ev = action === 'eventDraw' ? C.activeEvent(now) : null;
+      const n = d.count === 10 ? 10 : 1, cost = Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0))), ev = action === 'eventDraw' ? C.activeEvent(now) : null;
       C.ensure(action === 'draw' || ev, '限定活動已經結束');
       C.ensure(p.island && p.faith >= cost, '需要 ' + cost + ' 信仰值');
       const random = () => rnd.int(0, 1000000) / 1000000, list = [];
@@ -383,7 +386,7 @@ export function handle(db, auth, d, now, rnd) {
     case 'collect': {
       C.ensure(p.island, '請先生成島嶼');
       const base = C.collectStaff(p.island, now); C.ensure(base > 0, '神職們還在累積信仰值，稍後再來');
-      const n = base + Math.floor(base * (W.effects(p).staff || 0)); p.faith = Math.min(1000000, p.faith + n); result.collected = n; if (n > base) result.collectedBonus = n - base;
+      const n = base + Math.floor(base * (FX(p, now).staff || 0)); p.faith = Math.min(1000000, p.faith + n); result.collected = n; if (n > base) result.collectedBonus = n - base;
       break;
     }
     case 'wander': {
@@ -407,8 +410,16 @@ export function handle(db, auth, d, now, rnd) {
           p.yokaiCount++; p.yokai = { id: rnd.hex(8), kind: rnd.int(0, 100) < (water ? 60 : 45) ? 'kappa' : 'tengu', until: now + YOKAI_TTL };
         }
       }
+      // v228: now and then a deity that is not this island's own comes down. `own` is the main deity's id, so it never visits itself.
+      if (p.kamiGuest && now >= p.kamiGuest.until) p.kamiGuest = null;
+      if (p.kamiGuestDay !== today) { p.kamiGuestDay = today; p.kamiGuestCount = 0; }
+      if (!p.kamiGuest && p.island && !p.session && (d._testKGuest || p.kamiGuestCount < G.DAILY && now - (p.kamiGuestAsked || 0) >= G.CHECK)) {
+        p.kamiGuestAsked = now;
+        if (d._testKGuest || rnd.int(0, 100) < G.CHANCE) { p.kamiGuestCount++; G.summon(p, now, rnd, typeof d.own === 'string' ? d.own.slice(0, 24) : '', d._testKGuest ? String(d._testKGuest) : ''); }
+      }
       result.wanderer = wanderView(p, now);
       result.yokai = yokaiView(p, now);
+      result.kamiGuest = G.view(p, now);
       break;
     }
     case 'recruit': {
@@ -426,7 +437,7 @@ export function handle(db, auth, d, now, rnd) {
       break;
     case 'recycle': {
       Object.assign(result, L.recycle(p, d));
-      const extra = W.effects(p).recycle; // maid set; the ledger keeps the base amount
+      const extra = FX(p, now).recycle; // maid set; the ledger keeps the base amount
       if (extra && !result.replayed) { const b = Math.floor(result.recycle.faith * extra); p.faith += b; result.recycleBonus = b; }
       break;
     }
@@ -440,6 +451,11 @@ export function handle(db, auth, d, now, rnd) {
       const x = L.placeStored(p, d);
       if (!x.replayed) { p.revision++; invalidateSession(p); }
       Object.assign(result, x);
+      break;
+    }
+    case 'parley': {
+      C.ensure(p.island && !p.session, '請回到自己的島上再交涉');
+      result.parley = G.parley(p, d.id, now, rnd, () => I2.wrath(p, now, rnd), d._testParley ? String(d._testParley) : '');
       break;
     }
     case 'yokaiGreet': {
@@ -506,7 +522,7 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(now - o.started >= OMEN_MIN_AGE, '神明仍在降臨中');
       kamiReset(p, now); o.observed = true;
       if (p.kamiSeen >= OBSERVE_DAILY) { result.kami = { faith: 0, notice: '今日觀察神明的信仰獎勵已達上限（' + OBSERVE_DAILY + ' 次）' }; break; }
-      const gain = (OMEN_REWARD[o.trigger] || 8) + (W.effects(p).observe || 0); p.kamiSeen++; p.faith = Math.min(1000000, p.faith + gain);
+      const gain = (OMEN_REWARD[o.trigger] || 8) + (FX(p, now).observe || 0); p.kamiSeen++; p.faith = Math.min(1000000, p.faith + gain);
       result.kami = { faith: gain, notice: '', seen: p.kamiSeen, limit: OBSERVE_DAILY };
       break;
     }
@@ -605,7 +621,7 @@ export function handle(db, auth, d, now, rnd) {
         C.ensure(d.session === p.session.id && Number.isInteger(d.at), '無效拜訪工作階段');
         const gr = C.graph(host.island.tiles), dist = C.distances(gr, p.session.at).get(d.at);
         C.ensure(C.entrances(host.island.tiles, gr, i).includes(d.at) && Number.isInteger(dist) && dist > 0, '請先走到神社入口');
-        C.ensure(now - p.session.entered >= dist * 350 / (W.effects(p).speed || 1), '移動時間不足');
+        C.ensure(now - p.session.entered >= dist * 350 / (FX(p, now).speed || 1), '移動時間不足');
       }
       p.ritual = { id: id(), owner: host.uid, revision: host.revision, i, seed: a.lore.seed, started: now, session: guest ? p.session.id : null, at: guest ? d.at : null };
       if (guest) { guestEvent(host, p, 'pray', { tile: d.at, shrine: i, shrineName: a.lore.name }, now); write(host); }
@@ -618,7 +634,7 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(now - w.started >= 4000 && now - w.started < 600000, '參拜時間不足或已逾時');
       if (host !== p) C.ensure(p.session?.id === w.session && p.friendIds.includes(host.uid), '拜訪已失效');
       let reward = { visitor: 0, owner: 0 }, notice = '';
-      try { reward = C.rewards(p, host, host === p, now, W.effects(p), host === p ? {} : W.effects(host)); } catch (e) { if (e.code !== 'failed-precondition') throw e; notice = e.message; }
+      try { reward = C.rewards(p, host, host === p, now, FX(p, now), host === p ? {} : W.effects(host)); } catch (e) { if (e.code !== 'failed-precondition') throw e; notice = e.message; }
       p.ritual = null;
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
       if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }

@@ -12,6 +12,7 @@ Object.assign(items,{holotree:'投影樹',holoflower:'投影花叢',holosign:'�
 // v200 主神 rewards: one exclusive block per personality, and two shabby blocks an offended deity hands back. Not in the draw pools.
 Object.assign(items,{kamiSapling:'神木苗',kamiLantern:'神燈籠',kamiGohei:'金御幣',kamiOrb:'龍神玉',kamiIwakura:'磐座',kamiFox:'福狐像',kamiHalo:'星環神鏡',kareeda:'枯枝堆',yabureChochin:'破燈籠'});
 // v203 blocks only a deity can make (神威 Lv3 and up).
+Object.assign(items,{giftTide:'潮滿珠',giftSpring:'若水瓶',giftPeak:'靈峰石',giftGrove:'木靈祠',giftInari:'金狐火',giftSheaf:'初穗束',giftSun:'日輪鏡',giftCoin:'福錢樹',giftSeal:'御璽台',giftWard:'結界燈',giftCube:'神諭方塊',giftGate:'星門'});
 Object.assign(items,{kamiDeer:'神鹿像',kamiToriiLight:'光之鳥居',kamiKoi:'金鯉池',kamiTree:'千年神木',kamiPhoenix:'鳳凰台',kamiCloud:'祥雲'});
 // v207: more blocks — plants, shrine pieces, town features, New Year decorations and three extremely rare ones.
 Object.assign(items,{ginkgo:'銀杏樹',willow:'垂柳',sunflower:'向日葵',lavender:'薰衣草',reeds:'蘆葦叢',cosmos:'波斯菊',lotus:'蓮花池',shimenawa:'注連石',omamori:'御守所',ryubasin:'龍口手水',taiko:'太鼓台',postbox:'郵筒',vending:'自動販賣機',ramen:'拉麵屋台',busstop:'公車站',koinobori:'鯉魚旗',takeakari:'竹燈籠',kadomatsu:'門松',kagamimochi:'鏡餅',senbon:'千本鳥居',shinme:'神馬像',windmill:'風車小屋'});pools[0].items.push('ginkgo','willow','sunflower','lavender','reeds','cosmos');pools[1].items.push('lotus','shimenawa','omamori','ryubasin','taiko','postbox','vending','ramen','busstop','koinobori','takeakari','kadomatsu','kagamimochi');pools[2].items.push('senbon','shinme','windmill');
