@@ -63,7 +63,7 @@ export function profile(p, i) { const a = p.island?.tiles?.[i], g = a ? p.deitie
 export function view(p, now) {
   const out = {}; reset(p, now);
   for (const i of (p.island ? C.shrineAnchors(p.island) : [])) { const a = p.island.tiles[i], g = p.deities?.[a.lore?.name || 'shrine']; out[i] = describe(g || fresh(a), p.faith || 0, i); }
-  return { deities: out, offers: { today: p.offerCount || 0, limit: OFFER_DAILY, traits: TRAIT_SETS, bad: BAD }, chores: choreView(p, now), deityGifts: (p.deityGifts || []).map(({ id, item, grade, i }) => ({ id, item, grade, i })) };
+  return { deities: out, offers: { today: p.offerCount || 0, limit: OFFER_DAILY, traits: TRAIT_SETS, bad: BAD, theme: weekTheme(now) }, chores: choreView(p, now), deityGifts: (p.deityGifts || []).map(({ id, item, grade, i }) => ({ id, item, grade, i })) };
 }
 // A pleased deity generates blocks: as many as its 神威 level, graded by that level; they wait at the shrine until tapped.
 function generate(p, lv, n, i, now, rnd, room, out) {
@@ -132,6 +132,34 @@ export function judgeStage(plot, likes, traitOf) {
   const tip = grade === 'divine' ? null : Object.entries(short).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
   return { score, grade, tip, parts: { size: r2(size), sym: r2(sym), conn: r2(conn), height: r2(height), crown: r2(crown), harmony: r2(harmony) } };
 }
+// v236 每週主題: one theme a week (weeks start on Monday, Taiwan time). A piece that fits it earns extra faith.
+const LIGHTS = ['lamp', 'chochin', 'jflantern', 'kamiLantern', 'bonfire', 'xcandle', 'takeakari', 'kamiToriiLight'];
+export const WORK_THEMES = [
+  { id: 'water', name: '水景週', desc: '供台上至少 3 格水域，或一半以上是清水類物塊' },
+  { id: 'garden', name: '花園週', desc: '一半以上的擺設是草木類物塊' },
+  { id: 'light', name: '燈火週', desc: '擺上至少 3 座燈籠或燈火' },
+  { id: 'tower', name: '高塔週', desc: '用升地堆出 4 層以上' },
+  { id: 'stone', name: '石庭週', desc: '一半以上的擺設是山石類物塊，或鋪了 3 格以上石徑' },
+  { id: 'festival', name: '祭典週', desc: '一半以上的擺設是祭典類物塊' },
+];
+export function weekTheme(now) { const days = Math.floor((now + 8 * 3600000) / 86400000) + 3; return WORK_THEMES[Math.floor(days / 7) % WORK_THEMES.length]; }
+export function themeMet(plot, theme, traitOf) {
+  const decor = plot.filter(a => a[2]).map(a => traitOf(a[2])), share = t => decor.length ? decor.filter(x => x === t).length / decor.length : 0, ground = t => plot.filter(a => a[1] === t).length;
+  let top = 1; for (const a of plot) top = Math.max(top, a[0]);
+  switch (theme.id) {
+    case 'water': return ground('water') >= 3 || decor.length >= 2 && share('water') >= .5;
+    case 'garden': return decor.length >= 2 && share('nature') >= .5;
+    case 'light': return plot.filter(a => LIGHTS.includes(a[2])).length >= 3;
+    case 'tower': return top - 1 >= 4;
+    case 'stone': return ground('path') >= 3 || decor.length >= 2 && share('stone') >= .5;
+    case 'festival': return decor.length >= 2 && share('festive') >= .5;
+  }
+  return false;
+}
+const GALLERY = 12;
+// The deity keeps its last twelve stand pieces; its best one is shown to friends who visit.
+export function gallery(p, i) { const a = p.island?.tiles?.[i]; C.ensure(a?.o === 'shrine', '找不到這座神社'); const g = p.deities?.[a.lore?.name || 'shrine']; return (g?.gallery || []).map(w => ({ ...w, plot: w.plot.map(x => x.slice()) })); }
+export function bestWorks(p) { const out = {}; for (const i of p.island ? C.shrineAnchors(p.island) : []) { const g = p.deities?.[p.island.tiles[i].lore?.name || 'shrine']; if (g?.bestWork) out[i] = g.bestWork; } return out; }
 function readStage(stage) {
   C.ensure(Array.isArray(stage) && stage.length === STAGE_SIDE * STAGE_SIDE, '供台資料不符');
   const plot = stage.map(a => {
@@ -212,6 +240,14 @@ export function offer(p, i, req, now, rnd, build, stage) {
     out.faith += bonus.faith[0] + bonus.faith[1] * lv; dm += bonus.mood;
     // A masterpiece of twelve blocks or more always earns the deity's own block.
     if (judged.grade === 'divine' && list.length >= 12 && !gotExclusive && out.gifts.length < room) { gotExclusive = true; out.outcomes.exclusive = (out.outcomes.exclusive || 0) + 1; out.gifts.push({ id: now.toString(36) + '-' + rnd.int(0, 1e9).toString(36) + '-w', item: EXCLUSIVE[ranked(g.taste)[0]], grade: 3, i, at: now }); }
+    if (work.plot) {
+      const theme = weekTheme(now), met = themeMet(work.plot, theme, traitOf);
+      if (met) out.faith += 10 + 2 * lv;
+      judged.theme = { id: theme.id, name: theme.name, met };
+      const entry = { plot: work.plot, score: judged.score, grade: judged.grade, at: now, theme: met ? theme.name : '' };
+      g.gallery = [entry, ...(g.gallery || [])].slice(0, GALLERY);
+      if (!g.bestWork || judged.score >= g.bestWork.score) g.bestWork = { plot: work.plot, score: judged.score, grade: judged.grade, at: now };
+    }
     g.best = Math.max(g.best || 0, judged.score); g.works = (g.works || 0) + 1;
     out.work = { ...judged, n: list.length, best: g.best };
   }

@@ -489,6 +489,7 @@ export function handle(db, auth, d, now, rnd) {
     }
     // v200 主神: offer a block to a shrine's deity; island chores (drain, sweep, light) earn a little faith.
     case 'offer': { C.ensure(!p.session, '請回到自己的島上供奉'); result.offering = D.offer(p, d.i, d.items && typeof d.items === 'object' ? d.items : String(d.item || ''), now, rnd, Array.isArray(d.build) ? d.build : null, Array.isArray(d.stage) ? d.stage : null); K.care(p, d.i, result.offering.count || 1); break; }
+    case 'gallery': { result.gallery = D.gallery(p, Number(d.i)); break; }
     case 'deityClaim': { C.ensure(!p.session, '請回到自己的島上領取'); result.claimed = D.claim(p, d.all ? 'all' : Array.isArray(d.ids) ? d.ids.map(String).slice(0, 60) : []); break; }
     // 第二島嶼 (v205)
     // 第二島嶼 (v205) and island cores (v206). The isle2* names are kept for pages that have not updated yet.
@@ -619,7 +620,7 @@ export function handle(db, auth, d, now, rnd) {
       p.session = { id: id(), owner: other.uid, revision: other.revision, at, entered: now, liveAt: at, liveTime: now };
       p.ritual = null;
       I2.settle(other, now, rnd);
-      result.visit = { uid: other.uid, name: other.name, island: other.island, ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
+      result.visit = { uid: other.uid, name: other.name, island: other.island, works: D.bestWorks(other), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
       guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p)}; write(other);
       break;
     }
