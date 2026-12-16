@@ -47,6 +47,13 @@ function makeIsland(seed,theme='random',tier='normal',forceSky=false,forceSeabed
       if(isl.terrain===want||isl.feature===want)return isl;
     }
   }
+  // v232 異域神殿: chosen outright, one of the eight temples comes with its own landscape. Silver and gold make it bigger.
+  if(theme==='wonder'){
+    const roll=seedRandom(mixSeed(seed^0x3c6ef372)),w=WONDER_FAMILIES.includes(forceHidden)?forceHidden:WONDER_FAMILIES[Math.floor(roll()*WONDER_FAMILIES.length)],base=['forest','mountain','rice'][Math.floor(roll()*3)];
+    for(let k=0;k<8;k++){const isl=buildIsland(seed+k*1000003+k*k*17,base,tier,false,w);if(isl)return isl}
+    for(let k=0;k<6;k++){const isl=buildIsland(seed+k*104729,base,tier,true,w);if(isl)return isl}
+    throw new Error('island generation failed')
+  }
   // Hidden landscape (v168): a random roll can land on the sky shrine — floating islets joined by rope bridges.
   if(!START_THEMES.includes(theme)&&(forceSky||!forceHidden&&seedRandom(seed^0x5bd1e995)()<(SKY_CHANCE[tier]??SKY_CHANCE.normal)))for(let k=0;k<10;k++){const isl=buildSkyIsland(seed+k*7919+k*k*31,tier);if(isl)return isl}
   // Hidden landscape (v177): the 海底神社 itself is the main shrine, deep under the waves.
