@@ -103,6 +103,51 @@ export function judgeWork(build, likes, traitOf) {
   const tip = grade === 'divine' ? null : Object.entries(short).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
   return { score, grade, tip, parts: { size: r2(size), sym: r2(sym), conn: r2(conn), height: r2(height), crown: r2(crown), harmony: r2(harmony) } };
 }
+// v234: the plot, row by row from the back: [height 1–8, ground, block or ''], as the island stores tiles.
+export const STAGE_SIDE = 5, GROUNDS = ['grass', 'water', 'path', 'rice'];
+export function stageItems(plot) { const used = []; for (const [h, t, o] of plot) { for (let k = 1; k < h; k++) used.push('raise'); if (t !== 'grass') used.push(t); if (o) used.push(o); } return used; }
+export function judgeStage(plot, likes, traitOf) {
+  const S = 5, r2 = v => Math.round(v * 100) / 100, at = (x, z) => plot[z * S + x], used = stageItems(plot), n = used.length;
+  if (!n) return null;
+  const changed = []; for (let z = 0; z < S; z++) for (let x = 0; x < S; x++) { const [h, t, o] = at(x, z); if (h > 1 || t !== 'grass' || o) changed.push([x, z]); }
+  const live = new Set(changed.map(([x, z]) => x + ',' + z)), seen = new Set(); let big = 0;
+  for (const c of live) {
+    if (seen.has(c)) continue; let m = 0; const st = [c]; seen.add(c);
+    while (st.length) { const [x, z] = st.pop().split(',').map(Number); m++; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = (x + dx) + ',' + (z + dz); if (live.has(q) && !seen.has(q)) { seen.add(q); st.push(q); } } }
+    big = Math.max(big, m);
+  }
+  let x0 = 9, x1 = -1, z0 = 9, z1 = -1; for (const [x, z] of changed) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
+  const kind = a => a[2] ? traitOf(a[2]) : '', mirror = f => { let shape = 0, mat = 0; for (const [x, z] of changed) { const a = at(x, z), [mx, mz] = f(x, z), b = at(mx, mz); if (a[0] === b[0] && a[1] === b[1] && !!a[2] === !!b[2]) { shape++; if (kind(a) === kind(b)) mat++; } } return .6 * shape / changed.length + .4 * mat / changed.length; };
+  const sym = Math.max(mirror((x, z) => [x0 + x1 - x, z]), mirror((x, z) => [x, z0 + z1 - z]));
+  let top = 1; for (const a of plot) top = Math.max(top, a[0]);
+  const levels = top - 1, height = [0, .35, .7, .9, 1][Math.min(levels, 4)], peaks = plot.filter(a => a[0] === top);
+  const crown = levels >= 1 && peaks.length === 1 ? (peaks[0][2] ? 1 : .7) : levels >= 2 && peaks.length <= 2 ? .5 : 0;
+  const decor = used.filter(k => k !== 'raise'), traits = decor.map(traitOf), objects = plot.filter(a => a[2]).length;
+  const liked = decor.length ? traits.filter(t => likes.includes(t)).length / decor.length : 0, kinds = new Set(traits).size, bad = traits.filter(t => t === 'bad').length;
+  const harmony = decor.length ? Math.max(0, .6 * liked + .2 * (kinds <= 3 ? 1 : kinds === 4 ? .6 : .3) + .2 * Math.min(1, objects / 6) - bad / decor.length) : 0;
+  const size = Math.min(1, n / 16), conn = big / changed.length;
+  const form = .26 * sym + .12 * conn + .3 * height + .1 * crown + .22 * harmony, score = r2(Math.pow(size, .6) * (.25 + .75 * form));
+  const grade = WORK_GRADES.find(g => score >= g[1])[0];
+  const short = { size: (1 - Math.pow(size, .6)) * .6, sym: (1 - sym) * .26, conn: (1 - conn) * .12, height: (1 - height) * .3, crown: (1 - crown) * .1, harmony: (1 - harmony) * .22 };
+  const tip = grade === 'divine' ? null : Object.entries(short).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+  return { score, grade, tip, parts: { size: r2(size), sym: r2(sym), conn: r2(conn), height: r2(height), crown: r2(crown), harmony: r2(harmony) } };
+}
+function readStage(stage) {
+  C.ensure(Array.isArray(stage) && stage.length === STAGE_SIDE * STAGE_SIDE, '供台資料不符');
+  const plot = stage.map(a => {
+    C.ensure(Array.isArray(a) && a.length === 3, '供台資料不符');
+    const [h, t, o] = a;
+    C.ensure(Number.isInteger(h) && h >= 1 && h <= 8 && GROUNDS.includes(t) && typeof o === 'string', '供台資料不符');
+    C.ensure(o === '' || Object.hasOwn(C.items, o) && o !== 'raise' && !GROUNDS.includes(o), '供台資料不符');
+    C.ensure(!o || t === 'grass' || t === 'path', '物塊需要擺在乾燥的空地上');
+    return [h, t, o];
+  });
+  const used = stageItems(plot), want = {};
+  C.ensure(used.length > 0, '供台上還沒有供品');
+  C.ensure(used.length <= WORK_MAX, '供台最多放 ' + WORK_MAX + ' 個物塊');
+  for (const k of used) want[k] = (want[k] || 0) + 1;
+  return { want, plot };
+}
 function readWork(p, build) {
   C.ensure(Array.isArray(build) && build.length > 0, '供台上還沒有物塊');
   C.ensure(build.length <= WORK_MAX, '供台最多放 ' + WORK_MAX + ' 個物塊');
@@ -118,9 +163,9 @@ function readWork(p, build) {
   return { want, cells: out };
 }
 const RANK = { exclusive: 6, gift: 5, faith: 4, happy: 3, angry: 2, bad: 1, wrath: 0 };
-export function offer(p, i, req, now, rnd, build) {
+export function offer(p, i, req, now, rnd, build, stage) {
   C.ensure(p.island && Number.isInteger(i) && p.island.tiles[i]?.o === 'shrine', '請在自己的神社供奉');
-  const work = build ? readWork(p, build) : null;
+  const work = stage ? readStage(stage) : build ? readWork(p, build) : null;
   const want = work ? work.want : typeof req === 'string' ? { [req]: 1 } : req && typeof req === 'object' && !Array.isArray(req) ? req : {}, list = [];
   for (const [k, n] of Object.entries(want)) {
     C.ensure(Object.hasOwn(C.items, k) && Number.isInteger(n) && n > 0 && n <= 100, '供品資料不符');
@@ -139,7 +184,7 @@ export function offer(p, i, req, now, rnd, build) {
   // The deity's mood at the start counts for the whole batch; its change is applied once at the end, so a big batch cannot snowball.
   const mood0 = g.mood; let likeSum = 0, dm = 0, gotExclusive = false;
   // The piece is judged before the blocks change the deity's tastes: what it liked when it saw the piece is what counts.
-  const judged = work ? judgeWork(work.cells, ranked(g.taste).slice(0, 2), traitOf) : null, bonus = judged ? WORK_BONUS[judged.grade] : null;
+  const judged = work ? (work.plot ? judgeStage(work.plot, ranked(g.taste).slice(0, 2), traitOf) : judgeWork(work.cells, ranked(g.taste).slice(0, 2), traitOf)) : null, bonus = judged ? WORK_BONUS[judged.grade] : null;
   for (const item of list) {
     const trait = traitOf(item), tier = tierOf(item), total = Object.values(g.taste).reduce((n, v) => n + v, 0) || 1, r = ranked(g.taste), dislike = dislikeOf(r);
     let like;
