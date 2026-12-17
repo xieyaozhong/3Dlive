@@ -8,8 +8,8 @@ const TRAIT_ITEMS = {
   water: ['water', 'basin', 'well', 'pier', 'waterwheel', 'onsen', 'ashiyu', 'kappaSpring', 'kamiOrb', 'kamiKoi', 'lotus', 'ryubasin'],
   stone: ['raise', 'path', 'rock', 'stonewall', 'jizo', 'komainu', 'zen', 'castle', 'kamiIwakura', 'shimenawa'],
   solemn: ['fukumame', 'shimekazari', 'lamp', 'torii', 'saisen', 'ema', 'bell', 'pagoda', 'kagura', 'teahouse', 'kamiGohei', 'kamiToriiLight', 'kamiCloud', 'omamori', 'senbon', 'shinme'],
-  festive: ['redLantern', 'springCouplet', 'firecracker', 'lionStatue', 'rabbitLantern', 'skyLantern', 'etoGoat', 'chochin', 'stall', 'bonfire', 'jflantern', 'jfhouse', 'yuya', 'xmastree', 'giftbox', 'candycane', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'kamiLantern', 'kamiPhoenix', 'taiko', 'ramen', 'kadomatsu', 'kagamimochi', 'takeakari', 'koinobori'],
-  playful: ['oniMask', 'hagoita', 'takoage', 'fox', 'daruma', 'tanuki', 'maneki', 'scarecrow', 'windbell', 'bench', 'snowman', 'reindeer', 'xpenguin', 'tenguFan', 'kamiFox', 'kamiDeer', 'windmill', 'postbox'],
+  festive: ['sausageCart', 'balloonBunch', 'redLantern', 'springCouplet', 'firecracker', 'lionStatue', 'rabbitLantern', 'skyLantern', 'etoGoat', 'chochin', 'stall', 'bonfire', 'jflantern', 'jfhouse', 'yuya', 'xmastree', 'giftbox', 'candycane', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'kamiLantern', 'kamiPhoenix', 'taiko', 'ramen', 'kadomatsu', 'kagamimochi', 'takeakari', 'koinobori'],
+  playful: ['marbleBoard', 'fairBear', 'oniMask', 'hagoita', 'takoage', 'fox', 'daruma', 'tanuki', 'maneki', 'scarecrow', 'windbell', 'bench', 'snowman', 'reindeer', 'xpenguin', 'tenguFan', 'kamiFox', 'kamiDeer', 'windmill', 'postbox'],
   tech: ['city', 'cybercity', 'shop', 'cybershop', 'holotree', 'holoflower', 'holosign', 'kamiHalo', 'vending', 'busstop', 'giftCube', 'giftGate', 'giftWard'],
 };
 export const TRAIT_SETS = TRAIT_ITEMS;
