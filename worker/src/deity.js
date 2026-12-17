@@ -7,9 +7,9 @@ const TRAIT_ITEMS = {
   nature: ['tree', 'bamboo', 'flower', 'sakura', 'maple', 'hydrangea', 'pine', 'iris', 'camellia', 'wisteria', 'firefly', 'grass', 'rice', 'kamiSapling', 'kamiTree', 'ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos'],
   water: ['water', 'basin', 'well', 'pier', 'waterwheel', 'onsen', 'ashiyu', 'kappaSpring', 'kamiOrb', 'kamiKoi', 'lotus', 'ryubasin'],
   stone: ['raise', 'path', 'rock', 'stonewall', 'jizo', 'komainu', 'zen', 'castle', 'kamiIwakura', 'shimenawa'],
-  solemn: ['shimekazari', 'lamp', 'torii', 'saisen', 'ema', 'bell', 'pagoda', 'kagura', 'teahouse', 'kamiGohei', 'kamiToriiLight', 'kamiCloud', 'omamori', 'senbon', 'shinme'],
-  festive: ['etoGoat', 'chochin', 'stall', 'bonfire', 'jflantern', 'jfhouse', 'yuya', 'xmastree', 'giftbox', 'candycane', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'kamiLantern', 'kamiPhoenix', 'taiko', 'ramen', 'kadomatsu', 'kagamimochi', 'takeakari', 'koinobori'],
-  playful: ['hagoita', 'takoage', 'fox', 'daruma', 'tanuki', 'maneki', 'scarecrow', 'windbell', 'bench', 'snowman', 'reindeer', 'xpenguin', 'tenguFan', 'kamiFox', 'kamiDeer', 'windmill', 'postbox'],
+  solemn: ['fukumame', 'shimekazari', 'lamp', 'torii', 'saisen', 'ema', 'bell', 'pagoda', 'kagura', 'teahouse', 'kamiGohei', 'kamiToriiLight', 'kamiCloud', 'omamori', 'senbon', 'shinme'],
+  festive: ['redLantern', 'springCouplet', 'firecracker', 'lionStatue', 'rabbitLantern', 'skyLantern', 'etoGoat', 'chochin', 'stall', 'bonfire', 'jflantern', 'jfhouse', 'yuya', 'xmastree', 'giftbox', 'candycane', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'kamiLantern', 'kamiPhoenix', 'taiko', 'ramen', 'kadomatsu', 'kagamimochi', 'takeakari', 'koinobori'],
+  playful: ['oniMask', 'hagoita', 'takoage', 'fox', 'daruma', 'tanuki', 'maneki', 'scarecrow', 'windbell', 'bench', 'snowman', 'reindeer', 'xpenguin', 'tenguFan', 'kamiFox', 'kamiDeer', 'windmill', 'postbox'],
   tech: ['city', 'cybercity', 'shop', 'cybershop', 'holotree', 'holoflower', 'holosign', 'kamiHalo', 'vending', 'busstop', 'giftCube', 'giftGate', 'giftWard'],
 };
 export const TRAIT_SETS = TRAIT_ITEMS;
@@ -133,7 +133,7 @@ export function judgeStage(plot, likes, traitOf) {
   return { score, grade, tip, parts: { size: r2(size), sym: r2(sym), conn: r2(conn), height: r2(height), crown: r2(crown), harmony: r2(harmony) } };
 }
 // v236 每週主題: one theme a week (weeks start on Monday, Taiwan time). A piece that fits it earns extra faith.
-const LIGHTS = ['lamp', 'chochin', 'jflantern', 'kamiLantern', 'bonfire', 'xcandle', 'takeakari', 'kamiToriiLight'];
+const LIGHTS = ['lamp', 'chochin', 'jflantern', 'kamiLantern', 'bonfire', 'xcandle', 'takeakari', 'kamiToriiLight', 'redLantern', 'rabbitLantern', 'skyLantern'];
 export const WORK_THEMES = [
   { id: 'water', name: '水景週', desc: '供台上至少 3 格水域，或一半以上是清水類物塊' },
   { id: 'garden', name: '花園週', desc: '一半以上的擺設是草木類物塊' },

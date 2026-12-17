@@ -265,9 +265,10 @@ export function handle(db, auth, d, now, rnd) {
   else if (action === 'friendNote' && p.noteTicket?.host) other = read(p.noteTicket.host);
   else if (['emaWall', 'emaWrite', 'emaPray'].includes(action) && p.session?.owner) other = read(p.session.owner);
   else if (action === 'stageVote') other = read(String(d.uid || ''));
+  else if (action === 'redGive' || action === 'lanternBless') other = read(String(d.uid || ''));
 
   // Background manifestation checks have their own limits and never block the player's own taps.
-  if (!['omen', 'observe', 'guests', 'wander'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
+  if (!['omen', 'observe', 'guests', 'wander', 'lanternSky'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
   Q.refresh(p, now, rnd);
   if (d._testComm) Q.force(p, String(d._testComm).split(','), now, rnd); // emulator tests only
   const result = {}; // gifts (p._gift) wait for the next bootstrap, which is when the client shows them
@@ -363,6 +364,16 @@ export function handle(db, auth, d, now, rnd) {
       break;
     }
     case 'santa': { result.santa = S.santa(p, now, rnd); break; }
+    // v240 農曆新年 and 節分
+    case 'setsubun': { C.ensure(!p.session, '請回到自己的島上撒豆'); result.setsubun = S.setsubun(p, now); break; }
+    case 'redOpen': { result.red = S.redOpen(p, now, rnd); break; }
+    case 'redGive': { const r = S.redGive(p, other, Number(d.amount), now); M.deliver(other, { title: '紅包', body: p.name + ' 給你一個紅包：新年快樂，恭喜發財！', gift: { faith: r.amount } }, p.name, 'r' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid }); write(other); result.redGiven = r; break; }
+    case 'lion': { C.ensure(!p.session, '請回到自己的島上'); result.lion = S.lion(p, now, rnd); break; }
+    case 'lanternRelease': { result.lantern = S.lanternRelease(p, d.text, now, rnd); break; }
+    case 'lanternSky': { result.lanterns = S.lanternSky(p, p.friendIds.map(x => db.get(x)).filter(Boolean), now); break; }
+    case 'lanternBless': { result.blessed = S.lanternBless(p, other, String(d.id || ''), now); write(other); break; }
+    case 'riddles': { result.riddles = S.riddles(p, now); break; }
+    case 'riddleAnswer': { result.riddle = S.riddleAnswer(p, Number(d.k), Number(d.choice), now); result.riddles = S.riddles(p, now); break; }
     case 'comm': { result.comm = Q.view(p, now); break; }
     case 'commGive': { C.ensure(!p.session, '請回到自己的島上'); result.commGive = Q.give(p, String(d.id || '')); result.comm = Q.view(p, now); break; }
     case 'commClaim': { result.commClaim = Q.claim(p, String(d.id || ''), now, rnd); result.comm = Q.view(p, now); break; }
@@ -698,6 +709,7 @@ export function handle(db, auth, d, now, rnd) {
       if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }
       result.reward = { ...reward, notice };
       result.hatsumode = S.hatsumode(p, reward, now, rnd);
+      result.spring = S.spring(p, reward, now, rnd);
       if (host !== p) { p.noteTicket = { host: host.uid, shrine: host.island.tiles[w.i].lore.name, until: now + NOTE_WINDOW }; result.canNote = true; }
       result.omen = grantOmen(p, host.island, host.uid, w.i, 'visit', now, rnd, d._testOmenChance ?? OMEN_CHANCE.visit);
       break;
