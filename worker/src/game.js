@@ -10,6 +10,7 @@ import * as Q from './commission.js';
 import * as Soc from './social.js';
 import * as P from './push.js';
 import * as F from './fair.js';
+import * as A from './achieve.js';
 import * as M from './mail.js';
 import * as D from './deity.js';
 import * as I2 from './isle2.js';
@@ -73,7 +74,7 @@ function publicPlayer(p, now) {
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
-    season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
+    season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -117,7 +118,7 @@ const NOTE_WINDOW = 15 * 60000, NOTE_DAILY = 5;
 const GUEST_LOG = 60, GUEST_PRESENT_MS = 10 * 60000;
 function guestEvent(host, guest, kind, extra, now) {
   if (kind === 'leave' && host.guestLive) delete host.guestLive[guest.uid];
-  host.guests = [{ uid: guest.uid, name: guest.name, kind, t: now, look: W.publicLook(guest), ...extra }, ...(host.guests || [])].slice(0, GUEST_LOG);
+  host.guests = [{ uid: guest.uid, name: guest.name, title: A.titleOf(guest), kind, t: now, look: W.publicLook(guest), ...extra }, ...(host.guests || [])].slice(0, GUEST_LOG);
 }
 function guestView(p, now) {
   const log = (p.guests || []).filter(e => p.friendIds.includes(e.uid)), latest = new Map();
@@ -126,7 +127,8 @@ function guestView(p, now) {
     const live = p.guestLive?.[e.uid];
     if (!live || live.t < e.t || now - live.t > 45000) return e;
     if (live.revision !== p.revision) return { ...e, tile: null, kind: 'arrive' };
-    return { ...e, tile: live.tile, t: live.t, look: live.look || e.look, kind: live.tile !== e.tile ? 'walk' : e.kind, ...(live.used ? { used: live.used } : {}) };
+    const emote = A.liveEmote(live.emote, now);
+    return { ...e, tile: live.tile ?? e.tile, t: live.t, look: live.look || e.look, title: live.title ?? e.title, kind: live.tile !== e.tile ? 'walk' : e.kind, ...(live.used ? { used: live.used } : {}), ...(emote ? { emote } : {}) };
   });
   const seen = p.guestsSeen || 0, unseen = new Set(log.filter(e => e.t > seen && e.kind !== 'leave').map(e => e.uid)).size;
   return { present, log: log.slice(0, 30), unseen, now };
@@ -139,7 +141,7 @@ export function stat(db, now, key, n = 1) {
   const keys = Object.keys(all).sort(); while (keys.length > 35) delete all[keys.shift()];
   db.putMeta('stats', all);
 }
-const STAT_ACTIONS = { fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
+const STAT_ACTIONS = { emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
   // v151: every player who existed before silver/gold tickets gets one of each, once.
@@ -184,9 +186,10 @@ function syncVisit(db, uid, d, now) {
   for (const k of Object.keys(live)) if (now - live[k].t > 600000 || !host.friendIds.includes(k)) delete live[k];
   // v214: when the guest last used their hand item, so the host and other guests can see it acted out.
   const used = Number.isFinite(d.used) && d.used > now - 60000 && d.used <= now + 5000 ? Math.floor(d.used) : live[uid]?.used;
-  live[uid] = { tile: at, t: now, revision: host.revision, look: W.publicLook(p), ...(used ? { used } : {}) }; host.guestLive = live;
+  const em = A.liveEmote(live[uid]?.emote, now);
+  live[uid] = { tile: at, t: now, revision: host.revision, look: W.publicLook(p), title: A.titleOf(p), ...(used ? { used } : {}), ...(em ? { emote: em } : {}) }; host.guestLive = live;
   db.put(p); db.put(host);
-  return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now).present.filter(e => e.uid !== uid) } };
+  return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now).present.filter(e => e.uid !== uid), hostTitle: A.titleOf(host), hostEmote: A.liveEmote(host.hostEmote, now) } };
 }
 // Server clock and authoritative island tiles determine fire outcomes. No client can edit a friend's island.
 function settlePlayerFire(p,now){const before=C.fireTag(p.island),burned=C.fireSettle(p.island,now);if(burned.length)L.syncLedger(p);return {burned,changed:before!==C.fireTag(p.island)}}
@@ -251,7 +254,7 @@ export function handle(db, auth, d, now, rnd) {
     const ids = [...new Set([...p.friendIds, ...p.incoming, ...p.outgoing])];
     return {
       player: pub((migrate(p, now), delete p._migrated, delete p._gift, p)),
-      people: ids.map(x => db.get(x)).filter(Boolean).map(a => ({ uid: a.uid, name: a.name, generated: !!a.island, shrines: a.island ? C.shrineAnchors(a.island).length : 0, isles: (a.isles || []).length + (a.isle2 ? 1 : 0), seen: a.lastAction || 0, prayed: p.rewardDay === C.day(now) && (p.visitedToday || []).includes(a.uid), staff: a.island ? C.staffView(a.island, now).length : 0, look: W.publicLook(a) })),
+      people: ids.map(x => db.get(x)).filter(Boolean).map(a => ({ uid: a.uid, name: a.name, title: A.titleOf(a), generated: !!a.island, shrines: a.island ? C.shrineAnchors(a.island).length : 0, isles: (a.isles || []).length + (a.isle2 ? 1 : 0), seen: a.lastAction || 0, prayed: p.rewardDay === C.day(now) && (p.visitedToday || []).includes(a.uid), staff: a.island ? C.staffView(a.island, now).length : 0, look: W.publicLook(a) })),
     };
   }
 
@@ -277,7 +280,7 @@ export function handle(db, auth, d, now, rnd) {
   else if (['emaWall', 'emaWrite', 'emaPray'].includes(action) && p.session?.owner) other = read(p.session.owner);
   else if (action === 'stageVote') other = read(String(d.uid || ''));
   else if (action === 'redGive' || action === 'lanternBless') other = read(String(d.uid || ''));
-  else if (['fairPlay', 'fairDice', 'fairSnack', 'procession'].includes(action) && p.session?.owner) other = read(p.session.owner);
+  else if (['fairPlay', 'fairDice', 'fairSnack', 'procession', 'emote'].includes(action) && p.session?.owner) other = read(p.session.owner);
 
   // Background manifestation checks have their own limits and never block the player's own taps.
   if (!['omen', 'observe', 'guests', 'wander', 'lanternSky'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
@@ -697,9 +700,9 @@ export function handle(db, auth, d, now, rnd) {
       p.session = { id: id(), owner: other.uid, revision: other.revision, at, entered: now, liveAt: at, liveTime: now };
       p.ritual = null;
       I2.settle(other, now, rnd);
-      result.visit = { uid: other.uid, name: other.name, island: other.island, works: D.bestWorks(other), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
+      result.visit = { uid: other.uid, name: other.name, title: A.titleOf(other), island: other.island, works: D.bestWorks(other), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
       if (P.wants(other, 'visits') && now - (other.lastAction || 0) > 90000) { other.pushVisit = Object.fromEntries(Object.entries(other.pushVisit || {}).filter(([, t]) => now - t < 3 * 3600000)); if (!other.pushVisit[uid]) { other.pushVisit[uid] = now; notify(other, 'visits', p.name + ' 來拜訪你的神社了', '回島上打個招呼，或看看他留下了什麼。', 'visit-' + uid); } }
-      guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p)}; write(other);
+      guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p), title: A.titleOf(p)}; write(other);
       break;
     }
     case 'home':
@@ -745,11 +748,21 @@ export function handle(db, auth, d, now, rnd) {
       result.omen = grantOmen(p, host.island, host.uid, w.i, 'visit', now, rnd, d._testOmenChance ?? OMEN_CHANCE.visit);
       break;
     }
+    case 'achievements': result.ach = A.view(p); break;
+    case 'achClaim': result.achClaim = A.claim(p, String(d.id || '')); result.ach = A.view(p); break;
+    case 'achTitle': result.achTitle = A.wear(p, String(d.id || '')); result.ach = A.view(p); break;
+    case 'emote': {
+      if (p.session) C.ensure(other && other.friendIds.includes(uid), '找不到這座島的島主');
+      result.emote = A.emote(p, p.session ? other : null, String(d.k || ''), now);
+      if (p.session) write(other);
+      break;
+    }
     default:
       throw new GameError('invalid-argument', '未知操作');
   }
   L.syncLedger(p);
   X.dexUpdate(p, now);
+  { const fresh = A.tally(p, action, result, now); if (fresh) result.achNew = fresh; }
   write(p);
   commit();
   if (STAT_ACTIONS[action]) stat(db, now, STAT_ACTIONS[action], action === 'autoPlace' ? result.auto?.placed || 1 : 1);

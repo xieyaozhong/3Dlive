@@ -5,6 +5,8 @@ import { DurableObject } from 'cloudflare:workers';
 import { handle, GameError, playerView } from './game.js';
 import { handleAdmin, isAdmin, admins } from './admin.js';
 import * as P from './push.js';
+import * as A from './achieve.js';
+import * as C from './core.js';
 import { grantPending } from './mail.js';
 import { verifyIdToken } from './auth.js';
 
@@ -113,6 +115,13 @@ export class World extends DurableObject {
     if (real) await this.ctx.storage.setAlarm(queue.length ? Date.now() + 3000 : P.nextJobAt(Date.now(), sent));
     return { sent: P.BATCH - budget, waiting: queue.reduce((n, j) => n + j.uids.length, 0) };
   }
+  // v246: what an invite link's preview card says about the person who sent it. Read-only; nothing private.
+  invite(code) {
+    const uid = this.db.getCode(code), p = uid && this.db.get(uid);
+    if (!p) return null;
+    const anchors = p.island ? C.shrineAnchors(p.island) : [], main = anchors.length ? p.island.tiles[anchors[0]] : null;
+    return { name: String(p.name || '').slice(0, 24), title: A.titleOf(p), shrine: String(main?.lore?.name || '').slice(0, 30), shrines: anchors.length, friends: (p.friendIds || []).length };
+  }
   async run(auth, data, now, extra = {}) {
     if (data?._testClock > 0) now = data._testClock;
     if (data?.action === 'pushKey') return { ok: true, data: { pushKey: (await this.vapid()).pub } };
@@ -144,6 +153,25 @@ export class World extends DurableObject {
   }
 }
 
+// v246 邀請預覽卡: LINE and other apps read these tags to draw the card; people are sent straight on to the game's
+// invite page, in the phone's own browser when the link is opened inside LINE.
+const SITE = 'https://xieyaozhong.github.io/3Dlive/';
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function invitePage(code, who) {
+  const name = who?.name || '好友', go = SITE + 'invite.html?c=' + code + (who?.name ? '&n=' + encodeURIComponent(who.name) : '') + '&openExternalBrowser=1';
+  const title = name + (who?.title ? '「' + who.title + '」' : '') + ' 邀請你來森庭當神社好友';
+  const desc = (who?.shrine ? '來「' + who.shrine + '」參拜吧！' : '') + '用 Google 登入就會自動送出好友申請，彼此可以傳送到對方的神社參拜、送紅包、一起逛廟口。';
+  const html = '<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<title>' + esc(title) + '</title><meta name="description" content="' + esc(desc) + '">'
+    + '<meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA">'
+    + '<meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '">'
+    + '<meta property="og:image" content="' + SITE + 'icons/og-invite.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+    + '<meta name="twitter:card" content="summary_large_image"><meta http-equiv="refresh" content="0;url=' + esc(go) + '">'
+    + '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#162a29;color:#eee9d9;font-family:system-ui}a{color:#dec79c}</style></head>'
+    + '<body><a href="' + esc(go) + '">前往森庭 MORINIWA</a><script>location.replace(' + JSON.stringify(go) + ')</script></body></html>';
+  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+}
+
 const STATUS = { 'failed-precondition': 400, 'invalid-argument': 400, unauthenticated: 401, internal: 500 };
 
 export default {
@@ -161,7 +189,9 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 245, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 246, configured: !!env.FIREBASE_PROJECT_ID });
+    const inv = /^\/i\/([A-Fa-f0-9]{12})\/?$/.exec(url.pathname);
+    if (inv && (request.method === 'GET' || request.method === 'HEAD')) return invitePage(inv[1].toUpperCase(), await env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' }).invite(inv[1].toUpperCase()));
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 
