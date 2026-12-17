@@ -8,6 +8,7 @@ import * as S from './season.js';
 import * as X from './dex.js';
 import * as Q from './commission.js';
 import * as Soc from './social.js';
+import * as P from './push.js';
 import * as M from './mail.js';
 import * as D from './deity.js';
 import * as I2 from './isle2.js';
@@ -71,7 +72,7 @@ function publicPlayer(p, now) {
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
-    season: S.view(p, now), dexReady: X.ready(p), commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
+    season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -129,6 +130,15 @@ function guestView(p, now) {
   const seen = p.guestsSeen || 0, unseen = new Set(log.filter(e => e.t > seen && e.kind !== 'leave').map(e => e.uid)).size;
   return { present, log: log.slice(0, 30), unseen, now };
 }
+// v241 daily activity counters for the admin dashboard (meta "stats", the last five weeks).
+export function stat(db, now, key, n = 1) {
+  if (typeof db.getMeta !== 'function' || typeof db.putMeta !== 'function' || !n) return;
+  const d = C.day(now), all = db.getMeta('stats') || {}, day = all[d] ||= {};
+  day[key] = (day[key] || 0) + n;
+  const keys = Object.keys(all).sort(); while (keys.length > 35) delete all[keys.shift()];
+  db.putMeta('stats', all);
+}
+const STAT_ACTIONS = { finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
   // v151: every player who existed before silver/gold tickets gets one of each, once.
@@ -218,7 +228,7 @@ export function handle(db, auth, d, now, rnd) {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
     if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; if (I2.settle(existing, now, rnd, true)) existing._migrated = true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.coreUnknown = (existing.coreUnknown || 0) + 1; existing.shards = { ...(existing.shards || {}), core: (existing.shards?.core || 0) + 10 }; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.cores = { ...(existing.cores || {}), ...Object.fromEntries(Object.keys(K.CORES).map(k => [k, 2])) }; existing.inventory = { ...existing.inventory }; for (const k of ['ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos', 'lotus', 'shimenawa', 'omamori', 'ryubasin', 'taiko', 'postbox', 'vending', 'ramen', 'busstop', 'koinobori', 'takeakari', 'kadomatsu', 'kagamimochi', 'senbon', 'shinme', 'windmill', 'kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } if (Q.refresh(existing, now, rnd)) existing._migrated = true; const weekPrize = existing.island ? Soc.settleWeek(existing, (existing.friendIds || []).map(x => db.get(x)).filter(Boolean), now, rnd) : null; if (weekPrize) existing._migrated = true;
-      const sign = X.signIn(existing, now, rnd); if (sign) existing._migrated = true; if (X.dexUpdate(existing, now)) existing._migrated = true; const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}), ...(weekPrize ? { weekPrize } : {}) }; }
+      const sign = X.signIn(existing, now, rnd); if (sign) { existing._migrated = true; stat(db, now, 'dau'); } if (X.dexUpdate(existing, now)) existing._migrated = true; const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}), ...(weekPrize ? { weekPrize } : {}) }; }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -227,7 +237,7 @@ export function handle(db, auth, d, now, rnd) {
       friendIds: [], incoming: [], outgoing: [], visits: [], session: null, ritual: null,
       rewardDay: '', earnedToday: 0, selfPrayed: false, visitedToday: [], lastAction: 0, shards: { staff: 0, pet: 0 }, terrainGift: 0, premiumGift: 0, grant153: 0, silver: 0, gold: 0, joined: now,
     };
-    db.putCode(code, uid); db.put(p);
+    db.putCode(code, uid); db.put(p); stat(db, now, 'new');
     return state(p);
   }
 
@@ -270,6 +280,9 @@ export function handle(db, auth, d, now, rnd) {
   // Background manifestation checks have their own limits and never block the player's own taps.
   if (!['omen', 'observe', 'guests', 'wander', 'lanternSky'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
   Q.refresh(p, now, rnd);
+  // Push messages this action sends; the Durable Object delivers them after the action is saved.
+  const notify = (to, kind, title, body, tag) => { if (to && P.wants(to, kind)) (pushOut ||= []).push({ uid: to.uid, kind, title, body, tag: tag || kind }); };
+  let pushOut = null;
   if (d._testComm) Q.force(p, String(d._testComm).split(','), now, rnd); // emulator tests only
   const result = {}; // gifts (p._gift) wait for the next bootstrap, which is when the client shows them
 
@@ -328,7 +341,7 @@ export function handle(db, auth, d, now, rnd) {
       if (gift.items) p.inventory = { ...p.inventory, [item]: p.inventory[item] - count };
       const title = p.name + (gift.faith || gift.items ? ' 在' + tk.shrine + '參拜，送你禮物' : ' 在' + tk.shrine + '參拜時留言');
       M.deliver(other, { title, body: text, gift }, p.name, 'f' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid });
-      delete p.noteTicket; write(other);
+      delete p.noteTicket; write(other); notify(other, 'gifts', p.name + ' 寫了一封信給你', gift && Object.keys(gift).length ? '信裡附了禮物，打開信箱看看。' : '打開信箱看看他說了什麼。', 'note');
       result.noted = { to: other.name, gift };
       break;
     }
@@ -367,13 +380,17 @@ export function handle(db, auth, d, now, rnd) {
     // v240 農曆新年 and 節分
     case 'setsubun': { C.ensure(!p.session, '請回到自己的島上撒豆'); result.setsubun = S.setsubun(p, now); break; }
     case 'redOpen': { result.red = S.redOpen(p, now, rnd); break; }
-    case 'redGive': { const r = S.redGive(p, other, Number(d.amount), now); M.deliver(other, { title: '紅包', body: p.name + ' 給你一個紅包：新年快樂，恭喜發財！', gift: { faith: r.amount } }, p.name, 'r' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid }); write(other); result.redGiven = r; break; }
+    case 'redGive': { const r = S.redGive(p, other, Number(d.amount), now); M.deliver(other, { title: '紅包', body: p.name + ' 給你一個紅包：新年快樂，恭喜發財！', gift: { faith: r.amount } }, p.name, 'r' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid }); write(other); notify(other, 'gifts', p.name + ' 給你一個紅包', r.amount + ' 信仰值已經放進你的帳號，新年快樂！', 'red'); result.redGiven = r; break; }
     case 'lion': { C.ensure(!p.session, '請回到自己的島上'); result.lion = S.lion(p, now, rnd); break; }
     case 'lanternRelease': { result.lantern = S.lanternRelease(p, d.text, now, rnd); break; }
     case 'lanternSky': { result.lanterns = S.lanternSky(p, p.friendIds.map(x => db.get(x)).filter(Boolean), now); break; }
-    case 'lanternBless': { result.blessed = S.lanternBless(p, other, String(d.id || ''), now); write(other); break; }
+    case 'lanternBless': { result.blessed = S.lanternBless(p, other, String(d.id || ''), now); write(other); notify(other, 'gifts', p.name + ' 祝福了你的天燈', '願望隨著天燈飛得更高了。', 'lantern'); break; }
     case 'riddles': { result.riddles = S.riddles(p, now); break; }
     case 'riddleAnswer': { result.riddle = S.riddleAnswer(p, Number(d.k), Number(d.choice), now); result.riddles = S.riddles(p, now); break; }
+    case 'pushSub': { result.push = P.subscribe(p, d.sub, d.prefs, now, !!d._testLocalPush); break; }
+    case 'pushUnsub': { result.push = P.unsubscribe(p, String(d.endpoint || '')); break; }
+    case 'pushPrefs': { result.push = P.setPrefs(p, d.prefs); break; }
+    case 'pushTest': { C.ensure(p.push?.length, '這個帳號還沒有開啟通知'); notify(p, 'test', '森庭通知已開啟', '好友來訪、收到禮物或節慶開始時，會在這裡通知你。', 'test'); result.push = P.view(p); break; }
     case 'comm': { result.comm = Q.view(p, now); break; }
     case 'commGive': { C.ensure(!p.session, '請回到自己的島上'); result.commGive = Q.give(p, String(d.id || '')); result.comm = Q.view(p, now); break; }
     case 'commClaim': { result.commClaim = Q.claim(p, String(d.id || ''), now, rnd); result.comm = Q.view(p, now); break; }
@@ -388,7 +405,7 @@ export function handle(db, auth, d, now, rnd) {
         if (!author) { try { author = read(r.author); } catch (e) { author = null; } }
         if (author) {
           author.faith = Math.min(1000000, (author.faith || 0) + r.authorFaith);
-          if (r.granted) { const g = Soc.grantWish(author, rnd); M.deliver(author, { title: '繪馬的願望實現了', body: '「' + r.text + '」得到了 ' + Soc.EMA_WISH + ' 位朋友的祈願。主神送來「' + C.items[g.item] + '」，已經放進你的背包。', gift: { faith: g.faith } }, '森庭', 'w' + rnd.hex(8), now, { kind: 'system' }); }
+          if (r.granted) { const g = Soc.grantWish(author, rnd); notify(author, 'gifts', '繪馬的願望實現了', '「' + r.text + '」集滿了朋友的祈願，主神送來了禮物。', 'ema'); M.deliver(author, { title: '繪馬的願望實現了', body: '「' + r.text + '」得到了 ' + Soc.EMA_WISH + ' 位朋友的祈願。主神送來「' + C.items[g.item] + '」，已經放進你的背包。', gift: { faith: g.faith } }, '森庭', 'w' + rnd.hex(8), now, { kind: 'system' }); }
           write(author);
         }
         if (host !== p) write(host);
@@ -398,7 +415,7 @@ export function handle(db, auth, d, now, rnd) {
       break;
     }
     case 'stageRank': { result.stageRank = Soc.board(p, p.friendIds.map(x => db.get(x)).filter(Boolean), now); break; }
-    case 'stageVote': { result.stageVote = Soc.vote(p, other, now); write(other); result.stageRank = Soc.board(p, p.friendIds.map(x => x === other.uid ? other : db.get(x)).filter(Boolean), now); break; }
+    case 'stageVote': { result.stageVote = Soc.vote(p, other, now); write(other); notify(other, 'gifts', p.name + ' 奉納了你的供台作品', '本週已收到 ' + result.stageVote.votes + ' 次奉納。', 'vote'); result.stageRank = Soc.board(p, p.friendIds.map(x => x === other.uid ? other : db.get(x)).filter(Boolean), now); break; }
     case 'dex': { X.dexUpdate(p, now); result.dex = X.view(p); break; }
     case 'dexClaim': { result.dexClaim = X.claim(p, String(d.cat || ''), Number(d.step)); result.dex = X.view(p); break; }
     case 'buyTicket':
@@ -669,6 +686,7 @@ export function handle(db, auth, d, now, rnd) {
       p.ritual = null;
       I2.settle(other, now, rnd);
       result.visit = { uid: other.uid, name: other.name, island: other.island, works: D.bestWorks(other), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
+      if (P.wants(other, 'visits') && now - (other.lastAction || 0) > 90000) { other.pushVisit = Object.fromEntries(Object.entries(other.pushVisit || {}).filter(([, t]) => now - t < 3 * 3600000)); if (!other.pushVisit[uid]) { other.pushVisit[uid] = now; notify(other, 'visits', p.name + ' 來拜訪你的神社了', '回島上打個招呼，或看看他留下了什麼。', 'visit-' + uid); } }
       guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p)}; write(other);
       break;
     }
@@ -704,7 +722,7 @@ export function handle(db, auth, d, now, rnd) {
       p.ritual = null;
       Q.progress(p, 'worship'); if (host !== p) Q.progress(p, 'friend', 1, { host: host.uid });
       result.together = Soc.together(host, p, w.i, reward, now);
-      if (result.together) { const mate = result.together.uid === host.uid ? host : (() => { try { return read(result.together.uid); } catch (e) { return null; } })(); if (mate) { M.deliver(mate, { title: '一起參拜', body: p.name + ' 和你在「' + host.island.tiles[w.i].lore.name + '」一起參拜，兩人結下了緣分。', gift: { faith: result.together.faith } }, p.name, 't' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid }); write(mate); } }
+      if (result.together) { const mate = result.together.uid === host.uid ? host : (() => { try { return read(result.together.uid); } catch (e) { return null; } })(); if (mate) { M.deliver(mate, { title: '一起參拜', body: p.name + ' 和你在「' + host.island.tiles[w.i].lore.name + '」一起參拜，兩人結下了緣分。', gift: { faith: result.together.faith } }, p.name, 't' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid }); write(mate); notify(mate, 'gifts', '一起參拜', p.name + ' 和你一起參拜，兩人結緣，各得 ' + result.together.faith + ' 信仰值。', 'together'); } }
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
       if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }
       result.reward = { ...reward, notice };
@@ -721,6 +739,9 @@ export function handle(db, auth, d, now, rnd) {
   X.dexUpdate(p, now);
   write(p);
   commit();
+  if (STAT_ACTIONS[action]) stat(db, now, STAT_ACTIONS[action], action === 'autoPlace' ? result.auto?.placed || 1 : 1);
+  if (result.together) stat(db, now, 'together');
+  if (pushOut) result._push = pushOut;
   if (action.startsWith('mail')) result.mail = M.letters(p, db).map(M.view);
   return { ...state(p), ...result };
 }

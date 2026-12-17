@@ -3,7 +3,8 @@
 // which gives the same all-or-nothing behaviour the Firestore transactions had.
 import { DurableObject } from 'cloudflare:workers';
 import { handle, GameError, playerView } from './game.js';
-import { handleAdmin, isAdmin } from './admin.js';
+import { handleAdmin, isAdmin, admins } from './admin.js';
+import * as P from './push.js';
 import { grantPending } from './mail.js';
 import { verifyIdToken } from './auth.js';
 
@@ -31,6 +32,7 @@ export class World extends DurableObject {
       putCode: (code, uid) => { this.sql.exec('INSERT INTO codes (code, uid) VALUES (?, ?)', code, uid); },
       getMeta: key => { const r = one('SELECT data FROM meta WHERE key = ?', key); return r ? JSON.parse(r.data) : null; },
       uids: () => this.sql.exec('SELECT uid FROM players').toArray().map(r => r.uid),
+      pushers: () => this.sql.exec("SELECT uid FROM players WHERE COALESCE(json_array_length(data, '$.push'), 0) > 0").toArray().map(r => r.uid),
       // Letters to everyone with attachments: add them to every player who had an account at time t, inside SQLite.
       grantAll: (g, t) => this.sql.exec(`UPDATE players SET data = json_set(data,
         '$.faith', MIN(1000000, COALESCE(json_extract(data, '$.faith'), 0) + ?), '$.tickets', COALESCE(json_extract(data, '$.tickets'), 0) + ?,
@@ -47,10 +49,82 @@ export class World extends DurableObject {
         const total = one(`SELECT COUNT(*) AS n FROM players ${where}`, like, like).n;
         return { rows: rows.map(r => ({ ...r, generated: !!r.generated, silver: r.silver || 0, gold: r.gold || 0, last: r.last || 0 })), total };
       },
+      // v241 admin dashboard: counts read straight out of the stored JSON.
+      stats: (dayStart, weekAgo, eventId, week) => ({
+        base: one(`SELECT COUNT(*) AS players, COALESCE(SUM(json_type(data, '$.island') = 'object'), 0) AS generated,
+          COALESCE(SUM(COALESCE(json_extract(data, '$.lastAction'), 0) >= ?), 0) AS activeToday, COALESCE(SUM(COALESCE(json_extract(data, '$.lastAction'), 0) >= ?), 0) AS activeWeek,
+          COALESCE(SUM(COALESCE(json_extract(data, '$.joined'), 0) >= ?), 0) AS joinedWeek, COALESCE(SUM(COALESCE(json_array_length(data, '$.push'), 0) > 0), 0) AS push,
+          COALESCE(SUM(COALESCE(json_array_length(data, '$.friendIds'), 0)), 0) AS friendLinks FROM players`, dayStart, weekAgo, weekAgo),
+        blocks: this.sql.exec(`SELECT json_extract(t.value, '$.o') AS o, COUNT(*) AS n FROM players, json_each(players.data, '$.island.tiles') AS t
+          WHERE json_extract(t.value, '$.o') IS NOT NULL AND json_extract(t.value, '$.o') != '' GROUP BY o ORDER BY n DESC LIMIT 40`).toArray(),
+        clients: this.sql.exec(`SELECT json_extract(data, '$.client') AS v, COUNT(*) AS n FROM players WHERE COALESCE(json_extract(data, '$.lastAction'), 0) >= ? GROUP BY v ORDER BY n DESC LIMIT 6`, weekAgo).toArray(),
+        joined: one(`SELECT COALESCE(SUM(json_extract(data, '$.eventGift') = ?), 0) AS event, COALESCE(SUM(json_extract(data, '$.santaDay') IS NOT NULL), 0) AS santa,
+          COALESCE(SUM(json_extract(data, '$.nyFortuneDay') IS NOT NULL), 0) AS hatsumode, COALESCE(SUM(COALESCE(json_extract(data, '$.comm.total'), 0) > 0), 0) AS comm,
+          COALESCE(SUM(COALESCE(json_array_length(data, '$.emas'), 0) > 0), 0) AS ema, COALESCE(SUM(json_extract(data, '$.weekWork.week') = ?), 0) AS stage,
+          COALESCE(SUM(COALESCE(json_extract(data, '$.signStreak'), 0) >= 7), 0) AS streak7, COALESCE(SUM(json_extract(data, '$.oni.n') IS NOT NULL), 0) AS oni,
+          COALESCE(SUM(json_extract(data, '$.redDay') IS NOT NULL), 0) AS red, COALESCE(SUM(json_extract(data, '$.lionDay') IS NOT NULL), 0) AS lion,
+          COALESCE(SUM(COALESCE(json_array_length(data, '$.skyLanterns'), 0) > 0), 0) AS lantern FROM players`, eventId || '', week),
+      }),
     };
   }
-  run(auth, data, now, extra = {}) {
+  // v241 push: the VAPID key pair is made once and kept in this object's storage.
+  async vapid() {
+    if (this._vapid) return this._vapid;
+    let v = this.db.getMeta('vapid');
+    if (!v) { const made = await P.makeVapid(); v = this.db.getMeta('vapid') || made; if (v === made) this.db.putMeta('vapid', v); }
+    return (this._vapid = v);
+  }
+  later(promise) { const q = promise.catch(e => console.warn('push', e && e.message)); try { this.ctx.waitUntil?.(q); } catch (e) {} return q; }
+  dropGone(gone) {
+    if (!gone.length) return;
+    this.ctx.storage.transactionSync(() => { for (const [uid, ep] of gone) { const p = this.db.get(uid); if (p) { p.push = (p.push || []).filter(s => s.endpoint !== ep); this.db.put(p); } } });
+  }
+  async sendTo(vapid, uid, msg, gone, budget = 99) {
+    const p = this.db.get(uid); let n = 0;
+    for (const s of p?.push || []) {
+      if (n >= budget) break; n++;
+      try { const st = await P.send(vapid, s, msg); if (st === 404 || st === 410) gone.push([uid, s.endpoint]); else if (st >= 400) console.warn('push refused', st, new URL(s.endpoint).host); }
+      catch (e) { console.warn('push failed', e && e.message); }
+    }
+    return n;
+  }
+  async deliver(list) {
+    const vapid = await this.vapid(), gone = [];
+    for (const m of list.slice(0, 20)) await this.sendTo(vapid, m.uid, { title: m.title, body: m.body, tag: m.tag, url: './island.html' }, gone);
+    this.dropGone(gone);
+  }
+  async ensureAlarm() { if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(P.nextJobAt(Date.now(), this.db.getMeta('pushSent') || [])); }
+  async alarm() { await this.pushTick(Date.now()); }
+  // Festival messages and the evening reminder, twenty-five sends at a time (well inside the free plan's limit on outgoing requests).
+  async pushTick(now, real = true) {
+    const sent = this.db.getMeta('pushSent') || [], queue = this.db.getMeta('pushQueue') || [], due = P.dueJobs(now, sent);
+    if (due.length) {
+      const subs = this.sql.exec("SELECT uid FROM players WHERE COALESCE(json_array_length(data, '$.push'), 0) > 0").toArray().map(r => r.uid);
+      for (const j of due) { sent.push(j.key); const uids = subs.filter(u => P.audience(this.db.get(u), j, now)); if (uids.length) queue.push({ ...j, uids }); }
+    }
+    let budget = P.BATCH; const gone = [], vapid = queue.length ? await this.vapid() : null;
+    while (queue.length && budget > 0) {
+      const j = queue[0], uid = j.uids.shift();
+      if (!uid) { queue.shift(); continue; }
+      budget -= await this.sendTo(vapid, uid, { title: j.title, body: j.body, tag: j.tag, url: './island.html' }, gone, budget);
+    }
+    while (queue.length && !queue[0].uids.length) queue.shift();
+    this.db.putMeta('pushSent', sent.slice(-80)); this.db.putMeta('pushQueue', queue); this.dropGone(gone);
+    if (real) await this.ctx.storage.setAlarm(queue.length ? Date.now() + 3000 : P.nextJobAt(Date.now(), sent));
+    return { sent: P.BATCH - budget, waiting: queue.reduce((n, j) => n + j.uids.length, 0) };
+  }
+  async run(auth, data, now, extra = {}) {
     if (data?._testClock > 0) now = data._testClock;
+    if (data?.action === 'pushKey') return { ok: true, data: { pushKey: (await this.vapid()).pub } };
+    if (data?._testAdmin && auth?.uid && !admins(this.db).includes(auth.uid)) this.db.putMeta('admins', [...admins(this.db), auth.uid]); // emulator tests only
+    if (!this.alarmChecked) { this.alarmChecked = true; this.later(this.ensureAlarm()); }
+    const out = this.runSync(auth, data, now, extra);
+    if (out.ok && out.data?._push) { const list = out.data._push; delete out.data._push; this.later(this.deliver(list)); }
+    if (out.ok && out.data?._pushQueued) { delete out.data._pushQueued; this.later(this.ctx.storage.setAlarm(Date.now() + 1000)); }
+    if (out.ok && data?._testPushTick) { if (data._testPushTick === 'reset') this.db.putMeta('pushSent', []); out.data.pushTick = await this.pushTick(now, false); } // emulator tests only
+    return out;
+  }
+  runSync(auth, data, now, extra = {}) {
     if (!this.granted) { // one-time backfill in its own transaction, so a failing action can't roll it back
       try { const g = this.ctx.storage.transactionSync(() => grantPending(this.db)); if (g) console.log('credited waiting mail attachments', JSON.stringify(g)); this.granted = true; }
       catch (e) { console.error('mail backfill failed', e && e.stack); }
@@ -80,14 +154,14 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome, x-test-comm' : ''),
+      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome, x-test-comm, x-test-admin, x-test-pushtick' : ''),
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
     };
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 240, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 241, configured: !!env.FIREBASE_PROJECT_ID });
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 
@@ -111,6 +185,9 @@ export default {
     if (emulator && request.headers.get('x-test-life')) data._testLife = String(request.headers.get('x-test-life')).slice(0, 12);
     if (emulator && request.headers.get('x-test-outcome')) data._testOutcome = String(request.headers.get('x-test-outcome')).slice(0, 12);
     if (emulator && request.headers.get('x-test-omen')) data._testOmenChance = Number(request.headers.get('x-test-omen'));
+    if (emulator) data._testLocalPush = true; // lets tests subscribe a local endpoint
+    if (emulator && request.headers.get('x-test-admin')) data._testAdmin = true;
+    if (emulator && request.headers.get('x-test-pushtick')) data._testPushTick = String(request.headers.get('x-test-pushtick')).slice(0, 8);
     if (emulator && request.headers.get('x-test-comm')) data._testComm = String(request.headers.get('x-test-comm')).slice(0, 80);
     if (emulator && request.headers.get('x-test-clock')) data._testClock = Number(request.headers.get('x-test-clock')); // game time only; sign-in keeps real time
     const testNow = emulator ? Number(request.headers.get('x-test-now')) : NaN;

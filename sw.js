@@ -1,6 +1,6 @@
 
 'use strict';
-const RELEASE=240;
+const RELEASE=241;
 const PREFIX='moriniwa-pwa-';
 const CACHE=PREFIX+'v'+RELEASE;
 const ROOT=new URL('./',self.location.href);
@@ -9,7 +9,7 @@ const ENGINE='https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
 const SHELL=asset('island.html');
 const INDEX=asset('index.html');
 const OFFLINE_HTML='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森庭離線</title><body style="background:#162a29;color:#eee9d9;font:16px system-ui;padding:32px"><h1>森庭 MORINIWA</h1><p>尚未下載完整遊戲。請連線後重新開啟；原本的島嶼存檔不會被刪除。</p><button onclick="location.reload()">重新連線</button></body></html>';
-const core=['index.html','manifest.webmanifest?v=240','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
+const core=['index.html','manifest.webmanifest?v=241','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
 const optional=['city-roster','cityGuard','net','royalGuardian','skyTransit','trade'].map(k=>'portraits/kami-'+k+'.webp.b64?v=135').concat(['sea','water','rice','harvest','mountain','forest','plain'].map(k=>'portraits/kami-'+k+'.webp?v=103'));
 async function fetchTimed(request,ms=9000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:c.signal})}finally{clearTimeout(timer)}}
 async function checkedShell(response){if(!response?.ok)return false;const html=await response.clone().text();return html.includes('name="moriniwa-release" content="'+RELEASE+'"')}
@@ -23,3 +23,8 @@ function allowedAsset(u){return u.href===ENGINE||u.origin===ROOT.origin&&u.pathn
 async function getAsset(req){const cache=await caches.open(CACHE);const hit=await cache.match(req);if(hit)return hit;try{const r=await fetchTimed(req,12000);if(r.ok)await cache.put(req,r.clone());return r}catch(e){return new Response('',{status:503,statusText:'Offline'})}}
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||req.headers.has('range'))return;const u=new URL(req.url);if(req.mode==='navigate'&&isGameNav(u)){event.respondWith(navigation(req));return}if(allowedAsset(u)){event.respondWith(getAsset(req));return}});
 // version.json is deliberately never cached so update checks reflect the deployed release.
+// v241 推播通知: the game server's encrypted messages (friend visits, gifts, festivals, the evening reminder).
+self.addEventListener('push',event=>{let d={};try{d=event.data?event.data.json():{}}catch(e){d={body:event.data?event.data.text():''}}const icon=new URL('icons/icon-192.png',ROOT).href;
+ event.waitUntil(self.registration.showNotification(String(d.title||'森庭').slice(0,80),{body:String(d.body||'').slice(0,200),tag:String(d.tag||'moriniwa').slice(0,40),renotify:!!d.tag,icon,badge:icon,lang:'zh-TW',data:{url:new URL(d.url||'island.html',ROOT).href}}))});
+self.addEventListener('notificationclick',event=>{event.notification.close();const url=event.notification.data?.url||new URL('island.html',ROOT).href;
+ event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list)if(c.url.startsWith(ROOT.href)&&'focus' in c)return c.focus();return self.clients.openWindow(url)}))});
