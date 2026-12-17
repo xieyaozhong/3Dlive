@@ -40,6 +40,8 @@ const LIST = [
   ['lantern3', 'fair', '天燈手', '放 3 盞天燈', 'lantern', 3, '天燈手', 50],
   ['riddle10', 'fair', '燈謎通', '猜 10 題燈謎', 'riddle', 10, '燈謎通', 80],
   ['redGive5', 'fair', '大方', '發 5 個紅包給好友', 'redGive', 5, '大方島主', 60],
+  ['spirit5', 'island', '島嶼巡禮', '接受 5 種島嶼守護者的祝福', 'spirits', 5, '島嶼巡禮者', 120],
+  ['spirit12', 'island', '萬島知音', '接受 12 種島嶼守護者的祝福', 'spirits', 12, '萬島知音', 300],
 ];
 export const ACH = Object.fromEntries(LIST.map(([id, cat, name, desc, key, need, title, faith]) => [id, { id, cat, name, desc, key, need, title, faith }]));
 
@@ -55,6 +57,7 @@ function have(p, key) {
     case 'staff': { let n = 0; if (p.island) for (const i of C.shrineAnchors(p.island)) n += (p.island.tiles[i].residents || []).filter(r => C.STAFF[r.role]).length; return n; }
     case 'isles': return (p.isles || []).length + (p.isle2 ? 1 : 0);
     case 'sign': return Math.max(t.signBest || 0, p.signStreak || 0);
+    case 'spirits': return (p.spiritSeen || []).length;
     default: return t[key] || 0;
   }
 }
