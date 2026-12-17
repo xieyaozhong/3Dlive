@@ -5,6 +5,7 @@ import * as C from './core.js';
 import * as L from './ledger.js';
 import * as W from './wardrobe.js';
 import * as S from './season.js';
+import * as X from './dex.js';
 import * as M from './mail.js';
 import * as D from './deity.js';
 import * as I2 from './isle2.js';
@@ -68,7 +69,7 @@ function publicPlayer(p, now) {
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
-    season: S.view(p, now),
+    season: S.view(p, now), dexReady: X.ready(p), signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -214,7 +215,7 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; if (I2.settle(existing, now, rnd, true)) existing._migrated = true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.coreUnknown = (existing.coreUnknown || 0) + 1; existing.shards = { ...(existing.shards || {}), core: (existing.shards?.core || 0) + 10 }; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.cores = { ...(existing.cores || {}), ...Object.fromEntries(Object.keys(K.CORES).map(k => [k, 2])) }; existing.inventory = { ...existing.inventory }; for (const k of ['ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos', 'lotus', 'shimenawa', 'omamori', 'ryubasin', 'taiko', 'postbox', 'vending', 'ramen', 'busstop', 'koinobori', 'takeakari', 'kadomatsu', 'kagamimochi', 'senbon', 'shinme', 'windmill', 'kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return gift ? { ...state(existing), gift } : state(existing); }
+    if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; if (I2.settle(existing, now, rnd, true)) existing._migrated = true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.coreUnknown = (existing.coreUnknown || 0) + 1; existing.shards = { ...(existing.shards || {}), core: (existing.shards?.core || 0) + 10 }; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.cores = { ...(existing.cores || {}), ...Object.fromEntries(Object.keys(K.CORES).map(k => [k, 2])) }; existing.inventory = { ...existing.inventory }; for (const k of ['ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos', 'lotus', 'shimenawa', 'omamori', 'ryubasin', 'taiko', 'postbox', 'vending', 'ramen', 'busstop', 'koinobori', 'takeakari', 'kadomatsu', 'kagamimochi', 'senbon', 'shinme', 'windmill', 'kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const sign = X.signIn(existing, now, rnd); if (sign) existing._migrated = true; if (X.dexUpdate(existing, now)) existing._migrated = true; const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}) }; }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -355,6 +356,8 @@ export function handle(db, auth, d, now, rnd) {
       break;
     }
     case 'santa': { result.santa = S.santa(p, now, rnd); break; }
+    case 'dex': { X.dexUpdate(p, now); result.dex = X.view(p); break; }
+    case 'dexClaim': { result.dexClaim = X.claim(p, String(d.cat || ''), Number(d.step)); result.dex = X.view(p); break; }
     case 'buyTicket':
       C.ensure(p.island && p.faith >= C.COST_GENERATE, '需要 120 信仰值');
       p.faith -= C.COST_GENERATE; p.tickets++;
@@ -666,6 +669,7 @@ export function handle(db, auth, d, now, rnd) {
       throw new GameError('invalid-argument', '未知操作');
   }
   L.syncLedger(p);
+  X.dexUpdate(p, now);
   write(p);
   commit();
   if (action.startsWith('mail')) result.mail = M.letters(p, db).map(M.view);

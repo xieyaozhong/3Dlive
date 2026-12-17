@@ -93,7 +93,7 @@ test('moving never rerolls trained residents, adds to a varied team or replaces 
     assert.deepEqual(main(r.island).residents, old);
     assert.deepEqual(r.player.pets, original.player.pets);
     assert.equal(r.bonusStaff, undefined);
-    assert.equal(r.player.faith, 70);
+    assert.equal(r.player.faith, original.player.faith); // the bootstrap's daily sign-in (v238) is already counted
   }
 });
 
