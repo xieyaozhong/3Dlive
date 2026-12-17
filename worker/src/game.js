@@ -12,6 +12,7 @@ import * as P from './push.js';
 import * as F from './fair.js';
 import * as A from './achieve.js';
 import * as Sp from './spirit.js';
+import * as F2 from './fest2.js';
 import * as M from './mail.js';
 import * as D from './deity.js';
 import * as I2 from './isle2.js';
@@ -75,7 +76,7 @@ function publicPlayer(p, now) {
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
-    season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
+    season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), fest2: F2.view(p, now), commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -142,7 +143,7 @@ export function stat(db, now, key, n = 1) {
   const keys = Object.keys(all).sort(); while (keys.length > 35) delete all[keys.shift()];
   db.putMeta('stats', all);
 }
-const STAT_ACTIONS = { spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
+const STAT_ACTIONS = { fest2: 'fest2', term: 'term', qixiCard: 'qixi', spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
   // v151: every player who existed before silver/gold tickets gets one of each, once.
@@ -280,7 +281,7 @@ export function handle(db, auth, d, now, rnd) {
   else if (action === 'friendNote' && p.noteTicket?.host) other = read(p.noteTicket.host);
   else if (['emaWall', 'emaWrite', 'emaPray'].includes(action) && p.session?.owner) other = read(p.session.owner);
   else if (action === 'stageVote') other = read(String(d.uid || ''));
-  else if (action === 'redGive' || action === 'lanternBless') other = read(String(d.uid || ''));
+  else if (action === 'redGive' || action === 'lanternBless' || action === 'qixiCard') other = read(String(d.uid || ''));
   else if (['fairPlay', 'fairDice', 'fairSnack', 'procession', 'emote', 'spirit'].includes(action) && p.session?.owner) other = read(p.session.owner);
 
   // Background manifestation checks have their own limits and never block the player's own taps.
@@ -754,6 +755,9 @@ export function handle(db, auth, d, now, rnd) {
       result.spirit = Sp.bless(p, p.session ? other : p, now, rnd);
       break;
     }
+    case 'fest2': result.fest2 = F2.act(p, String(d.k || ''), now); break;
+    case 'term': result.term = F2.term(p, now, rnd); break;
+    case 'qixiCard': { const r = F2.qixiCard(p, other, now); M.deliver(other, { title: '七夕卡', body: p.name + ' 寄來一張七夕卡：願你和在乎的人都平安順心。', gift: { faith: r.gift } }, p.name, 'q' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid }); write(other); notify(other, 'gifts', p.name + ' 寄給你一張七夕卡', '卡片裡夾著 ' + r.gift + ' 信仰值。', 'qixi'); result.qixiCard = r; break; }
     case 'achievements': result.ach = A.view(p); break;
     case 'achClaim': result.achClaim = A.claim(p, String(d.id || '')); result.ach = A.view(p); break;
     case 'achTitle': result.achTitle = A.wear(p, String(d.id || '')); result.ach = A.view(p); break;

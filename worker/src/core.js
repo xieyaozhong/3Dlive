@@ -20,6 +20,7 @@ Object.assign(items,{ginkgo:'銀杏樹',willow:'垂柳',sunflower:'向日葵',la
 Object.assign(items,{shimekazari:'注連飾',hagoita:'羽子板',takoage:'正月風箏',etoGoat:'未年福羊'});
 // v240 農曆新年 and 節分: found only in the 春節廟會 draw, the lion dance, 春節籤, sky lanterns and the oni of 節分.
 // v245 廟口: prizes from the stalls' games, the sausage stand's dice and the procession.
+Object.assign(items,{kite:'風箏',zongzi:'粽子',dragonBoat:'龍舟',magpieLamp:'鵲橋燈',waterLantern:'水燈',mooncake:'月餅',pomelo:'柚子',jadeRabbit:'玉兔'});
 Object.assign(items,{sausageCart:'香腸攤車',marbleBoard:'彈珠台',balloonBunch:'氣球串',fairBear:'大熊娃娃'});
 Object.assign(items,{redLantern:'大紅燈籠',springCouplet:'春聯門',firecracker:'鞭炮串',tangerine:'年桔',rabbitLantern:'兔子燈',skyLantern:'天燈',lionStatue:'醒獅',oniMask:'鬼面',fukumame:'福豆枡'});pools[0].items.push('ginkgo','willow','sunflower','lavender','reeds','cosmos');pools[1].items.push('lotus','shimenawa','omamori','ryubasin','taiko','postbox','vending','ramen','busstop','koinobori','takeakari','kadomatsu','kagamimochi');pools[2].items.push('senbon','shinme','windmill');
 // Limited events: their own draw, a direct buy and a one-time gift while the event runs. Items placed stay forever.
