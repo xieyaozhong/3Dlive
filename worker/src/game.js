@@ -6,6 +6,8 @@ import * as L from './ledger.js';
 import * as W from './wardrobe.js';
 import * as S from './season.js';
 import * as X from './dex.js';
+import * as Q from './commission.js';
+import * as Soc from './social.js';
 import * as M from './mail.js';
 import * as D from './deity.js';
 import * as I2 from './isle2.js';
@@ -69,7 +71,7 @@ function publicPlayer(p, now) {
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
-    season: S.view(p, now), dexReady: X.ready(p), signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
+    season: S.view(p, now), dexReady: X.ready(p), commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -215,7 +217,8 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'bootstrap') {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
-    if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; if (I2.settle(existing, now, rnd, true)) existing._migrated = true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.coreUnknown = (existing.coreUnknown || 0) + 1; existing.shards = { ...(existing.shards || {}), core: (existing.shards?.core || 0) + 10 }; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.cores = { ...(existing.cores || {}), ...Object.fromEntries(Object.keys(K.CORES).map(k => [k, 2])) }; existing.inventory = { ...existing.inventory }; for (const k of ['ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos', 'lotus', 'shimenawa', 'omamori', 'ryubasin', 'taiko', 'postbox', 'vending', 'ramen', 'busstop', 'koinobori', 'takeakari', 'kadomatsu', 'kagamimochi', 'senbon', 'shinme', 'windmill', 'kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } const sign = X.signIn(existing, now, rnd); if (sign) existing._migrated = true; if (X.dexUpdate(existing, now)) existing._migrated = true; const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}) }; }
+    if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; if (I2.settle(existing, now, rnd, true)) existing._migrated = true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.coreUnknown = (existing.coreUnknown || 0) + 1; existing.shards = { ...(existing.shards || {}), core: (existing.shards?.core || 0) + 10 }; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.cores = { ...(existing.cores || {}), ...Object.fromEntries(Object.keys(K.CORES).map(k => [k, 2])) }; existing.inventory = { ...existing.inventory }; for (const k of ['ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos', 'lotus', 'shimenawa', 'omamori', 'ryubasin', 'taiko', 'postbox', 'vending', 'ramen', 'busstop', 'koinobori', 'takeakari', 'kadomatsu', 'kagamimochi', 'senbon', 'shinme', 'windmill', 'kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } if (Q.refresh(existing, now, rnd)) existing._migrated = true; const weekPrize = existing.island ? Soc.settleWeek(existing, (existing.friendIds || []).map(x => db.get(x)).filter(Boolean), now, rnd) : null; if (weekPrize) existing._migrated = true;
+      const sign = X.signIn(existing, now, rnd); if (sign) existing._migrated = true; if (X.dexUpdate(existing, now)) existing._migrated = true; const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}), ...(weekPrize ? { weekPrize } : {}) }; }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -260,9 +263,13 @@ export function handle(db, auth, d, now, rnd) {
   else if (action === 'finish' && p.ritual?.owner && p.ritual.owner !== uid) other = read(p.ritual.owner);
   else if ((action === 'begin' || action === 'omen' || action === 'home') && p.session?.owner) other = read(p.session.owner);
   else if (action === 'friendNote' && p.noteTicket?.host) other = read(p.noteTicket.host);
+  else if (['emaWall', 'emaWrite', 'emaPray'].includes(action) && p.session?.owner) other = read(p.session.owner);
+  else if (action === 'stageVote') other = read(String(d.uid || ''));
 
   // Background manifestation checks have their own limits and never block the player's own taps.
   if (!['omen', 'observe', 'guests', 'wander'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
+  Q.refresh(p, now, rnd);
+  if (d._testComm) Q.force(p, String(d._testComm).split(','), now, rnd); // emulator tests only
   const result = {}; // gifts (p._gift) wait for the next bootstrap, which is when the client shows them
 
   switch (action) {
@@ -292,7 +299,7 @@ export function handle(db, auth, d, now, rnd) {
         const got = x.kind === 'wear' ? W.gain(p, x.item) : null; // duplicates of clothes turn into faith
         list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards, ...(got ? { dup: got.dup, refund: got.refund } : {}) });
       }
-      p.faith -= cost; result.draw = list[0]; result.draws = list;
+      p.faith -= cost; result.draw = list[0]; result.draws = list; Q.progress(p, 'draw');
       break;
     }
     // A message and/or a gift for the owner, left right after worshipping at a friend's shrine. Lands in their mailbox.
@@ -356,6 +363,31 @@ export function handle(db, auth, d, now, rnd) {
       break;
     }
     case 'santa': { result.santa = S.santa(p, now, rnd); break; }
+    case 'comm': { result.comm = Q.view(p, now); break; }
+    case 'commGive': { C.ensure(!p.session, '請回到自己的島上'); result.commGive = Q.give(p, String(d.id || '')); result.comm = Q.view(p, now); break; }
+    case 'commClaim': { result.commClaim = Q.claim(p, String(d.id || ''), now, rnd); result.comm = Q.view(p, now); break; }
+    case 'commPhoto': { result.commMoved = Q.progress(p, 'photo').length; result.comm = Q.view(p, now); break; }
+    case 'emaWall': case 'emaWrite': case 'emaPray': {
+      const host = p.session ? other : p; C.ensure(host?.island, '這座島還沒有神社');
+      if (host !== p) C.ensure(p.friendIds.includes(host.uid), '只能在好友的島上掛繪馬');
+      if (action === 'emaWrite') { result.emaWritten = Soc.write(host, p, d.text, now, rnd); if (host !== p) { guestEvent(host, p, 'ema', { text: result.emaWritten.text }, now); write(host); } }
+      if (action === 'emaPray') {
+        const r = Soc.pray(host, p, String(d.id || ''), now);
+        let author = r.author === host.uid ? host : null;
+        if (!author) { try { author = read(r.author); } catch (e) { author = null; } }
+        if (author) {
+          author.faith = Math.min(1000000, (author.faith || 0) + r.authorFaith);
+          if (r.granted) { const g = Soc.grantWish(author, rnd); M.deliver(author, { title: '繪馬的願望實現了', body: '「' + r.text + '」得到了 ' + Soc.EMA_WISH + ' 位朋友的祈願。主神送來「' + C.items[g.item] + '」，已經放進你的背包。', gift: { faith: g.faith } }, '森庭', 'w' + rnd.hex(8), now, { kind: 'system' }); }
+          write(author);
+        }
+        if (host !== p) write(host);
+        result.emaPray = { id: r.id, faith: r.faith, prayers: r.prayers, granted: r.granted, name: r.authorName };
+      }
+      result.ema = Soc.wall(host, p, now);
+      break;
+    }
+    case 'stageRank': { result.stageRank = Soc.board(p, p.friendIds.map(x => db.get(x)).filter(Boolean), now); break; }
+    case 'stageVote': { result.stageVote = Soc.vote(p, other, now); write(other); result.stageRank = Soc.board(p, p.friendIds.map(x => x === other.uid ? other : db.get(x)).filter(Boolean), now); break; }
     case 'dex': { X.dexUpdate(p, now); result.dex = X.view(p); break; }
     case 'dexClaim': { result.dexClaim = X.claim(p, String(d.cat || ''), Number(d.step)); result.dex = X.view(p); break; }
     case 'buyTicket':
@@ -373,7 +405,7 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(p.island, '請先生成島嶼');
       const before = p.island.tiles, x = C.place(p.island, p.inventory, d.tool, d.i);
       p.island = x.island; p.inventory = x.inventory; p.revision++; invalidateSession(p);
-      if (d.tool !== 'erase') L.recordPlacement(p, before, d.tool, [d.i]);
+      if (d.tool !== 'erase') { L.recordPlacement(p, before, d.tool, [d.i]); Q.progress(p, 'place', 1, { item: d.tool }); }
       break;
     }
     case 'hire': {
@@ -491,7 +523,9 @@ export function handle(db, auth, d, now, rnd) {
       break;
     }
     // v200 主神: offer a block to a shrine's deity; island chores (drain, sweep, light) earn a little faith.
-    case 'offer': { C.ensure(!p.session, '請回到自己的島上供奉'); result.offering = D.offer(p, d.i, d.items && typeof d.items === 'object' ? d.items : String(d.item || ''), now, rnd, Array.isArray(d.build) ? d.build : null, Array.isArray(d.stage) ? d.stage : null); K.care(p, d.i, result.offering.count || 1); break; }
+    case 'offer': { C.ensure(!p.session, '請回到自己的島上供奉'); result.offering = D.offer(p, d.i, d.items && typeof d.items === 'object' ? d.items : String(d.item || ''), now, rnd, Array.isArray(d.build) ? d.build : null, Array.isArray(d.stage) ? d.stage : null); K.care(p, d.i, result.offering.count || 1); Q.progress(p, 'offer');
+      if (result.offering.work?.theme) { const a = p.island.tiles[d.i], e = p.deities?.[a?.lore?.name || 'shrine']?.gallery?.[0]; if (e) Soc.recordWork(p, { plot: e.plot, score: e.score, grade: e.grade, theme: e.theme, deity: a.lore?.name || '' }, now); }
+      break; }
     case 'gallery': { result.gallery = D.gallery(p, Number(d.i)); break; }
     case 'deityClaim': { C.ensure(!p.session, '請回到自己的島上領取'); result.claimed = D.claim(p, d.all ? 'all' : Array.isArray(d.ids) ? d.ids.map(String).slice(0, 60) : []); break; }
     // 第二島嶼 (v205)
@@ -521,7 +555,7 @@ export function handle(db, auth, d, now, rnd) {
     case 'coreRedeem': { result.coreRedeemed = K.redeem(p); break; }
     case 'coreEntrust': { C.ensure(!p.session, '請回到自己的島上'); result.coreEntrusted = K.entrust(p, d.i, now, rnd); break; }
     case 'coreHatch': { result.coreHatched = K.hatch(p, String(d.id || ''), now, rnd); break; }
-    case 'chore': { C.ensure(!p.session, '請回到自己的島上'); result.chore = D.chore(p, String(d.kind || ''), d.n, now); break; }
+    case 'chore': { C.ensure(!p.session, '請回到自己的島上'); result.chore = D.chore(p, String(d.kind || ''), d.n, now); if (result.chore.faith > 0) Q.progress(p, 'chore'); break; }
     case 'wanderLeave': {
       if (p.wanderer && p.wanderer.id === d.id) p.wanderer = null;
       break;
@@ -555,7 +589,7 @@ export function handle(db, auth, d, now, rnd) {
       const before = p.island.tiles, x = C.autoPlace(p.island, p.inventory, tool, count, seed());
       C.ensure(x.placed.length > 0, '島上找不到適合放置的位置；可以先清出一些空地');
       p.island = x.island; p.inventory = x.inventory; p.revision++; invalidateSession(p);
-      L.recordPlacement(p, before, tool, x.placed);
+      L.recordPlacement(p, before, tool, x.placed); Q.progress(p, 'place', x.placed.length, { item: tool });
       result.auto = { tool, placed: x.placed.length, requested: count, tiles: x.placed, left: p.inventory[tool] || 0 };
       break;
     }
@@ -657,6 +691,9 @@ export function handle(db, auth, d, now, rnd) {
       let reward = { visitor: 0, owner: 0 }, notice = '';
       try { reward = C.rewards(p, host, host === p, now, FX(p, now), host === p ? {} : W.effects(host)); } catch (e) { if (e.code !== 'failed-precondition') throw e; notice = e.message; }
       p.ritual = null;
+      Q.progress(p, 'worship'); if (host !== p) Q.progress(p, 'friend', 1, { host: host.uid });
+      result.together = Soc.together(host, p, w.i, reward, now);
+      if (result.together) { const mate = result.together.uid === host.uid ? host : (() => { try { return read(result.together.uid); } catch (e) { return null; } })(); if (mate) { M.deliver(mate, { title: '一起參拜', body: p.name + ' 和你在「' + host.island.tiles[w.i].lore.name + '」一起參拜，兩人結下了緣分。', gift: { faith: result.together.faith } }, p.name, 't' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid }); write(mate); } }
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
       if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }
       result.reward = { ...reward, notice };

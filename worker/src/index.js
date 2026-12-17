@@ -80,14 +80,14 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome' : ''),
+      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome, x-test-comm' : ''),
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
     };
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 238, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 239, configured: !!env.FIREBASE_PROJECT_ID });
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
     if (!allowed.includes(origin)) return reply({ error: '不允許的來源' }, 403);
 
@@ -111,6 +111,7 @@ export default {
     if (emulator && request.headers.get('x-test-life')) data._testLife = String(request.headers.get('x-test-life')).slice(0, 12);
     if (emulator && request.headers.get('x-test-outcome')) data._testOutcome = String(request.headers.get('x-test-outcome')).slice(0, 12);
     if (emulator && request.headers.get('x-test-omen')) data._testOmenChance = Number(request.headers.get('x-test-omen'));
+    if (emulator && request.headers.get('x-test-comm')) data._testComm = String(request.headers.get('x-test-comm')).slice(0, 80);
     if (emulator && request.headers.get('x-test-clock')) data._testClock = Number(request.headers.get('x-test-clock')); // game time only; sign-in keeps real time
     const testNow = emulator ? Number(request.headers.get('x-test-now')) : NaN;
     const now = Number.isFinite(testNow) && testNow > 0 ? testNow : Date.now();
