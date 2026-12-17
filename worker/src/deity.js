@@ -289,3 +289,22 @@ export function chore(p, kind, n, now) {
   for (const g of Object.values(p.deities || {})) g.mood = Math.min(3, Math.round((g.mood + .15 * count) * 100) / 100);
   return { kind, faith, count, done: s.n, daily: c.daily, wait: c.cooldown, notice: '' };
 }
+// v249 主神物語: five chapters for each shrine's deity, opened by offerings, the deity's 神威 and stand pieces.
+// The words live on the page (they use the deity's name); the server keeps which chapters were read and pays once.
+export const STORY = [{ off: 0, lv: 1 }, { off: 3, lv: 1 }, { off: 10, lv: 2 }, { off: 20, lv: 2, works: 1 }, { off: 40, lv: 3 }];
+export const STORY_FAITH = 20;
+function storyOf(p, i) {
+  const a = p.island?.tiles?.[i]; C.ensure(a?.o === 'shrine', '找不到這座神社');
+  const name = a.lore?.name || 'shrine', g = p.deities?.[name] || fresh(a), lv = level(p.faith || 0), read = p.storyRead?.[name] || [];
+  return { name, chapters: STORY.map((c, k) => ({ ch: k + 1, open: (g.offered || 0) >= c.off && lv >= c.lv && (g.works || 0) >= (c.works || 0), read: read.includes(k + 1), need: c })), offered: g.offered || 0, works: g.works || 0, level: lv, trait: ranked(g.taste)[0] };
+}
+export function storyView(p) { const out = {}; for (const i of (p.island ? C.shrineAnchors(p.island) : [])) out[i] = storyOf(p, i); return out; }
+export function storyReady(p) { let n = 0; for (const s of Object.values(storyView(p))) n += s.chapters.filter(c => c.open && !c.read).length; return n; }
+export function storyRead(p, i, ch) {
+  const s = storyOf(p, i), c = s.chapters[ch - 1]; C.ensure(c, '沒有這一章');
+  C.ensure(c.open, '這一章還沒有開啟');
+  if (c.read) return { i, ch, faith: 0 };
+  p.storyRead ||= {}; p.storyRead[s.name] = [...(p.storyRead[s.name] || []), ch];
+  const faith = STORY_FAITH * ch; p.faith = Math.min(1000000, (p.faith || 0) + faith);
+  return { i, ch, faith };
+}
