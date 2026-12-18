@@ -40,3 +40,14 @@ export function view(p, now) {
   const d = C.day(now);
   return { today: Object.keys(p.spirits || {}).filter(k => p.spirits[k] === d), seen: (p.spiritSeen || []).length, total: TOTAL };
 }
+// v251 人魚: now and then a mermaid swims in, sits on a rock off the shore and sings. Tap her once a day for her song.
+export const MERMAID_FAITH = 25, PEARL_CHANCE = 40;
+export function mermaid(p, now, rnd) {
+  const d = C.day(now);
+  C.ensure(p.mermaidDay !== d, '人魚今天已經為你唱過歌了，明天再來海邊看看。');
+  p.mermaidDay = d; p.mermaidSongs = (p.mermaidSongs || 0) + 1;
+  p.faith = Math.min(1000000, (p.faith || 0) + MERMAID_FAITH);
+  let item = null;
+  if (rnd.int(0, 100) < PEARL_CHANCE) { item = 'mermaidPearl'; p.inventory = { ...p.inventory, mermaidPearl: (p.inventory?.mermaidPearl || 0) + 1 }; }
+  return { faith: MERMAID_FAITH, item, songs: p.mermaidSongs };
+}

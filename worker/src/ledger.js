@@ -10,7 +10,7 @@ const LEN = C.N * C.N, LAYERS = 8, STORE_CAP = 40, RECEIPTS = 40;
 export const RECYCLE_RATES = Object.freeze({
   shimekazari: 2, hagoita: 3, takoage: 3, etoGoat: 5,
   sausageCart: 5, marbleBoard: 3, balloonBunch: 2, fairBear: 3,
-  kite: 2, zongzi: 1, dragonBoat: 4, magpieLamp: 3, waterLantern: 2, mooncake: 1, pomelo: 1, jadeRabbit: 3,
+  mermaidPearl: 4, kite: 2, zongzi: 1, dragonBoat: 4, magpieLamp: 3, waterLantern: 2, mooncake: 1, pomelo: 1, jadeRabbit: 3,
   redLantern: 2, springCouplet: 2, firecracker: 2, tangerine: 2, rabbitLantern: 3, skyLantern: 3, lionStatue: 5, oniMask: 3, fukumame: 2,
   raise: 1, path: 1, grass: 1, water: 1, rice: 1, tree: 1, bamboo: 1, flower: 1, lamp: 2, rock: 1, stonewall: 1, torii: 2,
   basin: 2, jizo: 2, fox: 2, firefly: 2, pier: 2, city: 3, cybercity: 5, shop: 3, cybershop: 5, saisen: 3,

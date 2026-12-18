@@ -77,7 +77,7 @@ function publicPlayer(p, now) {
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
-    season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
+    season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), mermaidToday: p.mermaidDay === C.day(now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
   };
 }
 // Divine manifestations (神明顯現): the server grants them, the player earns faith by observing one while it is present.
@@ -144,7 +144,7 @@ export function stat(db, now, key, n = 1) {
   const keys = Object.keys(all).sort(); while (keys.length > 35) delete all[keys.shift()];
   db.putMeta('stats', all);
 }
-const STAT_ACTIONS = { storyRead: 'story', clubGive: 'club', clubCreate: 'clubNew', fest2: 'fest2', term: 'term', qixiCard: 'qixi', spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
+const STAT_ACTIONS = { mermaid: 'mermaid', storyRead: 'story', clubGive: 'club', clubCreate: 'clubNew', fest2: 'fest2', term: 'term', qixiCard: 'qixi', spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
   // v151: every player who existed before silver/gold tickets gets one of each, once.
@@ -751,6 +751,7 @@ export function handle(db, auth, d, now, rnd) {
       result.omen = grantOmen(p, host.island, host.uid, w.i, 'visit', now, rnd, d._testOmenChance ?? OMEN_CHANCE.visit);
       break;
     }
+    case 'mermaid': result.mermaid = Sp.mermaid(p, now, rnd); break;
     case 'spirit': {
       if (p.session) C.ensure(other && other.friendIds.includes(uid), '找不到這座島的島主');
       result.spirit = Sp.bless(p, p.session ? other : p, now, rnd);

@@ -40,6 +40,7 @@ const LIST = [
   ['lantern3', 'fair', '天燈手', '放 3 盞天燈', 'lantern', 3, '天燈手', 50],
   ['riddle10', 'fair', '燈謎通', '猜 10 題燈謎', 'riddle', 10, '燈謎通', 80],
   ['redGive5', 'fair', '大方', '發 5 個紅包給好友', 'redGive', 5, '大方島主', 60],
+  ['mermaid3', 'island', '人魚之歌', '聽人魚唱歌 3 次', 'mermaid', 3, '人魚的知音', 100],
   ['spirit5', 'island', '島嶼巡禮', '接受 5 種島嶼守護者的祝福', 'spirits', 5, '島嶼巡禮者', 120],
   ['spirit12', 'island', '萬島知音', '接受 12 種島嶼守護者的祝福', 'spirits', 12, '萬島知音', 300],
 ];
@@ -58,6 +59,7 @@ function have(p, key) {
     case 'isles': return (p.isles || []).length + (p.isle2 ? 1 : 0);
     case 'sign': return Math.max(t.signBest || 0, p.signStreak || 0);
     case 'spirits': return (p.spiritSeen || []).length;
+    case 'mermaid': return p.mermaidSongs || 0;
     default: return t[key] || 0;
   }
 }

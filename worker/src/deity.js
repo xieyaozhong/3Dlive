@@ -5,7 +5,7 @@ import * as C from './core.js';
 export const TRAITS = { nature: '草木', festive: '祭典', solemn: '莊嚴', water: '清水', stone: '山石', playful: '玩心', tech: '科技' };
 const TRAIT_ITEMS = {
   nature: ['tree', 'bamboo', 'flower', 'sakura', 'maple', 'hydrangea', 'pine', 'iris', 'camellia', 'wisteria', 'firefly', 'grass', 'rice', 'kamiSapling', 'kamiTree', 'ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos'],
-  water: ['water', 'basin', 'well', 'pier', 'waterwheel', 'onsen', 'ashiyu', 'kappaSpring', 'kamiOrb', 'kamiKoi', 'lotus', 'ryubasin'],
+  water: ['mermaidPearl', 'water', 'basin', 'well', 'pier', 'waterwheel', 'onsen', 'ashiyu', 'kappaSpring', 'kamiOrb', 'kamiKoi', 'lotus', 'ryubasin'],
   stone: ['raise', 'path', 'rock', 'stonewall', 'jizo', 'komainu', 'zen', 'castle', 'kamiIwakura', 'shimenawa'],
   solemn: ['fukumame', 'shimekazari', 'lamp', 'torii', 'saisen', 'ema', 'bell', 'pagoda', 'kagura', 'teahouse', 'kamiGohei', 'kamiToriiLight', 'kamiCloud', 'omamori', 'senbon', 'shinme'],
   festive: ['kite', 'dragonBoat', 'waterLantern', 'mooncake', 'sausageCart', 'balloonBunch', 'redLantern', 'springCouplet', 'firecracker', 'lionStatue', 'rabbitLantern', 'skyLantern', 'etoGoat', 'chochin', 'stall', 'bonfire', 'jflantern', 'jfhouse', 'yuya', 'xmastree', 'giftbox', 'candycane', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'kamiLantern', 'kamiPhoenix', 'taiko', 'ramen', 'kadomatsu', 'kagamimochi', 'takeakari', 'koinobori'],
