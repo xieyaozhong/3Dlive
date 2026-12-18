@@ -12770,7 +12770,7 @@ function animateMermaid(t,dt){
 function merHit(){return merRig&&merRig.g.visible?merRig.hit:null}
 async function merTap(){if(!merRig)return;if(cloudPlayer?.mermaidToday){message('人魚今天已經為你唱過歌了，明天再來海邊看看。');return}
  try{const r=(await cloudRetry('mermaid')).mermaid;const p=merRig?.g.position;if(p)sparkle(p.x,p.y+.8,p.z,0xffe6f2,24,.4,1,1);cloudPanel('人魚的歌');const card=node('div',undefined,'deity-result');
-  card.append(node('div','人魚','fest-seal'),node('p','她坐在礁石上，唱起一首很古老的歌。歌聲隨著浪花飄上岸，你的心裡變得好平靜。','deity-line'),node('p','+'+r.faith+' 信仰值'+(r.item?'，她把一顆「'+itemName(r.item)+'」放在礁石上留給你':''),'stamp'));if(r.item)card.append(lazyThumb(r.item,'fair-prize'));
+  card.append(node('div','歌','fest-seal'),node('p','她坐在礁石上，唱起一首很古老的歌。歌聲隨著浪花飄上岸，你的心裡變得好平靜。','deity-line'),node('p','+'+r.faith+' 信仰值'+(r.item?'，她把一顆「'+itemName(r.item)+'」放在礁石上留給你':''),'stamp'));if(r.item)card.append(lazyThumb(r.item,'fair-prize'));
   card.append(node('p','人魚每天只為你唱一次。黃昏和夜晚比較常見到她。','small'));book.append(card,plainAction('好',()=>shrineDialog.close()))}catch(e){cloudError(e)}}
 Object.assign(AMB_VOICE,{mermaidSong(c,d,t,p,a){const sc=[880,988,1109,1319,1480,1760];let s=t,k=1+Math.floor(Math.random()*3);for(let i=0,n=5+Math.floor(Math.random()*3);i<n;i++){k=Math.max(0,Math.min(sc.length-1,k+[-1,1,1,-2,2][Math.floor(Math.random()*5)]));const dur=ambR(.35,.6);ambTone(c,d,s,{path:[[0,sc[k]],[dur,sc[k]*1.004]],dur:dur+.25,amp:a*.04,att:.06,vib:5,vibHz:5.5,pan:p});s+=dur*.9}}});
 function spiritHit(){const R=spRig;if(!R)return null;const host=R.r.hitOn||R.r.g;return host.visible&&host.scale.x>.4?R.r.hit:null}
