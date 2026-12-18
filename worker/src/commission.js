@@ -40,7 +40,7 @@ function likes(kind, rnd) {
   return list.length ? pick(list, rnd) : pick(C.pools[0].items.filter(usable), rnd);
 }
 function make(p, today, used, rnd) {
-  const who = requesters(p), by = pick(who, rnd), kinds = Object.keys(KINDS).filter(k => !used.has(k) && (k !== 'friend' || (p.friendIds || []).length));
+  const who = requesters(p), by = pick(who, rnd), kinds = Object.keys(KINDS).filter(k => !used.has(k) && k !== 'chore' && (k !== 'friend' || (p.friendIds || []).length)); // v262: no more chores to ask for
   const kind = pick(kinds, rnd), K = KINDS[kind], need = K.need[0] + rnd.int(0, K.need[1] - K.need[0] + 1);
   const item = kind === 'bring' || kind === 'place' ? likes(by.kind, rnd) : undefined;
   return { id: today + '-' + rnd.int(0, 1e9).toString(36), day: today, by, kind, ...(item ? { item } : {}), need, have: 0, faith: K.faith + 10 * (need - 1), plea: pick(PLEAS[kind], rnd), hosts: kind === 'friend' ? [] : undefined, done: false, claimed: false };
@@ -52,6 +52,12 @@ export function refresh(p, now) {
   if (!p.island) return false;
   const today = C.day(now);
   p.comm ||= { day: '', list: [], total: 0, cleared: '' };
+  // v262: a chore request still open from before is swapped for another kind of request.
+  if (p.comm.day === today && p.comm.list.some(x => x.kind === 'chore' && !x.done)) {
+    const used = new Set(p.comm.list.filter(x => x.kind !== 'chore' || x.done).map(x => x.kind)), rnd = dayRnd(p, today + 'v262');
+    p.comm.list = p.comm.list.map(x => { if (x.kind !== 'chore' || x.done) return x; const n = make(p, today, used, rnd); used.add(n.kind); return n; });
+    return true;
+  }
   if (p.comm.day === today && p.comm.list.length) return false;
   p.comm.list = p.comm.list.filter(c => c.done && !c.claimed);
   const used = new Set(p.comm.list.map(c => c.kind)), rnd = dayRnd(p, today);
