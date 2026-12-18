@@ -8,6 +8,7 @@ import * as C from './core.js';
 
 const LEN = C.N * C.N, LAYERS = 8, STORE_CAP = 40, RECEIPTS = 40;
 export const RECYCLE_RATES = Object.freeze({
+  tulipBed: 1, azalea: 1, morningGlory: 1, mossStone: 1, stepStones: 1, bambooFence: 1, pampas: 1, mushroomRing: 1, appleTree: 1, orangeTree: 1, palmTree: 1, cactus: 1, pumpkinPatch: 1, teaBush: 1, yukimi: 3, hokora: 3, sakeBarrels: 3, shishiodoshi: 3, sweetsShop: 3, lighthouse: 3, gazebo: 3, fountain: 3, swing: 3, cafe: 3, flowerShop: 3, bookshop: 3, beehive: 3, clockTower: 5, greenhouse: 5, carousel: 5, ferrisWheel: 5, hotAirBalloon: 5, treehouse: 5, goldenPavilion: 15, dragonGate: 15, moonGate: 15, cloudTorii: 15, sakuraGiant: 15, crystalShrine: 15, dragonPillar: 15, armillary: 15,
   shimekazari: 2, hagoita: 3, takoage: 3, etoGoat: 5,
   sausageCart: 5, marbleBoard: 3, balloonBunch: 2, fairBear: 3,
   mermaidPearl: 4, kite: 2, zongzi: 1, dragonBoat: 4, magpieLamp: 3, waterLantern: 2, mooncake: 1, pomelo: 1, jadeRabbit: 3,

@@ -4,13 +4,13 @@ import * as C from './core.js';
 
 export const TRAITS = { nature: '草木', festive: '祭典', solemn: '莊嚴', water: '清水', stone: '山石', playful: '玩心', tech: '科技' };
 const TRAIT_ITEMS = {
-  nature: ['tree', 'bamboo', 'flower', 'sakura', 'maple', 'hydrangea', 'pine', 'iris', 'camellia', 'wisteria', 'firefly', 'grass', 'rice', 'kamiSapling', 'kamiTree', 'ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos'],
-  water: ['mermaidPearl', 'water', 'basin', 'well', 'pier', 'waterwheel', 'onsen', 'ashiyu', 'kappaSpring', 'kamiOrb', 'kamiKoi', 'lotus', 'ryubasin'],
-  stone: ['raise', 'path', 'rock', 'stonewall', 'jizo', 'komainu', 'zen', 'castle', 'kamiIwakura', 'shimenawa'],
-  solemn: ['fukumame', 'shimekazari', 'lamp', 'torii', 'saisen', 'ema', 'bell', 'pagoda', 'kagura', 'teahouse', 'kamiGohei', 'kamiToriiLight', 'kamiCloud', 'omamori', 'senbon', 'shinme'],
-  festive: ['kite', 'dragonBoat', 'waterLantern', 'mooncake', 'sausageCart', 'balloonBunch', 'redLantern', 'springCouplet', 'firecracker', 'lionStatue', 'rabbitLantern', 'skyLantern', 'etoGoat', 'chochin', 'stall', 'bonfire', 'jflantern', 'jfhouse', 'yuya', 'xmastree', 'giftbox', 'candycane', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'kamiLantern', 'kamiPhoenix', 'taiko', 'ramen', 'kadomatsu', 'kagamimochi', 'takeakari', 'koinobori'],
-  playful: ['marbleBoard', 'fairBear', 'oniMask', 'hagoita', 'takoage', 'fox', 'daruma', 'tanuki', 'maneki', 'scarecrow', 'windbell', 'bench', 'snowman', 'reindeer', 'xpenguin', 'tenguFan', 'kamiFox', 'kamiDeer', 'windmill', 'postbox'],
-  tech: ['city', 'cybercity', 'shop', 'cybershop', 'holotree', 'holoflower', 'holosign', 'kamiHalo', 'vending', 'busstop', 'giftCube', 'giftGate', 'giftWard'],
+  nature: ['tulipBed', 'azalea', 'morningGlory', 'bambooFence', 'pampas', 'appleTree', 'orangeTree', 'palmTree', 'cactus', 'teaBush', 'flowerShop', 'beehive', 'greenhouse', 'treehouse', 'sakuraGiant', 'tree', 'bamboo', 'flower', 'sakura', 'maple', 'hydrangea', 'pine', 'iris', 'camellia', 'wisteria', 'firefly', 'grass', 'rice', 'kamiSapling', 'kamiTree', 'ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos'],
+  water: ['shishiodoshi', 'lighthouse', 'fountain', 'dragonGate', 'dragonPillar', 'mermaidPearl', 'water', 'basin', 'well', 'pier', 'waterwheel', 'onsen', 'ashiyu', 'kappaSpring', 'kamiOrb', 'kamiKoi', 'lotus', 'ryubasin'],
+  stone: ['mossStone', 'stepStones', 'raise', 'path', 'rock', 'stonewall', 'jizo', 'komainu', 'zen', 'castle', 'kamiIwakura', 'shimenawa'],
+  solemn: ['yukimi', 'hokora', 'gazebo', 'bookshop', 'goldenPavilion', 'moonGate', 'cloudTorii', 'fukumame', 'shimekazari', 'lamp', 'torii', 'saisen', 'ema', 'bell', 'pagoda', 'kagura', 'teahouse', 'kamiGohei', 'kamiToriiLight', 'kamiCloud', 'omamori', 'senbon', 'shinme'],
+  festive: ['pumpkinPatch', 'sakeBarrels', 'sweetsShop', 'kite', 'dragonBoat', 'waterLantern', 'mooncake', 'sausageCart', 'balloonBunch', 'redLantern', 'springCouplet', 'firecracker', 'lionStatue', 'rabbitLantern', 'skyLantern', 'etoGoat', 'chochin', 'stall', 'bonfire', 'jflantern', 'jfhouse', 'yuya', 'xmastree', 'giftbox', 'candycane', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'kamiLantern', 'kamiPhoenix', 'taiko', 'ramen', 'kadomatsu', 'kagamimochi', 'takeakari', 'koinobori'],
+  playful: ['mushroomRing', 'swing', 'cafe', 'carousel', 'ferrisWheel', 'hotAirBalloon', 'marbleBoard', 'fairBear', 'oniMask', 'hagoita', 'takoage', 'fox', 'daruma', 'tanuki', 'maneki', 'scarecrow', 'windbell', 'bench', 'snowman', 'reindeer', 'xpenguin', 'tenguFan', 'kamiFox', 'kamiDeer', 'windmill', 'postbox'],
+  tech: ['clockTower', 'crystalShrine', 'armillary', 'city', 'cybercity', 'shop', 'cybershop', 'holotree', 'holoflower', 'holosign', 'kamiHalo', 'vending', 'busstop', 'giftCube', 'giftGate', 'giftWard'],
 };
 export const TRAIT_SETS = TRAIT_ITEMS;
 const TRAIT_OF = Object.fromEntries(Object.entries(TRAIT_ITEMS).flatMap(([t, list]) => list.map(k => [k, t])));
@@ -34,7 +34,7 @@ export const LIGHTABLE = new Set(['lamp', 'chochin', 'jflantern', 'kamiLantern',
 const TIERS = [[90, 10, 0], [75, 22, 3], [60, 32, 8], [45, 40, 15], [30, 45, 25]];
 
 export function traitOf(item) { return BAD.includes(item) ? 'bad' : TRAIT_OF[item] || 'solemn'; }
-function tierOf(item) { if (Object.values(EXCLUSIVE).includes(item) || DIVINE.includes(item)) return 3; for (let t = 2; t >= 0; t--) if (C.pools[t].items.includes(item)) return t; return BAD.includes(item) ? 0 : 1; }
+function tierOf(item) { if (Object.values(EXCLUSIVE).includes(item) || DIVINE.includes(item) || C.pools[3]?.items.includes(item)) return 3; for (let t = 2; t >= 0; t--) if (C.pools[t].items.includes(item)) return t; return BAD.includes(item) ? 0 : 1; }
 // 神威: the more faith the player holds, the more and rarer the blocks a pleased deity hands back.
 export function level(faith) { return faith >= 8000 ? 5 : faith >= 3000 ? 4 : faith >= 1000 ? 3 : faith >= 300 ? 2 : 1; }
 function hash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }

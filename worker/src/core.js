@@ -24,6 +24,9 @@ Object.assign(items,{mermaidPearl:'人魚之珠'});
 Object.assign(items,{kite:'風箏',zongzi:'粽子',dragonBoat:'龍舟',magpieLamp:'鵲橋燈',waterLantern:'水燈',mooncake:'月餅',pomelo:'柚子',jadeRabbit:'玉兔'});
 Object.assign(items,{sausageCart:'香腸攤車',marbleBoard:'彈珠台',balloonBunch:'氣球串',fairBear:'大熊娃娃'});
 Object.assign(items,{redLantern:'大紅燈籠',springCouplet:'春聯門',firecracker:'鞭炮串',tangerine:'年桔',rabbitLantern:'兔子燈',skyLantern:'天燈',lionStatue:'醒獅',oniMask:'鬼面',fukumame:'福豆枡'});pools[0].items.push('ginkgo','willow','sunflower','lavender','reeds','cosmos');pools[1].items.push('lotus','shimenawa','omamori','ryubasin','taiko','postbox','vending','ramen','busstop','koinobori','takeakari','kadomatsu','kagamimochi');pools[2].items.push('senbon','shinme','windmill');
+// v259: forty-one new blocks and a new top tier, 超級稀有, whose eight showpieces are found only at 1% in the draw.
+Object.assign(items,{tulipBed:'鬱金香花圃',azalea:'杜鵑花叢',morningGlory:'牽牛花架',mossStone:'青苔石',stepStones:'飛石',bambooFence:'竹籬笆',pampas:'芒草',mushroomRing:'蘑菇圈',appleTree:'蘋果樹',orangeTree:'橘子樹',palmTree:'椰子樹',cactus:'仙人掌',pumpkinPatch:'南瓜田',teaBush:'茶樹叢',yukimi:'雪見燈籠',hokora:'路旁小祠',sakeBarrels:'酒樽堆',shishiodoshi:'鹿威',sweetsShop:'和菓子屋',lighthouse:'燈塔',gazebo:'涼亭',fountain:'噴水池',swing:'鞦韆',cafe:'咖啡館',flowerShop:'花店',bookshop:'古書店',beehive:'蜂箱',clockTower:'鐘樓',greenhouse:'玻璃溫室',carousel:'旋轉木馬',ferrisWheel:'摩天輪',hotAirBalloon:'熱氣球',treehouse:'樹屋',goldenPavilion:'金閣',dragonGate:'登龍門',moonGate:'月見門',cloudTorii:'雲上鳥居',sakuraGiant:'千年櫻',crystalShrine:'水晶神殿',dragonPillar:'昇龍柱',armillary:'渾天儀'});pools[0].items.push('tulipBed','azalea','morningGlory','mossStone','stepStones','bambooFence','pampas','mushroomRing','appleTree','orangeTree','palmTree','cactus','pumpkinPatch','teaBush');pools[1].items.push('yukimi','hokora','sakeBarrels','shishiodoshi','sweetsShop','lighthouse','gazebo','fountain','swing','cafe','flowerShop','bookshop','beehive');pools[2].items.push('clockTower','greenhouse','carousel','ferrisWheel','hotAirBalloon','treehouse');pools.push({weight:1,items:['goldenPavilion','dragonGate','moonGate','cloudTorii','sakuraGiant','crystalShrine','dragonPillar','armillary']});
+const RARITY=['普通','稀有','極稀有','超級稀有'];
 // Limited events: their own draw, a direct buy and a one-time gift while the event runs. Items placed stay forever.
 const EVENTS=[{id:'xmas2026',name:'聖誕祭',from:Date.UTC(2026,11,12,16),to:Date.UTC(2026,11,31,16),pool:[['candycane',12,3,'普通'],['giftbox',12,3,'普通'],['xcandle',11,3,'普通'],['xwreath',11,2,'普通'],['snowman',7,2,'稀有'],['reindeer',5,1,'稀有'],['w_hat_santa',3,1,'稀有'],['w_body_xsweater',3,1,'稀有'],['w_hand_candycane',2,1,'稀有'],['xpenguin',6,1,'稀有'],['xarch',5,1,'稀有'],['xglobe',4,1,'稀有'],['xgingerbread',4,1,'稀有'],['xtree_snow',3,1,'稀有'],['xtree_pink',2,1,'稀有'],['xmastree',3,1,'極稀有'],['xtree_gold',2,1,'極稀有'],['xtree_shrine',1.5,1,'極稀有'],['xsleigh',1.5,1,'極稀有'],['xsanta',1,1,'極稀有'],['xtree_giant',1,1,'極稀有']],buy:{xmastree:200,xtree_snow:240,xtree_pink:240,xtree_gold:320,xtree_shrine:320,xtree_giant:480},gift:{xmastree:1,giftbox:3}}];
 // v235 新春祭 follows the Christmas draw: New Year blocks, kimono and masks, and a lucky bag (福袋) once a day.
@@ -854,19 +857,19 @@ function fireExtinguish(island,i,now){const a=island?.tiles?.[i];if(!Number.isIn
 function fireTag(island){return (island?.tiles||[]).flatMap((a,i)=>fireBurning(a)?[i+':'+a.fireUntil]:a.o==='charred'?[i+':c']:[]).join(',')}
 
 function place(island,inventory,tool,i){ensure(Number.isInteger(i)&&i>=0&&i<441,'無效地格');ensure(tool==='erase'||Object.hasOwn(items,tool),'此工具未在雲端版開放');const g=clone(island),inv={...inventory},a=g.tiles[i];ensure(!fireBurning(a),'請先撲滅火災');ensure(!['shrine','shrine_part'].includes(a.o),'神社為永久建築，不能拆除或直接改建');ensure(!a.l,'熔岩流過的地方無法施工');if(tool==='erase'){ensure(a.o!==''||a.t!=='grass'&&!a.b&&!a.u&&!a.c,'此處已清空');a.o='';a.t=a.b||a.u||a.c?'path':'grass';delete a.v;return {island:g,inventory:inv}}ensure(!a.b&&!a.u&&!a.c,a.u?'海底隧道只能通行，不能放置物塊':a.c?'崖壁石階只能通行，不能放置物塊':'橋面只能通行，不能放置物塊');ensure(!(a.r&&tool==='raise'),'海上鐵道經過這裡，不能升地');ensure(!(a.ur&&tool==='raise'),'海底列車經過這裡，不能升地');ensure((inv[tool]||0)>0,'物塊不足，請至信仰商店抽取');if(tool==='raise'){ensure(!a.o&&a.h<8,'只能升高空地');a.h++}else if(['grass','water','path','rice'].includes(tool)){ensure(a.h>0&&!a.o,'請先準備空地');a.t=tool}else{ensure(a.h>0&&!a.o&&['grass','path'].includes(a.t),'需要乾燥空地');a.o=tool;if(tool.endsWith('shop'))a.v=i%14}inv[tool]--;ensure(allShrinesReachable(g.tiles),'此操作會封閉既有神社參道');return {island:g,inventory:inv}}
-// One draw: 普通 46% blocks ×3 · 連島橋段 8% · 核心碎片 6% · 稀有 22% blocks ×2 · 生靈碎片 10% · 神職碎片 5% · 極稀有 3% block ×1
+// One draw: 普通 45% blocks ×3 · 連島橋段 8% · 核心碎片 6% · 稀有 22% blocks ×2 · 生靈碎片 10% · 神職碎片 5% · 極稀有 3% block ×1 · 超級稀有 1% block ×1
 // v214 連島橋段: ready-made segments of the bridges that join a satellite island to the shrine island. Kept with the shards as link_<kind>.
 const LINK_DRAW=[['p',30,3,'普通'],['b',30,3,'普通'],['s',17,2,'稀有'],['r',15,2,'稀有'],['g',8,1,'極稀有']];
 function draw(inv,random,shards={staff:0,pet:0},minRare=false){
-  const r=minRare?60+random()*40:random()*100,pickFrom=list=>list[Math.floor(random()*list.length)];
-  if(r>=46&&r<54){let x=random()*100,pick=LINK_DRAW[0];for(const e of LINK_DRAW){x-=e[1];if(x<0){pick=e;break}}const key='link_'+pick[0];return {inventory:{...inv},shards:{...shards,[key]:(shards[key]||0)+pick[2]},kind:'link',item:key,quantity:pick[2],rarity:pick[3]}}
-  if(r>=54&&r<60)return {inventory:{...inv},shards:{...shards,core:(shards.core||0)+1},kind:'coreShard',item:'coreShard',quantity:1,rarity:'稀有'}; // v206 島嶼核心碎片
-  if(r>=82&&r<92)return {inventory:{...inv},shards:{...shards,pet:(shards.pet||0)+1},kind:'petShard',item:'petShard',quantity:1,rarity:'稀有'};
-  if(r>=92&&r<97)return {inventory:{...inv},shards:{...shards,staff:(shards.staff||0)+1},kind:'staffShard',item:'staffShard',quantity:1,rarity:'極稀有'};
-  const tier=r<60?0:r<82?1:2;
-  if(random()<WEAR_CHANCE[tier])return {inventory:{...inv},shards:{...shards},kind:'wear',item:rollWear(tier,random),quantity:1,rarity:['普通','稀有','極稀有'][tier]};
-  const item=pickFrom(pools[tier].items),quantity=[3,2,1][tier];
-  return {inventory:{...inv,[item]:(inv[item]||0)+quantity},shards:{...shards},kind:'item',item,quantity,rarity:['普通','稀有','極稀有'][tier]};
+  const r=minRare?59+random()*41:random()*100,pickFrom=list=>list[Math.floor(random()*list.length)];
+  if(r>=45&&r<53){let x=random()*100,pick=LINK_DRAW[0];for(const e of LINK_DRAW){x-=e[1];if(x<0){pick=e;break}}const key='link_'+pick[0];return {inventory:{...inv},shards:{...shards,[key]:(shards[key]||0)+pick[2]},kind:'link',item:key,quantity:pick[2],rarity:pick[3]}}
+  if(r>=53&&r<59)return {inventory:{...inv},shards:{...shards,core:(shards.core||0)+1},kind:'coreShard',item:'coreShard',quantity:1,rarity:'稀有'}; // v206 島嶼核心碎片
+  if(r>=81&&r<91)return {inventory:{...inv},shards:{...shards,pet:(shards.pet||0)+1},kind:'petShard',item:'petShard',quantity:1,rarity:'稀有'};
+  if(r>=91&&r<96)return {inventory:{...inv},shards:{...shards,staff:(shards.staff||0)+1},kind:'staffShard',item:'staffShard',quantity:1,rarity:'極稀有'};
+  const tier=r<59?0:r<81?1:r<99?2:3;
+  if(tier<3&&random()<WEAR_CHANCE[tier])return {inventory:{...inv},shards:{...shards},kind:'wear',item:rollWear(tier,random),quantity:1,rarity:RARITY[tier]};
+  const item=pickFrom(pools[tier].items),quantity=[3,2,1,1][tier];
+  return {inventory:{...inv,[item]:(inv[item]||0)+quantity},shards:{...shards},kind:'item',item,quantity,rarity:RARITY[tier]};
 }
 
 // ---------- Shrine staff (神職人員) and pets (小動物) ----------
