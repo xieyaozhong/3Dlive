@@ -875,14 +875,14 @@ function draw(inv,random,shards={staff:0,pet:0},minRare=false){
 // ---------- Shrine staff (神職人員) and pets (小動物) ----------
 // Staff live in a shrine's `residents` list (the client draws them there). Time stationed raises their level;
 // each produces faith per hour, collectable, accruing up to 24 hours. Pets live in island.pets and are just cute.
-const STAFF={monk:{name:'遊方和尚',price:300,rate:.5},miko:{name:'巫女',price:400,rate:.6},negi:{name:'禰宜',price:500,rate:.7},onmyoji:{name:'陰陽師',price:650,rate:.8},guji:{name:'宮司',price:800,rate:.9}};
+const STAFF={monk:{name:'遊方和尚',price:300,rate:.5},miko:{name:'巫女',price:400,rate:.6},negi:{name:'禰宜',price:500,rate:.7},onmyoji:{name:'陰陽師',price:650,rate:.8},guji:{name:'宮司',price:800,rate:.9},kagura:{name:'神樂舞女',price:450,rate:.65},gagaku:{name:'雅樂師',price:550,rate:.72},yamabushi:{name:'山伏',price:600,rate:.75},kitsune:{name:'狐巫女',price:900,rate:1},saio:{name:'齋王',price:1000,rate:1.05}};
 const STAFF_LEVEL_HOURS=[0,6,24,72,168],STAFF_LEVEL_BONUS=[1,1.3,1.6,2,2.5],STAFF_ACCRUE_HOURS=24,STAFF_SHARDS=5;
-const STAFF_SHARD_ROLES=[['miko',40],['negi',25],['monk',15],['onmyoji',12],['guji',8]];
+const STAFF_SHARD_ROLES=[['miko',28],['negi',17],['monk',12],['kagura',11],['gagaku',9],['yamabushi',9],['onmyoji',7],['guji',4],['kitsune',2],['saio',1]];
 const PETS={cat:'神社貓',rabbit:'野兔',fox:'白狐',deer:'小鹿',bird:'麻雀',butterfly:'蝴蝶',frog:'青蛙',koi:'錦鯉'};
 const PET_PRICE=80,PET_CAP=12,PET_SHARDS=3;
 const PET_NAMES={cat:['墨丸','小福','三色','炭糰','花捲'],rabbit:['糯米','月糰','小雪','栗子','麻糬'],fox:['白露','銀尾','小稻','雪丸','狐月'],deer:['小森','木葉','青苔','楓芽','鹿鳴'],bird:['小羽','栗羽','風鈴','啾丸','晨光'],butterfly:['花羽','金翅','薄霞','春光','彩翼'],frog:['青豆','雨丸','碧珠','小荷','露珠'],koi:['紅玉','金波','雪錦','丹霞','錦太']};
 const SURNAMES=['月城','朝倉','藤原','水瀨','白石','神代','九條','葛城','若宮','橘','久遠','花山','篠宮','鳴海','御影','天野'];
-const GIVEN={miko:['小春','紗月','千鶴','鈴音','柚葉','雪乃','琴葉','美緒','結衣','綾音'],guji:['宗一','清彥','正臣','道真','重光','義隆'],negi:['蓮','悠真','颯太','修','誠','湊'],onmyoji:['晴明','夜鷹','星司','月詠','玄真'],monk:['空海','了然','慧明','玄覺','雲水','覺遠']};
+const GIVEN={miko:['小春','紗月','千鶴','鈴音','柚葉','雪乃','琴葉','美緒','結衣','綾音'],guji:['宗一','清彥','正臣','道真','重光','義隆'],negi:['蓮','悠真','颯太','修','誠','湊'],onmyoji:['晴明','夜鷹','星司','月詠','玄真'],monk:['空海','了然','慧明','玄覺','雲水','覺遠'],kagura:['千早','舞','鈴華','弥生','巴','桜子','楓','神楽'],gagaku:['奏','律','雅人','篁','笙太','詠'],yamabushi:['大峰','羽黒','英彥','剛覺','嶺雲','鐵心'],kitsune:['玉藻','葛葉','白銀','小稻','紅葉','狐月'],saio:['齋子','媛','弥榮','朝霧','白妙']};
 const shrineAnchors=island=>island.tiles.flatMap((a,i)=>a.o==='shrine'?[i]:[]);
 const staffCapacity=a=>Math.min(5,(a.complex?.size||1)+1);
 function normalizeStaff(island,now){
@@ -897,7 +897,7 @@ function addStaff(island,role,seed,now){
   ensure(Object.hasOwn(STAFF,role),'沒有這種神職');
   const at=freeShrine(island);ensure(at>=0,'神社人手已滿；用生成券增建神社可容納更多神職');
   const used=staffNames(island),R=seedRandom(seed);let name='';
-  for(let k=0;k<40&&(!name||used.has(name));k++){const g=GIVEN[role][Math.floor(R()*GIVEN[role].length)];name=role==='monk'?g:SURNAMES[Math.floor(R()*SURNAMES.length)]+g}
+  for(let k=0;k<40&&(!name||used.has(name));k++){const g=GIVEN[role][Math.floor(R()*GIVEN[role].length)];name=['monk','yamabushi','kitsune'].includes(role)?g:SURNAMES[Math.floor(R()*SURNAMES.length)]+g}
   if(used.has(name))name+='・'+(used.size+1);
   const r={id:'st-'+seed.toString(36),seed,role,name,since:now,xp:0,lastCollect:now,carry:0};
   island.tiles[at].residents.push(r);

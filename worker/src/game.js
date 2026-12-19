@@ -34,8 +34,8 @@ const starterInventory = { raise: 8, path: 12, grass: 5, tree: 3, flower: 5, lam
 const START_STAFF_CHANCE = 55;
 const STAFF_POOLS = {
   normal: C.STAFF_SHARD_ROLES,
-  silver: [['miko', 34], ['negi', 25], ['monk', 12], ['onmyoji', 17], ['guji', 12]],
-  gold:   [['miko', 28], ['negi', 23], ['monk', 9],  ['onmyoji', 22], ['guji', 18]],
+  silver: [['miko', 24], ['negi', 18], ['monk', 9], ['kagura', 12], ['gagaku', 10], ['yamabushi', 9], ['onmyoji', 10], ['guji', 5], ['kitsune', 2], ['saio', 1]],
+  gold:   [['miko', 18], ['negi', 15], ['monk', 6], ['kagura', 12], ['gagaku', 11], ['yamabushi', 9], ['onmyoji', 14], ['guji', 9], ['kitsune', 4], ['saio', 2]],
 };
 function residentRoles(island) {
   return new Set(C.shrineAnchors(island).flatMap(i => island.tiles[i].residents.map(r => r.role)));
@@ -86,7 +86,7 @@ const OMEN_REWARD = { ambient: 8, visit: 12 }, OMEN_CHANCE = { ambient: 30, visi
 // Wandering staff (v151): besides the shop, staff only join by chance. While the owner is on their own island the
 // client asks every ~minute; the server rolls at most once per WANDER_CHECK, at most WANDER_DAILY times a day,
 // and only while a shrine has room. Recruiting the wanderer is free but must happen before it leaves.
-const WANDER_CHECK = 50000, WANDER_TTL = 180000, WANDER_DAILY = 1, WANDER_CHANCE = 6;
+const WANDER_CHECK = 50000, WANDER_TTL = 180000, WANDER_DAILY = 3, WANDER_CHANCE = 10; // v268: up to three visits a day
 // Silent encounters. Only a timely greeting on the owner's island consumes a roll.
 // Rolled on the same once-a-minute check as wandering staff, at most YOKAI_DAILY visits a day.
 const YOKAI_CHECK = 45000, YOKAI_TTL = 240000, YOKAI_DAILY = 3, YOKAI_CHANCE = 9;
