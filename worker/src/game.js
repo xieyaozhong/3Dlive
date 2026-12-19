@@ -319,7 +319,19 @@ export function handle(db, auth, d, now, rnd) {
         const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard);
         p.inventory = x.inventory; if (x.shards) p.shards = x.shards;
         const got = x.kind === 'wear' ? W.gain(p, x.item) : null; // duplicates of clothes turn into faith
-        list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards, ...(got ? { dup: got.dup, refund: got.refund } : {}) });
+        const extra = {};
+        // v270: faith pouches, whole tickets, and (rarely) a whole staff member or pet. A full shrine or a full
+        // island turns the staff member or pet into the shards it is worth, so a draw never fails.
+        if (x.kind === 'faith') p.faith = Math.min(C.MAX_FAITH || 1000000, p.faith + x.quantity);
+        else if (x.kind === 'ticket') { const f = x.item === 'ticket' ? 'tickets' : x.item; p[f] = (p[f] || 0) + x.quantity; }
+        else if (x.kind === 'staff') {
+          if (C.freeShrine(p.island) >= 0) { const h = C.addStaff(p.island, x.item, seed(), now); extra.hired = { role: h.role, name: h.name }; }
+          else { p.shards = { ...p.shards, staff: (p.shards.staff || 0) + C.STAFF_SHARDS }; extra.converted = C.STAFF_SHARDS; }
+        } else if (x.kind === 'pet') {
+          if ((p.island.pets || []).length < C.PET_CAP) { const a = C.addPet(p.island, x.item, seed()); extra.adopted = { kind: a.kind, name: a.name }; }
+          else { p.shards = { ...p.shards, pet: (p.shards.pet || 0) + C.PET_SHARDS }; extra.converted = C.PET_SHARDS; }
+        }
+        list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards, ...extra, ...(got ? { dup: got.dup, refund: got.refund } : {}) });
       }
       p.faith -= cost; result.draw = list[0]; result.draws = list; Q.progress(p, 'draw');
       break;
@@ -478,6 +490,10 @@ export function handle(db, auth, d, now, rnd) {
         C.ensure(p.shards.pet >= C.PET_SHARDS, '生靈碎片需要 ' + C.PET_SHARDS + ' 片');
         const kinds = Object.keys(C.PETS);
         result.adopted = C.addPet(p.island, kinds[rnd.int(0, kinds.length)], seed()); p.shards.pet -= C.PET_SHARDS;
+      } else if (d.type === 'silver' || d.type === 'gold') {
+        const k = d.type + 'Shard', need = d.type === 'gold' ? C.GOLD_SHARDS : C.SILVER_SHARDS;
+        C.ensure((p.shards[k] || 0) >= need, (d.type === 'gold' ? '黃金' : '白銀') + '生成券碎片需要 ' + need + ' 片');
+        p.shards = { ...p.shards, [k]: p.shards[k] - need }; p[d.type] = (p[d.type] || 0) + 1; result.ticket = d.type;
       } else throw new GameError('invalid-argument', '未知兌換');
       break;
     }

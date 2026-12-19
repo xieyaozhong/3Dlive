@@ -857,19 +857,34 @@ function fireExtinguish(island,i,now){const a=island?.tiles?.[i];if(!Number.isIn
 function fireTag(island){return (island?.tiles||[]).flatMap((a,i)=>fireBurning(a)?[i+':'+a.fireUntil]:a.o==='charred'?[i+':c']:[]).join(',')}
 
 function place(island,inventory,tool,i){ensure(Number.isInteger(i)&&i>=0&&i<441,'無效地格');ensure(tool==='erase'||Object.hasOwn(items,tool),'此工具未在雲端版開放');const g=clone(island),inv={...inventory},a=g.tiles[i];ensure(!fireBurning(a),'請先撲滅火災');ensure(!['shrine','shrine_part'].includes(a.o),'神社為永久建築，不能拆除或直接改建');ensure(!a.l,'熔岩流過的地方無法施工');if(tool==='erase'){ensure(a.o!==''||a.t!=='grass'&&!a.b&&!a.u&&!a.c,'此處已清空');a.o='';a.t=a.b||a.u||a.c?'path':'grass';delete a.v;return {island:g,inventory:inv}}ensure(!a.b&&!a.u&&!a.c,a.u?'海底隧道只能通行，不能放置物塊':a.c?'崖壁石階只能通行，不能放置物塊':'橋面只能通行，不能放置物塊');ensure(!(a.r&&tool==='raise'),'海上鐵道經過這裡，不能升地');ensure(!(a.ur&&tool==='raise'),'海底列車經過這裡，不能升地');ensure((inv[tool]||0)>0,'物塊不足，請至信仰商店抽取');if(tool==='raise'){ensure(!a.o&&a.h<8,'只能升高空地');a.h++}else if(['grass','water','path','rice'].includes(tool)){ensure(a.h>0&&!a.o,'請先準備空地');a.t=tool}else{ensure(a.h>0&&!a.o&&['grass','path'].includes(a.t),'需要乾燥空地');a.o=tool;if(tool.endsWith('shop'))a.v=i%14}inv[tool]--;ensure(allShrinesReachable(g.tiles),'此操作會封閉既有神社參道');return {island:g,inventory:inv}}
-// One draw: 普通 45% blocks ×3 · 連島橋段 8% · 核心碎片 6% · 稀有 22% blocks ×2 · 生靈碎片 10% · 神職碎片 5% · 極稀有 3% block ×1 · 超級稀有 1% block ×1
+// v270 抽取獎項擴充. One draw (r 0–100):
+//  普通物塊 ×3 40 · 連島橋段 7 · 島嶼核心碎片 5 · 信仰錦囊 4 · (稀有以上 ↓)
+//  稀有物塊 ×2 19 · 生靈碎片 7 · 神職碎片 4 · 白銀生成券碎片 4.5 · 黃金生成券碎片 2 · 神社生成券 1.5 · 完整生靈 0.6
+//  極稀有物塊 2.5 · 超級稀有物塊 1 · 完整神職 0.8 · 白銀生成券 0.7 · 黃金生成券 0.4
 // v214 連島橋段: ready-made segments of the bridges that join a satellite island to the shrine island. Kept with the shards as link_<kind>.
 const LINK_DRAW=[['p',30,3,'普通'],['b',30,3,'普通'],['s',17,2,'稀有'],['r',15,2,'稀有'],['g',8,1,'極稀有']];
+const SILVER_SHARDS=6,GOLD_SHARDS=8;
+// 信仰錦囊: a pouch of faith, [amount, weight, rarity]
+const FAITH_POUCH=[[15,40,'普通'],[30,30,'普通'],[60,18,'稀有'],[120,9,'稀有'],[300,3,'極稀有']];
+const DRAW_TABLE=[['common',40],['link',7],['core',5],['faith',4],['rare',19],['petShard',7],['staffShard',4],['silverShard',4.5],['goldShard',2],['ticket',1.5],['pet',.6],['epic',2.5],['legend',1],['staff',.8],['silver',.7],['gold',.4]];
+const DRAW_RARE_FROM=DRAW_TABLE.slice(0,DRAW_TABLE.findIndex(e=>e[0]==='rare')).reduce((n,e)=>n+e[1],0);
+function drawSlot(r){for(const [k,w] of DRAW_TABLE){if(r<w)return k;r-=w}return 'common'}
 function draw(inv,random,shards={staff:0,pet:0},minRare=false){
-  const r=minRare?59+random()*41:random()*100,pickFrom=list=>list[Math.floor(random()*list.length)];
-  if(r>=45&&r<53){let x=random()*100,pick=LINK_DRAW[0];for(const e of LINK_DRAW){x-=e[1];if(x<0){pick=e;break}}const key='link_'+pick[0];return {inventory:{...inv},shards:{...shards,[key]:(shards[key]||0)+pick[2]},kind:'link',item:key,quantity:pick[2],rarity:pick[3]}}
-  if(r>=53&&r<59)return {inventory:{...inv},shards:{...shards,core:(shards.core||0)+1},kind:'coreShard',item:'coreShard',quantity:1,rarity:'稀有'}; // v206 島嶼核心碎片
-  if(r>=81&&r<91)return {inventory:{...inv},shards:{...shards,pet:(shards.pet||0)+1},kind:'petShard',item:'petShard',quantity:1,rarity:'稀有'};
-  if(r>=91&&r<96)return {inventory:{...inv},shards:{...shards,staff:(shards.staff||0)+1},kind:'staffShard',item:'staffShard',quantity:1,rarity:'極稀有'};
-  const tier=r<59?0:r<81?1:r<99?2:3;
-  if(tier<3&&random()<WEAR_CHANCE[tier])return {inventory:{...inv},shards:{...shards},kind:'wear',item:rollWear(tier,random),quantity:1,rarity:RARITY[tier]};
+  const r=minRare?DRAW_RARE_FROM+random()*(100-DRAW_RARE_FROM):random()*100,pickFrom=list=>list[Math.floor(random()*list.length)],slot=drawSlot(r),sh={...shards},same={inventory:{...inv},shards:sh};
+  if(slot==='link'){let x=random()*100,pick=LINK_DRAW[0];for(const e of LINK_DRAW){x-=e[1];if(x<0){pick=e;break}}const key='link_'+pick[0];sh[key]=(sh[key]||0)+pick[2];return {...same,kind:'link',item:key,quantity:pick[2],rarity:pick[3]}}
+  if(slot==='core'){sh.core=(sh.core||0)+1;return {...same,kind:'coreShard',item:'coreShard',quantity:1,rarity:'稀有'}} // v206 島嶼核心碎片
+  if(slot==='petShard'){sh.pet=(sh.pet||0)+1;return {...same,kind:'petShard',item:'petShard',quantity:1,rarity:'稀有'}}
+  if(slot==='staffShard'){sh.staff=(sh.staff||0)+1;return {...same,kind:'staffShard',item:'staffShard',quantity:1,rarity:'極稀有'}}
+  if(slot==='faith'){const x=FAITH_POUCH[FAITH_POUCH.length-1];let y=random()*FAITH_POUCH.reduce((n,e)=>n+e[1],0),pick=x;for(const e of FAITH_POUCH){y-=e[1];if(y<0){pick=e;break}}return {...same,kind:'faith',item:'faith',quantity:pick[0],rarity:pick[2]}}
+  if(slot==='silverShard'||slot==='goldShard'){sh[slot]=(sh[slot]||0)+1;return {...same,kind:'ticketShard',item:slot,quantity:1,rarity:slot==='goldShard'?'極稀有':'稀有'}}
+  if(slot==='ticket')return {...same,kind:'ticket',item:'ticket',quantity:1,rarity:'極稀有'};
+  if(slot==='silver'||slot==='gold')return {...same,kind:'ticket',item:slot,quantity:1,rarity:'超級稀有'};
+  if(slot==='staff')return {...same,kind:'staff',item:pickWeighted(STAFF_SHARD_ROLES,random),quantity:1,rarity:'超級稀有'};
+  if(slot==='pet'){const kinds=Object.keys(PETS);return {...same,kind:'pet',item:pickFrom(kinds),quantity:1,rarity:'稀有'}}
+  const tier=slot==='common'?0:slot==='rare'?1:slot==='epic'?2:3;
+  if(tier<3&&random()<WEAR_CHANCE[tier])return {...same,kind:'wear',item:rollWear(tier,random),quantity:1,rarity:RARITY[tier]};
   const item=pickFrom(pools[tier].items),quantity=[3,2,1,1][tier];
-  return {inventory:{...inv,[item]:(inv[item]||0)+quantity},shards:{...shards},kind:'item',item,quantity,rarity:RARITY[tier]};
+  return {inventory:{...inv,[item]:(inv[item]||0)+quantity},shards:sh,kind:'item',item,quantity,rarity:RARITY[tier]};
 }
 
 // ---------- Shrine staff (神職人員) and pets (小動物) ----------
@@ -1035,4 +1050,4 @@ function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 // fx / hostFx: wardrobe set effects of the worshipper and of the shrine's owner. Set bonuses do not count toward the daily cap.
 function rewards(player,owner,self,now,fx={},hostFx={}){resetDay(player,now);const cap=100+(fx.cap||0);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=cap,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;const bonus=(fx.worship||0)+(fx.self||0);addFaith(player,bonus);return {visitor:10+bonus,owner:0,bonus}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=cap,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const bonus=(fx.worship||0)+(fx.visit||0);addFaith(player,bonus);const n=Math.min(15,Math.max(0,100+(hostFx.cap||0)-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;const hostBonus=hostFx.host||0;addFaith(owner,hostBonus);return {visitor:20+bonus,owner:n+hostBonus,bonus,hostBonus}}
-export {buildAlienIsland,ALIEN_CHANCE,STELLAR_CHANCE,FIRE_SECONDS,FIRE_CHANCE,FIRE_COOLDOWN,fireEligible,fireBurning,fireSettle,fireStart,fireExtinguish,fireTag,pools,seaMetro,seabedMetroLegacy,futureCity,futureLegacy,onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,GRAND_FAMILIES,WONDER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {buildAlienIsland,ALIEN_CHANCE,STELLAR_CHANCE,FIRE_SECONDS,FIRE_CHANCE,FIRE_COOLDOWN,fireEligible,fireBurning,fireSettle,fireStart,fireExtinguish,fireTag,pools,seaMetro,seabedMetroLegacy,futureCity,futureLegacy,onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,GRAND_FAMILIES,WONDER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,SILVER_SHARDS,GOLD_SHARDS,DRAW_TABLE,FAITH_POUCH,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
