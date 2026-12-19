@@ -75,6 +75,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
+    pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
     season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), mermaidToday: p.mermaidDay === C.day(now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
@@ -313,10 +314,12 @@ export function handle(db, auth, d, now, rnd) {
       const n = d.count === 10 ? 10 : 1, cost = Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0))), ev = action === 'eventDraw' ? C.activeEvent(now) : null;
       C.ensure(action === 'draw' || ev, '限定活動已經結束');
       C.ensure(p.island && p.faith >= cost, '需要 ' + cost + ' 信仰值');
-      const random = () => rnd.int(0, 1000000) / 1000000, list = [];
+      const random = () => rnd.int(0, 1000000) / 1000000, list = [], extraPity = new Set();
       for (let k = 0; k < n; k++) {
-        const guard = n === 10 && k === n - 1 && list.every(r => r.rarity === '普通');
-        const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard);
+        const guard = n === 10 && k === n - 1 && list.every(r => r.rarity === '普通'), pity = !ev && (p.pity || 0) >= C.PITY - 1;
+        const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard, pity);
+        if (!ev) { p.pity = x.rarity === '超級稀有' ? 0 : (p.pity || 0) + 1; if (pity) extraPity.add(k); }
+        p.drawTotal = (p.drawTotal || 0) + 1;
         p.inventory = x.inventory; if (x.shards) p.shards = x.shards;
         const got = x.kind === 'wear' ? W.gain(p, x.item) : null; // duplicates of clothes turn into faith
         const extra = {};
@@ -331,8 +334,10 @@ export function handle(db, auth, d, now, rnd) {
           if ((p.island.pets || []).length < C.PET_CAP) { const a = C.addPet(p.island, x.item, seed()); extra.adopted = { kind: a.kind, name: a.name }; }
           else { p.shards = { ...p.shards, pet: (p.shards.pet || 0) + C.PET_SHARDS }; extra.converted = C.PET_SHARDS; }
         }
-        list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards, ...extra, ...(got ? { dup: got.dup, refund: got.refund } : {}) });
+        list.push({ kind: x.kind, item: x.item, quantity: x.quantity, rarity: x.rarity, shards: p.shards, ...extra, ...(extraPity.has(k) ? { pity: true } : {}), ...(got ? { dup: got.dup, refund: got.refund } : {}) });
       }
+      // v271 抽取紀錄: the last 30 results, newest first, kept compact.
+      p.drawLog = [...list.map(d => [now, d.kind, d.item, d.quantity, d.rarity, ev ? 1 : 0, d.hired?.name || d.adopted?.name || '']).reverse(), ...(p.drawLog || [])].slice(0, 30);
       p.faith -= cost; result.draw = list[0]; result.draws = list; Q.progress(p, 'draw');
       break;
     }
