@@ -81,6 +81,34 @@ export function settleWeek(p, friends, now, rnd) {
   return n || out.crown ? out : null;
 }
 
+// v275 人氣神社: how many times friends worshipped at your shrine this week (one counted worship per friend per day,
+// the same limit as the worship reward). Settled once after the week ends.
+export const POP_TIERS = [{ n: 3, faith: 30, tickets: 0 }, { n: 8, faith: 80, tickets: 0 }, { n: 15, faith: 150, tickets: 1 }], POP_TOP_FAITH = 50;
+export function popAdd(host, visitor, now) {
+  const wk = weekKey(now);
+  if (!host.pop || host.pop.week !== wk) { if (host.pop && !host.pop.paid && host.pop.n > 0) host.popPrev = host.pop; host.pop = { week: wk, n: 0, by: [] }; }
+  host.pop.n++; if (!host.pop.by.includes(visitor.uid)) host.pop.by.push(visitor.uid);
+  return host.pop.n;
+}
+const popOf = (a, wk) => [a.pop, a.popPrev].find(x => x && x.week === wk) || null;
+export function popBoard(p, friends, now) {
+  const wk = weekKey(now), list = [p, ...friends].map(a => { const e = popOf(a, wk); return { uid: a.uid, name: a.name, me: a.uid === p.uid, n: e ? e.n : 0, visitors: e ? e.by.length : 0 }; });
+  list.sort((x, y) => y.n - x.n || y.visitors - x.visitors || (y.me ? 1 : 0) - (x.me ? 1 : 0) || String(x.name).localeCompare(String(y.name)));
+  const days = 7 - ((Math.floor((now + 8 * 3600000) / 86400000) + 3) % 7), mine = list.find(e => e.me);
+  return { list: list.slice(0, 30), days, mine: mine ? mine.n : 0, tiers: POP_TIERS, topFaith: POP_TOP_FAITH };
+}
+export function popSettle(p, friends, now) {
+  const wk = weekKey(now), w = [p.pop, p.popPrev].find(x => x && x.week < wk && !x.paid);
+  if (!w) return null;
+  w.paid = true;
+  const out = { n: w.n, visitors: w.by.length, faith: 0, tickets: 0, top: false, rivals: friends.length };
+  if (!w.n) return null;
+  for (const t of POP_TIERS) if (w.n >= t.n) { out.faith += t.faith; out.tickets += t.tickets; }
+  if (friends.length && friends.every(a => w.n > (popOf(a, w.week)?.n || 0))) { out.top = true; out.faith += POP_TOP_FAITH; }
+  p.faith = Math.min(1000000, (p.faith || 0) + out.faith); if (out.tickets) p.tickets = (p.tickets || 0) + out.tickets;
+  return out;
+}
+
 // 一起參拜: two people finishing worship at the same shrine within ninety seconds both earn half again.
 export const TOGETHER_MS = 90000;
 export function together(host, p, i, reward, now) {
