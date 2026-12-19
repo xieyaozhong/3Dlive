@@ -75,7 +75,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
-    pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
+    freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
     season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), mermaidToday: p.mermaidDay === C.day(now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
@@ -311,9 +311,14 @@ export function handle(db, auth, d, now, rnd) {
       break;
     case 'draw': case 'eventDraw': {
       // One draw, or ten at once; ten always hold at least one rare-or-better result.
-      const n = d.count === 10 ? 10 : 1, cost = Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0))), ev = action === 'eventDraw' ? C.activeEvent(now) : null;
+      const n = d.count === 10 ? 10 : 1, ev = action === 'eventDraw' ? C.activeEvent(now) : null;
+      // v272 每日免費單抽: the first single normal draw of each day costs nothing when the client asks for it.
+      const free = !!d.free && n === 1 && action === 'draw';
+      C.ensure(!free || p.freeDrawDay !== C.day(now), '今天的免費抽取已經用過了，明天再來');
+      const cost = free ? 0 : Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)));
       C.ensure(action === 'draw' || ev, '限定活動已經結束');
       C.ensure(p.island && p.faith >= cost, '需要 ' + cost + ' 信仰值');
+      if (free) { p.freeDrawDay = C.day(now); result.freeDraw = true; }
       const random = () => rnd.int(0, 1000000) / 1000000, list = [], extraPity = new Set();
       for (let k = 0; k < n; k++) {
         const guard = n === 10 && k === n - 1 && list.every(r => r.rarity === '普通'), pity = !ev && (p.pity || 0) >= C.PITY - 1;
@@ -554,6 +559,16 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure((p.visits || []).length > 0, '完成第一次參拜後才能領取新手指引獎勵');
       p.faith = Math.min(C.MAX_FAITH ?? 1000000, p.faith + GUIDE_REWARD); p.guideReward = now; result.guideReward = GUIDE_REWARD;
       break;
+    case 'recyclePlan': { // read-only preview for the bulk recycle sheet
+      result.plans = L.BULK_KEEP.flatMap(k => [0, 1].map(sc => { const x = L.bulkPlan(p, k, sc); return { keep: k, scope: sc, count: x.count, kinds: x.items.length, faith: x.faith }; }));
+      break;
+    }
+    case 'recycleBulk': {
+      Object.assign(result, L.recycleBulk(p, d));
+      const extra = FX(p, now).recycle;
+      if (extra && !result.replayed) { const b = Math.floor(result.recycle.faith * extra); p.faith += b; result.recycleBonus = b; }
+      break;
+    }
     case 'recycle': {
       Object.assign(result, L.recycle(p, d));
       const extra = FX(p, now).recycle; // maid set; the ledger keeps the base amount

@@ -115,6 +115,32 @@ export function recycle(p, d) {
   return { recycle: keep(p, { action: 'recycle', requestId: d.requestId, tool, count, faith }) };
 }
 
+// v272 一鍵回收多餘物塊: keeps `keep` of every common (scope 0) or common-and-rare (scope 1) block and turns the rest into faith.
+// Building materials for the ground are never touched, and neither are 極稀有, 超級稀有 or event blocks.
+export const BULK_KEEP = [5, 10, 20, 50], BULK_SKIP = new Set(['raise', 'path', 'grass', 'water', 'rice']);
+export function bulkPlan(p, keepN, scope) {
+  const out = [], seen = new Set(); let faith = 0, count = 0;
+  for (let t = 0; t <= scope; t++) for (const k of C.pools[t].items) {
+    if (seen.has(k) || BULK_SKIP.has(k) || !Object.hasOwn(RECYCLE_RATES, k)) continue;
+    seen.add(k);
+    const have = p.inventory?.[k] || 0, n = have - keepN;
+    if (Number.isSafeInteger(have) && n > 0) { out.push([k, n]); faith += n * RECYCLE_RATES[k]; count += n; }
+  }
+  return { items: out, faith, count };
+}
+export function recycleBulk(p, d) {
+  C.ensure(p.island, '請先生成神社');
+  const keepN = d.keep, scope = d.scope === 1 ? 1 : 0;
+  C.ensure(BULK_KEEP.includes(keepN), '回收參數不符');
+  const old = previous(p, d.requestId, 'recycleBulk', r => r.keep === keepN && r.scope === scope);
+  if (old) return { recycle: old, replayed: true };
+  const plan = bulkPlan(p, keepN, scope);
+  C.ensure(plan.count > 0, '沒有超過保留數量的物塊');
+  const inv = { ...p.inventory }; for (const [k, n] of plan.items) inv[k] -= n;
+  p.inventory = inv; p.faith = Math.min(1000000, p.faith + plan.faith);
+  return { recycle: keep(p, { action: 'recycleBulk', requestId: d.requestId, keep: keepN, scope, count: plan.count, kinds: plan.items.length, faith: plan.faith }) };
+}
+
 export function reclaim(p, d) {
   C.ensure(p.island && !p.session, '請先回到自己的島嶼');
   const i = d.i; C.ensure(cellIndex(i), '地格不符');
