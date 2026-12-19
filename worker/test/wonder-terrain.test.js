@@ -33,6 +33,7 @@ for(const [family,terrain,height] of cases){
       const g=island.tiles,main=g.find(a=>a.o==='shrine');
       assert.equal(main.complex.family,family);
       assert.equal(main.complex.realm,terrain);
+      assert.equal(main.complex.landform,island.feature);
       assert.equal(main.h,height);
       assert.equal(island.terrain,terrain);
       assert.ok(typeof island.feature==='string'&&island.feature.length>0);
@@ -65,6 +66,8 @@ for(const [family,terrain,height] of cases){
       const added=expandIsland(island,seed,'mageTower');
       assert.deepEqual(island,before);
       assert.equal(added.island.tiles[added.shrine].complex.realm,undefined);
+      assert.ok(added.island.tiles[added.shrine].complex.localRealm);
+      assert.ok(added.island.tiles[added.shrine].complex.landform);
       assert.equal(added.island.tiles[key(main.complex.x+2,main.complex.z+2)].complex.realm,terrain);
       assert.ok(allShrinesReachable(added.island.tiles));
     }
@@ -82,4 +85,20 @@ test('a wonder added to a regular island leaves its original terrain in place',(
   assert.equal(island.tiles[shrine].complex.family,'parthenon');
   assert.ok(!island.tiles.some(t=>t.complex?.realm));
   assert.ok(allShrinesReachable(island.tiles));
+  assert.throws(()=>expandIsland(original,91,'parthenon',new Set(original.tiles.keys())),/空地/);
+});
+
+test('a paid tree redirects both the temple footprint and its garden',()=>{
+  const base=makeIsland(8271,'forest');
+  for(let i=0;i<base.tiles.length;i++){
+    if(!base.tiles[i].o.startsWith('shrine'))base.tiles[i]={h:2,t:'grass',o:''};
+    else base.tiles[i].h=2;
+  }
+  const {shrine}=expandIsland(base,91,'parthenon');
+  base.tiles[shrine].o='tree';
+  const before=structuredClone(base);
+  const next=expandIsland(base,91,'parthenon',new Set([shrine]));
+  assert.notEqual(next.shrine,shrine);
+  assert.deepEqual(next.island.tiles[shrine],before.tiles[shrine]);
+  assert.deepEqual(base,before);
 });

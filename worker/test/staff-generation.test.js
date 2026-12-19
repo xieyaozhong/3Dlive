@@ -6,10 +6,11 @@ import { addStaff, makeIsland, shrineAnchors, STAFF_SHARDS } from '../src/core.j
 const now = Date.UTC(2026, 9, 1);
 const auth = { uid: 'test-shrine', provider: 'google.com' };
 const home = makeIsland(8271, 'forest');
+// v268 added five roles and shortened the interval between wanderer checks.
 const weights = {
-  normal: { miko: 40, negi: 25, monk: 15, onmyoji: 12, guji: 8 },
-  silver: { miko: 34, negi: 25, monk: 12, onmyoji: 17, guji: 12 },
-  gold: { miko: 28, negi: 23, monk: 9, onmyoji: 22, guji: 18 },
+  normal: { miko: 28, negi: 17, monk: 12, kagura: 11, gagaku: 9, yamabushi: 9, onmyoji: 7, guji: 4, kitsune: 2, saio: 1 },
+  silver: { miko: 24, negi: 18, monk: 9, kagura: 12, gagaku: 10, yamabushi: 9, onmyoji: 10, guji: 5, kitsune: 2, saio: 1 },
+  gold: { miko: 18, negi: 15, monk: 6, kagura: 12, gagaku: 11, yamabushi: 9, onmyoji: 14, guji: 9, kitsune: 4, saio: 2 },
 };
 
 // Use in-memory accounts and scripted server dice. No live accounts or tickets.
@@ -49,7 +50,7 @@ function tally(n, run) {
   return counts;
 }
 
-test('first island keeps the 55% gate and rolls all five roles by weight', () => {
+test('first island keeps the 55% gate and rolls all ten roles by weight', () => {
   const create = rolls => fixture()('generate', rolls, { theme: 'forest', role: 'monk', kind: 'gold' });
   assert.equal(create([55, 99]).bonusStaff, undefined);
   assert.equal(create([99, 99]).player.staff.length, 0);
@@ -109,7 +110,7 @@ test('full shrines keep capacity and shard refunds, even with only monks', () =>
   assert.equal(r.player.shards.staff, r.regen.refunded * STAFF_SHARDS);
 });
 
-test('a lone profession is excluded for all five roles and gold dressing retains the new hire', () => {
+test('a lone profession is excluded for all ten roles and gold dressing retains the new hire', () => {
   for (const role of Object.keys(weights.gold)) {
     const run = fixture([role]);
     const r = run('regen', [0], { kind: 'gold', theme: 'forest' });
@@ -125,7 +126,7 @@ test('wandering staff respect cooldowns, a lone profession and the previous visi
   const a = run('wander', [0, 0, 99, 99]);
   assert.equal(a.wanderer.role, 'miko');
   run('wanderLeave', [], { id: a.wanderer.id }, now + 500);
-  assert.equal(run('wander', [99, 99], {}, now + 90000).wanderer, null);
+  assert.equal(run('wander', [99, 99, 99], {}, now + 90000).wanderer, null);
   const b = run('wander', [0, 0, 99, 99], {}, now + 86400000);
   assert.equal(b.wanderer.role, 'negi');
   const c = run('recruit', [], { id: b.wanderer.id, role: 'monk' }, now + 86401000);
