@@ -949,6 +949,22 @@ function staffTalk(island,id,now){
   }
   return out;
 }
+function dismissStaff(island,id,now){
+  ensure(typeof id==='string'&&id.length>0,'請選擇要解聘的神職');
+  let match;
+  for(const i of shrineAnchors(island)){
+    const list=island.tiles[i].residents||[];
+    for(const [index,r] of list.entries()){
+      if(r.id!==id||!Number.isFinite(r.since))continue;
+      ensure(!match,'神職資料重複，無法確認解聘對象');
+      match={list,index,r};
+    }
+  }
+  ensure(match,'找不到這位神職，請重新載入島嶼');
+  const {list,index,r}=match,pending=Math.floor(staffPending(r,now));
+  list.splice(index,1);
+  return {id,name:r.name,role:r.role,pending};
+}
 function collectStaff(island,now){let total=0;for(const i of shrineAnchors(island))for(const r of island.tiles[i].residents||[]){if(!Number.isFinite(r.since))continue;const v=staffPending(r,now),n=Math.floor(v);total+=n;r.carry=v-n;r.lastCollect=now}return total}
 function pickWeighted(list,random){let r=random()*list.reduce((n,[,w])=>n+w,0);for(const [k,w] of list){r-=w;if(r<0)return k}return list[0][0]}
 
@@ -1066,4 +1082,4 @@ function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 // fx / hostFx: wardrobe set effects of the worshipper and of the shrine's owner. Set bonuses do not count toward the daily cap.
 function rewards(player,owner,self,now,fx={},hostFx={}){resetDay(player,now);const cap=100+(fx.cap||0);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=cap,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;const bonus=(fx.worship||0)+(fx.self||0);addFaith(player,bonus);return {visitor:10+bonus,owner:0,bonus}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=cap,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const bonus=(fx.worship||0)+(fx.visit||0);addFaith(player,bonus);const n=Math.min(15,Math.max(0,100+(hostFx.cap||0)-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;const hostBonus=hostFx.host||0;addFaith(owner,hostBonus);return {visitor:20+bonus,owner:n+hostBonus,bonus,hostBonus}}
-export {buildAlienIsland,ALIEN_CHANCE,STELLAR_CHANCE,FIRE_SECONDS,FIRE_CHANCE,FIRE_COOLDOWN,fireEligible,fireBurning,fireSettle,fireStart,fireExtinguish,fireTag,pools,seaMetro,seabedMetroLegacy,futureCity,futureLegacy,onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,GRAND_FAMILIES,WONDER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,BOND_AT,BOND_BONUS,BOND_NAMES,bondLevel,staffTalk,SILVER_SHARDS,GOLD_SHARDS,DRAW_TABLE,PITY,FAITH_POUCH,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {buildAlienIsland,ALIEN_CHANCE,STELLAR_CHANCE,FIRE_SECONDS,FIRE_CHANCE,FIRE_COOLDOWN,fireEligible,fireBurning,fireSettle,fireStart,fireExtinguish,fireTag,pools,seaMetro,seabedMetroLegacy,futureCity,futureLegacy,onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,GRAND_FAMILIES,WONDER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,BOND_AT,BOND_BONUS,BOND_NAMES,bondLevel,staffTalk,SILVER_SHARDS,GOLD_SHARDS,DRAW_TABLE,PITY,FAITH_POUCH,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,dismissStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};

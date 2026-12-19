@@ -145,3 +145,76 @@ test('an old visit is remembered across the upgrade, and a second reset stops ad
   assert.equal(second.bonusStaff, undefined);
   assert.deepEqual(second.player.staff.map(s => s.id), first.player.staff.map(s => s.id));
 });
+
+test('dismiss only the selected staff member, credit earned faith once and preserve other residents', () => {
+  const run = fixture(['miko', 'miko']);
+  const before = run('bootstrap').player;
+  const [keep, target] = before.staff;
+  assert.ok(target.pending > 0);
+  const { player, island, dismissed } = run('dismissStaff', [], { id: target.id, pending: 500, collected: 600 }, now + 1000);
+  assert.equal(dismissed.id, target.id);
+  assert.equal(dismissed.collected, target.pending);
+  assert.equal(player.faith, before.faith + target.pending);
+  assert.deepEqual(player.shards, before.shards);
+  assert.deepEqual(player.staff, [keep]);
+  assert.equal(player.pendingFaith, keep.pending);
+  assert.deepEqual(shrineAnchors(island).flatMap(i => island.tiles[i].residents.map(r => r.id)), [keep.id]);
+  assert.throws(() => run('dismissStaff', [], { id: target.id }, now + 2000), /找不到/);
+  const saved = run('bootstrap', [], {}, now + 3000).player;
+  assert.equal(saved.faith, player.faith);
+  assert.deepEqual(saved.staff, [keep]);
+});
+
+test('dismiss frees a full shrine slot and retains role bond, gallery and discovery after the last dismissal', () => {
+  const run = fixture(['miko'], { faith: 5000, staffBond: { miko: 2 } });
+  const first = run('bootstrap').player.staff[0];
+  const talk = run('staffTalk', [], { id: first.id }, now + 1000);
+  assert.equal(talk.talk.unlocked[0].portrait, 1);
+  const empty = run('dismissStaff', [], { id: first.id }, now + 2000).player;
+  assert.deepEqual(empty.staff, []);
+  assert.equal(empty.pendingFaith, 0);
+  assert.equal(empty.staffBond.miko, 3);
+  assert.ok(empty.staffMet.includes('miko'));
+  let p = empty, t = now + 3000;
+  while (p.staffSlots && t < now + 30000) {
+    p = run('hire', [], { role: 'miko' }, t).player;
+    t += 1000;
+  }
+  assert.equal(p.staffSlots, false);
+  assert.equal(p.staff[0].bond, 0);
+  assert.equal(p.staff[0].pending, 0);
+  const vacancy = run('dismissStaff', [], { id: p.staff[0].id }, t).player;
+  assert.equal(vacancy.staffSlots, true);
+  assert.equal(vacancy.faith, p.faith);
+  const back = run('hire', [], { role: 'monk' }, t + 1000).player;
+  assert.equal(back.staffSlots, false);
+  assert.equal(back.staff.length, p.staff.length);
+});
+
+test('dismiss respects staff collection bonuses and the faith cap', () => {
+  const look = { hat: 'w_hat_crown', body: 'w_body_gold', hand: 'w_hand_fan' };
+  const wardrobe = Object.fromEntries(Object.values(look).map(k => [k, 1]));
+  for (const faith of [70, 999999, 1000000]) {
+    const run = fixture(['saio'], { faith, wardrobe, look });
+    const before = run('bootstrap').player;
+    const [m] = before.staff;
+    const after = run('dismissStaff', [], { id: m.id }, now + 1000);
+    assert.equal(after.dismissed.collected, Math.min(1000000 - before.faith, m.pending + Math.floor(m.pending * .15)));
+    assert.equal(after.player.faith, before.faith + after.dismissed.collected);
+  }
+});
+
+test('dismiss rejects unknown or missing ids, visitors and players without an island', () => {
+  const run = fixture(['monk']);
+  const before = run('bootstrap').player;
+  for (const id of [undefined, null, '', {}, 0, 'st-foreign']) {
+    assert.throws(() => run('dismissStaff', [], { id }), /請選擇|找不到/);
+  }
+  const after = run('bootstrap').player;
+  assert.deepEqual(after.staff, before.staff);
+  assert.equal(after.faith, before.faith);
+  const args = { id: before.staff[0].id };
+  const visiting = fixture(['monk'], { session: { id: 'visit', owner: 'other' } });
+  assert.throws(() => visiting('dismissStaff', [], args), /自己的島嶼/);
+  assert.throws(() => fixture()('dismissStaff', [], args), /自己的島嶼/);
+});

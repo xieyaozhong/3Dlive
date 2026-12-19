@@ -21,6 +21,7 @@ import * as K from './cores.js';
 import * as G from './kguest.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
+const staffPayout = (p, base, now) => base + Math.floor(base * (FX(p, now).staff || 0));
 // v273 好感度: each talk pays a little faith; a role's total bond unlocks her further portraits in the gallery.
 const TALK_FAITH = 3, ROLE_BOND_STEPS = [{ at: 3, faith: 30, portrait: 1 }, { at: 8, faith: 60, portrait: 2 }, { at: 15, faith: 100, portrait: 3 }];
 
@@ -509,10 +510,18 @@ export function handle(db, auth, d, now, rnd) {
       } else throw new GameError('invalid-argument', '未知兌換');
       break;
     }
+    case 'dismissStaff': {
+      C.ensure(p.island && !p.session, '請先回到自己的島嶼');
+      const staff = C.dismissStaff(p.island, d.id, now);
+      const collected = Math.max(0, Math.min(1000000 - p.faith, staffPayout(p, staff.pending, now)));
+      p.faith += collected;
+      result.dismissed = { ...staff, collected };
+      break;
+    }
     case 'collect': {
       C.ensure(p.island, '請先生成島嶼');
       const base = C.collectStaff(p.island, now); C.ensure(base > 0, '神職們還在累積信仰值，稍後再來');
-      const n = base + Math.floor(base * (FX(p, now).staff || 0)); p.faith = Math.min(1000000, p.faith + n); result.collected = n; if (n > base) result.collectedBonus = n - base;
+      const n = staffPayout(p, base, now); p.faith = Math.min(1000000, p.faith + n); result.collected = n; if (n > base) result.collectedBonus = n - base;
       break;
     }
     case 'wander': {
