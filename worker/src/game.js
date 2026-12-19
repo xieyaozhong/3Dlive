@@ -21,6 +21,8 @@ import * as K from './cores.js';
 import * as G from './kguest.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
+// v273 好感度: each talk pays a little faith; a role's total bond unlocks her further portraits in the gallery.
+const TALK_FAITH = 3, ROLE_BOND_STEPS = [{ at: 3, faith: 30, portrait: 1 }, { at: 8, faith: 60, portrait: 2 }, { at: 15, faith: 100, portrait: 3 }];
 
 export class GameError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -75,7 +77,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
-    freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
+    staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
     season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), mermaidToday: p.mermaidDay === C.day(now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
@@ -559,6 +561,20 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure((p.visits || []).length > 0, '完成第一次參拜後才能領取新手指引獎勵');
       p.faith = Math.min(C.MAX_FAITH ?? 1000000, p.faith + GUIDE_REWARD); p.guideReward = now; result.guideReward = GUIDE_REWARD;
       break;
+    case 'staffTalk': {
+      // v273 好感度. With an id: talk to that staff member; without: greet everyone not yet greeted today.
+      C.ensure(p.island && !p.session, '請先回到自己的島嶼');
+      const id = d.id ? String(d.id) : '', list = C.staffTalk(p.island, id, now);
+      C.ensure(list.length, id ? '今天已經聊過了，明天再來找她吧' : '今天已經和每一位都打過招呼了');
+      p.staffBond = { ...(p.staffBond || {}) }; let faith = 0; const unlocked = [];
+      for (const t of list) {
+        const b0 = p.staffBond[t.role] || 0, b1 = b0 + 1; p.staffBond[t.role] = b1; faith += TALK_FAITH; t.roleBond = b1;
+        const m = ROLE_BOND_STEPS.find(x => x.at === b1); if (m) { faith += m.faith; unlocked.push({ role: t.role, at: m.at, faith: m.faith, portrait: m.portrait }); }
+      }
+      p.faith = Math.min(1000000, p.faith + faith);
+      result.talk = { list, faith, unlocked };
+      break;
+    }
     case 'recyclePlan': { // read-only preview for the bulk recycle sheet
       result.plans = L.BULK_KEEP.flatMap(k => [0, 1].map(sc => { const x = L.bulkPlan(p, k, sc); return { keep: k, scope: sc, count: x.count, kinds: x.items.length, faith: x.faith }; }));
       break;
