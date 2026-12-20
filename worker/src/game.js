@@ -666,6 +666,7 @@ export function handle(db, auth, d, now, rnd) {
     case 'isleWish': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.grant(p, String(d.side || 'E'), String(d.id || ''), now, rnd); break; }
     case 'isleGift': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.gift(p, String(d.side || 'E'), String(d.id || ''), String(d.item || ''), now, rnd); break; }
     case 'islePet': { C.ensure(!p.session, '請回到自己的島上'); result.isleCat = I2.pet(p, String(d.side || 'E'), String(d.id || ''), now, rnd); break; } // v212 貓島
+    case 'isleRestyle': { C.ensure(!p.session, '請回到自己的島上'); result.isleRestyled = I2.restyle(p, String(d.side || 'E'), String(d.kind || '')); break; } // v282 換橋
     case 'isleTravel': { C.ensure(!p.session, '請回到自己的島上'); result.isleTravel = I2.setTravel(p, String(d.side || 'E'), String(d.mode || 'walk')); break; }
     case 'coreBuy': { C.ensure(p.island, '請先生成島嶼'); result.coreBought = K.buy(p, String(d.core || '')); break; }
     case 'coreRedeem': { result.coreRedeemed = K.redeem(p); break; }

@@ -181,7 +181,7 @@ function reRow(p, I) {
   const z = pickRow(p.island, I.side), c = laneCost(p.island, I.side, z);
   if (!c || z === I.row || now && c.cross >= now.cross) return false;
   const built = (I.link?.seg || []).filter(s => BUILT.has(s));
-  I.row = z; I.link = { seg: [] }; syncLink(p, I);
+  I.row = z; I.link = { seg: [], own: I.link?.own }; syncLink(p, I);
   for (let i = 0; i < Math.min(built.length, I.link.seg.length); i++) I.link.seg[i] = built[i];
   I.rev = (I.rev || 0) + 1;
   log(I, I.at, 'build', islandName(I) + '移到了一條開闊的水道，不再擋住海底設施；已經搭好的橋也一起搬了過來。');
@@ -646,11 +646,49 @@ export function build(p, side, kind, n) {
     else { if (p.faith < L.cost) break; p.faith -= L.cost; faith += L.cost; }
     I.link.seg[i] = kind; built++;
   }
+  if (built) { const own = ownOf(I); own[kind] = Math.max(own[kind] || 0, I.link.seg.filter(s => s === kind).length); }
   C.ensure(built, L.raise ? '填一格陸地需要 1 個升地方塊或 ' + L.cost + ' 信仰值' : '一格' + L.name + '需要 ' + L.cost + ' 信仰值');
   const done = linked(I);
   if (done) { for (const x of alive(I)) if (x.next < I.at) x.next = I.at + HOUR; log(I, I.at, 'build', islandName(I) + '和神社島連起來了！島民可以走過來參拜了。'); }
   I.rev++;
   return { side, kind, built, faith, raise, pieces, linked: done, left: I.link.seg.filter(s => !BUILT.has(s)).length };
+}
+// v282 換橋: the whole bridge can be changed to any style at any time. Going to a cheaper style is free; going to a dearer
+// one costs only the difference for each section, and drawn bridge sections (or 升地 blocks for land) cover a section in
+// full. Every style keeps a count of how many sections have ever been paid for in it (link.own), so switching back to a
+// style already paid for is free — up to that many sections. Broken or unbuilt sections are left for 蓋橋 to fill.
+function ownOf(I) {
+  if (!I.link.own || typeof I.link.own !== 'object') { const own = {}; for (const s of I.link.seg) if (BUILT.has(s)) own[s] = (own[s] || 0) + 1; I.link.own = own; }
+  return I.link.own;
+}
+function restylePlan(p, I, kind) {
+  const L = LINKS[kind], idx = I.link.seg.map((s, i) => BUILT.has(s) ? i : -1).filter(i => i >= 0), same = idx.filter(i => I.link.seg[i] === kind).length;
+  const other = idx.filter(i => I.link.seg[i] !== kind).map(i => ({ i, diff: Math.max(0, L.cost - LINKS[I.link.seg[i]].cost) })).sort((a, b) => b.diff - a.diff);
+  let free = Math.max(0, (ownOf(I)[kind] || 0) - same), pieces = 0, raise = 0, faith = 0, paid = 0;
+  let pc = p.shards?.['link_' + kind] || 0, rs = L.raise ? p.inventory?.raise || 0 : 0;
+  for (const x of other) {
+    if (free > 0) { free--; continue; }
+    if (!x.diff) continue;
+    paid++;
+    if (rs > 0) { rs--; raise++; } else if (pc > 0) { pc--; pieces++; } else faith += x.diff;
+  }
+  return { kind, total: idx.length, change: other.length, same, paid, faith, pieces, raise };
+}
+export function restyle(p, side, kind) {
+  const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); C.ensure(Object.hasOwn(LINKS, kind), '沒有這種橋');
+  syncLink(p, I); ownOf(I);
+  const plan = restylePlan(p, I, kind), L = LINKS[kind];
+  C.ensure(plan.total, '還沒有蓋好的橋，先蓋橋才能換樣式');
+  C.ensure(plan.change, '整座橋已經是' + L.name + '了');
+  C.ensure(p.faith >= plan.faith, '改成' + L.name + '需要 ' + plan.faith + ' 信仰值');
+  if (plan.pieces) p.shards = { ...p.shards, ['link_' + kind]: p.shards['link_' + kind] - plan.pieces };
+  if (plan.raise) p.inventory = { ...p.inventory, raise: p.inventory.raise - plan.raise };
+  p.faith -= plan.faith;
+  for (let i = 0; i < I.link.seg.length; i++) if (BUILT.has(I.link.seg[i])) I.link.seg[i] = kind;
+  I.link.own[kind] = Math.max(I.link.own[kind] || 0, plan.total);
+  log(I, I.at, 'build', '通往' + islandName(I) + '的' + plan.total + ' 格橋改成了' + L.name + '。');
+  I.rev++;
+  return { side, kind, name: L.name, ...plan, linked: linked(I) };
 }
 export function decide(p, id, help, now, rnd, force) {
   const I = isles(p).find(J => J.incidents.some(m => m.id === id)); C.ensure(I, '這件事已經過去了');
@@ -676,7 +714,7 @@ function islandView(p, I, now) {
     cats: (I.cats || []).map(c => ({ id: c.id, name: c.name, seed: c.seed, petted: c.pet === C.day(now), pets: c.pets || 0 })), catCap: catCap(I),
     fest: I.fest && I.fest.until > now ? I.fest.until : 0, mood: alive(I).length ? Math.round(alive(I).reduce((n, x) => n + (Number.isFinite(x.mood) ? x.mood : 60), 0) / alive(I).length) : 0,
     incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until, ...(n.shark ? { shark: n.shark } : {}) })),
-    link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I) }, log: I.log.slice(-30), memorial: I.memorial, stock: I.stock, take: I.take !== false,
+    link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I), own: { ...ownOf(I) }, restyle: Object.fromEntries(Object.keys(LINKS).map(k => [k, restylePlan(p, I, k)])) }, log: I.log.slice(-30), memorial: I.memorial, stock: I.stock, take: I.take !== false,
     growth: { perDay, progress: I.grow || 0, next: I.at + Math.ceil(Math.max(0, 1 - (I.grow || 0)) * 24 / perDay) * HOUR },
     bridgeCost: BRIDGE_COST, landCost: LAND_COST, takeChance: TAKE_CHANCE, links: LINKS,
   };
