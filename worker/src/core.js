@@ -903,10 +903,21 @@ const SURNAMES=['月城','朝倉','藤原','水瀨','白石','神代','九條','
 const GIVEN={miko:['小春','紗月','千鶴','鈴音','柚葉','雪乃','琴葉','美緒','結衣','綾音'],guji:['宗一','清彥','正臣','道真','重光','義隆'],negi:['蓮','悠真','颯太','修','誠','湊'],onmyoji:['晴明','夜鷹','星司','月詠','玄真'],monk:['空海','了然','慧明','玄覺','雲水','覺遠'],kagura:['千早','舞','鈴華','弥生','巴','桜子','楓','神楽'],gagaku:['奏','律','雅人','篁','笙太','詠'],yamabushi:['大峰','羽黒','英彥','剛覺','嶺雲','鐵心'],kitsune:['玉藻','葛葉','白銀','小稻','紅葉','狐月'],saio:['齋子','媛','弥榮','朝霧','白妙']};
 const shrineAnchors=island=>island.tiles.flatMap((a,i)=>a.o==='shrine'?[i]:[]);
 const staffCapacity=a=>Math.min(5,(a.complex?.size||1)+1);
+// v281 一位一種立繪: every staff member is given one portrait of her role (r.look) when she arrives — different from her
+// colleagues of the same role for as long as the role still has an unused portrait — and keeps it for good.
+// The numbers are how many portraits the client has for each role (STAFF_PORTRAITS in island.html).
+const STAFF_LOOKS={miko:4,kagura:2,kitsune:2,saio:2,negi:1,gagaku:2,yamabushi:2,monk:3,onmyoji:4,guji:3};
+function pickLook(island,role,seed,skip){
+  const n=STAFF_LOOKS[role]||1,used=new Array(n).fill(0);
+  for(const i of shrineAnchors(island))for(const r of island.tiles[i].residents||[])if(r!==skip&&r.role===role&&Number.isInteger(r.look))used[((r.look%n)+n)%n]++;
+  const low=Math.min(...used),free=[];for(let k=0;k<n;k++)if(used[k]===low)free.push(k);
+  return free[Math.abs(Math.floor(Number(seed)||0))%free.length];
+}
 function normalizeStaff(island,now){
   if(!island)return false;let changed=false;
   if(!Array.isArray(island.pets)){island.pets=[];changed=true}
   for(const i of shrineAnchors(island)){const a=island.tiles[i];if(!Array.isArray(a.residents)){a.residents=[];changed=true}for(const r of a.residents){if(!Number.isFinite(r.since)){r.since=now;r.xp=0;r.lastCollect=now;r.carry=0;changed=true}}}
+  for(const i of shrineAnchors(island))for(const r of island.tiles[i].residents){const n=STAFF_LOOKS[r.role]||1;if(!Number.isInteger(r.look)||r.look<0||r.look>=n){r.look=pickLook(island,r.role,r.seed,r);changed=true}}
   return changed;
 }
 function staffNames(island){return new Set(shrineAnchors(island).flatMap(i=>island.tiles[i].residents||[]).map(r=>r.name))}
@@ -917,7 +928,7 @@ function addStaff(island,role,seed,now){
   const used=staffNames(island),R=seedRandom(seed);let name='';
   for(let k=0;k<40&&(!name||used.has(name));k++){const g=GIVEN[role][Math.floor(R()*GIVEN[role].length)];name=['monk','yamabushi','kitsune'].includes(role)?g:SURNAMES[Math.floor(R()*SURNAMES.length)]+g}
   if(used.has(name))name+='・'+(used.size+1);
-  const r={id:'st-'+seed.toString(36),seed,role,name,since:now,xp:0,lastCollect:now,carry:0};
+  const r={id:'st-'+seed.toString(36),seed,role,name,since:now,xp:0,lastCollect:now,carry:0,look:pickLook(island,role,seed)};
   island.tiles[at].residents.push(r);
   return {...r,shrine:island.tiles[at].lore?.name||'神社'};
 }
@@ -937,7 +948,7 @@ function staffRate(r,now){return STAFF[r.role].rate*STAFF_LEVEL_BONUS[staffLevel
 function staffPending(r,now){const h=Math.min(STAFF_ACCRUE_HOURS,Math.max(0,(now-r.lastCollect)/3600000));return (r.carry||0)+h*staffRate(r,now)}
 function staffView(island,now){
   if(!island)return [];
-  return shrineAnchors(island).flatMap(i=>(island.tiles[i].residents||[]).filter(r=>Number.isFinite(r.since)).map(r=>{const lv=staffLevel(r,now);const bl=bondLevel(r);return {id:r.id,name:r.name,role:r.role,roleName:STAFF[r.role]?.name||r.role,shrine:island.tiles[i].lore?.name||'神社',bond:r.bond||0,bondLevel:bl,bondName:BOND_NAMES[bl-1],bondNext:BOND_AT[bl]??null,canTalk:r.talkDay!==day(now),level:lv.level,hours:Math.round(lv.hours*10)/10,nextLevelHours:lv.next,perHour:Math.round(staffRate(r,now)*100)/100,pending:Math.floor(staffPending(r,now)),full:(now-r.lastCollect)>=STAFF_ACCRUE_HOURS*3600000}}));
+  return shrineAnchors(island).flatMap(i=>(island.tiles[i].residents||[]).filter(r=>Number.isFinite(r.since)).map(r=>{const lv=staffLevel(r,now);const bl=bondLevel(r);return {id:r.id,name:r.name,role:r.role,look:r.look||0,roleName:STAFF[r.role]?.name||r.role,shrine:island.tiles[i].lore?.name||'神社',bond:r.bond||0,bondLevel:bl,bondName:BOND_NAMES[bl-1],bondNext:BOND_AT[bl]??null,canTalk:r.talkDay!==day(now),level:lv.level,hours:Math.round(lv.hours*10)/10,nextLevelHours:lv.next,perHour:Math.round(staffRate(r,now)*100)/100,pending:Math.floor(staffPending(r,now)),full:(now-r.lastCollect)>=STAFF_ACCRUE_HOURS*3600000}}));
 }
 // One talk a day per staff member: bond +1. Like 熟練度, a new bond level counts for the whole uncollected window.
 function staffTalk(island,id,now){
@@ -945,7 +956,7 @@ function staffTalk(island,id,now){
   for(const i of shrineAnchors(island))for(const r of island.tiles[i].residents||[]){
     if(!Number.isFinite(r.since)||(id&&r.id!==id)||r.talkDay===today)continue;
     const before=bondLevel(r);r.bond=(r.bond||0)+1;r.talkDay=today;const lv=bondLevel(r);
-    out.push({id:r.id,name:r.name,role:r.role,bond:r.bond,level:lv,levelName:BOND_NAMES[lv-1],up:lv>before,next:BOND_AT[lv]??null});
+    out.push({id:r.id,name:r.name,role:r.role,look:r.look||0,bond:r.bond,level:lv,levelName:BOND_NAMES[lv-1],up:lv>before,next:BOND_AT[lv]??null});
   }
   return out;
 }
@@ -1082,4 +1093,4 @@ function day(now){return new Date(now+8*3600000).toISOString().slice(0,10)}
 function resetDay(p,now){const d=day(now);if(p.rewardDay!==d){p.rewardDay=d;p.earnedToday=0;p.selfPrayed=false;p.visitedToday=[]}}
 // fx / hostFx: wardrobe set effects of the worshipper and of the shrine's owner. Set bonuses do not count toward the daily cap.
 function rewards(player,owner,self,now,fx={},hostFx={}){resetDay(player,now);const cap=100+(fx.cap||0);if(self){ensure(!player.selfPrayed,'今日已領取自己神社的信仰值');ensure(player.earnedToday+10<=cap,'今日獎勵已達上限');player.selfPrayed=true;addFaith(player,10);player.earnedToday+=10;const bonus=(fx.worship||0)+(fx.self||0);addFaith(player,bonus);return {visitor:10+bonus,owner:0,bonus}}resetDay(owner,now);ensure(!player.visitedToday.includes(owner.uid),'今日已領取這位好友的參拜獎勵');ensure(player.earnedToday+20<=cap,'今日獎勵已達上限');player.visitedToday.push(owner.uid);addFaith(player,20);player.earnedToday+=20;const bonus=(fx.worship||0)+(fx.visit||0);addFaith(player,bonus);const n=Math.min(15,Math.max(0,100+(hostFx.cap||0)-owner.earnedToday));addFaith(owner,n);owner.earnedToday+=n;const hostBonus=hostFx.host||0;addFaith(owner,hostBonus);return {visitor:20+bonus,owner:n+hostBonus,bonus,hostBonus}}
-export {buildAlienIsland,ALIEN_CHANCE,STELLAR_CHANCE,FIRE_SECONDS,FIRE_CHANCE,FIRE_COOLDOWN,fireEligible,fireBurning,fireSettle,fireStart,fireExtinguish,fireTag,pools,seaMetro,seabedMetroLegacy,futureCity,futureLegacy,onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,GRAND_FAMILIES,WONDER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,BOND_AT,BOND_BONUS,BOND_NAMES,bondLevel,staffTalk,SILVER_SHARDS,GOLD_SHARDS,DRAW_TABLE,PITY,FAITH_POUCH,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,dismissStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};
+export {buildAlienIsland,ALIEN_CHANCE,STELLAR_CHANCE,FIRE_SECONDS,FIRE_CHANCE,FIRE_COOLDOWN,fireEligible,fireBurning,fireSettle,fireStart,fireExtinguish,fireTag,pools,seaMetro,seabedMetroLegacy,futureCity,futureLegacy,onsenApproachRoutes,onsenScenery,buildSeabedIsland,SEABED_CHANCE,buildPeaksIsland,seabedShrine,seaRail,seaStacks,cityStreets,SHAPE_NAMES,FEATURE_NAMES,NATURE_THEMES,CITY_FAMILIES,buildSkyIsland,SKY_CHANCE,EVENTS,activeEvent,eventDraw,day,makeGoldIsland,buildIsland,TIERS,SHAPES,SILVER_FAMILIES,GRAND_FAMILIES,WONDER_FAMILIES,START_FAMILIES,goldDressPlan,goldDress,GOLD_FAMILIES,setFortunes,FORTUNE_GRADES,autoPlace,spotSize,TERRAINS,STAFF,STAFF_LEVEL_HOURS,STAFF_LEVEL_BONUS,STAFF_ACCRUE_HOURS,STAFF_SHARDS,STAFF_SHARD_ROLES,BOND_AT,BOND_BONUS,BOND_NAMES,bondLevel,staffTalk,STAFF_LOOKS,pickLook,SILVER_SHARDS,GOLD_SHARDS,DRAW_TABLE,PITY,FAITH_POUCH,PETS,PET_PRICE,PET_CAP,PET_SHARDS,normalizeStaff,addStaff,addPet,staffLevel,staffView,collectStaff,dismissStaff,freeShrine,shrineAnchors,pickWeighted,N,key,valid,items,COST_DRAW,COST_GENERATE,START_THEMES,EXPAND_FAMILIES,DISTRICTS,district,pickFamily,ensure,clone,seedRandom,makeIsland,expandIsland,place,draw,graph,entrances,distances,spawn,allShrinesReachable,rewards};

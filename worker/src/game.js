@@ -21,6 +21,15 @@ import * as K from './cores.js';
 import * as G from './kguest.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
+// v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
+function seenLooks(p) {
+  if (!p.island) return false; let changed = false; const seen = { ...(p.staffSeen || {}) };
+  for (const i of C.shrineAnchors(p.island)) for (const r of p.island.tiles[i].residents || []) {
+    if (!Number.isInteger(r.look)) continue; const list = seen[r.role] || [];
+    if (!list.includes(r.look)) { seen[r.role] = [...list, r.look].sort((a, b) => a - b); changed = true; }
+  }
+  if (changed) p.staffSeen = seen; return changed;
+}
 const staffPayout = (p, base, now) => base + Math.floor(base * (FX(p, now).staff || 0));
 // v273 好感度: each talk pays a little faith; a role's total bond unlocks her further portraits in the gallery.
 const TALK_FAITH = 3, ROLE_BOND_STEPS = [{ at: 3, faith: 30, portrait: 1 }, { at: 8, faith: 60, portrait: 2 }, { at: 15, faith: 100, portrait: 3 }];
@@ -78,7 +87,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
-    popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
+    popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
     season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), mermaidToday: p.mermaidDay === C.day(now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
@@ -239,7 +248,7 @@ export function handle(db, auth, d, now, rnd) {
     C.ensure(uidOk(uid), '無效帳號');
     const existing = db.get(uid);
     if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; if (I2.settle(existing, now, rnd, true)) existing._migrated = true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.coreUnknown = (existing.coreUnknown || 0) + 1; existing.shards = { ...(existing.shards || {}), core: (existing.shards?.core || 0) + 10 }; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.cores = { ...(existing.cores || {}), ...Object.fromEntries(Object.keys(K.CORES).map(k => [k, 2])) }; existing.inventory = { ...existing.inventory }; for (const k of ['ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos', 'lotus', 'shimenawa', 'omamori', 'ryubasin', 'taiko', 'postbox', 'vending', 'ramen', 'busstop', 'koinobori', 'takeakari', 'kadomatsu', 'kagamimochi', 'senbon', 'shinme', 'windmill', 'kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } if (Q.refresh(existing, now, rnd)) existing._migrated = true; const weekPrize = existing.island ? Soc.settleWeek(existing, (existing.friendIds || []).map(x => db.get(x)).filter(Boolean), now, rnd) : null; if (weekPrize) existing._migrated = true; const popPrize = existing.island ? Soc.popSettle(existing, (existing.friendIds || []).map(x => db.get(x)).filter(Boolean), now) : null; if (popPrize) existing._migrated = true;
-      const sign = X.signIn(existing, now, rnd); if (sign) { existing._migrated = true; stat(db, now, 'dau'); } if (X.dexUpdate(existing, now)) existing._migrated = true; const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}), ...(weekPrize ? { weekPrize } : {}), ...(popPrize ? { popPrize } : {}) }; }
+      const sign = X.signIn(existing, now, rnd); if (sign) { existing._migrated = true; stat(db, now, 'dau'); } if (X.dexUpdate(existing, now)) existing._migrated = true; if (seenLooks(existing)) existing._migrated = true; const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}), ...(weekPrize ? { weekPrize } : {}), ...(popPrize ? { popPrize } : {}) }; }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');
@@ -336,7 +345,7 @@ export function handle(db, auth, d, now, rnd) {
         if (x.kind === 'faith') p.faith = Math.min(C.MAX_FAITH || 1000000, p.faith + x.quantity);
         else if (x.kind === 'ticket') { const f = x.item === 'ticket' ? 'tickets' : x.item; p[f] = (p[f] || 0) + x.quantity; }
         else if (x.kind === 'staff') {
-          if (C.freeShrine(p.island) >= 0) { const h = C.addStaff(p.island, x.item, seed(), now); extra.hired = { role: h.role, name: h.name }; }
+          if (C.freeShrine(p.island) >= 0) { const h = C.addStaff(p.island, x.item, seed(), now); extra.hired = { role: h.role, name: h.name, look: h.look, shrine: h.shrine }; }
           else { p.shards = { ...p.shards, staff: (p.shards.staff || 0) + C.STAFF_SHARDS }; extra.converted = C.STAFF_SHARDS; }
         } else if (x.kind === 'pet') {
           if ((p.island.pets || []).length < C.PET_CAP) { const a = C.addPet(p.island, x.item, seed()); extra.adopted = { kind: a.kind, name: a.name }; }
@@ -856,7 +865,7 @@ export function handle(db, auth, d, now, rnd) {
       throw new GameError('invalid-argument', '未知操作');
   }
   L.syncLedger(p);
-  X.dexUpdate(p, now);
+  X.dexUpdate(p, now); seenLooks(p);
   { const fresh = A.tally(p, action, result, now); if (fresh) result.achNew = fresh; }
   write(p);
   commit();
