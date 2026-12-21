@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="290"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=290"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="291"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
+<link rel="manifest" href="./manifest.webmanifest?v=291"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
 #autoPanel{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px;padding:7px;border:1px solid #8f9f7855;border-radius:11px;background:#263e34}#autoPanel button,#autoPanel select{font:11px sans-serif;padding:7px 8px;border-radius:8px}#autoPanel select{background:#182f29;color:#e7e6cc;border:1px solid #71826c}#autoStart{background:#d8c59d;color:#26392d;font-weight:bold}#autoProgress{height:4px;flex:1 0 100%;background:#132823;border-radius:6px;overflow:hidden}#autoFill{height:100%;background:#d9bc80;width:0%;transition:width .2s}#tools{grid-template-columns:repeat(6,minmax(0,1fr));max-height:156px;overflow-y:auto;overscroll-behavior:contain}#tools button{min-height:44px}#autoText{font:10px sans-serif;color:#c4d6bd;margin-left:auto}#fireflyToggle.active{background:#d9d9a2;color:#293d2b}@media(min-width:750px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:125px}}@media(max-height:550px){#tools{grid-template-columns:repeat(9,minmax(0,1fr));max-height:92px}#autoPanel{padding:4px;margin-bottom:4px}#autoPanel button,#autoPanel select{padding:5px}#message{min-height:0;padding:5px 9px}} 
@@ -226,7 +226,50 @@ dialog.isle-art>button{width:100%;margin-top:8px;background:#e7d5ad;color:#1b392
 #isleWatchText{display:flex;flex-direction:column;flex:1;min-width:0}
 #isleWatchText span{opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #isleWatch button{width:auto;flex:none;min-height:0;margin:0;padding:7px 11px;border-radius:10px;font-size:12px}
-#dock .inside-dialog{padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#16110d;color:#f3e6c4}.inside-dialog::backdrop{background:#000c}.inside-dialog #insideCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.inside-top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none}.inside-top>*{pointer-events:auto}.inside-top button{flex:none;width:auto;padding:.4rem .9rem;font-size:.85rem}#insideName{font-weight:600;text-shadow:0 1px 4px #000c}.inside-panel{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(94vw,440px);box-sizing:border-box;padding:8px 12px;font-size:.92rem;border-radius:18px;background:#14100ce6;border:1px solid #ceae6e66;box-shadow:0 10px 28px #000a}.inside-panel h3{margin:.2rem 0}.inside-panel select{width:100%;margin:.4rem 0}.inside-acts{display:flex;gap:8px;margin-top:.5rem}.inside-acts button{flex:1}.inside-god{color:#ffe7a8;font-style:italic}.inside-panel>button{width:100%;margin-top:.5rem}#inspectBar{width:min(92vw,420px);box-sizing:border-box;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 150px);z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;max-width:min(96vw,460px);padding:8px 10px;border-radius:16px;background:#14231fe6;border:1px solid #ceae6e66;box-shadow:0 8px 24px #0006;backdrop-filter:blur(8px)}#inspectBar[hidden]{display:none}#inspectName{flex-basis:100%;text-align:center;color:#f3e6c4;font-weight:600;font-size:.95rem}#inspectBar button{flex:1 1 0;min-width:0;padding:.5rem .3rem;font-size:.85rem;white-space:nowrap}#inspectBar #inspectExit{flex-basis:100%}#inspectBar small{flex-basis:100%;text-align:center;color:#c9d6cf99;font-size:.72rem}body.clean #inspectBar{bottom:calc(env(safe-area-inset-bottom) + 24px)}#isleQuick{color:#cfeee6;border-color:#7fb8ae;background:#284843}
+#dock #insideDialog{box-sizing:border-box;position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#122621;color:#f4ebd6;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font:14px/1.5 "Microsoft JhengHei",sans-serif;text-align:left}
+#dock #insideDialog[open]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+#insideDialog::backdrop{background:#0b1815}
+#insideDialog .inside-top{grid-area:1/1;display:flex;gap:7px;align-items:center;padding:9px 14px;background:linear-gradient(115deg,#284038,#122720);border-bottom:1px solid #d5a46680}
+#insideName{font:700 17px/1.4 "Noto Serif TC",serif;color:#f6dca8;flex:1;min-width:0}
+#insideName small{display:block;color:#c6d4c7;font:12px/1.45 sans-serif}
+#dock #insideDialog button,#dock #insideDialog select{display:flex;flex:none;align-items:center;justify-content:center;min-width:0;min-height:40px;padding:6px 12px;width:auto;margin:0;border:1px solid #e6c98a55;background:#28463e;color:#eee9d7;border-radius:12px;font:600 14px/1.35 sans-serif;white-space:normal}
+#dock #insideDialog .inside-top button{font-size:13px;padding:7px 11px;min-height:38px}
+#dock #insideDialog #insideLeave{color:#f2d9ad;background:#142b24}
+#dock #insideDialog button:disabled{opacity:.56}
+#dock #insideDialog button:hover:not(:disabled),#dock #insideDialog button[aria-pressed=true]{border-color:#ffe1a3;filter:brightness(1.12)}
+#insideDialog .inside-stage{grid-area:2/1;position:relative;min-width:0;min-height:0;background:#281c22;overflow:hidden}
+#insideDialog #insideCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#insideDialog #insideCanvas:active{cursor:grabbing}
+#insideLine{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(90%,430px);padding:9px 15px;border:1px solid #debe8088;border-radius:14px;background:#10241eef;color:#fff0d7;pointer-events:none}
+#insideDialog .inside-panel{grid-area:3/1;box-sizing:border-box;max-height:43dvh;min-width:0;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(#203b33,#122820);border-top:1px solid #dfbd8088;padding:13px max(18px,calc(50% - 280px)) 16px}
+#insideDialog .inside-panel h3{font:700 19px/1.4 "Noto Serif TC",serif;letter-spacing:.08em;color:#f8dcaa;margin:0}
+#insideDialog .inside-panel p{font:14px/1.55 sans-serif;margin:6px 0 10px;color:#e0e7d9}
+#insideDialog .inside-panel p.inside-god{color:#f7cf98}
+.inside-head,.inside-acts{display:flex;gap:10px;align-items:center}
+.inside-head span{color:#d0c3a2;font:13px Georgia,serif;letter-spacing:.07em}
+.inside-progress{display:flex;gap:4px;margin-left:auto;width:39%}
+.inside-progress i{flex:1;height:4px;background:#ffffff29;border-radius:5px}
+.inside-progress .done{background:#91caac}.inside-progress .current{background:#f8ce83;box-shadow:0 0 6px #efc97355}
+#dock #insideDialog .inside-panel select{display:block;width:100%;margin:8px 0;color:#fff;appearance:auto}
+#dock #insideDialog .inside-panel button{width:100%;min-height:45px;font-size:15px}
+#dock #insideDialog .inside-acts button{flex:1}
+#dock #insideDialog .inside-panel .inside-primary{color:#372714;border-color:#ffdc9b;background:linear-gradient(150deg,#fce6b9,#deb371);font-weight:700;letter-spacing:.09em}
+#dock #insideDialog .inside-acts .inside-skip{flex:0 0 30%}
+@media(max-width:440px){
+ #insideDialog .inside-top{gap:5px;padding:8px 10px}
+ #dock #insideDialog .inside-top button{padding:5px 9px;font-size:12px}
+ #insideName{font-size:15px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #dock #insideDialog[open]{grid-template-columns:minmax(0,1fr) clamp(214px,33vw,312px);grid-template-rows:auto minmax(0,1fr)}
+ #insideDialog .inside-top{grid-column:1/-1;padding:5px 12px}
+ #insideName small{display:inline;margin-left:12px}
+ #insideDialog .inside-panel{grid-area:2/2;display:flex;flex-direction:column;justify-content:safe center;max-height:none;padding:12px 14px;border:0;border-left:1px solid #dfbd8066}
+ #insideDialog .inside-acts{flex-wrap:wrap}
+ #dock #insideDialog .inside-panel button{min-height:40px;padding:5px 7px}
+ #insideDialog .inside-progress{width:25%}
+}
+#inspectBar{width:min(92vw,420px);box-sizing:border-box;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 150px);z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;max-width:min(96vw,460px);padding:8px 10px;border-radius:16px;background:#14231fe6;border:1px solid #ceae6e66;box-shadow:0 8px 24px #0006;backdrop-filter:blur(8px)}#inspectBar[hidden]{display:none}#inspectName{flex-basis:100%;text-align:center;color:#f3e6c4;font-weight:600;font-size:.95rem}#inspectBar button{flex:1 1 0;min-width:0;padding:.5rem .3rem;font-size:.85rem;white-space:nowrap}#inspectBar #inspectExit{flex-basis:100%}#inspectBar small{flex-basis:100%;text-align:center;color:#c9d6cf99;font-size:.72rem}body.clean #inspectBar{bottom:calc(env(safe-area-inset-bottom) + 24px)}#isleQuick{color:#cfeee6;border-color:#7fb8ae;background:#284843}
 #top,#bottom{transition:opacity .35s ease}
 body.immerse #top,body.immerse #bottom{opacity:0;transition:opacity 1.3s ease}
 body.immerse #top,body.immerse #top *,body.immerse #bottom,body.immerse #bottom *{pointer-events:none!important}
@@ -770,9 +813,13 @@ button.staff-greet{background:linear-gradient(90deg,#b8456a,#e07f8c)!important;c
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=290">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v290</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v290</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="newsMenu">最新更新</button><button id="dexMenu">收藏圖鑑</button><button id="achMenu">成就與稱號</button><button id="storyMenu">主神物語</button><button id="clubMenu">結社</button><button id="commMenu">島民委託</button><button id="rankMenu">好友供台</button><button id="festMenu" hidden>節慶與節氣</button><button id="pushMenu">通知設定</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="powerSave" aria-pressed="false">省電模式 · 關</button><button id="langMenu">語言／Language：中文</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
-<div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="blessChip" hidden role="status"></div><div id="isleWatch" hidden role="status"></div><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><button id="emoteFab" hidden aria-label="表情"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7a5a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z"/><circle cx="8" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="12" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="16" cy="11.3" r=".6" fill="#7a5a2a"/></svg></button><div id="emoteTray" hidden role="menu" aria-label="表情"></div><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="stageHUD" hidden><div class="stage-info"><strong id="stageTitle">供台</strong><span class="stage-meter"><span id="stageCount"></span><b id="stageScore"></b><span id="stageGrade" class="work-grade" hidden></span></span><span id="stageTip"></span><span id="stageTheme"></span></div><div class="stage-actions"><button id="stageUndo">復原</button><button id="stageClear">清空</button><button id="stageAuto" class="stage-auto">一鍵生成</button><button id="stageLeave">離開</button><button id="stageOffer" class="stage-go">獻上</button></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><dialog id="insideDialog" class="inside-dialog" aria-label="神社內部"><canvas id="insideCanvas"></canvas><div class="inside-top"><span id="insideName"></span><button type="button" id="insideLeave">離開神殿</button></div><div id="insidePanel" class="inside-panel"></div></dialog><div id="inspectBar" hidden role="toolbar" aria-label="觀察"><span id="inspectName"></span><button type="button" id="inspectLeft" aria-label="向左轉">‹ 左轉</button><button type="button" id="inspectOut" aria-label="拉遠">拉遠</button><button type="button" id="inspectIn" aria-label="拉近">拉近</button><button type="button" id="inspectRight" aria-label="向右轉">右轉 ›</button><button type="button" id="inspectExit">回到全景</button><small>單指拖曳轉動 · 雙指拖曳平移 · 雙指捏合縮放</small></div><button id="isleQuick" hidden aria-label="島嶼與島民">島嶼</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><optgroup label="4×4 異域神社"><option value="parthenon">帕德嫩神廟</option><option value="tutPyramid">圖坦卡門金字塔</option><option value="mayaTemple">瑪雅大神廟</option><option value="mageTower">法師塔</option><option value="moai">復活島巨石陣</option><option value="olympus">奧林帕斯山神殿</option><option value="valhalla">北歐神話神殿</option><option value="taiwanTemple">台灣廟宇</option></optgroup><optgroup label="4×4 大神社"><option value="sunPhoenix">日輪鳳凰大社</option><option value="dragonFalls">蒼龍瀧宮</option><option value="foxGates">千本稻荷大社</option><option value="sakuraCloud">八重櫻大社</option><option value="snowCitadel">白峰雪宮</option><option value="lanternFair">宵祭大神社</option><option value="thunderDrum">雷鼓神宮</option><option value="tideTurtle">玄武鎮海大社</option></optgroup><optgroup label="庭園神社"><option value="lotusLake">蓮華水社</option><option value="teaSpring">竹泉茶社</option></optgroup><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="fujiCourt">藤霞神社</option><option value="starTower">星巡神宮</option><option value="crane">白鶴水宮</option><option value="windChime">風鈴神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="toolCats" role="group" aria-label="工具分類"></div><div id="tools"></div><p id="toolEmpty" hidden></p><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=291">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v291</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v291</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="newsMenu">最新更新</button><button id="dexMenu">收藏圖鑑</button><button id="achMenu">成就與稱號</button><button id="storyMenu">主神物語</button><button id="clubMenu">結社</button><button id="commMenu">島民委託</button><button id="rankMenu">好友供台</button><button id="festMenu" hidden>節慶與節氣</button><button id="pushMenu">通知設定</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="powerSave" aria-pressed="false">省電模式 · 關</button><button id="langMenu">語言／Language：中文</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
+<div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="blessChip" hidden role="status"></div><div id="isleWatch" hidden role="status"></div><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><button id="emoteFab" hidden aria-label="表情"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7a5a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z"/><circle cx="8" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="12" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="16" cy="11.3" r=".6" fill="#7a5a2a"/></svg></button><div id="emoteTray" hidden role="menu" aria-label="表情"></div><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="stageHUD" hidden><div class="stage-info"><strong id="stageTitle">供台</strong><span class="stage-meter"><span id="stageCount"></span><b id="stageScore"></b><span id="stageGrade" class="work-grade" hidden></span></span><span id="stageTip"></span><span id="stageTheme"></span></div><div class="stage-actions"><button id="stageUndo">復原</button><button id="stageClear">清空</button><button id="stageAuto" class="stage-auto">一鍵生成</button><button id="stageLeave">離開</button><button id="stageOffer" class="stage-go">獻上</button></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><dialog id="insideDialog" class="inside-dialog" aria-label="神社內部">
+<div class="inside-top"><span id="insideName"></span><button type="button" id="insideCenter" title="視角回正">回正</button><button type="button" id="insideWide">全景</button><button type="button" id="insideLeave">離開神殿</button></div>
+<div class="inside-stage"><canvas id="insideCanvas"></canvas><div id="insideLine" hidden role="status"></div></div>
+<div id="insidePanel" class="inside-panel" aria-live="polite"></div></dialog>
+<div id="inspectBar" hidden role="toolbar" aria-label="觀察"><span id="inspectName"></span><button type="button" id="inspectLeft" aria-label="向左轉">‹ 左轉</button><button type="button" id="inspectOut" aria-label="拉遠">拉遠</button><button type="button" id="inspectIn" aria-label="拉近">拉近</button><button type="button" id="inspectRight" aria-label="向右轉">右轉 ›</button><button type="button" id="inspectExit">回到全景</button><small>單指拖曳轉動 · 雙指拖曳平移 · 雙指捏合縮放</small></div><button id="isleQuick" hidden aria-label="島嶼與島民">島嶼</button><button id="friendsQuick">好友</button><button id="mailQuick" hidden aria-label="信箱">信箱</button><button id="cloudQuick" hidden aria-label="信仰商店">商店</button></div><div id="toolBody"><div class="bar"><span>島嶼工坊 · 自由建造</span><label>季節 <select id="season"><option value="auto" selected>隨機流轉</option><option value="spring">春 · 櫻</option><option value="summer">夏 · 森</option><option value="autumn">秋 · 楓</option><option value="winter">冬 · 雪</option></select></label></div><div id="cloudAutoBar" hidden><span id="cloudAutoText"></span><button id="cloudAutoSome">自動 5 個</button><button id="cloudAutoAll">全部自動</button></div><div id="autoPanel"><button id="autoStart">自動建構</button><select id="autoStyle" aria-label="自動建構模式"><option value="enrich">完善現有島嶼</option><option value="new">從海面造新島</option></select><select id="worldTheme" aria-label="新島地貌"><option value="random">隨機地貌</option><option value="mountain">山岳神域</option><option value="sea">海上神社</option><option value="lagoon">幽靜潟湖</option><option value="archipelago">群島秘境</option><option value="rice">梯田之鄉</option><option value="urban">都會神都</option><option value="royal">王都御苑</option><option value="cybercity">霓虹神都</option></select><select id="autoSpeed" aria-label="建造速度"><option value="slow">慢速</option><option value="normal" selected>正常</option><option value="fast">快速</option></select><button id="autoStop" disabled>停止</button><span id="autoText">待命</span><div id="autoProgress" role="progressbar" aria-label="建造進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="autoFill"></div></div></div><div id="shrineOptions"><label>神社規模 <select id="shrineSize" aria-label="神社規模"><option value="1">小型 1×1</option><option value="2">中型 2×2</option><option value="3">大型 3×3</option><option value="4">巨大神社 4×4</option></select></label><label>流派 <select id="shrineFamily" aria-label="神社流派"><option value="random">依地形隨機</option><optgroup label="4×4 異域神社"><option value="parthenon">帕德嫩神廟</option><option value="tutPyramid">圖坦卡門金字塔</option><option value="mayaTemple">瑪雅大神廟</option><option value="mageTower">法師塔</option><option value="moai">復活島巨石陣</option><option value="olympus">奧林帕斯山神殿</option><option value="valhalla">北歐神話神殿</option><option value="taiwanTemple">台灣廟宇</option></optgroup><optgroup label="4×4 大神社"><option value="sunPhoenix">日輪鳳凰大社</option><option value="dragonFalls">蒼龍瀧宮</option><option value="foxGates">千本稻荷大社</option><option value="sakuraCloud">八重櫻大社</option><option value="snowCitadel">白峰雪宮</option><option value="lanternFair">宵祭大神社</option><option value="thunderDrum">雷鼓神宮</option><option value="tideTurtle">玄武鎮海大社</option></optgroup><optgroup label="庭園神社"><option value="lotusLake">蓮華水社</option><option value="teaSpring">竹泉茶社</option></optgroup><option value="inari">千鳥稻荷</option><option value="sea">海上御殿</option><option value="mountain">山岳天宮</option><option value="forest">深森古社</option><option value="ruin">遺忘古祠</option><option value="gongen">金彩權現</option><option value="urban">都會大神社</option><option value="royal">皇城御社</option><option value="cyber">賽博神宮</option><option value="snow">雪國神社</option><option value="bamboo">竹影神社</option><option value="mirror">水鏡神社</option><option value="phantom">幻光神社</option><option value="fujiCourt">藤霞神社</option><option value="starTower">星巡神宮</option><option value="crane">白鶴水宮</option><option value="windChime">風鈴神社</option><option value="cave">岩窟神社</option><option value="caveMirror">水鏡洞神社</option><option value="caveDragon">龍穴神社</option><option value="caveHidden">隱世古社</option><option value="caveSeal">結界洞社</option></select></label><label>風格 <select id="shrineStyle" aria-label="神社風格"><option value="random">隨機</option><option value="simple">素雅</option><option value="ornate">華麗</option><option value="aged">古社</option><option value="ruin">荒廢</option><option value="sacred">神異</option></select></label><span>大型神社需連續平坦空地；海上亦可建造。洞窟僅由洞窟系神社生成。選神社工具再次點擊可換屋頂，指定流派可改建，清除任一附屬格會拆除整座。</span></div><div id="bridgeOptions" hidden><label>吊橋風格 <select id="bridgeStyle"><option value="wood">木板吊橋</option><option value="aged">古舊吊橋</option><option value="sacred">神域吊橋</option></select></label><span>點選兩端陸地，跨越 1–4 格水域或低地。</span></div><div id="toolCats" role="group" aria-label="工具分類"></div><div id="tools"></div><p id="toolEmpty" hidden></p><div id="hint">單指拖曳旋轉・雙指縮放・點擊建造・自動本機存檔</div></div></div></div>
 <dialog id="shrineDialog" aria-labelledby="bookTitle"><div class="bookHead"><h2 id="bookTitle">神社圖鑑</h2><button id="bookClose">關閉 ×</button></div><div id="guideDialog" class="action-guide" hidden></div><div id="bookContent" class="bookContent"></div></dialog>
 <script src="./vendor/qrcode-generator.js?v=137"></script><script type="module">
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js';
@@ -2053,100 +2100,467 @@ function insidePalette(d){const fam=d.complex?.family,t=d.divineType||d.type;
  if(['sea','water','seabed','mermaid'].includes(t))return {wood:0x4a3a30,pillar:0x2f5f7a,trim:0xcfd8de,floor:0x7a6650,wall:0x3c4a52,paper:0xeaf2f2};
  if(['fire','volcano','sun'].includes(t))return {wood:0x4a2a20,pillar:0xa3342a,trim:0xe8b25a,floor:0x6e4630,wall:0x4a2a22,paper:0xf8d8a0};
  return {wood:0x4e3a2c,pillar:0xa8392b,trim:0xd6b473,floor:0x8a6a4a,wall:0x5a4434,paper:0xf6e6c4}}
-function buildHall(sc,d,i){const pal=insidePalette(d),g=new T.Group();sc.add(g);const geos=[],mats=new Map();
- const mat=(c,e=0)=>{const k=c+':'+e;if(!mats.has(k))mats.set(k,new T.MeshStandardMaterial({color:c,roughness:.8,metalness:0,emissive:e?c:0,emissiveIntensity:e}));return mats.get(k)};
- const box=(c,x,y,z,sx,sy,sz,e=0,ry=0)=>{const m=new T.Mesh(G.box,mat(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.y=ry;g.add(m);return m};
- const cyl=(c,x,y,z,r,h,e=0,rz=0)=>{const m=new T.Mesh(G.shrineDisc||new T.CylinderGeometry(1,1,1,20),mat(c,e));m.position.set(x,y,z);m.scale.set(r,h,r);m.rotation.z=rz;g.add(m);return m};
- const ball=(c,x,y,z,r,e=0)=>{const m=new T.Mesh(G.ball||new T.SphereGeometry(1,16,12),mat(c,e));m.position.set(x,y,z);m.scale.setScalar(r);g.add(m);return m};
- // floor, walls, ceiling
- for(let k=0;k<10;k++)box(k%2?pal.floor:0x7a5c3e,-2.25+k*.5,-.02,0,.5,.04,6.4);
- box(0x9aa36a,0,.005,-2.05,3.2,.02,1.5);for(let k=0;k<4;k++)box(0x6f7a46,-1.2+k*.8,.017,-2.05,.02,.004,1.5);
- box(pal.wall,0,1.25,-3.2,5,2.6,.1);for(const s of [-1,1]){box(pal.wall,s*2.5,1.25,0,.1,2.6,6.4);
-  for(let k=0;k<4;k++){const z=-2.4+k*1.4;box(pal.paper,s*2.44,1.1,z,.02,1.1,1.0,.35);for(let q=0;q<4;q++)box(pal.wood,s*2.43,.55+q*.37,z,.02,.02,1.02);for(let q=0;q<5;q++)box(pal.wood,s*2.43,1.1,z-.5+q*.25,.02,1.12,.02)}}
- for(const s of [-1,1])for(let k=0;k<5;k++)box(pal.pillar,s*2.3,1.25,-3+k*1.45,.16,2.6,.16);
- box(pal.wood,0,2.55,0,5,.06,6.4);for(let k=0;k<6;k++)box(pal.wood,0,2.45,-2.8+k*1.1,5,.1,.1);
- // altar dais with steps, mirror, sakaki, offerings, candles
- box(pal.wood,0,.18,-2.55,2.6,.36,1.1);box(pal.trim,0,.365,-2.02,2.6,.02,.02);for(let k=0;k<2;k++)box(0x6a5240,0,.06+k*.12,-1.9+k*-.12,1.2,.12,.24);
- box(pal.wood,0,.5,-2.85,1.2,.3,.4);box(pal.trim,0,.66,-2.85,1.24,.02,.44);
- const mirror=cyl(0xe8eef2,0,1.05,-2.95,.22,.03,.55,Math.PI/2);mirror.rotation.set(Math.PI/2,0,0);box(pal.trim,0,.78,-2.95,.06,.24,.06);
- for(const s of [-1,1]){cyl(0x3a3a3a,s*.75,.5,-2.7,.07,.28);for(let k=0;k<5;k++)ball(0x3f7a3a,s*.75+(k-2)*.05,.75+Math.abs(k-2)*-.03,-2.7,.09);
-  box(0xf2ece0,s*.4,.42,-2.35,.24,.03,.24);box(pal.trim,s*.4,.39,-2.35,.2,.06,.2);ball(0xfdfaf2,s*.4,.47,-2.35,.06);
-  cyl(0xf6f2e6,s*1.1,.45,-2.35,.025,.18);const flame=ball(0xffc46a,s*1.1,.57,-2.35,.025,2);flame.userData.flicker=true;
-  const lp=new T.PointLight(0xffb866,1.6,4,1.6);lp.position.set(s*1.1,.7,-2.2);g.add(lp)}
- const shide=[];box(0xd8c48a,0,1.6,-1.95,2.4,.07,.07);for(let k=0;k<5;k++){const p=box(0xffffff,-1+k*.5,1.48,-1.94,.06,.2,.01);shide.push(p)}
- // gohei on a stand
- box(pal.trim,.95,.72,-2.85,.02,.6,.02);for(let k=0;k<4;k++)box(0xffffff,.95+(k%2?.03:-.03),.95-k*.08,-2.84,.05,.08,.005);
- // offering box (or incense burner) and the bell above it
- let box0;if(pal.taiwan){box0=cyl(0xb08a3a,0,.32,-1.15,.32,.36);cyl(0x8a6a2a,0,.52,-1.15,.36,.05);for(let k=0;k<3;k++)box(0xb84a2a,-.08+k*.08,.68,-1.15,.012,.3,.012)}
- else{box0=box(pal.wood,0,.3,-1.15,.9,.5,.5);for(let k=0;k<7;k++)box(0x2a1e18,-.36+k*.12,.56,-1.15,.04,.02,.5);box(pal.trim,0,.3,-.9,.92,.08,.01)}
- const bell=new T.Group();bell.position.set(0,2.4,-1.1);g.add(bell);const bb=ball(0xd6b05a,0,-.25,0,.13,.15);g.remove(bb);bell.add(bb);
- const rope=[];for(let k=0;k<3;k++){const r=new T.Mesh(G.box,mat([0xd8392b,0xf6f2ea,0x6a3fa0][k]));r.scale.set(.035,1.35,.035);r.position.set(-.04+k*.04,-1.05,0);bell.add(r);rope.push(r)}
- // hanging lanterns
- for(const s of [-1,1])for(let k=0;k<2;k++){const L=ball(pal.taiwan?0xd8302a:0xf2e2b8,s*1.8,1.85,-1.8+k*2.2,.16,.9);L.scale.y=.22;box(0x2a1e18,s*1.8,2.07,-1.8+k*2.2,.12,.02,.12);box(0x2a1e18,s*1.8,1.63,-1.8+k*2.2,.12,.02,.12);const pl=new T.PointLight(pal.taiwan?0xff7a4a:0xffd8a0,1.2,5,1.6);pl.position.set(s*1.8,1.7,-1.8+k*2.2);g.add(pl)}
- // a small water basin just inside the door
- box(0x7a7468,-1.6,.25,1.9,.5,.5,.4);box(0x4fa0b8,-1.6,.5,1.9,.42,.02,.32,.3);box(pal.wood,-1.45,.6,1.9,.28,.02,.03);
- // the doorway: a bright opening onto the island
- box(0xbfd8e8,0,1.05,3.18,1.6,2.1,.02,.8);for(const s of [-1,1])box(pal.pillar,s*.85,1.1,3.1,.14,2.2,.14);box(pal.pillar,0,2.2,3.1,1.84,.14,.14);
- return {g,bell,rope,shide,box:box0,basin:new T.Vector3(-1.6,.5,1.9),dispose(){for(const m of mats.values())m.dispose()}}}
-function openInside(i,viewOnly=''){const d=shrineDetails(i);if(!d)return;const dlg=$('insideDialog'),old=$('insideCanvas'),cv=document.createElement('canvas');cv.id='insideCanvas';old.replaceWith(cv); /* a fresh canvas: the last hall's context was released */
+function buildHall(sc,d,i){
+ const pal=insidePalette(d),tw=pal.taiwan,sea=pal.pillar===0x2f5f7a,
+  {M,shape,cord,bake}=figureStudio(),wood=pal.wood,red=pal.pillar,ink=0x25191b,gold=tw?0xffc64b:sea?0xf4d897:0xe8af52,
+  cloth=tw?0xa4231b:sea?0x174865:0x432655,roof=tw?0x814127:sea?0x203d48:0x242637,
+  owned=[],shide=[],flames=[],lanterns=[],TAU=Math.PI*2;
+ function group(parent=sc,x=0,y=0,z=0){const o=new T.Group();parent.add(o);o.position.set(x,y,z);return o}
+ const g=group(),lit=group(g),metal=group(g),bell=group(g,-.87,2.42,-1.21),mirror=group(g,0,1.28,-2.75);
+ const B=(c,x,y,z,w,h,l,p=g,rz=0,rx=0,ry=0)=>M(p,'box',c,x,y,z,w,h,l,rz,0,rx,ry);
+ const C=(c,x,y,z,r,h,p=g,rx=0)=>M(p,'cyl',c,x,y,z,r,h,r,0,0,rx);
+ const S=(c,x,y,z,r,h=r,l=r,p=g,rz=0)=>M(p,'ball',c,x,y,z,r,h,l,rz);
+ const R=(c,x,y,z,r,p=g,rx=0)=>M(p,'ring',c,x,y,z,r,r,r,0,0,rx);
+ const own=x=>{owned.push(x);return x};
+ function wash(c,x,y,z,w,h,opacity=.72,p=g){
+  const sprite=new T.Sprite(own(new T.SpriteMaterial({color:c,map:glowTex,transparent:true,opacity,depthWrite:false,blending:T.AdditiveBlending})));
+  p.add(sprite);sprite.position.set(x,y,z);sprite.scale.set(w,h,1);return sprite
+ }
+ const shadowMat=own(new T.MeshBasicMaterial({map:glowTex,color:0x180912,transparent:true,depthWrite:false,opacity:.96})),quad=own(new T.PlaneGeometry(1,1));
+ function shade(x,y,z,w,l){
+  const obj=new T.Mesh(quad,shadowMat);g.add(obj);obj.rotation.x=-Math.PI/2;obj.position.set(x,y,z);obj.scale.set(w,l,1);return obj
+ }
+ function flower(p,x,y,z,r,c=gold){
+  for(let j=0;j<6;j++){const a=TAU*j/6;S(c,x-Math.sin(a)*r*.56,y+Math.cos(a)*r*.56,z,r*.23,r*.44,r*.09,p,a)}
+  S(c,x,y,z+.005,r*.24,r*.24,r*.1,p)
+ }
+ // The entrance is an open cutaway. The two galleries are separate so a near wall can be culled as a unit.
+ const sides=[group(g),group(g)];
+ B(ink,0,-.09,.8,9,.12,10.2);
+ for(let j=-12;j<12;j++){
+  const x=(j+.5)*.355,c=(tw?[0x98523a,0x87452d,0x8e4833]:sea?[0x806651,0x896f54,0x91795c]:[0x926142,0x986847,0xa16e4c])[Math.abs(j)%3];
+  B(c,x,-.025,.9,.351,.05,10);
+  for(let k=0;k<4;k++)B(wood,x,.0025,-3.2+k*2.6+rng(i+j*673+k)*.89,.35,.001,.006);
+  for(let k=0;k<3;k++)B(0x815538,x+.29*(rng(j*47+k+21)-.5),.0025,rng(j*101+k+391)*4-2,.003,.001,rng(j+42+k)*1.6+.6)
+ }
+ const matTone=tw?0x852f29:sea?0x66868a:0x888451;
+ B(ink,0,.006,-1.96,4.38,.012,2.65);
+ for(let n=-3;n<3;n++)B(matTone,(n+.5)*.73,.014,-1.96,.706,.014,2.61);
+ const runner=tw?0xa32921:sea?0x195364:0x852532;
+ B(runner,0,.015,1.7,1.52,.024,4.97);
+ for(const s of [-1,1]){
+  for(const t of [.638,.695])B(gold,s*t,.028,1.7,t>.68?.026:.007,.002,4.96);
+  for(let k=0;k<32;k++)B(0xe2ae60,s*.664,.029,-.72+k*.15,.025,.002,.025,g,0,0,Math.PI/4)
+ }
+ // Painted shoji panels, timber lattice and coffered beams.
+ B(wood,0,1.84,-3.68,8.65,3.72,.13);
+ B(wood,0,3.75,1,8.65,.12,9.45);
+ for(let j=-4;j<=4;j++)B(ink,j*.93,3.62,1,.084,.13,9.3);
+ for(let j=0;j<8;j++)B(ink,0,3.6,-3.2+j*1.15,8.5,.17,.14);
+ // One softly backlit landscape shared by all the paper screens.
+ const sky=document.createElement('canvas');sky.width=sky.height=256;
+ const ctx=sky.getContext('2d'),fade=ctx.createLinearGradient(0,0,0,256);
+ fade.addColorStop(0,sea?'#7ebac8':tw?'#c77353':'#ce9c81');
+ fade.addColorStop(.58,sea?'#daf8e8':'#ffe6b2');fade.addColorStop(1,sea?'#659ba9':'#d99865');
+ ctx.fillStyle=fade;ctx.fillRect(0,0,256,256);
+ for(let j=0;j<3;j++){
+  ctx.beginPath();ctx.moveTo(0,256);
+  for(let x=0;x<=256;x++)ctx.lineTo(x,153+j*38+22*Math.sin(x*.021-j*1.8)+6*Math.cos(x*.076+j)+2*Math.sin(x*.34+j));
+  ctx.lineTo(256,256);ctx.fillStyle=sea?'rgba(15,78,99,.21)':'rgba(110,63,61,.21)';ctx.fill()
+ }
+ const skyMap=own(new T.CanvasTexture(sky));skyMap.colorSpace=T.SRGBColorSpace;
+ const paper=own(new T.MeshBasicMaterial({map:skyMap,toneMapped:false}));
+ function screen(p,x,z,rotation){
+  const o=group(p,x,0,z);o.rotation.y=rotation;
+  const panel=new T.Mesh(quad,paper);panel.scale.set(1.76,1.96,1);panel.position.set(0,1.62,.021);o.add(panel);
+  for(let k=-3;k<=3;k++)B(wood,k*.244,1.62,.041,.024,2,.028,o);
+  for(let k=0;k<=6;k++)B(wood,0,.66+k*.32,.043,1.75,k===3?.043:.023,.024,o);
+  for(const y of [.56,2.67,3.22])B(red,0,y,.05,1.92,.12,.13,o);
+  B(gold,0,2.64,.12,1.91,.015,.014,o)
+ }
+ function post(p,x,z,r){
+  C(red,x,1.81,z,r,3.62,p);
+  for(const [y,c,scale,h] of [[.115,ink,1.28,.23],[.265,gold,1.08,.05],[2.65,gold,1.1,.04],[2.78,ink,1.16,.18],[2.9,gold,1.23,.06]])C(c,x,y,z,r*scale,h,p);
+  for(let j=0;j<3;j++)B(j===1?gold:red,x,3+j*.151,z,r*(3.2+j*1.8),.14,.34,p)
+ }
+ for(const s of [-1,1]){
+  const side=sides[s===1?1:0];
+  B(wood,s*4.22,1.86,1,.13,3.8,9.4,side);
+  for(let j=0;j<5;j++)screen(side,s*4.1,-2.62+j*1.84,-s*Math.PI/2);
+  for(let j=0;j<6;j++)post(side,s*4.03,-3.54+j*1.84,.11);
+  screen(g,s*3.12,-3.52,0);post(g,s*2.2,-3.27,.132);
+  B(cloth,s*1.58,1.83,-3.53,1.04,2.84,.092);
+  for(const xx of [1.14,2.01])B(gold,s*xx,1.84,-3.47,.019,2.8,.016,metal);
+  for(const y of [1.32,2.53]){R(gold,s*1.58,y,-3.463,.215,metal);flower(metal,s*1.58,y,-3.443,.157)}
+ }
+ for(const y of [.47,2.83,3.4]){B(red,0,y,-3.4,8.34,.19,.22);B(gold,0,y-.068,-3.28,8.3,.02,.012,metal)}
+ // Tiered lacquered dais and gold-edged curved eaves.
+ shade(0,.022,-2.08,6.1,3.4);shade(0,.03,-.96,2,.96);
+ for(let k=0;k<3;k++){
+  const z=-2.63-k*.04,w=3.78-k*.1;
+  B(k===1?red:ink,0,.086+k*.125,z,w,.133,1.54-k*.04);
+  B(gold,0,.136+k*.125,z,w+.03,.023,1.56-k*.04,metal);
+  B(wood,0,.076+k*.116,-1.522-.175*k,1.54,.112,.19);B(gold,0,.131+k*.116,-1.605-k*.175,1.55,.016,.192,metal)
+ }
+ B(ink,0,1.36,-3.37,2.16,2.01,.14);B(tw?red:cloth,0,1.44,-3.27,1.76,1.81,.08);
+ for(let k=-5;k<6;k++)B(k%2?wood:ink,k*.165,1.38,-3.201,.017,1.84,.042);
+ for(const s of [-1,1]){
+  C(red,s*.87,1.405,-2.71,.085,2);
+  for(const y of [.47,.64,2.13,2.3])C(gold,s*.87,y,-2.71,.115,.064,metal);
+  for(let j=0;j<3;j++)B(j===1?gold:red,s*.87,2.22+j*.092,-2.72,.29+j*.114,.095,.37,j===1?metal:g);
+  for(let j=0;j<4;j++)B(j%2?red:wood,s*(.97+j*.065),1.54,-3.16,.064,1.31,.11)
+ }
+ B(red,0,2.37,-2.68,2.46,.16,.41);B(gold,0,2.314,-2.45,2.48,.027,.039,metal);
+ const roofLine=x=>.17*Math.pow(Math.abs(x)/1.46,3);
+ for(let j=-14;j<=14;j++){
+  const x=j*.1,y=2.49+roofLine(x);
+  B(ink,x,y,-2.66,.104,.091,1.2);
+  B(gold,x,y-.024,-2.047,.102,.026,.04,metal);
+  B(roof,x,y+.152,-2.399,.103,.092,.86,g,0,.35);
+  C(tw?0xb65428:0x353246,x,y+.183,-2.403,.045,.883,g,Math.PI/2+.35);
+  C(gold,x,y+.04,-1.985,.034,.027,metal,Math.PI/2)
+ }
+ B(roof,0,2.88,-2.86,2.73,.18,.36);B(gold,0,2.966,-2.84,2.78,.047,.29,metal);
+ for(const s of [-1,1]){
+  cord(g,gold,.038,[[1.10*s,2.95,-2.81],[1.47*s,3.01,-2.81],[1.61*s,3.22,-2.81]]);
+  cord(g,red,.07,[[0,2.95,-2.22],[s*.43,2.68,-2.22],[s*.8,2.56,-2.22]]);
+  cord(metal,gold,.025,[[0,3.03,-2.21],[s*.43,2.76,-2.21],[s*.8,2.64,-2.21]])
+ }
+ C(ink,0,2.73,-2.077,.168,.069,g,Math.PI/2);R(gold,0,2.73,-2.035,.162,metal);flower(metal,0,2.73,-2.014,.123);
+ // The mirror and gold sunburst share a plinth with the deity.
+ C(ink,0,.45,-2.505,.534,.113);C(gold,0,.503,-2.505,.51,.025,metal);
+ C(cloth,0,1.37,-3.142,.737,.064,g,Math.PI/2);
+ for(let j=0;j<32;j++){const a=j*TAU/32;B(gold,-Math.sin(a)*.595,1.37+Math.cos(a)*.595,-3.084,.016,j%2?.19:.31,.026,metal,a)}
+ R(gold,0,1.37,-3.09,.466,metal);
+ C(red,0,-.47,0,.077,.64,mirror);C(gold,0,-.707,0,.286,.094,mirror);
+ C(gold,0,0,0,.397,.09,mirror,Math.PI/2);C(sea?0xceffff:0xffebba,0,0,.053,.332,.028,mirror,Math.PI/2);
+ R(0xffedbd,0,0,.066,.304,mirror);flower(mirror,0,0,.08,.209,0xc58938);
+ for(const s of [-1,1]){
+  const x=1.308*s;
+  // Sakaki branches, fruit stands and votive candles.
+  shape(g,sea?0x91c7cc:0xd1c4aa,[[.406,.097,.097,x,-2.43],[.55,.145,.145,x,-2.43],[.67,.067,.067,x,-2.43],[.72,.077,.077,x,-2.43]]);
+  for(let j=-2;j<=2;j++){
+   const dx=j*.122;
+   cord(g,0x6e4a25,.011,[[x,.69,-2.43],[x+dx*.6,.91,-2.43],[x+dx,1.24-Math.abs(dx),-2.42]]);
+   for(let k=0;k<4;k++){const t=k%2?1:-1;M(g,'leaf',[0x498451,0x79a04c,0x407247,0xa2b665][k],x+dx*(.69+k*.114)+t*.053,.878+k*.092-Math.abs(dx)*.55,-2.39+k*.012,.039,.098,.021,-t*(.71+.15*k)-.45*dx)}
+  }
+  B(red,.695*s,.484,-2.11,.36,.149,.31);B(gold,.695*s,.563,-2.11,.406,.027,.342,metal);
+  C(0xfff5de,.695*s,.604,-2.11,.167,.053);
+  for(let k=0;k<3;k++)S(k===2?0xffbc34:0xfff1d9,.695*s+(k-1)*.089,.685+(k===1?.071:0),-2.11,.073);
+  for(const [x0,z0,h] of [[s*1.66,-2.15,.405],[s*1.145,-1.64,.022]]){
+   C(ink,x0,h+.059,z0,.118,.11);C(gold,x0,h+.231,z0,.033,.297,metal);C(gold,x0,h+.378,z0,.104,.045,metal);
+   C(0xffedc2,x0,h+.51,z0,.048,.237);
+   const f=group(lit,x0,h+.63,z0);M(f,'pine',0xff9c20,0,.071,0,.045,.148,.045);S(0xffed98,0,.052,.016,.023,.051,.025,f);flames.push(f);
+   wash(0xffb046,x0,h+.68,z0+.036,.57,.57,.64)
+  }
+ }
+ // Three-strand sacred rope high above faces, offset offering bell with a real tassel.
+ for(let n=0;n<3;n++){
+  const pts=[];for(let j=0;j<=100;j++){const x=(j-50)*.023,a=j*.86+n*TAU/3;pts.push([x,2.225+.112*x*x+.019*Math.cos(a),-2.133+.019*Math.sin(a)])}
+  cord(g,[0xb27b36,0xe6be76,0xf6d691][n],.021,pts,108)
+ }
+ for(let j=-2;j<=2;j++){
+  const x=j*.49,p=group(g,x,2.212+.112*x*x,-2.128);
+  for(let k=0;k<4;k++)B(tw?gold:0xfff8e9,k%2?.031:-.012,-.036-.045*k,.012*k,.06,.067,.008,p,k%2?.22:-.16);
+  shide.push(p)
+ }
+ function lantern(p,x,y,z,scale){
+  const l=group(p,x,y,z);l.scale.setScalar(scale);lanterns.push(l);
+  const paper=group(l);S(tw?0xff3618:0xffb555,0,0,0,.169,.237,.169,paper);paper.userData.light=true;
+  for(let j=-3;j<=3;j++){const u=j*.051;C(tw?0xbe2d22:0xd1783e,0,u,0,.17*Math.sqrt(1-u*u/.0562),.008,l)}
+  for(const s of [-1,1]){C(ink,0,s*.224,0,.106,.062,l);C(gold,0,s*.202,0,.112,.018,l)}
+  C(ink,0,.705,0,.012,.904,l);C(gold,0,-.316,0,.014,.126,l);S(red,0,-.412,0,.047,.117,.047,l);
+  flower(l,0,0,.167,.082,0x923221);wash(0xffb357,0,0,0,.97,1.04,.38,l)
+ }
+ for(const s of [-1,1]){lantern(g,1.645*s,1.91,-2.49,1.18);lantern(sides[s===1?1:0],3.48*s,2.19,-.69,1.16);lantern(sides[s===1?1:0],3.48*s,2.19,1.75,1.16)}
+ const offerings=group(g,0,0,-.965);
+ if(tw){
+  shape(offerings,0xb28035,[[.052,.244,.21],[.139,.203,.18],[.28,.441,.319],[.44,.363,.27],[.482,.393,.31]],24);
+  for(const s of [-1,1])R(gold,s*.404,.391,0,.107,offerings);
+  C(0x483330,0,.481,0,.329,.021,offerings);
+  for(let j=-1;j<=1;j++){B(0x972822,.067*j,.677,0,.013,.4,.013,offerings,-.09*j);S(0xff9742,j*.085,.877,0,.013,.015,.013,offerings)}
+ }else{
+  B(wood,0,.284,0,1.052,.435,.474,offerings);B(ink,0,.506,0,1.006,.014,.421,offerings);
+  for(let j=-5;j<=5;j++){B(0xaf7040,j*.09,.516,0,.038,.048,.439,offerings);B(0x875332,j*.09,.27,.242,.077,.316,.014,offerings)}
+  for(const y of [.092,.45]){B(ink,0,y,0,1.152,.069,.563,offerings);B(gold,0,y+.011,.286,1.16,.014,.015,offerings)}
+  for(const s of [-1,1]){B(ink,s*.475,.273,.261,.067,.348,.048,offerings);for(const h of [.165,.377])S(gold,s*.475,h,.295,.019,.02,.016,offerings)}
+ }
+ C(ink,0,.279,.304,.119,.024,offerings,Math.PI/2);R(gold,0,.279,.32,.115,offerings);flower(offerings,0,.279,.33,.083);
+ B(wood,-.87,2.464,-1.68,.116,.095,1.071);C(gold,0,-.073,0,.025,.155,bell);
+ S(0xe6a937,0,-.266,0,.161,.159,.161,bell);C(0xffcf63,0,-.284,0,.17,.036,bell);R(ink,0,-.398,0,.043,bell);
+ for(let j=0;j<3;j++){const points=[];for(let k=0;k<=56;k++){const a=k*.72+TAU*j/3;points.push([.021*Math.cos(a),-.42-k*.018,.021*Math.sin(a)])}cord(bell,[0xd3372b,0xffefd3,cloth][j],.023,points,62)}
+ C(gold,0,-1.427,0,.069,.064,bell);M(bell,'trunk',0xc44329,0,-1.536,0,.085,.16,.085);
+ const basin=group(g,-1.76,0,.94);
+ shade(-1.76,.004,.94,1.82,1.47);
+ for(const [y,w,h,l,c] of [[.068,.74,.136,.61,0x645f56],[.246,.508,.267,.425,0x746f68],[.42,.9,.192,.63,0x928b7a]])B(c,0,y,0,w,h,l,basin);
+ B(0x3da3af,0,.52,0,.788,.02,.51,basin);
+ for(const s of [-1,1]){B(0xb3a693,.431*s,.535,0,.063,.066,.66,basin);B(0xb3a693,0,.535,.289*s,.84,.066,.063,basin)}
+ C(0x59773c,-.302,.714,-.216,.042,.593,basin);C(0x91ab48,-.302,.935,-.083,.039,.34,basin,Math.PI/2);C(0x9dedee,-.302,.724,.076,.012,.39,basin);
+ for(let j=0;j<2;j++)R(0xa9efef,-.302,.535,.076,.035+.045*j,basin,Math.PI/2);
+ const dipper=group(basin,.104,.618,0);C(0xe5b268,-.126,0,0,.08,.087,dipper);B(0xe2b86e,.093,0,0,.362,.023,.027,dipper);
+ const lightPaint=own(new T.MeshBasicMaterial({vertexColors:true,toneMapped:false})),brass=own(new T.MeshStandardMaterial({vertexColors:true,metalness:.28,roughness:.4}));
+ const geos=bake();
+ g.traverse(o=>{if(o.isMesh&&o.parent===metal)o.material=brass;else if(o.isMesh&&(o.parent===lit||o.parent.userData.light))o.material=lightPaint});
+ for(const s of [-1,1]){const l=new T.PointLight(tw?0xffa26b:0xffca7d,2.25,5,1.8);l.position.set(1.56*s,1.65,-1.9);g.add(l)}
+ return {g,bell,shide,flames,sides,lanterns,shade,dipper,mirror,offerings,basin,dispose(){for(const a of [...geos,...owned])a.dispose()}}
+}
+function insideAvatar(color,look,height,player=false){
+ // Free both hands for the ritual without changing the saved outfit.
+ const a=buildAvatar(color,player?{...look,hand:null}:look,player);
+ a.root.userData.visitorRing.visible=false;a.root.updateMatrixWorld(true);
+ const bounds=new T.Box3();
+ a.root.traverseVisible(o=>{if(o.isMesh)bounds.expandByObject(o)});
+ const k=height/Math.max(.3,bounds.max.y-bounds.min.y);
+ a.root.scale.setScalar(k);a.ground=.032-k*bounds.min.y;
+ return a
+}
+function openInside(i,viewOnly=''){
+ const d=shrineDetails(i);if(!d||inside)return;
+ const dlg=$('insideDialog'),old=$('insideCanvas'),cv=document.createElement('canvas');
+ cv.id='insideCanvas';cv.tabIndex=0;cv.setAttribute('aria-label','神殿視角，可拖曳或用方向鍵調整，Home 回正');old.replaceWith(cv);
  let r;try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false})}catch(e){message('這台裝置無法顯示神社內部，請用一般參拜。');return}
- r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.1;
- const sc=new T.Scene();sc.background=new T.Color(0x16110d);sc.fog=new T.Fog(0x16110d,7,15);sc.add(new T.HemisphereLight(0xffe6c8,0x2a1e18,1.1));const key=new T.DirectionalLight(0xfff0d8,.9);key.position.set(1,4,3);sc.add(key);
- const hall=buildHall(sc,d,i),cam=new T.PerspectiveCamera(46,1,.05,40);
- const av=buildAvatar(friendColors[friendProfile().color],cloudMode?cloudPlayer?.look:null);av.root.userData.visitorRing.visible=false;sc.add(av.root);
- av.root.updateMatrixWorld(true);const bb=new T.Box3().setFromObject(av.root),H=Math.max(.3,bb.max.y-bb.min.y),k=1.05/H;av.root.scale.setScalar(k);av.root.position.set(0,0,2.7);av.root.rotation.y=Math.PI;
- // staff: each of the shrine's staff is inside on most days
- const staff=[];(tiles[i]?.residents||[]).slice(0,3).forEach((p,n)=>{if(insideRng(i,n+1)>.7)return;const s=buildAvatar(wanderColors[p.role]||0x8a6a3c,wanderLooks[p.role]||{},false);s.root.userData.visitorRing.visible=false;sc.add(s.root);s.root.scale.setScalar(k);const side=n%2?1:-1;s.root.position.set(side*(1.35+(n>1?.5:0)),0,-1.5+(n>1?.9:0));s.root.rotation.y=Math.PI+side*-.9;s.who=p;staff.push(s)});
- // the deity: when it has just shown itself here, or on some days
+ r.setPixelRatio(Math.min(1.8,devicePixelRatio||1));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.03;
+ const sc=new T.Scene();sc.background=new T.Color(0x281c23);sc.fog=new T.Fog(0x3d2530,8,16);
+ sc.add(new T.HemisphereLight(0xffe6ce,0x9b7964,1.04));
+ const key=new T.DirectionalLight(0xffecd9,1.27);key.position.set(-2,4,3);sc.add(key);
+ const fill=new T.DirectionalLight(0xabbcfc,.64);fill.position.set(2,3,-3);sc.add(fill);
+ const hall=buildHall(sc,d,i),cam=new T.PerspectiveCamera(46,1,.08,30);
+ const av=insideAvatar(friendColors[friendProfile().color],cloudMode?cloudPlayer?.look:null,1.095,true);
+ const home=new T.Vector3(-.23,av.ground,.16);
+ sc.add(av.root);av.root.position.set(home.x,av.ground,2.38);av.root.rotation.y=Math.PI;
+ av.shadow=hall.shade(0,.034,0,1.13,.79);
+ const staff=[];(tiles[i]?.residents||[]).slice(0,3).forEach((p,n)=>{
+  if(insideRng(i,n+1)>.7)return;
+  const s=insideAvatar(wanderColors[p.role]||0x8a6a3c,wanderLooks[p.role]||{},1.1);
+  const x=[-1.6,1.56,-2.18][n],z=[-1.43,-1.42,-.6][n];
+  sc.add(s.root);s.root.position.set(x,s.ground,z);s.root.rotation.y=Math.atan2(-x,.7-z);
+  s.shadow=hall.shade(x,.028,z,1.12,.82);s.who=p;staff.push(s)
+ });
  let god=null;const e={type:d.divineType||d.type,kami:d.kami[0],deity:d.deity};
- if(kamiActive&&kamiActive.shrine===i||insideRng(i,9)<.25){try{const root=new T.Group();sc.add(root);const m=buildDivineModel({...e,mode:'direct',seed:i},root);poseDivinity(m,.8);root.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(root),h2=Math.max(.2,b2.max.y-b2.min.y);root.scale.setScalar(1.3/h2);root.position.set(0,.36,-2.4);const halo=new T.PointLight(0xfff0c8,2.2,4,1.4);halo.position.set(0,1.3,-2.1);sc.add(halo);god={root,m,halo}}catch(err){console.error('inside deity',err)}}
- const label=$('insideName');label.textContent=d.name+(god?' · '+d.kami[0]+'在殿內':'');
- const fx=[];inside={i,d,r,sc,cam,hall,av,staff,god,e,yaw:.35,act:null,walk:{from:av.root.position.clone(),to:new T.Vector3(0,0,.05),t0:performance.now(),dur:2200},busy:true,fx,raf:0,events:new AbortController(),viewOnly};
- const opt={signal:inside.events.signal};let drag=null;
- cv.addEventListener('pointerdown',ev=>{cv.setPointerCapture(ev.pointerId);drag={x:ev.clientX,y:ev.clientY,yaw:inside.yaw,moved:false}},opt);
- cv.addEventListener('pointermove',ev=>{if(!drag)return;if(Math.abs(ev.clientX-drag.x)>5)drag.moved=true;inside.yaw=clamp(drag.yaw-(ev.clientX-drag.x)*.006,-1.2,1.2)},opt);
- cv.addEventListener('pointerup',ev=>{const was=drag;drag=null;if(!was||was.moved)return;insideTap(ev)},opt);
+ if(kamiActive&&kamiActive.shrine===i||insideRng(i,9)<.25){
+  try{
+   const root=new T.Group(),m=buildDivineModel({...e,mode:'direct',seed:i},root);
+   poseDivinity(m,.8);root.updateMatrixWorld(true);
+   const bounds=new T.Box3().setFromObject(root),scale=1.395/Math.max(.2,bounds.max.y-bounds.min.y);
+   root.scale.multiplyScalar(scale);root.position.set(0,.524-bounds.min.y*scale,-2.429);sc.add(root);
+   const halo=new T.PointLight(0xffcd78,.59,3,1.65);halo.position.set(0,1.36,-1.84);sc.add(halo);god={root,m,halo};hall.mirror.visible=false
+  }catch(err){console.error('inside deity',err)}
+ }
+ const label=$('insideName');label.textContent=d.name;label.append(node('small',god?d.kami[0]+'在殿內':d.kami[0]));
+ const I=inside={i,d,r,sc,cam,hall,av,home,staff,god,e,yaw:.31,tilt:0,wide:false,act:null,
+  walk:{from:av.root.position.clone(),to:home,t0:performance.now(),dur:1950},busy:true,raf:0,events:new AbortController(),viewOnly,project:new T.Vector3()};
+ const opt={signal:I.events.signal};let drag=null;
+ function reset(){I.yaw=.31;I.tilt=0;I.wide=false;$('insideWide').textContent='全景';$('insideWide').setAttribute('aria-pressed','false')}
+ function turn(y,t){I.yaw=clamp(y,-1.04,1.04);I.tilt=clamp(t,-.74,.78)}
+ reset();
+ $('insideCenter').onclick=reset;
+ $('insideWide').onclick=()=>{I.wide=!I.wide;$('insideWide').textContent=I.wide?'近景':'全景';$('insideWide').setAttribute('aria-pressed',String(I.wide))};
+ cv.addEventListener('pointerdown',ev=>{if(!ev.isPrimary)return;cv.setPointerCapture(ev.pointerId);drag={x:ev.clientX,y:ev.clientY,yaw:I.yaw,tilt:I.tilt,id:ev.pointerId,moved:false}},opt);
+ cv.addEventListener('pointermove',ev=>{
+  if(!drag||ev.pointerId!==drag.id)return;
+  const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+  if(Math.hypot(dx,dy)>5)drag.moved=true;
+  if(drag.moved)turn(drag.yaw-dx*2.65/Math.min(590,cv.clientWidth),drag.tilt+dy*.005)
+ },opt);
+ cv.addEventListener('pointercancel',()=>{drag=null},opt);
+ cv.addEventListener('pointerup',ev=>{if(!drag||ev.pointerId!==drag.id)return;const was=drag;drag=null;if(!was.moved)insideTap(ev)},opt);
+ cv.addEventListener('keydown',ev=>{
+  if(ev.key==='Home')reset();
+  else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(ev.key))turn(I.yaw+(ev.key==='ArrowRight'?.15:ev.key==='ArrowLeft'?-.15:0),I.tilt+(ev.key==='ArrowUp'?.14:ev.key==='ArrowDown'?-.14:0));
+  else return;ev.preventDefault();ev.stopPropagation()
+ },opt);
  $('insideLeave').onclick=closeInside;dlg.addEventListener('cancel',ev=>{ev.preventDefault();closeInside()},opt);
  if(!dlg.open)dlg.showModal();insidePanel();
- const loop=t=>{if(!inside)return;inside.raf=requestAnimationFrame(loop);insideFrame(t)};inside.raf=requestAnimationFrame(loop)}
-function insideTap(ev){const I=inside,cv=$('insideCanvas'),rc=cv.getBoundingClientRect(),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2((ev.clientX-rc.left)/rc.width*2-1,-(ev.clientY-rc.top)/rc.height*2+1),I.cam);
- for(const s of I.staff)if(ray.intersectObject(s.root,true).length){message((residentRoles[s.who.role]||'神職')+' · '+(s.who.name||'')+'：'+pick(['今天也有好多人來參拜呢。','請慢慢來，神明聽得見。','殿內很安靜，適合許願。','我剛把殿內打掃好了。'],Math.floor(performance.now()/997)));return}
- if(I.god&&ray.intersectObject(I.god.root,true).length){const o=KAMI_EXTRA[I.e.deity]?.oracles;message(I.d.kami[0]+'：'+(o?.length?o[Math.floor(Math.random()*o.length)]:'……（神明靜靜地看著你）'))}}
-function insideAct(kind,dur){if(!inside)return Promise.resolve();return new Promise(res=>{inside.act={kind,t0:performance.now(),dur,res}})}
-function insideFrame(now){const I=inside,t=now/1000,cv=$('insideCanvas'),w=cv.clientWidth||360,h=cv.clientHeight||480;
- if(cv.width!==Math.round(w*I.r.getPixelRatio())||cv.height!==Math.round(h*I.r.getPixelRatio())){I.r.setSize(w,h,false);I.cam.aspect=w/h;I.cam.setViewOffset(w,h,0,Math.round(h*.15),w,h);I.cam.updateProjectionMatrix()}
- const av=I.av;let swing=0,mode='idle';
- if(I.walk){const k=Math.min(1,(now-I.walk.t0)/I.walk.dur),e2=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;av.root.position.lerpVectors(I.walk.from,I.walk.to,e2);swing=Math.sin(t*9)*.55*(k<1?1:0);
-  const dx=I.walk.to.x-I.walk.from.x,dz=I.walk.to.z-I.walk.from.z;if(Math.hypot(dx,dz)>.01&&k<1)av.root.rotation.y=Math.atan2(dx,dz);if(k>=1){av.root.rotation.y=Math.PI;const done=I.walk.done;I.walk=null;if(!I.act)I.busy=false;insidePanel();done?.()}}
- let bow=0;const A=I.act;
- if(A){const k=Math.min(1,(now-A.t0)/A.dur),s2=Math.sin(Math.PI*k);
-  if(A.kind==='bow')bow=.95*s2;else if(A.kind==='clap')mode=Math.floor(k*6)%2?'pray':'idle';else if(A.kind==='pray')mode='pray';else if(A.kind==='bell'){mode='wave';I.hall.bell.rotation.z=.25*Math.sin(t*14)*s2}else if(A.kind==='offer'){mode='wave';if(!A.coin&&k>.3){A.coin=new T.Mesh(G.shrineDisc||new T.CylinderGeometry(1,1,1,16),new T.MeshStandardMaterial({color:0xf2c650,metalness:.6,roughness:.3,emissive:0x6a4a10}));A.coin.scale.set(.05,.01,.05);I.sc.add(A.coin)}if(A.coin){const q=Math.min(1,(k-.3)/.6);A.coin.position.set(av.root.position.x,1+.5*Math.sin(Math.PI*q),av.root.position.z-1.15*q-.1);A.coin.rotation.x=t*12}}
-  else if(A.kind==='wash')mode='pray';
-  if(k>=1){if(A.coin)I.sc.remove(A.coin);I.act=null;I.hall.bell.rotation.z=0;A.res()}}
- poseFigure(av,t,swing,mode);if(bow)av.body.rotation.x+=bow;
- for(const s of I.staff){poseFigure(s,t*.9+3,0,I.done?'pray':'idle');if(I.done)s.body.rotation.x+=.35*Math.max(0,Math.sin(t*1.4))}
- if(I.god){poseDivinity(I.god.m,t);I.god.halo.intensity=(I.done?3.4:2.2)+.4*Math.sin(t*2.2)}
- for(const p of I.hall.shide)p.rotation.z=.08*Math.sin(t*1.3+p.position.x*3);
- for(const r of I.hall.rope)r.rotation.z=I.hall.bell.rotation.z*.4;
- const tgt=new T.Vector3(av.root.position.x*.5-.1,.6,av.root.position.z-1.35),dist=3.4;
- I.cam.position.set(av.root.position.x+Math.sin(I.yaw)*dist,2.1,av.root.position.z+Math.cos(I.yaw)*dist);I.cam.lookAt(tgt);
- I.r.render(I.sc,I.cam)}
-const INSIDE_ACTS=[['wash',1600],['offer',1500],['bell',1700],['bow',1100],['clap',900],['pray',2200],['bow',1300]];
-async function insideStep(skip){const I=inside,w=worship;if(!I||I.busy||I.viewOnly||!validWorship()||w.done)return;const step=w.step,[kind,dur]=INSIDE_ACTS[step]||['bow',1000];I.busy=true;insidePanel();
- try{if(!skip){if(step===0){await insideWalk(new T.Vector3(-1.25,0,1.7));await insideAct(kind,dur);await insideWalk(new T.Vector3(0,0,.05))}else await insideAct(kind,dur)}
-  await advanceWorship(skip);if(worship?.done){I.done=true;label2()}}finally{if(inside){I.busy=false;insidePanel()}}}
-function label2(){const I=inside;if(!I)return;$('insideName').textContent=I.d.name+' · 參拜完成'}
-function insideWalk(to){return new Promise(res=>{inside.walk={from:inside.av.root.position.clone(),to,t0:performance.now(),dur:1300,done:res}})}
-function insidePanel(){const I=inside,box=$('insidePanel');if(!I)return;box.replaceChildren();const w=worship;
- if(I.viewOnly||!validWorship()||w.i!==I.i){box.append(node('h3','在殿內參觀'),node('p',I.viewOnly||'參拜已結束。','small'),node('p','可以拖曳畫面看看四周'+(I.staff.length?'，點神職和他們說說話':'')+(I.god?'，神明今天也在殿內':'')+'。','small'));const b=node('button','離開神殿');b.onclick=closeInside;box.append(b);return}
- if(w.done){const rw=w.cloudReward;box.append(node('h3','參拜完成'),node('p','祈願：'+(w.wish||'默默祈願'),'small'));if(rw)box.append(node('p',rw.visitor?'獲得 '+rw.visitor+' 信仰值'+(rw.owner?' · 島主獲得 '+rw.owner+' 信仰值':''):rw.notice||'本次未增加信仰值','stamp'));
-  if(I.god){const o=KAMI_EXTRA[I.e.deity]?.oracles;box.append(node('p',I.d.kami[0]+'微微點頭'+(o?.length?'：「'+o[Math.floor(insideRng(I.i,5)*o.length)]+'」':'。'),'inside-god'))}
-  const b=node('button','看御朱印與參拜結果');b.onclick=closeInside;box.append(b);return}
- const step=worshipSteps[w.step];box.append(node('p','第 '+(w.step+1)+' / '+worshipSteps.length+' 步','small'),node('h3',step.title),node('p',step.detail,'small'));
- if(w.step===5){const sel=node('select');sel.setAttribute('aria-label','祈願主題');for(const x of wishes){const o=node('option',x);o.value=x;sel.append(o)}sel.value=w.wish;sel.onchange=()=>w.wish=sel.value;box.append(sel)}
- const row=node('div',undefined,'inside-acts'),go=node('button',step.action+(step.repeat?' '+(w.taps+1)+' / '+step.repeat:''));go.disabled=I.busy;go.onclick=()=>insideStep(false);row.append(go);
- if(step.skip){const sk=node('button',step.skip,'kamiLink');sk.disabled=I.busy;sk.onclick=()=>insideStep(true);row.append(sk)}box.append(row)}
-function closeInside(){const I=inside;if(!I)return;inside=null;cancelAnimationFrame(I.raf);I.events.abort();try{I.av.dispose();for(const s of I.staff)s.dispose();I.hall.dispose();I.r.dispose();I.r.forceContextLoss?.()}catch(e){}const dlg=$('insideDialog');if(dlg.open)dlg.close();if(!I.viewOnly&&worship?.i===I.i)renderWorship()}
+ const loop=t=>{if(inside!==I)return;I.raf=requestAnimationFrame(loop);insideFrame(t)};I.raf=requestAnimationFrame(loop)
+}
+function insideSay(line){
+ const I=inside;if(!I)return;
+ const msg=$('insideLine');msg.textContent=line;msg.hidden=false;clearTimeout(I.timer);
+ I.timer=setTimeout(()=>{msg.hidden=true},4200)
+}
+function insideTap(ev){
+ const I=inside,rc=$('insideCanvas').getBoundingClientRect(),ray=new T.Raycaster();
+ ray.setFromCamera(new T.Vector2((ev.clientX-rc.left)/rc.width*2-1,-(ev.clientY-rc.top)/rc.height*2+1),I.cam);
+ let who=null,dist=Infinity;
+ for(const a of [I.av,...I.staff,I.god]){
+  if(!a?.root.visible)continue;
+  const hit=ray.intersectObject(a.root,true).find(x=>x.object.visible);
+  if(hit&&hit.distance<dist){dist=hit.distance;who=a}
+ }
+ if(!who||who===I.av)return;
+ if(who===I.god){const o=KAMI_EXTRA[I.e.deity]?.oracles||kamiThemes[I.e.type]?.oracles;
+  insideSay(I.d.kami[0]+'：'+(o?.length?pick(o,Math.floor(performance.now()/997)):'……（神明靜靜地看著你）'));return}
+ insideSay((residentRoles[who.who.role]||'神職')+' · '+(who.who.name||'')+'：'+pick(['今天也有好多人來參拜呢。','請慢慢來，神明聽得見。','殿內很安靜，適合許願。','我剛把殿內打掃好了。'],Math.floor(performance.now()/997)))
+}
+// Fit the altar, worshipper and active prop to the actual canvas, independently of the ritual controls.
+// Work in camera space so the near player's feet and the far shrine roof stay in frame on rotation.
+function insideCamera(I,w,h){
+ const {cam,av,hall,project:p}=I,a=av.root.position;
+ const wash=clamp((-a.x-.23)/1.05,0,1)*clamp((a.z-.16)*4,0,1),ring=clamp((.16-a.z)/.95,0,1);
+ const entry=clamp((a.z-.16)/2.22,0,1)*(1-wash);
+ // Ease to an oblique view of the hands. Keep the player's viewing angle for the return walk.
+ const yaw=I.yaw*(1-.89*(wash+ring))-.595*wash+.855*ring;
+ const dx=-.1-wash*1.12-.31*ring,dz=-1.26+entry*1.21+wash*1.37;
+ const dist=5.04+entry*.93,cy=2.67+I.tilt*(1-.55*wash)+.48*wash;
+ cam.position.set(dx+Math.sin(yaw)*dist,cy,dz+Math.cos(yaw)*dist);
+ cam.lookAt(dx,1.18-.25*wash,dz);cam.updateMatrixWorld(true);
+ const aspect=w/h;
+ let l=Infinity,b=Infinity,r=-Infinity,t=-Infinity;
+ function point(x,y,z){
+  p.set(x,y,z).applyMatrix4(cam.matrixWorldInverse);
+  const u=p.x/-p.z,v=p.y/-p.z;l=Math.min(l,u);r=Math.max(r,u);b=Math.min(b,v);t=Math.max(t,v)
+ }
+ const half=I.wide?2.24:1.16-.63*wash-.5*ring;
+ for(const s of [-1,1]){
+  point(a.x+.47*s,.0,a.z+.126);point(a.x+.47*s,1.18,a.z);
+  point(s*half,.4,-2.34);point(s*half,2.88-.7*wash,-2.65);
+  point(s*.61,.06,-.75);
+  if(ring>0)point(a.x+ring*(.16+.23*s),1.18+1.14*ring,-1.21);
+  if(I.wide)point(s*2.45,0,-.64);
+  if(wash>0)point(a.x+wash*(s*.49-.48),.42,a.z-.42)
+ }
+ point(0,3.05-.83*wash,-2.69);
+ const height=Math.max((t-b)*(I.wide?1.27:1.115),(r-l)*1.105/aspect,.48);
+ const cx=(l+r)/2,cy0=(t+b)/2;
+ cam.fov=Math.atan(height*.5)*360/Math.PI;
+ cam.setViewOffset(w,h,h*cx/height,-h*cy0/height,w,h);
+ // Entire near galleries are removed before the eye crosses the pillars. No doorway on the camera side.
+ hall.sides[0].visible=cam.position.x> -3.09;hall.sides[1].visible=cam.position.x<3.09;
+ // Check occluders against sightlines to faces, including while walking to the basin.
+ const obstructs=(x,z,rad,tx,tz)=>{
+  const vx=cam.position.x-tx,vz=cam.position.z-tz,k=((x-tx)*vx+(z-tz)*vz)/(vx*vx+vz*vz);
+  return k>.03&&k<1.05&&Math.hypot(x-tx-k*vx,z-tz-k*vz)<rad
+ };
+ hall.bell.visible=!obstructs(-.87,-1.21,.41,0,-2.43)&&(ring>.65||!obstructs(-.87,-1.21,.23,a.x,a.z));
+ for(const s of I.staff){
+  const {x,z}=s.root.position;
+  s.root.visible=s.shadow.visible=!(ring>.53&&x<0&&z<-1)&&!obstructs(x,z,.51,a.x,a.z)&&!obstructs(x,z,.55,0,-2.43)
+ }
+}
+function insideAct(I,kind,dur){return new Promise(res=>{I.act={kind,t0:performance.now(),dur,res}})}
+function insideWalk(I,x,z,face){
+ return new Promise(res=>{I.walk={from:I.av.root.position.clone(),to:new T.Vector3(x,I.av.ground,z),t0:performance.now(),dur:Math.max(440,Math.hypot(I.av.root.position.x-x,I.av.root.position.z-z)*660),face,res}})
+}
+function insideFrame(now){
+ const I=inside,{av,hall}=I,t=now/1000,cv=$('insideCanvas'),w=Math.max(1,cv.clientWidth),h=Math.max(1,cv.clientHeight);
+ if(I.w!==w||I.h!==h){I.r.setSize(w,h,false);I.w=w;I.h=h}
+ let swing=0,mode='idle',bow=0;
+ if(I.walk){
+  const path=I.walk,k=clamp((now-path.t0)/path.dur,0,1),blend=k*k*(3-2*k);
+  av.root.position.lerpVectors(path.from,path.to,blend);swing=Math.sin(t*10)*.51*Math.sin(Math.PI*k);
+  av.root.rotation.y=Math.atan2(path.to.x-path.from.x,path.to.z-path.from.z);
+  if(k>=1){av.root.rotation.y=path.face??Math.PI;I.walk=null;if(path.res)path.res();else{I.busy=false;insidePanel()}}
+ }
+ av.shadow.position.set(av.root.position.x,.033,av.root.position.z);
+ const A=I.act,k=A?clamp((now-A.t0)/A.dur,0,1):0,u=Math.sin(Math.PI*k);
+ if(A){
+  if(A.kind==='bow')bow=.91*u*u;
+  if(A.kind==='pray')mode='pray';
+  if(A.kind==='wash'){mode='pray';bow=.35*u}
+  if(A.kind==='offer'&&k>.29){
+   if(!A.coin){
+    A.coin=new T.Mesh(G.shrineDisc,new T.MeshStandardMaterial({color:0xffce55,metalness:.46,roughness:.3,emissive:0x8b460d}));
+    A.coin.scale.set(.055,.01,.055);I.sc.add(A.coin)
+   }
+   const v=clamp((k-.29)/.57,0,1);
+   A.coin.position.set(-.33*(1-v),.89+.38*Math.sin(Math.PI*v)-.44*v*v,-.15-.83*v);
+   A.coin.rotation.x=v*Math.PI*4;A.coin.visible=v<1
+  }
+ }
+ poseFigure(av,t,swing,mode);
+ av.body.position.z=0;
+ if(bow){
+  av.body.rotation.x=bow;av.body.position.z=-.196*Math.sin(bow);av.body.position.y+=.196*(1-Math.cos(bow));
+  for(const leg of av.legs)leg.rotation.x-=bow;
+  av.neck.rotation.x=.13*u
+ }
+ if(A){
+  if(A.kind==='wash'){
+   const q=Math.min(1,u*1.85),lift=Math.max(0,(u-.54)/.46),ladle=hall.dipper;
+   for(let j=0;j<2;j++){av.arms[j].rotation.set(-(1.23+lift*(j?.26:0))*q,0,(j?-.29:.37)*q);av.fore[j].rotation.set(-.93*q,0,0)}
+   ladle.rotation.set(0,-.62*q,-.31*lift);
+   const palm=av.fore[1].localToWorld(I.project.set(0,-.083,.017)).sub(hall.basin.position);
+   const grip=A.grip||(A.grip=new T.Vector3());
+   palm.sub(grip.set(.222,0,0).applyQuaternion(ladle.quaternion));
+   ladle.position.set(.104,.618,0).lerp(palm,q)
+  }
+  if(A.kind==='clap'){
+   const raise=Math.min(1,u*2.45),gap=1-Math.pow(u,5);
+   for(let j=0;j<2;j++){const side=j?1:-1;av.arms[j].rotation.set(-.89*raise,0,side*(.28*gap-.46*(1-gap)));av.fore[j].rotation.set(-1.12*raise,0,-side*.34*raise)}
+  }
+  if(A.kind==='bell'||A.kind==='offer'){
+   const ring=A.kind==='bell',q=Math.min(1,u*2.55),hand=ring?0:1,sway=Math.sin(k*4*Math.PI)*u;
+   av.arms[hand].rotation.set(-(ring?1.73+.12*sway:1.68)*q,0,(ring?.14+.19*sway:.14)*q);
+   av.fore[hand].rotation.set(-(ring?.62:.52)*q,0,(ring?0:.25)*q);
+   if(ring){
+    // The rope pivots from the beam. Follow the palm even when sleeves or headwear change avatar scale.
+    const v=av.fore[hand].localToWorld(I.project.set(0,-.084,.016)).sub(hall.bell.position);
+    const down=A.down||(A.down=new T.Vector3(0,-1,0));
+    v.multiplyScalar(q).addScaledVector(down,1.51*(1-q));
+    hall.bell.scale.y=v.length()/1.51;hall.bell.quaternion.setFromUnitVectors(down,v.normalize())
+   }
+  }
+  if(k>=1){
+   if(A.coin){I.sc.remove(A.coin);A.coin.material.dispose()}
+   I.act=null;hall.bell.rotation.set(0,0,0);hall.bell.scale.y=1;A.res()
+  }
+ }
+ for(const s of I.staff){poseFigure(s,t*.9+3,0,I.done?'pray':'idle');if(I.done)s.body.rotation.x+=.24*Math.max(0,Math.sin(t*1.4))}
+ if(I.god){poseDivinity(I.god.m,t);I.god.halo.intensity=(I.done?1.24:.55)+.13*Math.sin(t*2.2)}
+ for(const p of hall.shide)p.rotation.z=.056*Math.sin(t*1.3+p.position.x*3);
+ for(const f of hall.flames){f.scale.y=.92+.14*Math.sin(t*9+f.position.x*38);f.rotation.z=.1*Math.sin(t*7+f.position.z*14)}
+ insideCamera(I,w,h);
+ I.r.render(I.sc,I.cam)
+}
+const INSIDE_ACTS=[['wash',1450],['offer',1450],['bell',1640],['bow',1100],['clap',800],['pray',2100],['bow',1330]];
+async function insideStep(skip){
+ const I=inside,w=worship;
+ if(!I||I.busy||I.viewOnly||!validWorship()||w.done||w.i!==I.i||cloudMode&&cloudBusy)return;
+ const step=w.step,[kind,dur]=INSIDE_ACTS[step];if(skip&&!worshipSteps[step].skip)return;
+ I.busy=true;insidePanel();
+ const current=()=>inside===I&&worship===w&&validWorship();
+ try{
+  if(!skip){
+   if(kind==='wash')await insideWalk(I,-1.28,1.48,Math.PI+.69);
+   if(kind==='bell')await insideWalk(I,-1.03,-.79,Math.PI-.64);
+   if(!current())return;
+   await insideAct(I,kind,dur);
+   if(!current())return;
+   if(kind==='wash'||kind==='bell')await insideWalk(I,I.home.x,I.home.z,Math.PI)
+  }
+  if(!current())return;
+  I.saving=cloudMode&&step===worshipSteps.length-1;
+  if(I.saving){$('insideLeave').disabled=true;insidePanel()}
+  await advanceWorship(skip);
+  if(!current())return;
+  if(w.done){I.done=true;$('insideName').textContent=I.d.name+' · 參拜完成'}
+  else if(I.saving)insideSay('參拜尚未完成，請再試一次。')
+ }finally{if(inside===I){I.saving=false;$('insideLeave').disabled=false;I.busy=false;insidePanel()}}
+}
+function insidePanel(){
+ const I=inside,box=$('insidePanel');if(!I)return;box.replaceChildren();const w=worship;
+ function title(s){box.append(node('h3',s))}
+ function line(s){box.append(node('p',s,'small'))}
+ function back(s){const b=node('button',s,'inside-primary');b.onclick=closeInside;box.append(b)}
+ if(I.viewOnly||!validWorship()||w.i!==I.i){
+  title('在殿內參觀');line(I.viewOnly||'參拜已結束。');
+  line('拖曳調整視角'+(I.staff.length?'，點神職交談':'')+(I.god?'，點主神聽神諭':'')+'。');back('離開神殿');return
+ }
+ if(w.done){
+  const rw=w.cloudReward;title('參拜完成');line('祈願 · '+(w.wish||'默默祈願'));
+  if(rw)line(rw.visitor?'獲得 '+rw.visitor+' 信仰值'+(rw.owner?' · 島主獲得 '+rw.owner+' 信仰值':''):rw.notice||'本次未增加信仰值');
+  if(I.god){const o=KAMI_EXTRA[I.e.deity]?.oracles;box.append(node('p',I.d.kami[0]+'微微點頭'+(o?.length?'「'+o[Math.floor(insideRng(I.i,5)*o.length)]+'」':'。'),'inside-god'))}
+  back('看御朱印與參拜結果');return
+ }
+ const step=worshipSteps[w.step],head=node('div',undefined,'inside-head'),progress=node('div',undefined,'inside-progress');
+ for(let j=0;j<worshipSteps.length;j++)progress.append(node('i',undefined,j<w.step?'done':j===w.step?'current':''));
+ head.append(node('h3',step.title),node('span',(w.step+1)+' / '+worshipSteps.length),progress);box.append(head);
+ line(step.detail);
+ if(w.step===5){const sel=node('select');sel.setAttribute('aria-label','祈願主題');for(const x of wishes){const o=node('option',x);o.value=x;sel.append(o)}sel.value=w.wish;sel.disabled=I.busy;sel.onchange=()=>w.wish=sel.value;box.append(sel)}
+ const row=node('div',undefined,'inside-acts'),go=node('button',I.saving?'參拜結算中…':I.walk&&!I.walk.res?'步入神殿…':step.action+(step.repeat?' '+(w.taps+1)+' / '+step.repeat:''),'inside-primary');
+ go.disabled=I.busy;go.onclick=()=>insideStep(false);row.append(go);
+ if(step.skip){const sk=node('button',step.skip,'inside-skip');sk.disabled=I.busy;sk.onclick=()=>insideStep(true);row.append(sk)}box.append(row)
+}
+function closeInside(){
+ const I=inside;if(!I||I.saving)return;
+ inside=null;cancelAnimationFrame(I.raf);I.events.abort();clearTimeout(I.timer);$('insideLine').hidden=true;
+ I.act?.res();I.walk?.res?.();I.act?.coin?.material.dispose();
+ $('insideCenter').onclick=$('insideWide').onclick=null;
+ I.av.dispose();for(const s of I.staff)s.dispose();I.hall.dispose();
+ for(const geo of I.god?.m.geometries||[])geo.dispose();
+ I.r.dispose();I.r.forceContextLoss?.();
+ const dlg=$('insideDialog');if(dlg.open)dlg.close();if(!I.viewOnly&&worship?.i===I.i)renderWorship()
+}
 
 /* v290 連島: a linked friend's island is drawn small in a corner of the sea (NE, SW, SE), joined to yours by a 吊橋,
    石橋 or 海底隧道. Islanders from both sides walk across and back. Tap the far island or its bridge to visit. */
@@ -12650,7 +13064,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=290;
+ const MORINIWA_RELEASE=291;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -13887,7 +14301,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=290')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=291')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -13895,7 +14309,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=290'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=291'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
