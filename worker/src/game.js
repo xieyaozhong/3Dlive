@@ -20,6 +20,7 @@ import * as I2 from './isle2.js';
 import * as K from './cores.js';
 import * as G from './kguest.js';
 import * as HC from './homecore.js';
+import * as LK from './links.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
@@ -87,7 +88,7 @@ function publicPlayer(p, now) {
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
-    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now), ...HC.view(p, now),
+    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now), ...HC.view(p, now), ...LK.view(p, now),
     popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, shrineSwap: p.island ? C.replaceInfo(p.island, new Set(Object.keys(L.ledger(p).shrines).map(Number))) : null, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
@@ -266,6 +267,9 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'visitSync') return syncVisit(db, uid, d, now);
   if (action === 'guestSync') { const p = read(uid); return { guests: guestView(p, now) }; }
 
+  // v290 連島: the linked friends' islands, read-only and light (no player state is sent back).
+  if (action === 'linkIslands') { const p = db.get(uid); C.ensure(p, '請先登入'); return { linkIslands: LK.islands(p, db, W.publicLook) }; }
+
   if (action === 'friends') {
     const p = db.get(uid); C.ensure(p, '請先登入');
     const ids = [...new Set([...p.friendIds, ...p.incoming, ...p.outgoing])];
@@ -297,6 +301,7 @@ export function handle(db, auth, d, now, rnd) {
   else if (action === 'friendNote' && p.noteTicket?.host) other = read(p.noteTicket.host);
   else if (['emaWall', 'emaWrite', 'emaPray'].includes(action) && p.session?.owner) other = read(p.session.owner);
   else if (action === 'stageVote') other = read(String(d.uid || ''));
+  else if (['linkInvite', 'linkAccept', 'linkCut', 'linkStyle'].includes(action)) other = db.get(String(d.uid || '')) ? read(String(d.uid || '')) : null;
   else if (action === 'redGive' || action === 'lanternBless' || action === 'qixiCard' || action === 'clubInvite') other = read(String(d.uid || ''));
   else if (['fairPlay', 'fairDice', 'fairSnack', 'procession', 'emote', 'spirit'].includes(action) && p.session?.owner) other = read(p.session.owner);
 
@@ -677,6 +682,13 @@ export function handle(db, auth, d, now, rnd) {
     case 'jfStyle': { C.ensure(!p.session, '請回到自己的島上'); C.ensure(p.island, '請先生成島嶼'); const i = Number(d.i), a = p.island.tiles[i];
       C.ensure(Number.isInteger(i) && a && ['jfhouse', 'jfstall'].includes(a.o), '這一格不是九份老屋或攤販'); const v = Number(d.v), max = a.o === 'jfhouse' ? C.JF_HOUSE_STYLES : C.JF_STALLS.length;
       C.ensure(Number.isInteger(v) && v >= 0 && v < max, '沒有這種樣式'); a.v = v; p.revision++; result.jfStyle = { i, o: a.o, v }; break; }
+    // v290 連島: invite a friend to join islands, accept, decline, cut, or change the bridge.
+    case 'linkInvite': { const r = LK.invite(p, other, String(d.kind || ''), now); result.link = r; write(other); notify(other, 'gifts', r.linked ? p.name + ' 和你的神社島連起來了' : p.name + ' 想把神社島和你的連起來', r.linked ? '打開「好友」看看兩座島之間的' + LK.KINDS[r.kind] + '。' : '打開「好友」接受或婉拒連島邀請。', 'link'); break; }
+    case 'linkAccept': { C.ensure(other, '找不到這位好友'); const r = LK.accept(p, other, now); result.link = r; write(other); notify(other, 'gifts', p.name + ' 接受了連島', '兩座神社島之間有了' + LK.KINDS[r.kind] + '，島民可以走過去了。', 'link'); break; }
+    case 'linkDecline': { result.link = LK.decline(p, String(d.uid || '')); break; }
+    case 'linkCut': { result.link = LK.cut(p, other, String(d.uid || '')); if (other) write(other); break; }
+    case 'linkStyle': { result.link = LK.restyle(p, other, String(d.kind || '')); write(other); break; }
+    case 'linkFrom': { result.link = LK.from(p, String(d.uid || ''), String(d.at || ''), I2.isles(p).map(I => I.side || 'E')); break; }
     // v286 本島核心: a core on the shrine island grows its coast into the sea.
     case 'homeCore': { C.ensure(!p.session, '請回到自己的島上'); result.homeCore = HC.install(p, String(d.core || ''), now, rnd); break; }
     case 'homeCoreOff': { C.ensure(!p.session, '請回到自己的島上'); result.homeCoreOff = HC.remove(p); break; }
