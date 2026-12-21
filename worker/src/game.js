@@ -87,7 +87,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now),
-    popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
+    popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, shrineSwap: p.island ? C.replaceInfo(p.island, new Set(Object.keys(L.ledger(p).shrines).map(Number))) : null, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
     season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), mermaidToday: p.mermaidDay === C.day(now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), crowns: p.crowns || 0, signStreak: p.signDay === C.day(now) || p.signDay === C.day(now - 86400000) ? p.signStreak || 0 : 0,
@@ -474,7 +474,19 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(p.island && p.faith >= C.COST_GENERATE, '需要 120 信仰值');
       p.faith -= C.COST_GENERATE; p.tickets++;
       break;
+    case 'replaceShrine': {
+      // v283: a 神社生成券 rebuilds the original shrine as a different one. The player's bond with its 主神 (personality,
+      // offerings, works, story read) is kept under the shrine's new name.
+      C.ensure(p.island && !p.session, '請先回到自己的島嶼');
+      C.ensure(p.tickets > 0, '需要神社生成券');
+      const x = C.replaceShrine(p.island, seed(), new Set(Object.keys(L.ledger(p).shrines).map(Number)), d._testFamily || null);
+      p.island = x.island; p.tickets--; p.revision++; invalidateSession(p);
+      if (x.oldName !== x.name) for (const k of ['deities', 'storyRead']) if (p[k] && Object.hasOwn(p[k], x.oldName)) { const o = { ...p[k], [x.name]: p[k][x.oldName] }; delete o[x.oldName]; p[k] = o; }
+      result.replaced = { shrine: x.shrine, family: x.family, from: x.from, name: x.name, oldName: x.oldName };
+      break;
+    }
     case 'expand': {
+      C.ensure(false, '追加神社已改成「更換原本的神社」，請重新整理遊戲後再使用生成券');
       C.ensure(p.island && p.tickets > 0, '需要神社生成券');
       const x = C.expandIsland(p.island, seed(), d._testFamily || null, new Set(Object.keys(L.ledger(p).paid).map(Number)));
       p.island = x.island; p.tickets--; p.revision++; result.shrine = x.shrine; result.family = x.family; invalidateSession(p);
