@@ -5,7 +5,7 @@ import * as C from './core.js';
 export const PLAY_COST = 5, PLAYS = 8, SNACK_COST = 8, DICE_COST = 10, DICE_DAILY = 5, PROC_FAITH = 25, PLAY_GAP = 6000;
 export const SNACK_MIN = 20, SNACK_PCT = .1, SNACK_CAP = 2 * 3600000;
 export const GAMES = { marble: { name: '打彈珠', max: 500, prize: 'marbleBoard' }, balloon: { name: '射氣球', max: 15, prize: 'balloonBunch' }, ring: { name: '套圈圈', max: 5, prize: 'fairBear' } };
-export const SNACKS = { taro: '芋圓', fishball: '魚丸湯', kueh: '草仔粿', tanghulu: '糖葫蘆' };
+export const SNACKS = { taro: '芋圓', fishball: '魚丸湯', kueh: '草仔粿', tanghulu: '糖葫蘆', peanut: '花生捲冰淇淋' };
 export const FAIR_BLOCKS = ['sausageCart', 'marbleBoard', 'balloonBunch', 'fairBear'];
 export function tier(game, score) {
   if (game === 'marble') return score >= 300 ? 3 : score >= 150 ? 2 : score >= 60 ? 1 : 0;
@@ -13,6 +13,8 @@ export function tier(game, score) {
   return score >= 3 ? 3 : score >= 2 ? 2 : score >= 1 ? 1 : 0;
 }
 export const hasFair = isl => !!isl?.tiles?.some(t => t.o === 'shrine' && t.complex?.family === 'taiwanTemple');
+// v287: a 九份攤販 on the island is a stall too (games, snacks and the sausage dice; the procession stays the temple's).
+export const hasStalls = isl => hasFair(isl) || !!isl?.tiles?.some(t => t.o === 'jfstall');
 const daily = (p, key, now) => { const d = C.day(now); p[key] = p[key]?.day === d ? p[key] : { day: d, n: 0, at: 0 }; return p[key]; };
 const addFaith = (p, n) => { p.faith = Math.max(0, Math.min(1000000, (p.faith || 0) + n)); };
 const give = (p, k, q = 1) => { p.inventory = { ...p.inventory, [k]: (p.inventory?.[k] || 0) + q }; };
@@ -26,7 +28,7 @@ function eat(p, n, now) {
 // A round of a game. The page runs the game; the server checks the score's range, charges, pays by tier,
 // and keeps it to eight rounds a day.
 export function play(p, host, game, score, now, rnd) {
-  C.ensure(hasFair(host?.island), '這座島沒有廟口攤販');
+  C.ensure(hasStalls(host?.island), '這座島沒有廟口攤販');
   const G = GAMES[game]; C.ensure(G, '沒有這個遊戲');
   score = Math.round(Number(score)); C.ensure(Number.isFinite(score) && score >= 0 && score <= G.max, '分數不對');
   const f = daily(p, 'fair', now);
@@ -43,7 +45,7 @@ export function play(p, host, game, score, now, rnd) {
 // The sausage stand: buy a sausage and roll three dice against the boss. Win and you get two; three of a kind
 // gets three, and the boss throws in a 香腸攤車 of your own.
 export function dice(p, host, now, rnd) {
-  C.ensure(hasFair(host?.island), '這座島沒有香腸攤');
+  C.ensure(hasStalls(host?.island), '這座島沒有香腸攤');
   const d = daily(p, 'dice', now);
   C.ensure(d.n < DICE_DAILY, '老闆說今天的香腸賣完了，明天請早');
   C.ensure((p.faith || 0) >= DICE_COST, '信仰值不夠買香腸');
@@ -57,7 +59,7 @@ export function dice(p, host, now, rnd) {
 }
 // The other food stalls: one of each a day.
 export function snack(p, host, kind, now) {
-  C.ensure(hasFair(host?.island), '這座島沒有小吃攤');
+  C.ensure(hasStalls(host?.island), '這座島沒有小吃攤');
   C.ensure(Object.hasOwn(SNACKS, kind), '沒有這種小吃');
   const s = daily(p, 'snacks', now); s.kinds ||= [];
   C.ensure(!s.kinds.includes(kind), '今天已經吃過' + SNACKS[kind] + '了');

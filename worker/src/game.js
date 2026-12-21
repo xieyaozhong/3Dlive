@@ -673,6 +673,10 @@ export function handle(db, auth, d, now, rnd) {
       break;
     }
     case 'isleCore': { C.ensure(!p.session, '請回到自己的島上'); result.isleInstalled = I2.install(p, String(d.side || ''), String(d.core || '')); break; }
+    // v287 九份老屋與攤販: the owner picks a house's style or what a stall sells (free).
+    case 'jfStyle': { C.ensure(!p.session, '請回到自己的島上'); C.ensure(p.island, '請先生成島嶼'); const i = Number(d.i), a = p.island.tiles[i];
+      C.ensure(Number.isInteger(i) && a && ['jfhouse', 'jfstall'].includes(a.o), '這一格不是九份老屋或攤販'); const v = Number(d.v), max = a.o === 'jfhouse' ? C.JF_HOUSE_STYLES : C.JF_STALLS.length;
+      C.ensure(Number.isInteger(v) && v >= 0 && v < max, '沒有這種樣式'); a.v = v; p.revision++; result.jfStyle = { i, o: a.o, v }; break; }
     // v286 本島核心: a core on the shrine island grows its coast into the sea.
     case 'homeCore': { C.ensure(!p.session, '請回到自己的島上'); result.homeCore = HC.install(p, String(d.core || ''), now, rnd); break; }
     case 'homeCoreOff': { C.ensure(!p.session, '請回到自己的島上'); result.homeCoreOff = HC.remove(p); break; }

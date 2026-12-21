@@ -39,7 +39,7 @@ export const KINDS = {
   woodcutter: { name: '樵夫', like: ['tree', 'pine', 'bamboo', 'maple', 'ginkgo', 'willow', 'deadTree', 'palm'], gift: 2, names: ['阿松', '木助', '竹丸', '杉作', '樵吉', '楓太'] },
   gardener: { name: '花匠', like: ['flower', 'sakura', 'hydrangea', 'iris', 'camellia', 'wisteria', 'sunflower', 'lavender', 'cosmos', 'shroomCluster', 'fairyRing', 'candyTree', 'cloudPuff', 'seaGrass', 'cactus'], gift: 3, names: ['花子', '小菊', '櫻音', '藤乃', '蘭丸', '椿'] },
   mason: { name: '石匠', like: ['rock', 'stonewall', 'lamp', 'jizo', 'zen', 'crystal', 'geode', 'crystalSpire', 'hokora', 'moonStone'], gift: 3, names: ['石松', '岩吉', '砂丸', '石子', '磐太', '玉石'] },
-  merchant: { name: '商人', like: ['shop', 'stall', 'chochin', 'maneki', 'jflantern', 'ramen', 'vending', 'tent', 'jars', 'lollipop', 'cupcake'], gift: 4, names: ['金助', '錢丸', '商吉', '福太', '阿市', '千兩'] },
+  merchant: { name: '商人', like: ['shop', 'stall', 'jfstall', 'chochin', 'maneki', 'jflantern', 'ramen', 'vending', 'tent', 'jars', 'lollipop', 'cupcake'], gift: 4, names: ['金助', '錢丸', '商吉', '福太', '阿市', '千兩'] },
   teamaster: { name: '茶師', like: ['teahouse', 'bench', 'windbell', 'takeakari', 'cupcake', 'tent'], gift: 4, names: ['茶々', '抹茶丸', '煎助', '露子', '玉露', '若葉'] },
   yumori: { name: '湯守', like: ['onsen', 'yuya', 'ashiyu', 'shell', 'coral'], gift: 4, names: ['湯太', '泉子', '溫吉', '阿湯', '霧丸', '白湯'] },
   apprentice: { name: '見習巫女', like: ['torii', 'ema', 'saisen', 'komainu', 'fox', 'basin', 'bell', 'omamori', 'shimenawa', 'ryubasin', 'senbon', 'starLamp', 'hokora', 'wisp', 'fairyRing'], gift: 5, names: ['小鈴', '御幸', '千早', '神樂', '鈴音', '巫子'] },
