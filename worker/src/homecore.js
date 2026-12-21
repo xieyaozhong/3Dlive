@@ -5,11 +5,15 @@
 import * as C from './core.js';
 import { CORES, take as takeCore, give as giveCore } from './cores.js';
 import * as I2 from './isle2.js';
+import { HOME_CORES, homeKind, isHome, homeNames } from './homecores.js';
 
 const HOUR = 3600000, N = C.N, NB = [[1, 0], [-1, 0], [0, 1], [0, -1]], NB8 = [...NB, [1, 1], [1, -1], [-1, 1], [-1, -1]];
 export const EVERY = 8 * HOUR, CATCH_UP = 9, MARGIN = 1, OBJECT = 'homecore';
-// The sea of a sky, cosmos or alien island is not water to grow land into.
-const NO_CORE = new Set(['sky', 'cosmos', 'alien']);
+// v291: every shrine island has a core of its own kind (homecores.js); the old block on sky, cosmos and alien seas is gone.
+const NO_CORE = new Set();
+const spec = k => CORES[k] || HOME_CORES[k];
+export const own = p => homeKind(p.island);
+const VARIANT = { tree: 81, rock: 82, flower: 83 }, STYLES = { jfhouse: C.JF_HOUSE_STYLES || 8, jfstall: (C.JF_STALLS || []).length || 9 };
 const SUB = {
   shroomCluster: 'mushroomRing', shroomGiant: 'mushroomRing', fairyRing: 'mushroomRing', shroomHouse: 'mushroomRing',
   candyTree: 'sakura', gumdrops: 'flower', lollipop: 'candycane', cupcake: 'sweetsShop',
@@ -40,13 +44,23 @@ function lanes(p) {
   }
   return out;
 }
-function growable(p, i, lane) {
+// v291 sky and star-sea islands float: new land joins one islet at its own height, keeps clear of the rope
+// bridges and never touches a second islet.
+const floating = p => (p.island?.tiles || []).some(a => a.f && a.h > 0 && !a.b);
+const fland = a => a && a.h > 0 && a.f && !a.b;
+function floatH(tiles, i) {
+  const [x, z] = xy(i); let h = 0;
+  for (const [dx, dz] of NB8) { const b = tileAt(tiles, x + dx, z + dz); if (!b) continue; if (b.b) return 0; if (b.h > 0 && !fland(b)) return 0; if (fland(b)) { if (h && b.h !== h) return 0; h = b.h; } }
+  return NB.some(([dx, dz]) => fland(tileAt(tiles, x + dx, z + dz))) ? h : 0;
+}
+function growable(p, i, lane, fl = floating(p)) {
   const tiles = p.island.tiles, a = tiles[i], [x, z] = xy(i);
   if (!plainSea(a) || x < MARGIN || z < MARGIN || x > N - 1 - MARGIN || z > N - 1 - MARGIN || lane.has(i)) return false;
   if (NB8.some(([dx, dz]) => seaWork(tileAt(tiles, x + dx, z + dz)))) return false;
+  if (fl) return floatH(tiles, i) > 0;
   return NB.some(([dx, dz]) => land(tileAt(tiles, x + dx, z + dz)));
 }
-export function room(p) { if (!p.island || blocked(p.island)) return 0; const lane = lanes(p); let n = 0; for (let i = 0; i < N * N; i++) if (growable(p, i, lane)) n++; return n; }
+export function room(p) { if (!p.island || blocked(p.island)) return 0; const lane = lanes(p), fl = floating(p); let n = 0; for (let i = 0; i < N * N; i++) if (growable(p, i, lane, fl)) n++; return n; }
 
 function seed(core, tiles, i, rnd) {
   const r = R(rnd); if (r < core.empty) return;
@@ -55,33 +69,36 @@ function seed(core, tiles, i, rnd) {
   const a = tiles[i], [x, z] = xy(i), shore = NB.some(([dx, dz]) => plainSea(tileAt(tiles, x + dx, z + dz)));
   if (k === 'pier' && !shore) return;
   if (k.endsWith('*')) { a.t = k.slice(0, -1); return; }
-  if (Object.hasOwn(C.items, k)) a.o = k;
+  if (!Object.hasOwn(C.items, k)) return;
+  a.o = k;
+  if (core.variant && VARIANT[k]) a.v = VARIANT[k];
+  else if (STYLES[k]) a.v = rnd.int(0, STYLES[k]);
 }
 function growOne(p, rnd) {
-  const hc = p.homeCore, tiles = p.island.tiles, lane = lanes(p), [cx, cz] = xy(hc.i);
+  const hc = p.homeCore, tiles = p.island.tiles, lane = lanes(p), [cx, cz] = xy(hc.i), fl = floating(p);
   let best = -1, score = Infinity;
   for (let i = 0; i < N * N; i++) {
-    if (!growable(p, i, lane)) continue;
+    if (!growable(p, i, lane, fl)) continue;
     const [x, z] = xy(i), nb = NB.filter(([dx, dz]) => land(tileAt(tiles, x + dx, z + dz))).length;
     const s = Math.hypot(x - cx, z - cz) - nb * .45 + R(rnd) * 1.7;
     if (s < score) { score = s; best = i; }
   }
   if (best < 0) return -1;
-  tiles[best] = { h: 1, t: 'grass', o: '' };
-  seed(CORES[hc.type] || CORES.meadow, tiles, best, rnd);
+  tiles[best] = fl ? { h: floatH(tiles, best), t: 'grass', o: '', f: 1 } : { h: 1, t: 'grass', o: '' };
+  seed(spec(hc.type) || CORES.meadow, tiles, best, rnd);
   hc.grown = (hc.grown || 0) + 1;
   return best;
 }
 
 // A coastal cell with the most open sea around it, away from the shrines, that leaves every approach open.
 function pickSite(p) {
-  const tiles = p.island.tiles, lane = lanes(p), out = [];
+  const tiles = p.island.tiles, lane = lanes(p), out = [], fl = floating(p);
   for (let i = 0; i < N * N; i++) {
     const a = tiles[i], [x, z] = xy(i);
-    if (!land(a) || a.o || !['grass', 'path'].includes(a.t) || a.b || a.c || a.r || a.ur || a.l || a.f || a.owner !== undefined) continue;
+    if (!land(a) || a.o || !['grass', 'path'].includes(a.t) || a.b || a.c || a.r || a.ur || a.l || (a.f && !fl) || a.owner !== undefined) continue;
     if (!NB.some(([dx, dz]) => plainSea(tileAt(tiles, x + dx, z + dz)))) continue;
     if (NB8.some(([dx, dz]) => ['shrine', 'shrine_part'].includes(tileAt(tiles, x + dx, z + dz)?.o))) continue;
-    let open = 0; for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) { const j = C.valid(x + dx, z + dz) ? C.key(x + dx, z + dz) : -1; if (j >= 0 && Math.hypot(dx, dz) <= 3.2 && growable(p, j, lane)) open++; }
+    let open = 0; for (let dz = -3; dz <= 3; dz++) for (let dx = -3; dx <= 3; dx++) { const j = C.valid(x + dx, z + dz) ? C.key(x + dx, z + dz) : -1; if (j >= 0 && Math.hypot(dx, dz) <= 3.2 && growable(p, j, lane, fl)) open++; }
     if (!open) continue;
     out.push([open * 2 - (a.t === 'path' ? 3 : 0) - a.h * .3, i]);
   }
@@ -93,22 +110,26 @@ function pickSite(p) {
   return -1;
 }
 
-// Install a core from the bag (the first one may be a free 翠綠核心), or swap the installed one; the old core goes back.
+// Install the island's own core (free, never in the bag) or a core from the bag, or swap the installed one;
+// a bag core goes back to the bag, the island's own core simply waits to be installed again.
 export function install(p, type, now, rnd) {
   C.ensure(p.island, '請先生成島嶼'); const why = blocked(p.island); C.ensure(!why, why);
-  C.ensure(Object.hasOwn(CORES, type), '沒有這種核心');
+  if (type === 'own') type = own(p);
+  C.ensure(Object.hasOwn(CORES, type) || isHome(type), '沒有這種核心');
+  C.ensure(!isHome(type) || type === own(p), '這不是這座神社島的核心');
   const hc = p.homeCore;
   if (hc) {
-    C.ensure(hc.type !== type, '神社島上已經是' + CORES[type].name + '了');
-    takeCore(p, type); giveCore(p, hc.type);
+    C.ensure(hc.type !== type, '神社島上已經是' + spec(type).name + '了');
+    if (!isHome(type)) takeCore(p, type);
+    if (!isHome(hc.type)) giveCore(p, hc.type);
     const from = hc.type; hc.type = type; p.island.tiles[hc.i].ct = type; p.revision++;
-    return { type, from, i: hc.i, swapped: true };
+    return { type, from, i: hc.i, swapped: true, fromHome: isHome(from) };
   }
-  const free = !p.homeCoreUsed && type === 'meadow' && !(p.cores?.meadow > 0);
+  const free = isHome(type);
   const i = pickSite(p); C.ensure(i >= 0, '神社島的海岸沒有可以安放核心的空地（核心需要一格靠海、不擋參道的空地）。');
   if (!free) takeCore(p, type);
   p.island.tiles[i].o = OBJECT; p.island.tiles[i].ct = type;
-  p.homeCore = { type, i, at: now, last: now, grown: 0 }; p.homeCoreUsed = true;
+  p.homeCore = { type, i, at: now, last: now, grown: 0, v291: 1 }; p.homeCoreUsed = true;
   const first = growOne(p, rnd);
   p.homeCore.fresh = { at: now, cells: first >= 0 ? [first] : [] };
   p.revision++;
@@ -118,20 +139,27 @@ export function install(p, type, now, rnd) {
 export function remove(p) {
   const hc = p.homeCore; C.ensure(hc, '神社島上沒有本島核心');
   const a = p.island?.tiles?.[hc.i]; if (a?.o === OBJECT) { a.o = ''; delete a.ct; }
-  giveCore(p, hc.type); delete p.homeCore; p.revision++;
-  return { type: hc.type, grown: hc.grown || 0 };
+  if (!isHome(hc.type)) giveCore(p, hc.type);
+  delete p.homeCore; p.revision++;
+  return { type: hc.type, grown: hc.grown || 0, home: isHome(hc.type) };
 }
 
 // Called on every request: catch up on the cells due since the last growth (at most three days' worth at once).
 // A core whose cell is gone (the island was regenerated) returns to the bag.
 export function settle(p, now, rnd) {
   const hc = p.homeCore; if (!hc) return false;
-  if (!p.island || p.island.tiles[hc.i]?.o !== OBJECT) { giveCore(p, hc.type); delete p.homeCore; p.homeCoreBack = { type: hc.type, at: now }; return true; }
-  const due = Math.floor((now - hc.last) / EVERY); if (due <= 0) return false;
+  if (!p.island || p.island.tiles[hc.i]?.o !== OBJECT) { if (!isHome(hc.type)) { giveCore(p, hc.type); p.homeCoreBack = { type: hc.type, at: now }; } delete p.homeCore; return true; }
+  // v291: the free 翠綠核心 of v286 becomes the island's own core (the 翠綠核心 goes to the bag), and an own core follows
+  // the island when its main shrine changes kind (都會 ↔ 賽博, 山城 ↔ 霧燈).
+  let moved = false;
+  if (!hc.v291) { hc.v291 = 1; moved = true; if (hc.type === 'meadow') { giveCore(p, 'meadow'); hc.type = own(p); p.homeCoreGift = { type: hc.type, at: now }; } }
+  if (isHome(hc.type) && hc.type !== own(p)) { hc.type = own(p); moved = true; }
+  if (moved) { p.island.tiles[hc.i].ct = hc.type; p.revision++; }
+  const due = Math.floor((now - hc.last) / EVERY); if (due <= 0) return moved;
   hc.last = due > CATCH_UP ? now - (now - hc.last) % EVERY : hc.last + due * EVERY;
   const cells = [];
   for (let k = 0; k < Math.min(due, CATCH_UP); k++) { const j = growOne(p, rnd); if (j < 0) break; cells.push(j); }
-  if (!cells.length) return false;
+  if (!cells.length) return moved;
   hc.fresh = { at: now, cells }; p.revision++;
   return true;
 }
@@ -139,7 +167,9 @@ export function settle(p, now, rnd) {
 export function view(p, now) {
   const hc = p.homeCore, why = blocked(p.island);
   return {
-    homeCore: hc ? { type: hc.type, name: CORES[hc.type]?.name, i: hc.i, grown: hc.grown || 0, next: Math.max(0, hc.last + EVERY - now), room: room(p), fresh: hc.fresh || null, every: EVERY } : null,
-    homeCoreCan: { ok: !why, reason: why, free: !p.homeCoreUsed && !hc, back: p.homeCoreBack || null },
+    homeCore: hc ? { type: hc.type, name: spec(hc.type)?.name, own: isHome(hc.type), i: hc.i, grown: hc.grown || 0, next: Math.max(0, hc.last + EVERY - now), room: room(p), fresh: hc.fresh || null, every: EVERY } : null,
+    homeCoreCan: { ok: !why, reason: why, free: !hc, back: p.homeCoreBack || null, gift: p.homeCoreGift || null,
+      own: p.island ? (k => ({ k, name: HOME_CORES[k].name, isle: HOME_CORES[k].isle, blurb: HOME_CORES[k].blurb }))(own(p)) : null },
+    homeCoreNames: homeNames(),
   };
 }
