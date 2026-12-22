@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="298"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="299"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -38,7 +38,7 @@
  const rel=document.querySelector('meta[name="moriniwa-release"]')?.content||'0';
  fetch('./i18n/'+I.lang+'.json?v='+rel).then(r=>r.ok?r.json():null).then(d=>{if(d){I.dict=d;I.trie=build(d);all()}reveal()}).catch(reveal)})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=298"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=299"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -858,8 +858,8 @@ button.staff-greet{background:linear-gradient(90deg,#b8456a,#e07f8c)!important;c
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=298">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v298</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v298</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="newsMenu">最新更新</button><button id="dexMenu">收藏圖鑑</button><button id="achMenu">成就與稱號</button><button id="storyMenu">主神物語</button><button id="clubMenu">結社</button><button id="commMenu">島民委託</button><button id="rankMenu">好友供台</button><button id="festMenu" hidden>節慶與節氣</button><button id="pushMenu">通知設定</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="powerSave" aria-pressed="false">省電模式 · 關</button><button id="langMenu" translate="no">語言 · Language · ภาษา：中文</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=299">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v299</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v299</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="newsMenu">最新更新</button><button id="dexMenu">收藏圖鑑</button><button id="achMenu">成就與稱號</button><button id="storyMenu">主神物語</button><button id="clubMenu">結社</button><button id="commMenu">島民委託</button><button id="rankMenu">好友供台</button><button id="festMenu" hidden>節慶與節氣</button><button id="pushMenu">通知設定</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="powerSave" aria-pressed="false">省電模式 · 關</button><button id="langMenu" translate="no">語言 · Language · ภาษา：中文</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="blessChip" hidden role="status"></div><div id="isleWatch" hidden role="status"></div><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><button id="emoteFab" hidden aria-label="表情"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7a5a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z"/><circle cx="8" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="12" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="16" cy="11.3" r=".6" fill="#7a5a2a"/></svg></button><div id="emoteTray" hidden role="menu" aria-label="表情"></div><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="stageHUD" hidden><div class="stage-info"><strong id="stageTitle">供台</strong><span class="stage-meter"><span id="stageCount"></span><b id="stageScore"></b><span id="stageGrade" class="work-grade" hidden></span></span><span id="stageTip"></span><span id="stageTheme"></span></div><div class="stage-actions"><button id="stageUndo">復原</button><button id="stageClear">清空</button><button id="stageAuto" class="stage-auto">一鍵生成</button><button id="stageLeave">離開</button><button id="stageOffer" class="stage-go">獻上</button></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><dialog id="insideDialog" class="inside-dialog" aria-label="神社內部">
 <div class="inside-top"><span id="insideName"></span><button type="button" id="insideCenter" title="視角回正">回正</button><button type="button" id="insideWide">全景</button><button type="button" id="insideLeave">離開神殿</button></div>
 <div class="inside-stage"><canvas id="insideCanvas"></canvas><div id="insideLine" hidden role="status"></div></div>
@@ -2545,7 +2545,7 @@ function openInside(i,viewOnly=''){
  let god=null;const e={type:d.divineType||d.type,kami:d.kami[0],deity:d.deity};
  if(kamiActive&&kamiActive.shrine===i||insideRng(i,9)<.25){
   try{
-   const root=new T.Group(),m=buildDivineModel({...e,mode:'direct',seed:i},root);
+   const root=new T.Group(),m=buildDivineModel({...e,mode:'direct',seed:i},root,false,.8);
    poseDivinity(m,.8);root.updateMatrixWorld(true);
    const bounds=divineBox(root),scale=1.80/Math.max(.2,bounds.max.y-bounds.min.y);
    root.scale.multiplyScalar(scale);root.position.set(0,.524-bounds.min.y*scale,-2.429);sc.add(root);m.fade(1,.42);
@@ -9096,36 +9096,89 @@ function divineWeave(kind){
  const tex=new T.CanvasTexture(cv);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;tex.generateMipmaps=true;
  return divineWeaves[kind]=tex
 }
-// Painted silk, lacquer, skin and gold in one material. aFx holds metal, glow, sway and thread per vertex.
-function divineMaterial(look,flags={}){
+// Painted silk, lacquer, skin, hair, gems and gold in one material. aFx holds metal (or -1 for skin), glow, sway and a
+// surface code: above 0 woven thread, -1 combed hair, -2 polished gem, -3 soft cloud.
+const divineSway=`
+   float gust=uTime*1.35+position.y*6.+position.x*3.1;
+   transformed+=aFx.z*vec3(sin(gust)*.030+sin(gust*2.3+position.z*9.)*.008,sin(gust*1.4+1.7)*.009,cos(gust*.86+position.x*5.)*.026);`;
+function divineMaterial(look,flags={},kind=''){
  const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.7,side:T.DoubleSide,forceSinglePass:true,...flags});
  m.onBeforeCompile=sh=>{
-  Object.assign(sh.uniforms,{uTime:divineClock,uRim:look.rim,uInner:look.inner,uThread:look.thread,uWeave:{value:look.weave}});
-  sh.vertexShader='attribute vec4 aFx;attribute vec2 aUv;varying vec4 vFx;varying vec2 vWeave;uniform float uTime;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-   vFx=aFx;vWeave=aUv;
-   float gust=uTime*1.35+position.y*6.+position.x*3.1;
-   transformed+=aFx.z*vec3(sin(gust)*.030+sin(gust*2.3+position.z*9.)*.008,sin(gust*1.4+1.7)*.009,cos(gust*.86+position.x*5.)*.026);`);
-  sh.fragmentShader='varying vec4 vFx;varying vec2 vWeave;uniform float uTime;uniform vec3 uRim,uInner,uThread;uniform sampler2D uWeave;\n'+sh.fragmentShader
+  Object.assign(sh.uniforms,{uTime:divineClock,uRim:look.rim,uInner:look.inner,uThread:look.thread,uWeave:{value:look.weave},uForm:look.form});
+  sh.vertexShader='attribute vec4 aFx;attribute vec2 aUv;attribute vec3 aRun;varying vec4 vFx;varying vec2 vWeave;varying vec3 vRun;varying float vHigh;uniform float uTime;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   vFx=aFx;vWeave=aUv;vRun=normalMatrix*aRun;${divineSway}`).replace('#include <project_vertex>','#include <project_vertex>\n vHigh=(modelMatrix*vec4(transformed,1.)).y;');
+  sh.fragmentShader=(kind==='skin'?'#define ALL_SKIN\n':kind==='silk'?'#define SILK\n':'')+`varying vec4 vFx;varying vec2 vWeave;varying vec3 vRun;varying float vHigh;uniform float uTime;uniform vec3 uRim,uInner,uThread;uniform vec4 uForm;uniform sampler2D uWeave;
+  float dh(float n){return fract(sin(n*12.9898)*43758.5453);}
+  float dn(float x){float i=floor(x),f=fract(x);return mix(dh(i),dh(i+1.),f*f*(3.-2.*f));}
+`+sh.fragmentShader
    .replace('#include <color_fragment>',`#include <color_fragment>
-   float cloth=step(.0005,vFx.w),thread=cloth*texture2D(uWeave,vWeave).r*vFx.w;
+   // While a deity forms, everything above a rising line of light is not there yet.
+   float forming=0.;
+   if(uForm.y>0.){float q=vHigh+(dn(vWeave.x*31.+vHigh*140.)+dn(vHigh*61.-vWeave.y*47.)-1.)*uForm.y*.9-uForm.x;if(q>0.)discard;forming=smoothstep(-uForm.y*1.5,0.,q);}
+   float cloth=step(.0005,vFx.w),hair=step(vFx.w,-.5)*step(-1.5,vFx.w),gem=step(vFx.w,-1.5)*step(-2.5,vFx.w),mist=step(vFx.w,-2.5);
+   float thread=cloth*texture2D(uWeave,vWeave).r*vFx.w,comb=0.;
    diffuseColor.rgb=mix(diffuseColor.rgb,uThread,thread);
-   if(!gl_FrontFacing&&cloth>.5){diffuseColor.rgb=uInner*(.62+.2*diffuseColor.g);thread=0.;}`)
+   if(!gl_FrontFacing&&cloth>.5){diffuseColor.rgb=uInner*(.62+.2*diffuseColor.g);thread=0.;}
+   if(hair>.5){float x=vWeave.x*30.+dn(vWeave.y*3.+vWeave.x*4.)*1.6;comb=dn(x)*.5+dn(x*2.7+9.)*.32+dn(x*6.1)*.18;float lum=dot(diffuseColor.rgb,vec3(.34));diffuseColor.rgb*=mix(.46+1.02*comb,.95+.26*comb,smoothstep(.12,.62,lum));}`)
    .replace('#include <opaque_fragment>',`
    {
     float metal=clamp(vFx.x+thread*.8,0.,1.),face=clamp(dot(normal,geometryViewDir),0.,1.);
-    vec3 r=reflect(-geometryViewDir,normal);
-    float sky=smoothstep(-.42,.9,r.y),band=exp(-20.*pow(r.y-.16-.14*r.x,2.)),spark=pow(max(0.,dot(r,normalize(vec3(-.42,.6,.68)))),22.);
-    vec3 gild=diffuseColor.rgb*(.25+.72*sky*sky+.66*band)+vec3(1.,.88,.62)*(.22*band*sky+.85*spark);
-    outgoingLight=mix(outgoingLight,gild,metal*.84);
+    vec3 sun=normalize(vec3(-.46,.62,.64)),r=reflect(-geometryViewDir,normal);
+    float lit=dot(normal,sun);
+    #ifdef ALL_SKIN
+     float skin=1.;
+    #else
+     float skin=step(vFx.x,-.5);
+    #endif
+    // Painterly shading: shadows turn cool and deep, light stays warm.
+    float shade=1.-smoothstep(-.35,.62,lit);
+    float pale=smoothstep(.30,.85,dot(diffuseColor.rgb,vec3(.34)));
+    outgoingLight*=mix(vec3(1.05,1.03,.99),mix(vec3(.64,.62,.78),vec3(.93,.90,.99),pale),shade*(1.-skin*.80)*(1.-mist)*(1.-gem));
+    if(skin>.5){
+     outgoingLight+=diffuseColor.rgb*vec3(.30,.085,.045)*smoothstep(-.45,.05,lit)*(1.-smoothstep(.05,.55,lit));
+     outgoingLight+=vec3(1.,.93,.86)*(.055*pow(max(0.,dot(normal,normalize(sun+geometryViewDir))),26.));
+    }
+    if(hair>.5){
+     vec3 along=normalize(vRun+vec3(1e-5));along=normalize(along+normal*((comb-.5)*.55+.10));
+     vec3 h=normalize(sun+geometryViewDir),h2=normalize(vec3(.5,.55,.5)+geometryViewDir);
+     float a=dot(along,h),b=dot(along,h2),front=smoothstep(-.25,.5,lit);
+     float s1=pow(max(0.,1.-a*a),46.),s2=pow(max(0.,1.-b*b),13.);
+     float calm=1.-.72*smoothstep(.12,.70,dot(diffuseColor.rgb,vec3(.34)));
+     outgoingLight+=((diffuseColor.rgb*1.5+vec3(.15))*s1*(.35+.65*comb)*front*.85+(diffuseColor.rgb*1.2+uRim*.07)*s2*.32)*calm;
+    }
+    if(gem>.5){
+     float edge=pow(1.-face,2.2),low=smoothstep(.1,-.75,normal.y-normal.x*.35),spot=pow(max(0.,dot(r,sun)),90.),win=pow(max(0.,dot(r,normalize(vec3(.5,.35,.75)))),24.);
+     outgoingLight=diffuseColor.rgb*(.42+.55*smoothstep(-.4,.8,lit)+1.05*low)+mix(uRim,vec3(1.),.5)*edge*.62+vec3(1.)*(1.25*spot+.22*win);
+    }
+    float sky=smoothstep(-.42,.9,r.y),band=exp(-20.*pow(r.y-.16-.14*r.x,2.)),spark=pow(max(0.,dot(r,sun)),22.),deep=smoothstep(-.9,-.1,r.y);
+    vec3 gild=diffuseColor.rgb*(.16+.12*deep+.78*sky*sky+.70*band)+vec3(1.,.88,.62)*(.24*band*sky+.95*spark);
+    // Gold thread shines where the light falls and rests in the folds.
+    float glint=metal*mix(1.,.34+.66*smoothstep(-.25,.65,lit),step(.0005,thread));
+    outgoingLight=mix(outgoingLight,gild*mix(.60,1.,1.-shade*.7),glint*.86);
     float edge=pow(1.-face,3.);
-    outgoingLight+=uRim*edge*(.16+.30*clamp(normal.y*.7+.3,0.,1.))*(1.-.6*metal);
-    outgoingLight+=diffuseColor.rgb*(1.-metal)*edge*.34;
+    outgoingLight+=uRim*edge*(.14+.32*clamp(normal.y*.7+.3,0.,1.))*(1.-.6*metal)*(1.-mist)*(1.-gem);
+    outgoingLight+=diffuseColor.rgb*(1.-metal)*edge*.30*(1.-mist);
     outgoingLight+=diffuseColor.rgb*vFx.y*(1.05+.30*sin(uTime*2.1+vWeave.x*9.));
+    if(mist>.5){outgoingLight=diffuseColor.rgb*(.80+.34*smoothstep(-.6,.8,normal.y))+uRim*.10;diffuseColor.a*=smoothstep(.06,.80,face)*(.45+.55*vFx.y);}
+    #ifdef SILK
+     if(mist<.5){
+      vec3 pearl=.5+.5*cos(6.2832*(face*.9+vWeave.y*.35+vec3(0.,.33,.67)));
+      outgoingLight+=diffuseColor.rgb*.24+pearl*.085*(1.-metal);
+      diffuseColor.a=mix(diffuseColor.a*mix(.50,1.15,pow(1.-face,1.4)),opacity*1.3,clamp(metal,0.,1.));
+     }
+    #endif
+    outgoingLight=mix(outgoingLight,uThread*1.05+uRim*.55,forming*.92);
    }
    #include <opaque_fragment>`)
  };
- m.customProgramCacheKey=()=>'divine297';
+ m.customProgramCacheKey=()=>'divine298'+kind;
  return m
+}
+// Shadows follow the same wind as the cloth that casts them.
+function divineDepth(){
+ const m=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
+ m.onBeforeCompile=sh=>{sh.uniforms.uTime=divineClock;sh.vertexShader='attribute vec4 aFx;uniform float uTime;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+divineSway)};
+ m.customProgramCacheKey=()=>'divine298d';return m
 }
 // The face is painted: left half with open eyes, right half with the eyes closed.
 function divineFaceMap(o){
@@ -9212,24 +9265,24 @@ function divineFaceMap(o){
  const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;tex.repeat.set(.5,1);return tex
 }
 // The same drawing calls as figureStudio, plus woven cloth, tapered strands and the four surface values.
-function divineStudio(metals){
+function divineStudio(metals,skin=-1,detail=1){
  const batches=new Map(),v=new T.Vector3(),n=new T.Vector3(),mat=new T.Matrix4(),normal=new T.Matrix3(),rgb=new T.Color(),
   quat=new T.Quaternion(),angle=new T.Euler(),at=new T.Vector3(),size=new T.Vector3(),tau=2*Math.PI;
- const bag=p=>{if(!batches.has(p))batches.set(p,{pos:[],nor:[],col:[],fx:[],uv:[],idx:[]});return batches.get(p)};
+ const bag=p=>{if(!batches.has(p))batches.set(p,{pos:[],nor:[],col:[],fx:[],uv:[],run:[],idx:[]});return batches.get(p)};
  function M(parent,g,c,x,y,z,sx,sy,sz,rz=0,light=0,rx=0,ry=0,fx=null){
-  const geo=typeof g==='string'?figureShapes[g]:g,{pos,nor,col,idx,fx:F,uv}=bag(parent),base=pos.length/3,a=geo.attributes.position,b=geo.attributes.normal;
+  const geo=typeof g==='string'?(detail<1?figureShapesLite:figureShapes)[g]:g,{pos,nor,col,idx,fx:F,uv,run}=bag(parent),base=pos.length/3,a=geo.attributes.position,b=geo.attributes.normal;
   mat.compose(at.set(x,y,z),quat.setFromEuler(angle.set(rx,ry,rz)),size.set(sx,sy,sz));normal.getNormalMatrix(mat);
-  rgb.set(c);const metal=fx?fx[0]:metals.has(rgb.getHex())?1:0,glow=fx?fx[1]:light>.3?light*.55:0,sway=fx?.[2]||0;rgb.multiplyScalar(1+Math.min(light,.3));
+  rgb.set(c);const hex=rgb.getHex(),metal=fx?fx[0]:metals.has(hex)?1:hex===skin?-1:0,code=fx?.[3]??(g==='gem'&&metal<=0?-2:0),glow=fx?fx[1]:light>.3?light*.55:0,sway=fx?.[2]||0;rgb.multiplyScalar(1+Math.min(light,.3));
   for(let i=0;i<a.count;i++){
    v.fromBufferAttribute(a,i).applyMatrix4(mat);n.fromBufferAttribute(b,i).applyMatrix3(normal).normalize();
-   const tint=geo.userData.tints?.[i]??1;pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);col.push(rgb.r*tint,rgb.g*tint,rgb.b*tint);F.push(metal,glow,sway,0);uv.push(0,0)
+   const tint=geo.userData.tints?.[i]??1;pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);col.push(rgb.r*tint,rgb.g*tint,rgb.b*tint);F.push(metal,glow,sway,code);uv.push(v.x*3,v.y*3);run.push(0,code===-1?-1:0,0)
   }
   const ind=geo.index?.array;
   if(ind)for(let i=0;i<ind.length;i++)idx.push(base+ind[i]);else for(let i=0;i<a.count;i++)idx.push(base+i)
  }
  // A sheet given by point(u,v). u runs around the figure, v from the top down; both are lists of positions.
  function cloth(parent,us,vs,point,paint,fx,uv,wrap=false,flip=false){
-  const {pos,nor,col,idx,fx:F,uv:U}=bag(parent),base=pos.length/3,w=us.length,h=vs.length,p=new Float32Array(w*h*3),q=new Float32Array(w*h*3),tri=[];
+  const {pos,nor,col,idx,fx:F,uv:U,run}=bag(parent),base=pos.length/3,w=us.length,h=vs.length,p=new Float32Array(w*h*3),q=new Float32Array(w*h*3),tri=[];
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
    const k=j*w+i,xyz=point(us[i],vs[j]),c=paint(us[i],vs[j]),s=fx(us[i],vs[j]),t=uv?uv(us[i],vs[j]):[0,0];
    p[k*3]=xyz[0];p[k*3+1]=xyz[1];p[k*3+2]=xyz[2];col.push(c.r,c.g,c.b);F.push(s[0],s[1],s[2],s[3]);U.push(t[0],t[1]);
@@ -9246,17 +9299,19 @@ function divineStudio(metals){
   for(let j=1;j<h;j++)if(vs[j]-vs[j-1]<2e-4)for(let i=0;i<w;i++)join((j-1)*w+i,j*w+i);
   for(let i=1;i<w;i++)if(us[i]-us[i-1]<2e-4)for(let j=0;j<h;j++)join(j*w+i-1,j*w+i);
   for(let k=0;k<w*h;k++){const l=Math.hypot(q[k*3],q[k*3+1],q[k*3+2])||1;pos.push(p[k*3],p[k*3+1],p[k*3+2]);nor.push(q[k*3]/l,q[k*3+1]/l,q[k*3+2]/l)}
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const a=(Math.min(h-1,j+1)*w+i)*3,b=(Math.max(0,j-1)*w+i)*3,x=p[a]-p[b],y=p[a+1]-p[b+1],z=p[a+2]-p[b+2],l=Math.hypot(x,y,z)||1;run.push(x/l,y/l,z/l)}
   for(const i of tri)idx.push(base+i)
  }
- const grid=(k,...marks)=>{const a=Array.from({length:k+1},(_,i)=>i/k);for(const m of marks)a.push(m-6e-5,m+6e-5);return a.filter(x=>x>=0&&x<=1).sort((x,y)=>x-y)};
+ const grid=(k,...marks)=>{k=Math.max(3,Math.round(k*(k>7?detail:1)));const a=Array.from({length:k+1},(_,i)=>i/k);for(const m of marks)a.push(m-6e-5,m+6e-5);return a.filter(x=>x>=0&&x<=1).sort((x,y)=>x-y)};
  function strand(parent,c,pts,w,th,o={}){
-  const curve=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),k=o.n||14,m=o.m||6,ref=o.ref||[0,0,1],rows=new Map();
+  const curve=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),k=o.n||14,m=detail<1?Math.max(4,Math.round((o.m||6)*.7)):o.m||6,ref=o.ref||[0,0,1],rows=new Map();
   const prof=o.prof||(t=>Math.min(1,.55+3*t)*Math.sqrt(Math.max(0,1-Math.pow(t,2.4)))),A=new T.Color(c),Z=new T.Color(o.tip??c),out=new T.Color(),F=o.fx||(()=>[0,0,0,0]);
   const row=t=>{let r=rows.get(t);if(!r){const p=curve.getPoint(t),d=curve.getTangent(t),q=new T.Vector3(...(typeof ref==='function'?ref(t,p):ref));q.addScaledVector(d,-q.dot(d)).normalize();r={p,q,b:new T.Vector3().crossVectors(d,q),k:prof(t)};rows.set(t,r)}return r};
   cloth(parent,grid(m),grid(k),(u,t)=>{const r=row(t),a=u*tau,x=Math.cos(a)*w*r.k,y=Math.sin(a)*th*r.k;return [r.p.x+r.b.x*x+r.q.x*y,r.p.y+r.b.y*x+r.q.y*y,r.p.z+r.b.z*x+r.q.z*y]},
-   (u,t)=>{const a=u*tau;return out.copy(A).lerp(Z,o.fade?o.fade(t):t).multiplyScalar(o.flat?1:(.80+.24*Math.sin(a))*(1+.13*Math.cos(a*3+1)))},(u,t)=>F(t),null,true,true)
+   (u,t)=>{const a=u*tau;return out.copy(A).lerp(Z,o.fade?o.fade(t):t).multiplyScalar(o.flat?1:(.80+.24*Math.sin(a))*(1+.13*Math.cos(a*3+1)))},(u,t)=>F(t),(u,t)=>[u*(o.uv||1)+(o.uv0||0),t],true,true)
  }
  function shape(parent,c,rows,count=16,pleats=0){
+  if(detail<1)count=Math.max(8,Math.round(count*.6));
   const geo=new T.BufferGeometry(),a=[],idx=[],tints=[];
   for(const [j,[y,w,d,x=0,z=0,tint=1]] of rows.entries())for(let i=0;i<count;i++){
    const u=i*tau/count,f=pleats?Math.cos(pleats*u):0,r=1+f*.053;a.push(x+Math.sin(u)*w*r,y,z+Math.cos(u)*d*r);tints.push(tint*(1+f*.11));
@@ -9269,20 +9324,20 @@ function divineStudio(metals){
   geo.setAttribute('position',new T.Float32BufferAttribute(a,3));geo.setIndex(idx);geo.computeVertexNormals();geo.userData.tints=tints;M(parent,geo,c,0,0,0,1,1,1);geo.dispose()
  }
  function cord(parent,c,r,points,segments=8){
-  const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),segments,r,6,false);M(parent,g,c,0,0,0,1,1,1);g.dispose()
+  const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),Math.max(3,Math.round(segments*detail)),r,detail<1?4:6,false);M(parent,g,c,0,0,0,1,1,1);g.dispose()
  }
  function bake(material,tag){
   const list=[];
   for(const [parent,d] of batches){
    const geo=new T.BufferGeometry();
-   for(const [name,key,w] of [['position','pos',3],['normal','nor',3],['color','col',3],['aFx','fx',4],['aUv','uv',2],['uv','uv',2]].slice(0,tag==='face'?6:5))geo.setAttribute(name,new T.Float32BufferAttribute(d[key],w));
-   geo.setIndex(d.idx);geo.computeBoundingSphere();list.push(geo);const mesh=new T.Mesh(geo,material);if(tag)mesh.userData[tag]=true;parent.add(mesh)
+   for(const [name,key,w] of [['position','pos',3],['normal','nor',3],['color','col',3],['aFx','fx',4],['aUv','uv',2],['aRun','run',3],['uv','uv',2]].slice(0,tag==='face'?7:6))geo.setAttribute(name,new T.Float32BufferAttribute(d[key],w));
+   geo.setIndex(d.idx);geo.computeBoundingSphere();list.push(geo);const mesh=new T.Mesh(geo,material);if(tag)mesh.userData[tag]=true;mesh.castShadow=mesh.receiveShadow=detail===1&&tag!=='silk';parent.add(mesh)
   }
   batches.clear();return list
  }
  return {M,shape,cord,cloth,strand,grid,bake}
 }
-function buildDivineModel(e,root,fade=false){
+function buildDivineModel(e,root,fade=false,detail=1){
  const k=entranceKey(e),f=divineForm(e),own=kamiExtraOf(e),id=own?.id||k,tau=2*Math.PI,sides=[-1,1],ivory=0xfff4db,ink=0x282039;
  let [robe,lining,gold,hair,skin,accent,jewel]=own?.pal||divinePalettes[k];
  const [sex,hairStyle,left,right,mantle,nimbus,base,motif,scarf]=DIVINE_LOOK[id]||DIVINE_LOOK[k]||DIVINE_LOOK.plain;
@@ -9292,15 +9347,15 @@ function buildDivineModel(e,root,fade=false){
  if(!tan)skin=new T.Color(skin).lerp(new T.Color(0xffe6d6),woman?.62:elder?.30:.48).getHex();
  const mix=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t),dark=(c,q=.57)=>new T.Color(c).multiplyScalar(q),V=(x,y,z)=>new T.Vector3(x,y,z);
  const goldShine=mix(gold,ivory,.33).getHex(),metals=new Set([gold,goldShine,new T.Color(gold).getHex()]);
- const studio=divineStudio(metals),{M,shape,cord,cloth,strand,grid}=studio,silk=divineStudio(metals),facePaint=divineStudio(metals);
+ const skinHex=new T.Color(skin).getHex(),studio=divineStudio(metals,skinHex,detail),{M,shape,cord,cloth,strand,grid}=studio,silk=divineStudio(metals,-1,detail),facePaint=divineStudio(metals,-1,detail);
  const joint=(parent,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
  // 1 = crown of the head at 1.09: a little under seven heads tall. The head keeps the old measure, so every crown still fits.
  const HEAD=guide?.648:.60,WAIST=.60,shoulder=woman?.106:elder?.142:.136;
  const lower=joint(root),torso=joint(root,0,WAIST),head=joint(torso,0,.394,.008);head.scale.setScalar(HEAD);
  const eyes=joint(head),train=joint(head,0,.05,-.088),crown=joint(head,0,.102,0),orbit=joint(head,0,.068,-.117);
  const glory=joint(root,0,.99,-.235),spin=joint(glory),orbitals=joint(root,0,.62,0),stand=joint(root);
- const sleeves=[],ribbons=[],tails=[],charms=[];
- const ball=(p,c,x,y,z,r,light=0)=>M(p,'dot',c,x,y,z,r,r,r,0,light);
+ const sleeves=[],ribbons=[],tails=[],charms=[],drifts=[];
+ const ball=(p,c,x,y,z,r,light=0)=>M(p,r>.0165?'ball':'dot',c,x,y,z,r,r,r,0,light);
  const cut=(p,c,x,y,z,w,h=w,rz=0)=>M(p,'gem',c,x,y,z,w,h,w*.64,rz,.22);
  const leaf=(p,c,x,y,z,w,h,rz=0,d=w*.46)=>M(p,'leaf',c,x,y,z,w,h,d,rz);
  const loop=(p,c,x,y,z,w,h,rx=0,rz=0)=>M(p,'ring',c,x,y,z,w,h,Math.min(w,h),rz,.14,rx);
@@ -9338,7 +9393,7 @@ function buildDivineModel(e,root,fade=false){
   return [x,y,z]
  };
  {
-  const vs=[],us=grid(46);for(let j=0;j<=54;j++)vs.push(.142-.2685*j/54);
+  const vs=[],us=grid(46);{const n=Math.round(54*Math.max(.55,detail));for(let j=0;j<=n;j++)vs.push(.142-.2685*j/n)}
   const spread=u=>{const q=2*u-1;return 2.15*(q*.62+q*q*q*.38)},white=new T.Color(1,1,1);
   facePaint.cloth(head,us,vs,(u,y)=>faceAt(spread(u),y),()=>white,()=>[0,0,0,0],(u,y)=>{const p=faceAt(spread(u),y);return [Math.max(.004,Math.min(.996,p[0]/.26+.5)),Math.max(.004,Math.min(.996,(p[1]+.14)/.28))]});
  }
@@ -9355,11 +9410,12 @@ function buildDivineModel(e,root,fade=false){
   cloth(head,grid(72),grid(15),(u,v)=>{
    const a=(u-.5)*tau,ph=v*lim(a),r=1+.020*comb(a)*Math.sin(Math.min(1.57,ph))+(v>.93?-.03*(v-.93)/.07:0),part=ga(a,.10)*Math.max(0,Math.sin(ph))*(ph<1.5?.022:0);
    return [Math.sin(a)*Math.sin(ph)*.1300*r,.014+Math.cos(ph)*.1520*r-part*.3,-.015+Math.cos(a)*Math.sin(ph)*(Math.cos(a)>0?.1275:.142)*r-part]
-  },(u,v)=>{const a=(u-.5)*tau,ph=v*lim(a),ring=ga(ph-.98,.17)*(.55+.45*Math.cos(a*17));return mix(hair,0x000000,.30-.30*comb(a)).lerp(glint,.62*Math.max(0,ring)).multiplyScalar(.98)},()=>[0,0,0,0],null,true);
+  },(u,v)=>{const a=(u-.5)*tau,ph=v*lim(a),ring=ga(ph-.98,.17)*(.55+.45*Math.cos(a*17));return mix(hair,0x000000,.30-.30*comb(a)).lerp(glint,.62*Math.max(0,ring)).multiplyScalar(.98)},()=>[0,0,0,-1],(u,v)=>[u*7,v*1.6],true);
  }
- const swayed=(q,p=1.5)=>t=>[0,0,q*Math.pow(t,p),0];
+ const swayed=(q,p=1.5)=>t=>[0,0,q*Math.pow(t,p),-1];
+ let lockNo=0;
  const outward=(t,p)=>[p.x*1.2,.02,p.z||.01];
- const lock=(p,pts,w,th,o={})=>strand(p,o.c||hair,pts,w,th,{n:15,m:6,ref:outward,tip:o.tip||mix(hair,glint,.55),fade:t=>t*t*.8,...o});
+ const lock=(p,pts,w,th,o={})=>strand(p,o.c||hair,pts,w,th,{n:15,m:8,ref:outward,flat:true,uv:.9,uv0:(lockNo++)*1.37,fx:()=>[0,0,0,-1],tip:o.tip||mix(hair,glint,.55),fade:t=>t*t*.8,...o});
  if(hairStyle==='hime'){
   for(let i=-5;i<=5;i++){const a=i*.155,x=Math.sin(a);lock(head,[[x*.045,.146,.052],[x*.098,.122,.099],[x*.118,.082,.112],[x*.122,.040-.006*(i&1),.111]],.0165,.0065,{c:i&1?deepHair:hair,prof:t=>Math.min(1,.5+2*t)*(t>.86?1-(t-.86)*2.6:1),n:9})}
   for(const s of sides)for(let j=0;j<2;j++)lock(head,[[s*.095,.075,.062-j*.02],[s*.117,.0,.066-j*.025],[s*.119,-.085,.066-j*.02],[s*.116,-.158,.070-j*.012]],.0185,.0085,{c:j?deepHair:hair,prof:t=>Math.min(1,.6+2*t)*(t>.9?1-(t-.9)*4:1),n:9})
@@ -9372,30 +9428,35 @@ function buildDivineModel(e,root,fade=false){
    if(!elder)lock(head,[[s*.002,.146,.053],[s*(s>0?.018:.010),.112,.1070],[s*.032,.078,.1205],[s*.050,.046,.1190],[s*.0590,.024,.1160]],.0072,.0040,{c:mix(hair,glint,.3),n:10})
   }
  }
- // Long side locks fall in front of the shoulders.
+ // Long side locks fall in front of the shoulders, in fine waved strands.
  if(hairStyle!=='bob')for(const s of sides){
-  const L=wild?.62:woman?1.12:1;
-  lock(head,[[s*.100,.060,.050],[s*.122,-.03,.054],[s*.129,-.14,.072],[s*.140,-.25*L,.128],[s*.136,-.40*L,.180],[s*.150,-.54*L,.176],[s*.126,-.68*L,.190]],.0300,.0120,{n:20,fx:swayed(.55,2.4)});
-  lock(head,[[s*.098,.055,.030],[s*.128,-.05,.030],[s*.140,-.16,.052],[s*.160,-.26*L,.108],[s*.166,-.40*L,.150],[s*.186,-.52*L,.140]],.0260,.0110,{c:deepHair,n:18,fx:swayed(.55,2.4)})
+  const L=wild?.60:woman?1.05:.88,q0=rng(id.length*3+(s>0?5:2));
+  for(let j=0;j<5;j++){
+   const o=(j-2)*.0085,z=.012*Math.abs(j-2),r=rng(j*7+(s>0?31:3)),l=L*(1-.10*Math.abs(j-1.5)-.16*r),W=k=>.0085*Math.sin(k*2.3+j*1.1+q0*6);
+   lock(head,[[s*(.099+o*.3),.062,.046-z],[s*(.120+o*.5),-.030,.050-z],[s*(.129+o*.8),-.140,.070-z],[s*(.139+o+W(1)),-.25*l,.128-z],[s*(.137+o*1.2+W(2)),-.38*l,.178-z],[s*(.150+o*1.5+W(3)),-.52*l,.178-z],[s*(.134+o*1.9+W(4)),-.64*l,.190-z],[s*(.146+o*2.1+W(5)),-.74*l,.180-z]],.0165-.0016*Math.abs(j-2),.0070,{c:j===1?mix(hair,glint,.16):j&1?mix(hair,0x000000,.18):hair,n:32,fx:swayed(.60,2.2),prof:t=>Math.min(1,.6+2.5*t)*(1-.45*t)*Math.pow(Math.max(0,1-Math.pow(t,5)),.7)})
+  }
  }
  // Back hair streams to one side as if the air around the deity were rising.
  const gust=guide?-1.16:-1;
  if(hairStyle==='bob'){
   for(let i=-6;i<=6;i++){const a=Math.PI+i*.27,x=Math.sin(a),z=Math.cos(a);lock(head,[[x*.10,.08,z*.10-.013],[x*.134,.0,z*.132-.013],[x*.140,-.07,z*.136-.013],[x*.118,-.135,z*.116-.010]],.027,.010,{c:i&1?deepHair:hair,prof:t=>Math.min(1,.6+2*t)*(t>.85?1-(t-.85)*3:1),n:9})}
  }else{
-  const tied=hairStyle==='tied',up=hairStyle==='updo',N=wild?19:tied||up?17:25,long=guide?1.26:wild?.52:up?.86:elder?.98:woman?1.24:1.10;
+  const tied=hairStyle==='tied',up=hairStyle==='updo',N=wild?23:tied||up?21:31,long=guide?1.34:wild?.56:up?.92:elder?1.02:woman?1.30:1.16;
   for(let i=0;i<N;i++){
-   const q=(i/(N-1))*2-1,aq=Math.abs(q),r=rng(i*13+7),r2=rng(i*17+3),y0=tied?.10:.0,len=long*(1-.20*aq-.22*r);
-   const x0=tied?q*.02:q*.108,z0=tied?-.135-.02*r:-.112+.075*aq*aq,fan=wild?.40:.34;
-   const X=t=>x0*(1+.55*t)+q*fan*t*t+gust*(wild?.10:.30)*Math.pow(t,1.7)*(.45+.9*r2)+.075*Math.sin(t*6.2+i*.7)*t,Z=t=>z0-(tied?.05:.065)*Math.min(1,t*3)-.19*t-.045*Math.sin(t*4.6+i)*t;
+   const q=(i/(N-1))*2-1,aq=Math.abs(q),r=rng(i*13+7),r2=rng(i*17+3),y0=tied?.10:.0,len=long*(1-.16*aq-.26*r),side=q<0?-1:1;
+   const x0=tied?q*.022:q*.112,z0=tied?-.135-.02*r:-.114+.080*aq*aq,fan=wild?.44:.40;
+   // Streams spread to both sides, drift with the wind and lift again at the tips.
+   const X=t=>x0*(1+.5*t)+q*fan*Math.pow(t,1.6)+gust*(wild?.08:.22)*Math.pow(t,1.7)*(.4+.9*r2)+(.030+.055*t)*Math.sin(t*5.4+i*.55)*t,Z=t=>z0-(tied?.05:.065)*Math.min(1,t*3)-.15*t-.050*Math.sin(t*4.6+i*.6)*t;
+   const Y=t=>y0-len*t+(wild?.07*Math.sin(t*3):0)+(.10+.16*r2)*Math.pow(t,3.2);
    const pts=[];if(!tied)pts.push([x0*.80,.085,z0+.02]);else pts.push([x0,.12,-.10]);
-   if(guide){
-    for(const t of [0,.14,.29,.44,.59,.73,.86,1]){
-     const wave=Math.sin(t*8+q*2+.7)*t;
-     pts.push([X(t)*(.94-.17*t)+wave*.058,y0-len*t+.058*t*Math.sin(q*5+t*8),Z(t)+.048*wave])
-    }
-   }else for(const t of [0,.14,.32,.52,.74,1])pts.push([X(t),y0-len*t+(wild?.06*Math.sin(t*3):0)+(t>.7?.05*r2:0),Z(t)]);
-   lock(train,pts.map(([x,y,z])=>[x,y-.05,z+.088]),(guide?.054:wild?.036:.043)*(1-.26*r),.0160,{c:i%3===1?deepHair:i%3?mix(hair,glint,.10):hair,n:guide?30:wild?14:22,m:6,ref:(t,p)=>[p.x*.6,.12,-1],fx:swayed(.95,1.8),tip:mix(hair,glint,guide?.57:.85),prof:t=>Math.min(1,.55+3*t)*(1-(guide?.15:.42)*t)*Math.pow(Math.max(0,1-Math.pow(t,4)),.7)})
+   if(guide)for(const t of [0,.14,.29,.44,.59,.73,.86,1]){
+    const wave=Math.sin(t*8+q*2+.7)*t;
+    pts.push([X(t)*(.94-.17*t)+wave*.058,Y(t)+.058*t*Math.sin(q*5+t*8),Z(t)+.048*wave])
+   }else for(const t of [0,.12,.27,.43,.60,.79,1])pts.push([X(t),Y(t),Z(t)]);
+   lock(train,pts.map(([x,y,z])=>[x,y-.05,z+.088]),(guide?.044:wild?.031:.036)*(1-.30*r),.0135,{c:i%4===1?mix(hair,0x000000,.22):i%4===3?mix(hair,glint,.20):hair,n:guide?34:wild?15:26,m:8,ref:(t,p)=>[p.x*.6+side*.2*t,.12,-1],fx:swayed(1.05,1.7),tip:mix(hair,glint,.85),prof:t=>Math.min(1,.55+3*t)*(1-(guide?.22:.40)*t)*Math.pow(Math.max(0,1-Math.pow(t,5)),.7)})
+  }
+  for(let i=0;i<9;i++){ // loose hairs that catch the light
+   const r=rng(i*29+4),s=i&1?1:-1,l=long*(.55+.4*r);if(!wild)lock(train,[[s*.08,.02,-.03],[s*(.15+.05*r),-.12,-.05],[s*(.19+.10*r)-.03,-.30*l,-.10],[s*(.17+.16*r)-.09,-.58*l,-.13],[s*(.26+.16*r)-.13,-.80*l+.05,-.10]],.0052,.0035,{c:mix(hair,glint,.35),n:18,m:4,fx:swayed(1.5,1.5)})
   }
   if(tied){M(train,'cyl',gold,0,.066,-.028,.036,.030,.036,0,0,.9);loop(train,accent,0,.071,-.034,.041,.041,.9);for(const s of sides)strand(train,accent,[[0,.068,-.040],[s*.034,.060,-.066],[s*.056+gust*.03,-.050,-.086],[s*.066+gust*.13,-.22,-.115],[s*.050+gust*.27,-.40,-.150]],.017,.003,{n:14,fx:swayed(1),tip:gold})}
   if(up)for(const s of sides){
@@ -9403,14 +9464,14 @@ function buildDivineModel(e,root,fade=false){
    lock(head,[[s*.02,.17,-.05],[s*.085,.235,-.058],[s*.145,.190,-.060],[s*.118,.110,-.062],[s*.06,.09,-.07]],.020,.014,{prof:()=>1,n:guide?30:14,...(guide?{ref:[0,0,1],m:9}:{})});
    loop(head,gold,s*.052,.150,-.044,.053,.050,0,.2*s)
   }
-  if(hairStyle==='braid')for(const s of sides)for(let i=0;i<9;i++){M(head,'ball',i&1?deepHair:hair,s*(.128+.012*Math.sin(i*1.2)),-.12-i*.062,.09+Math.min(.09,i*.03),.033-.0016*i,.040,.030,s*(i&1?.5:-.5),0,0,0,[0,0,.04*i,0]);if(i===8)M(head,'cyl',gold,s*.13,-.655,.18,.018,.02,.018)}
+  if(hairStyle==='braid')for(const s of sides)for(let i=0;i<9;i++){M(head,'ball',i&1?deepHair:hair,s*(.128+.012*Math.sin(i*1.2)),-.12-i*.062,.09+Math.min(.09,i*.03),.033-.0016*i,.040,.030,s*(i&1?.5:-.5),0,0,0,[0,0,.04*i,-1]);if(i===8)M(head,'cyl',gold,s*.13,-.655,.18,.018,.02,.018)}
  }
  const beard=elder||id==='tenjin'||id==='ebisuGod'||id==='sumiyoshi';
  if(beard){
   const full=elder,B=mix(hair,ivory,elder?.25:0);
   if(full)for(let i=-6;i<=6;i++){
    const x=i*.0135,a=Math.abs(i)/6,L=.44-.23*a-.03*rng(i+40);
-   lock(head,[[x*1.12,-.098+.055*a*a,.088-.024*a],[x*1.18,-.140,.112-.022*a],[x*1.05,-.10-L*.45,.150-.02*a],[x*.72,-.10-L*.75,.166-.02*a],[x*.42+.010*Math.sin(i*2),-.10-L,.172]],.0165,.0095,{c:i&1?mix(B,0x000000,.16):B,tip:mix(B,0xffffff,.4),n:14,ref:[0,0,1],fx:swayed(.35,2)})
+   lock(head,[[x*1.12,-.098+.055*a*a,.088-.024*a],[x*1.18,-.140,.112-.022*a],[x*1.05,-.10-L*.45,.150-.02*a],[x*.72,-.10-L*.75,.166-.02*a],[x*.42+.010*Math.sin(i*2),-.10-L,.172]],.0165,.0095,{c:i&1?mix(B,0x000000,.10):B,tip:mix(B,0xffffff,.4),n:20,ref:[0,0,1],prof:t=>Math.min(1,.10+6*t)*(1-.25*t)*Math.pow(Math.max(0,1-Math.pow(t,3)),.6),fx:swayed(.35,2)})
   }else for(let i=-1;i<=1;i++)lock(head,[[i*.008,-.108,.100],[i*.009,-.135,.108],[i*.004,-.178+.014*Math.abs(i),.110]],.0085,.006,{n:8,ref:[0,0,1]});
   for(const s of sides)for(let j=0;j<(full?3:1);j++)lock(head,[[s*.0035,-.0655+j*.001,.1190],[s*(.022+j*.004),-.0710+j*.002,.1150],[s*(.041+j*.008),-.094-j*.004,.1020],[s*(.050+j*.011),full?-.165+j*.02:-.112,full?.110-.004*j:.092]],full?.0085:.0045,full?.0065:.0035,{c:j===1?mix(B,0x000000,.14):B,n:11,ref:[0,0,1],tip:mix(B,0xffffff,.3)})
  }
@@ -9426,17 +9487,21 @@ function buildDivineModel(e,root,fade=false){
  };
  for(const [off,c,w,lift] of [[-.001,lining,.0135,.0085],[.0125,accent,.0110,.0115],[.0245,robe,.0125,.0140]])for(const s of [-1,1])band3(mix(c,0xffffff,.05),off,w,lift+(s>0?.0035:0),s);
  for(const s of [-1,1])band3(gold,.0355,.0032,.0185+(s>0?.003:0),s,[1,0,0,0]);
- if(!guide)cloth(torso,grid(8),grid(8),(u,v)=>{const y=.306-.119*v,x=(u-.5)*2*(.034+.030*Math.sin(Math.min(1,v*2.2)*1.571)-.060*v*v),q=Math.min(1,v*2.1),m=q*q*(3-2*q),nz=.0338*Math.sqrt(Math.max(.02,1-(x/.040)**2));return [x,y,nz*(1-m)+(chestZ(x,y)+.0012)*m]},(u,v)=>new T.Color(skin).multiplyScalar(.86+.12*Math.min(1,v*1.6)-.08*Math.abs(2*u-1)-.05*Math.exp(-(((v-.24)/.05)**2))*Math.abs(2*u-1)),()=>[0,0,0,0]);
+ if(!guide)cloth(torso,grid(8),grid(8),(u,v)=>{const y=.306-.119*v,x=(u-.5)*2*(.034+.030*Math.sin(Math.min(1,v*2.2)*1.571)-.060*v*v),q=Math.min(1,v*2.1),m=q*q*(3-2*q),nz=.0338*Math.sqrt(Math.max(.02,1-(x/.040)**2));return [x,y,nz*(1-m)+(chestZ(x,y)+.0012)*m]},(u,v)=>new T.Color(skin).multiplyScalar(.90+.10*Math.min(1,v*1.6)-.06*Math.abs(2*u-1)-.05*Math.exp(-(((v-.24)/.05)**2))*Math.abs(2*u-1)),()=>[-1,0,0,0]);
  // ── Robes from the waist down: three layers and a train. ──
  const inkSilk=mix(robe,0x0b0616,.50),seam=goldShine,G1=new T.Color(gold),GS=new T.Color(goldShine);
- const wind=guide?-.093:-.062;
+ const wind=guide?-.105:-.085;
+ const kneeAt=(a,v)=>Math.exp(-Math.pow(((a>Math.PI?a-tau:a)-.40)/.44,2))*Math.sin(Math.PI*Math.max(0,Math.min(1,(v-.04)/.80)));
+ const hip=y=>-.021*Math.sin(Math.PI*Math.max(0,Math.min(1,(.66-y)/.62)))*Math.min(1,(.70-y)/.12);
+ // Pleats: broad waves with a sharp ridge in each, so light and shade alternate down the skirt.
+ const pleat=(o,a)=>{const w=o.folds*a+o.ph+.9*Math.sin(2*a+o.ph),s=Math.cos(w);return .46*s+.30*Math.cos(Math.round(o.folds*1.6)*a+o.ph*2.3)+.42*(1-2*Math.pow(Math.abs(Math.sin(w*.5+.6)),.55))};
  function skirt(o){
   const at=(u,v)=>{
    const open=o.open?o.open+o.spread*v*v*(1-.25*v):0,a=open+(tau-2*open)*u,c=Math.cos(a),s=Math.sin(a),back=Math.max(0,-c),q=Math.pow(v,o.flare||1.55);
-   const folds=.6*Math.cos(o.folds*a+o.ph+.9*Math.sin(2*a+o.ph))+.4*Math.cos(Math.round(o.folds*1.6)*a+o.ph*2.3),r=1+o.amp*folds*(.10+.9*Math.pow(v,1.15));
+   const folds=pleat(o,a),r=1+o.amp*folds*(.10+.9*Math.pow(v,1.15)),knee=kneeAt(a,v);
    const x=s*(o.x0+(o.x1-o.x0)*q)*r+wind*Math.pow(v,2.1)*(.55+.55*back),z=c*(o.z0+(o.z1-o.z0)*q)*r-(o.trail||0)*Math.pow(v,2.6)*back*back;
-   const edge=o.open?Math.pow(Math.abs(2*u-1),6):0;
-   return [x,o.top+(o.hem-o.top)*v+(o.lift||0)*edge*v*v+.010*folds*v*v*(o.open?1:.4),z]
+   const edge=o.open?Math.pow(Math.abs(2*u-1),6):0,fly=(o.fly||0)*Math.max(0,-s*.85-c*.35)*Math.pow(v,2.6);
+   return [x+hip(o.top+(o.hem-o.top)*v)+.010*knee-fly*(1+.35*Math.sin(v*7+a*5)),o.top+(o.hem-o.top)*v+fly*(.42+.30*Math.sin(a*9))+(o.lift||0)*edge*v*v+.012*folds*v*v*(o.open?1:.4),z+.036*knee]
   };
   const us=o.open?grid(o.nx,.012,.030,.036,.964,.970,.988):grid(o.nx),vs=grid(o.ny,.800,.808,.905,.914,.978);
   const base=new T.Color(o.c),deep=new T.Color(o.deep),rim=new T.Color(o.band);
@@ -9444,18 +9509,18 @@ function buildDivineModel(e,root,fade=false){
    const side=o.open?Math.min(u,1-u):1;
    if(v>.978||side<.012)return G1.clone();if((v>.905&&v<.914)||(side>.030&&side<.036)||(v>.800&&v<.808))return GS.clone().multiplyScalar(.9);
    if(v>.808||side<.030)return rim.clone().multiplyScalar(.86+.2*Math.cos(o.folds*u*tau));
-   const open=o.open||0,a=open+(tau-2*open)*u,fold=.6*Math.cos(o.folds*a+o.ph+.9*Math.sin(2*a+o.ph))+.4*Math.cos(Math.round(o.folds*1.6)*a+o.ph*2.3);
-   return base.clone().lerp(deep,Math.pow(v,1.7)*o.shade).multiplyScalar(.90+.24*fold*(.25+.75*v))
+   const open=o.open||0,a=open+(tau-2*open)*u,fold=pleat(o,a);
+   return base.clone().lerp(deep,Math.pow(v,1.7)*o.shade).multiplyScalar(.88+.30*fold*(.25+.75*v))
   },(u,v)=>{
    const side=o.open?Math.min(u,1-u):1,line=v>.978||side<.012||(v>.905&&v<.914)||(side>.030&&side<.036)||(v>.800&&v<.808);
    return [line?1:0,0,.62*v*v*(o.open?1:.5),line?.001:(v>.808||side<.030?.92:.10+.62*Math.pow(v,1.4))*o.thread]
   },(u,v)=>[u*o.tile,v*o.tile*.42],!o.open);
   return at
  }
- skirt({c:mix(lining,0xffffff,.35),deep:lining,band:mix(lining,0xffffff,.2),top:.60,hem:.030,x0:waist*.98,z0:.058,x1:.200,z1:.165,folds:16,amp:.070,ph:1.1,nx:84,ny:12,shade:.6,thread:.32,tile:7,trail:.02});
- const front=skirt({c:mix(robe,lining,.10),deep:inkSilk,band:mix(accent,lining,.18),top:.60,hem:.056,x0:waist*1.08,z0:.066,x1:.268,z1:.215,folds:13,amp:.085,ph:.4,nx:104,ny:20,shade:.62,thread:.80,tile:8,trail:.08,open:.15,spread:.30,lift:.03});
+ skirt({c:mix(lining,0xffffff,.35),deep:lining,band:mix(lining,0xffffff,.2),top:.60,hem:.030,x0:waist*.98,z0:.058,x1:.200,z1:.165,folds:16,amp:.070,ph:1.1,nx:112,ny:12,shade:.6,thread:.32,tile:7,trail:.02});
+ const front=skirt({c:mix(robe,lining,.10),deep:inkSilk,band:mix(accent,lining,.18),top:.60,hem:.056,x0:waist*1.08,z0:.066,x1:.268,z1:.215,folds:13,amp:.085,ph:.4,nx:132,ny:20,shade:.62,thread:.80,tile:8,trail:.08,open:.15,spread:.30,lift:.03});
  const coatC=guide?mix(robe,0x4b0515,.14):mantle==='armor'?mix(accent,robe,.45):mix(robe,accent,elder?.10:.22);
- skirt({c:coatC,deep:mix(coatC,0x0b0616,.42),band:mix(mix(robe,accent,.5),0x0b0616,.30),top:.612,hem:.034,x0:waist*1.18,z0:.076,x1:woman?.352:.362,z1:.262,folds:10,amp:.105,ph:2.2,nx:112,ny:24,shade:.60,thread:.95,tile:9,trail:woman?.21:.17,open:.50,spread:.42,lift:.05,flare:1.35});
+ skirt({c:coatC,deep:mix(coatC,0x0b0616,.42),band:mix(mix(robe,accent,.5),0x0b0616,.30),top:.612,hem:.034,x0:waist*1.18,z0:.076,x1:woman?.352:.362,z1:.262,folds:10,amp:.105,ph:2.2,nx:148,ny:24,shade:.60,thread:.95,tile:9,trail:woman?.21:.17,open:.50,spread:.42,lift:.05,flare:1.35,fly:elder?.07:.115});
  for(const s of sides)M(lower,'ball',mix(lining,0xffffff,.4),s*.040+wind*.5,.022,.138,.026,.020,.048);
  // Pointed over-panels hang from the sash and lift a little in the wind.
  if(mantle!=='armor')[[-.62,.60,1],[.62,.52,0],[-1.32,.74,2],[1.32,.66,2],[-2.10,.88,0],[2.10,.84,0],[3.14,.94,1]].forEach(([a0,len,q],n)=>{
@@ -9463,12 +9528,12 @@ function buildDivineModel(e,root,fade=false){
   cloth(lower,grid(10,.07,.93),grid(18,.95),(u,v)=>{
    const w=(.36+.20*Math.sin(Math.min(1,v*1.15)*2.2))*(v>.62?Math.pow(Math.max(0,1-(v-.62)/.40),.72):1),a=a0+(u-.5)*2*w*(1-.18*v),y=.598-len*.60*v,k=Math.pow(1-(y-.034)/.578,1.35);
    const X=waist*1.24+((woman?.352:.362)-waist*1.18)*k+.012,Zr=.082+(.262-.076)*k+.012,b=Math.max(0,-Math.cos(a)),pl=1+.040*Math.cos(u*15+n)*v+.05*v*v;
-   return [Math.sin(a)*X*pl+wind*Math.pow(1-y/.612,2.1)*(.55+.55*b)*1.05,y+.012*Math.cos(u*15+n)*v,Math.cos(a)*Zr*pl-.17*Math.pow(k,1.9)*b*b]
+   const kn=kneeAt(a,(.60-y)/.55);return [Math.sin(a)*X*pl+wind*Math.pow(1-y/.612,2.1)*(.55+.55*b)*1.05+hip(y)+.010*kn,y+.012*Math.cos(u*15+n)*v,Math.cos(a)*Zr*pl-.17*Math.pow(k,1.9)*b*b+.036*kn]
   },(u,v)=>{const b=u<.07||u>.93||v>.95;return b?G1.clone():c.clone().lerp(d,.8*v*v).multiplyScalar(.92+.16*Math.cos(u*15+n))},(u,v)=>{const b=u<.07||u>.93||v>.95;return [b?1:0,0,.50*v*v,b?.001:.45+.5*v]},(u,v)=>[u*.7+n*.3,v*1.3*len]);
  });
  // The front panel, sash, knot, cords and tassels.
  {
-  const P=(u,v)=>{const y=v*.70,[x,yy,z]=front(0,Math.min(1,y)),w=.030+.017*v;return [(u-.5)*2*w+wind*Math.pow(y,2.1)*.55,yy,Math.abs(z)*1.0+.017+.004*Math.cos((u-.5)*9)]};
+  const P=(u,v)=>{const y=v*.70,[x,yy,z]=front(0,Math.min(1,y)),w=.030+.017*v;return [(u-.5)*2*w+wind*Math.pow(y,2.1)*.55+hip(yy)+.004*Math.sin(Math.PI*v),yy,Math.abs(z)*1.0+.017+.004*Math.cos((u-.5)*9)]};
   const us=grid(10,.09,.18,.82,.91),vs=grid(16,.90,.955);
   cloth(lower,us,vs,P,(u,v)=>{const b=u<.09||u>.91||v>.955;return b?G1.clone():(u<.18||u>.82||v>.90)?new T.Color(accent):mix(lining,accent,.10+.35*v)},(u,v)=>{const b=u<.09||u>.91||v>.955;return [b?1:0,0,.20*v*v,b?.001:.85]},(u,v)=>[u*.62+.19,v*2.1]);
   const [px,py]=P(.5,.955),pz=P(.5,.955)[2];for(let i=-2;i<=2;i++)tassel(lower,px+i*.019,py-.004,pz+.004,.052,i&1?gold:accent);
@@ -9512,7 +9577,7 @@ function buildDivineModel(e,root,fade=false){
   };
   if(naked){
    const R=t=>.034+.010*ga(t-.22,.16)-.004*ga(t-.5,.08)+.004*ga(t-.66,.12)-.012*t;
-   cloth(arm,grid(16),grid(22),(u,t)=>{const {p,D,B}=frame(t),a=u*tau,r=R(t);return [p.x+(D.x*Math.cos(a)+B.x*Math.sin(a))*r,p.y+(D.y*Math.cos(a)+B.y*Math.sin(a))*r,p.z+(D.z*Math.cos(a)+B.z*Math.sin(a))*r]},(u,t)=>new T.Color(skin).multiplyScalar(.90+.10*Math.cos(u*tau+2)),()=>[0,0,0,0],null,true,false);
+   cloth(arm,grid(16),grid(22),(u,t)=>{const {p,D,B}=frame(t),a=u*tau,r=R(t);return [p.x+(D.x*Math.cos(a)+B.x*Math.sin(a))*r,p.y+(D.y*Math.cos(a)+B.y*Math.sin(a))*r,p.z+(D.z*Math.cos(a)+B.z*Math.sin(a))*r]},(u,t)=>new T.Color(skin).multiplyScalar(.95+.05*Math.cos(u*tau+2)),()=>[-1,0,0,0],null,true,false);
    for(const [t,r] of [[.30,1.10],[.34,1.10],[.86,1.25],[.92,1.25]]){const q=frame(t),d=curve.getTangent(t),g=joint(arm,q.p.x,q.p.y,q.p.z);g.quaternion.setFromUnitVectors(V(0,1,0),d);M(g,'cyl',gold,0,0,0,R(t)*r,.012,R(t)*r)}
   }else{
    const L=(woman?.300:.262)*(mantle==='armor'?.72:1);
@@ -9527,7 +9592,7 @@ function buildDivineModel(e,root,fade=false){
   let X=grab?V(0,1,0):kind==='raise'||kind==='bless'?V(-s,.18,0):kind==='low'?V(0,.1,1):kind==='sweep'?V(s*-.30,.42,.85):kind==='chest'?V(0,1,.1):V(s*-.75,.30,.55);X.addScaledVector(Y,-X.dot(Y)).normalize();
   const Z=V().crossVectors(X,Y);hand.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X,Y,Z));
   const flip=grab?-s:kind==='open'?s:kind==='raise'?s:s; // which way the palm faces
-  strand(hand,skin,[[0,-.040,0],[0,-.012,0],[0,.012,0],[0,.030,0]],.0195,.0098,{n:9,m:10,flat:true,prof:t=>t<.5?.72+.56*t:1-.30*(t-.5)});
+  strand(hand,skin,[[0,-.040,0],[0,-.012,0],[0,.012,0],[0,.030,0]],.0195,.0098,{n:9,m:10,flat:true,fx:()=>[-1,0,0,0],prof:t=>t<.5?.72+.56*t:1-.30*(t-.5)});
   for(let i=0;i<4;i++){
    const x=(i-1.5)*.0098,l=[.036,.041,.039,.030][3-i],r=.0052;
    if(grab)cord(hand,skin,r,[[x,.022,.001*flip],[x,.036,.008*flip],[x,.036,.024*flip],[x,.022,.031*flip],[x,.010,.026*flip]],10);
@@ -9610,7 +9675,7 @@ function buildDivineModel(e,root,fade=false){
  // ── The celestial scarf: sheer silk that arches behind the head and over the arms. ──
  const scarfJoint=joint(torso,0,.18,-.10);
  if(scarf){
-  const o=scarfJoint.position,A=guide?new T.Color(ivory):mix(lining,mix(accent,vivid,.6),.40),Z=guide?new T.Color(0xb4dcdb):mix(accent,vivid,.40);
+  const o=scarfJoint.position,A=guide?new T.Color(ivory):mix(lining,mix(accent,vivid,.6),.55),Z=guide?new T.Color(0xb4dcdb):mix(accent,vivid,.45);
   const spiral=[];for(let i=0;i<=17;i++){const q=i/17,a=-1.15+q*6.05,r=.555-.150*q+.03*Math.sin(q*9);spiral.push([Math.sin(a)*r-.05*(1-q)*(1-q),-.545+.96*Math.pow(q,1.12)+.030*Math.sin(q*13),Math.cos(a)*r*.80-.03])}
   const loops=[-1,1].map(s=>[[s*.020,.205,-.110],[s*.150,.300,-.165],[s*.310,.268,-.180],[s*.392,.120,-.130],[s*.300,.005,-.010],[s*.236,-.070,.075],[s*.300,-.190,.060],[s*.470,-.225,-.050],[s*(s<0?.560:.520),-.345,-.120],[s*(s<0?.450:.410),-.450,-.060],[s*(s<0?.440:.385),-.545,.030],[s*(s<0?.600:.540),-.585,-.030]]);
   const runs=guide?[[[-.46,-.50,.11],[-.51,-.365,.03],[-.39,-.28,.075],[-.38,-.201,-.017],[-.375,-.108,-.14],[-.378,.014,-.346],[-.417,.16,-.294],[-.47,.32,-.18],[-.36,.481,-.21],[-.235,.598,-.23],[-.055,.670,-.222],[.13,.644,-.25],[.243,.505,-.229],[.193,.278,-.27],[.318,.154,-.19],[.464,.005,-.08],[.471,-.115,-.121],[.359,-.221,-.163],[.32,-.354,-.09],[.399,-.404,-.001],[.483,-.494,.016],[.412,-.535,.049]]]:scarf==='swirl'?[spiral]:scarf==='loops'?loops:scarf==='arch'?[[[-.640,-.560,-.14],[-.570,-.470,-.08],[-.470,-.420,.03],[-.430,-.270,.04],[-.33,-.130,.05],[-.238,.000,.095],[-.285,.110,.0],[-.365,.270,-.12],[-.355,.450,-.17],[-.235,.600,-.19],[-.055,.672,-.20],[.130,.635,-.19],[.275,.505,-.17],[.345,.330,-.13],[.310,.170,-.05],[.232,.055,.070],[.265,-.085,.085],[.365,-.200,.01],[.355,-.350,-.05],[.290,-.440,.05],[.330,-.520,.10],[.440,-.575,.04]]]
@@ -9619,8 +9684,8 @@ function buildDivineModel(e,root,fade=false){
    const w=guide?.038:scarf==='arch'||scarf==='swirl'?.028:.033,curve=new T.CatmullRomCurve3(raw.map(([x,y,z])=>V(x-o.x,y-o.y,z-o.z))),frames=new Map(),both=scarf==='arch'||scarf==='swirl';
    const fr=t=>{let q=frames.get(t);if(!q){const c=curve.getPoint(t),d=curve.getTangent(t),n0=V(0,0,1).addScaledVector(d,-d.z).normalize(),b=V().crossVectors(d,n0),end=both?Math.abs(2*t-1):t,tw=.35+.85*Math.sin(t*(both?19:8)+run*1.3)*(both?.45+.55*end:1);
     q={c,end,x:b.clone().multiplyScalar(Math.cos(tw)).addScaledVector(n0,Math.sin(tw)),y:n0.clone().multiplyScalar(Math.cos(tw)).addScaledVector(b,-Math.sin(tw)),k:(both?.80+.45*Math.pow(end,2.5):Math.min(1,.4+3*t)*(1+.25*t))*(end>.90?Math.pow(Math.max(.04,(1-end)/.10),.6):1)};frames.set(t,q)}return q};
-   silk.cloth(scarfJoint,grid(8,.06,.94),both?grid(128,.010,.990):grid(52,.975),(u,t)=>{const q=fr(t),a=(u-.5)*2*w*q.k,bow=.013*Math.cos((u-.5)*3.1)*q.k+.0045*Math.sin(t*(both?150:60))*Math.abs(2*u-1);return [q.c.x+q.x.x*a+q.y.x*bow,q.c.y+q.x.y*a+q.y.y*bow,q.c.z+q.x.z*a+q.y.z*bow]},
-    (u,t)=>u<.06||u>.94||(both&&t<.010)||t>(both?.990:.975)?G1.clone():A.clone().lerp(Z,.08+.86*Math.pow(fr(t).end,1.7)).multiplyScalar(.96+.10*Math.cos(t*40)),(u,t)=>{const b=u<.06||u>.94||(both&&t<.010)||t>(both?.990:.975);return [b?1:0,b?.12:.34,.20+.80*fr(t).end**2,b?.001:.42]},(u,t)=>[u*.5,t*(both?9:3.6)]);
+   silk.cloth(scarfJoint,grid(8,.06,.94),both?grid(128,.010,.990):grid(52,.975),(u,t)=>{const q=fr(t),a=(u-.5)*2*w*q.k,bow=.013*Math.cos((u-.5)*3.1)*q.k+.0060*Math.sin(t*(both?120:52)+u*2.2)*(.35+.65*Math.abs(2*u-1));return [q.c.x+q.x.x*a+q.y.x*bow,q.c.y+q.x.y*a+q.y.y*bow,q.c.z+q.x.z*a+q.y.z*bow]},
+    (u,t)=>u<.06||u>.94||(both&&t<.010)||t>(both?.990:.975)?G1.clone():A.clone().lerp(Z,.08+.86*Math.pow(fr(t).end,1.7)).multiplyScalar(.96+.10*Math.cos(t*40)),(u,t)=>{const b=u<.06||u>.94||(both&&t<.010)||t>(both?.990:.975);return [b?1:0,b?.16:.20,.20+.80*fr(t).end**2,b?.001:.42]},(u,t)=>[u*.5,t*(both?9:3.6)]);
    if(!guide)for(const t of both?[0,1]:[1]){const q=fr(t).c;drop(scarfJoint,q.x,q.y,q.z,.07,jewel)}
   })
  }
@@ -9666,21 +9731,39 @@ function buildDivineModel(e,root,fade=false){
    for(const q of [0,Math.PI]){const c=[];for(let i=0;i<=96;i++){const a=i/96*tau,b=a*13+q,r=R+.034+.0105*Math.cos(b);c.push([Math.sin(a)*r,Math.cos(a)*r,.0105*Math.sin(b)])}cord(H,q?0xd9b978:0xf0dba6,.0125,c,190)}
    for(let i=-2;i<=2;i++){const a=i*.52,x=Math.sin(a)*(R+.034),y=Math.cos(a)*(R+.034);for(let j=0;j<4;j++)M(H,'box',ivory,x+(j&1?.010:-.004),y-.030-j*.021,.014+.002*j,.021,.024,.0022,j&1?.28:-.28,.1)}around(18,(i,a)=>spike(S,gold,a,R+.056,R+(i%3?.085:.135),.0070))
   }else if(nimbus==='dragon'){
-   // A cloud dragon coils once around the ring.
-   const c=[],n=34;for(let i=0;i<=n;i++){const t=i/n,a=-.55-t*5.55,r=R+.045+.020*Math.sin(t*19);c.push([Math.sin(a)*r,Math.cos(a)*r,.050*Math.sin(t*12.5)+.02])}
-   const body=mix(lining,0xffffff,.35);strand(H,body,c,.029,.027,{n:88,m:8,prof:t=>t<.05?.75+t*5:Math.pow(1-(t-.05)/.95,.55),fx:t=>[0,.08,0,0],tip:mix(jewel,lining,.4)});
-   const q=new T.CatmullRomCurve3(c.map(p=>V(...p)));for(let i=1;i<42;i++){const t=i/43,p=q.getPoint(t),a=Math.atan2(p.x,p.y),l=.030*Math.pow(1-t,.5);strand(H,jewel,[[p.x+Math.sin(a)*l*.7,p.y+Math.cos(a)*l*.7,p.z],[p.x+Math.sin(a+.06)*(l+.012),p.y+Math.cos(a+.06)*(l+.012),p.z],[p.x+Math.sin(a+.12)*(l+.024),p.y+Math.cos(a+.12)*(l+.024),p.z-.004]],.0065,.004,{n:4,m:4,fx:()=>[0,.3,0,0]})}
-   const h=q.getPoint(0),g=joint(H,h.x,h.y,h.z+.018);g.rotation.set(.50,.25,-.95);g.scale.setScalar(1.55);const jade=mix(jewel,lining,.25),pale=mix(body,0xffffff,.3); // +y is the way it looks
-   strand(g,body,[[0,-.030,-.006],[0,.004,.004],[0,.034,.006],[0,.070,-.002],[0,.092,-.004]],.031,.024,{n:12,m:10,flat:true,prof:t=>t<.35?.86+.5*t:t<.6?1.035-1.5*(t-.35):.66+.25*Math.sin((t-.6)*7.8)*(t<.99?1:.6)});
-   strand(g,pale,[[0,.010,-.020],[0,.046,-.030],[0,.078,-.030]],.018,.009,{n:7,m:7,flat:true});M(g,'ball',0xc8404a,0,.052,-.019,.012,.024,.005);
-   for(const s of sides){
-    M(g,'ball',pale,s*.010,.088,.010,.0085,.0095,.007);ball(g,ink,s*.0105,.0945,.0125,.0026);
-    M(g,'ball',gold,s*.0215,.032,.0205,.0070,.0095,.0055,s*.5,.6);M(g,'ball',ink,s*.0220,.034,.0245,.0024,.0070,.0030,s*.5);strand(g,jade,[[s*.008,.044,.024],[s*.020,.040,.031],[s*.034,.020,.028],[s*.044,-.006,.022]],.0062,.0042,{n:8,m:4});
-    strand(g,gold,[[s*.013,.004,.020],[s*.026,-.034,.042],[s*.024,-.076,.056],[s*.036,-.112,.054]],.0066,.0060,{n:12,m:5,prof:t=>1-.85*t});strand(g,gold,[[s*.026,-.040,.044],[s*.044,-.056,.056],[s*.050,-.080,.066]],.0046,.0042,{n:6,m:4,prof:t=>1-.85*t});
-    cord(g,ivory,.0016,[[s*.012,.086,.008],[s*.046,.104,.016],[s*.082,.082,.026],[s*.112,.098,.022]],14);
-    for(let j=0;j<6;j++)strand(g,j&1?jade:pale,[[s*(.022+.002*j),.006-j*.007,.004-.004*j],[s*(.046+.004*j),-.024-j*.012,.004-.004*j],[s*(.052+.008*j),-.070-j*.015,-.004]],.0115,.0045,{n:8,m:4,tip:jade,ref:[0,.2,1],fx:t=>[0,.12,.10*t,0]})
+   // A cloud dragon rises from the water, winds behind the deity and looks out over the raised hand.
+   const D=joint(root,0,0,0),jade=mix(jewel,accent,.35),pale=mix(lining,0xffffff,.45),path=new T.CatmullRomCurve3([[.30,.05,-.22],[.50,.17,-.28],[.42,.33,-.44],[.02,.42,-.50],[-.40,.47,-.40],[-.53,.62,-.24],[-.34,.78,-.36],[.10,.86,-.42],[.46,.99,-.32],[.47,1.24,-.25],[.18,1.41,-.28],[-.16,1.43,-.25],[-.38,1.32,-.12],[-.375,1.215,.030]].map(p=>V(...p)));
+   drifts.push(D);const frames=new Map(),fr=t=>{let q=frames.get(t);if(!q){const p=path.getPointAt(Math.max(0,Math.min(1,t))),d=path.getTangentAt(Math.max(0,Math.min(1,t))),n=V(p.x*1.5,.55,(p.z+.12)*1.2);n.addScaledVector(d,-n.dot(d)).normalize();q={p,d,n,b:V().crossVectors(d,n)};frames.set(t,q)}return q};
+   const R=t=>.0385*Math.pow(Math.min(1,t/.42),.62)*(t>.93?1-.16*(t-.93)/.07:1);
+   cloth(D,grid(22),grid(150),(u,t)=>{const q=fr(t),a=u*tau,c=Math.cos(a),r=R(t)*(c<-.55?1-.045*Math.pow(Math.abs(Math.sin(t*230)),.6):1);return ['x','y','z'].map(k=>q.p[k]+(q.n[k]*c+q.b[k]*Math.sin(a))*r)},
+    (u,t)=>{const c=Math.cos(u*tau);return c<-.55?mix(0xfff3d8,pale,.3).multiplyScalar(.84+.16*Math.abs(Math.sin(t*230))):mix(pale,jade,.16+.62*Math.pow(Math.max(0,c),1.6)).multiplyScalar(.92)},(u,t)=>{const c=Math.cos(u*tau);return [0,.03,0,c<-.55?.001:.55]},(u,t)=>[u*1.25,t*9.5],true,true);
+   for(let i=2;i<58;i++){const t=i/60,q=fr(t),l=(.030+.020*Math.sin(Math.min(1,t*1.8)*1.571))*(i&1?.72:1),b=q.p.clone().addScaledVector(q.n,R(t)*.92),m=b.clone().addScaledVector(q.n,l*.62).addScaledVector(q.d,-l*.42),e=b.clone().addScaledVector(q.n,l*.86).addScaledVector(q.d,-l*1.25);strand(D,jade,[b.toArray(),m.toArray(),e.toArray()],.0100,.0030,{n:5,m:5,flat:true,ref:q.b.toArray(),tip:mix(jewel,0xffffff,.45),prof:t=>Math.min(1,.8+t)*Math.pow(1-t,.7),fx:()=>[0,.20,0,0]})}
+   for(let i=0;i<9;i++){const q=fr(.012),a=i/9*tau,o=q.n.clone().multiplyScalar(Math.cos(a)).addScaledVector(q.b,Math.sin(a));strand(D,i&1?jade:pale,[q.p.toArray(),q.p.clone().addScaledVector(q.d,-.050).addScaledVector(o,.030).toArray(),q.p.clone().addScaledVector(q.d,-.115).addScaledVector(o,.022+.02*rng(i)).toArray()],.0115,.0045,{n:8,m:5,tip:jewel,fx:t=>[0,.15,.2*t,0]})}
+   for(const [t,s,k] of [[.44,1,1],[.47,-1,.95],[.74,1,1],[.80,-1,.95]]){ // legs with golden claws
+    const q=fr(t),o=q.b.clone().multiplyScalar(s).addScaledVector(q.n,-.35).normalize(),A=q.p.clone().addScaledVector(o,R(t)*.7),B=A.clone().addScaledVector(o,.052*k).addScaledVector(q.d,-.030),C=B.clone().addScaledVector(o,.022*k).addScaledVector(q.d,.050).addScaledVector(q.n,-.018);
+    strand(D,mix(pale,jade,.35),[A.toArray(),B.toArray(),C.toArray()],.0165,.0145,{n:9,m:7,flat:true,prof:t=>1-.42*t,fx:()=>[0,.03,0,.4]});for(let j=0;j<3;j++)strand(D,jade,[B.toArray(),B.clone().addScaledVector(q.d,-.030-.008*j).addScaledVector(o,.012*j).toArray(),B.clone().addScaledVector(q.d,-.060-.010*j).addScaledVector(o,.020*j).toArray()],.007,.003,{n:5,m:4,tip:jewel,fx:()=>[0,.2,0,0]});
+    for(let j=0;j<4;j++){const y=(j-1.5)*.5,w=q.d.clone().multiplyScalar(Math.cos(y)).addScaledVector(q.n,Math.sin(y)),E=C.clone().addScaledVector(w,.022).addScaledVector(o,.006),G=C.clone().addScaledVector(w,.040).addScaledVector(o,-.010);strand(D,gold,[C.toArray(),E.toArray(),G.toArray()],.0056,.0056,{n:6,m:5,prof:t=>1-.9*t})}
    }
-   M(H,'ball',mix(jewel,ivory,.5),.035,R+.120,.045,.024,.024,.024,0,0,0,0,[0,.55,0,0]);ringAt(H,gold,R*.70,.0026)
+   const q=fr(1),F=q.d.clone().add(V(.18,.10,.30)).normalize(),X=V().crossVectors(V(0,1,0),F).normalize(),U=V().crossVectors(F,X),g=joint(D,q.p.x,q.p.y,q.p.z);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X,U,F));g.scale.setScalar(1.34);
+   const tab=(a,t)=>{let i=1;while(i<a.length-1&&a[i][0]<t)i++;const [x0,y0]=a[i-1],[x1,y1]=a[i],k=Math.max(0,Math.min(1,(t-x0)/(x1-x0)));return y0+(y1-y0)*k*k*(3-2*k)};
+   const W=[[0,.027],[.14,.037],[.32,.037],[.50,.0255],[.68,.0205],[.85,.0250],[.95,.0200],[1,.002]],Hh=[[0,.028],[.16,.037],[.32,.042],[.42,.034],[.56,.0215],[.70,.0185],[.85,.0245],[.95,.0180],[1,.002]],Bb=[[0,.026],[.20,.020],[.40,.010],[.80,.0075],[1,.001]];
+   cloth(g,grid(26),grid(34),(u,t)=>{const a=u*tau,c=Math.cos(a),x=Math.sin(a)*tab(W,t),y=c>0?Math.pow(c,.85)*tab(Hh,t):c*tab(Bb,t);return [x,y,-.034+.142*t]},(u,t)=>{const c=Math.cos(u*tau);return mix(pale,jade,.10+.55*Math.pow(Math.max(0,c),2)*(1-.5*t)).multiplyScalar(c<-.2?.86:1)},(u,t)=>[0,.04,0,t<.45?.42:.001],(u,t)=>[u*1.1,t*1.1],true,true);
+   {const jaw=joint(g,0,-.010,.012);jaw.rotation.x=.40;cloth(jaw,grid(18),grid(16),(u,t)=>{const a=u*tau,w=tab([[0,.026],[.4,.0200],[.8,.0175],[1,.003]],t);return [Math.sin(a)*w,Math.cos(a)*(Math.cos(a)>0?.004:.0115)*(1-.55*t)-.004,.084*t]},(u,t)=>Math.cos(u*tau)>.2?new T.Color(0xb53a48):mix(pale,0xfff0d0,.4),()=>[0,.03,0,0],null,true,true);
+    strand(jaw,0xd8505c,[[0,.002,.018],[0,.006,.050],[0,.014,.082],[0,.010,.100]],.0085,.003,{n:8,m:6,ref:[0,1,0],flat:true});for(const s of sides){M(jaw,'pine',ivory,s*.0125,.006,.074,.0028,.014,.0028);for(let j=0;j<3;j++)M(jaw,'pine',ivory,s*.0165,.003,.030+.013*j,.0020,.007,.0020)}
+    for(let j=-3;j<=3;j++)strand(jaw,j&1?jade:pale,[[j*.0052,-.012,.044-.004*Math.abs(j)],[j*.0070,-.034,.036],[j*.0090,-.060+.006*Math.abs(j),.014],[j*.0100,-.078+.008*Math.abs(j),-.014]],.0058,.003,{n:8,m:4,tip:jewel,fx:t=>[0,.10,.12*t,0]})}
+   M(g,'ball',0x8f2434,0,-.012,.034,.020,.008,.034);
+   for(const s of sides){
+    M(g,'pine',ivory,s*.0165,-.012,.082,.0034,.020,.0034,Math.PI);for(let j=0;j<4;j++)M(g,'pine',ivory,s*(.0185+.001*j),-.0095,.066-.013*j,.0020,.0085,.0020,Math.PI);
+    M(g,'ball',jade,s*.0135,.0185,.0905,.0088,.0072,.0080);M(g,'ball',0x2a1626,s*.0150,.0165,.0975,.0036,.0028,.0024);
+    M(g,'ball',0xffd76a,s*.0275,.0205,.0360,.0072,.0088,.0098,0,0,0,0,[0,.45,0,-2]);M(g,'ball',0x1c0e18,s*.0322,.0212,.0385,.0026,.0066,.0032);
+    strand(g,gold,[[s*.0120,.0290,.0600],[s*.0240,.0365,.0480],[s*.0370,.0370,.0260],[s*.0540,.0520,-.0060]],.0080,.0052,{n:10,m:6});strand(g,jade,[[s*.0200,.0360,.0420],[s*.0400,.0480,.0140],[s*.0520,.0700,-.0160]],.0062,.0040,{n:8,m:5,tip:jewel});
+    strand(g,gold,[[s*.0150,.0350,.0040],[s*.0280,.0680,-.0220],[s*.0270,.1020,-.0620],[s*.0420,.1420,-.0820]],.0074,.0068,{n:16,m:7,prof:t=>1-.88*t});strand(g,gold,[[s*.0280,.0780,-.0330],[s*.0480,.0980,-.0300],[s*.0580,.1260,-.0340]],.0050,.0046,{n:9,m:6,prof:t=>1-.88*t});strand(g,gold,[[s*.0275,.1010,-.0600],[s*.0130,.1240,-.0740],[s*.0110,.1480,-.0960]],.0044,.0040,{n:8,m:5,prof:t=>1-.88*t});
+    strand(g,mix(pale,jade,.3),[[s*.0330,.0180,.0020],[s*.0600,.0240,-.0120],[s*.0820,.0160,-.0380]],.0115,.0040,{n:8,m:6,tip:jade,ref:[0,1,.3]});
+    cord(g,mix(gold,ivory,.5),.0017,[[s*.0200,.0100,.0920],[s*.0520,.0280,.1080],[s*.0880,.0080,.1000],[s*.1180,.0260,.0760],[s*.1500,.0120,.0520]],20);
+    for(let j=0;j<10;j++){const a=.25+j*.27,r=rng(j*3+(s>0?1:8)),x=Math.sin(a)*s,y=Math.cos(a);strand(g,j%3===0?pale:j&1?jade:mix(jade,pale,.4),[[x*.030,y*.030,-.012],[x*(.052+.010*r),y*.050+.006,-.040],[x*(.066+.026*r),y*.060-.004,-.088-.02*r],[x*(.060+.040*r),y*.076+.012,-.128-.036*r]],.0125,.0045,{n:11,m:5,tip:mix(jewel,0xffffff,.3),ref:[x,y,.35],fx:t=>[0,.10,.16*t,0]})}
+   }
+   {const P=V(-.205,1.235,.030);M(D,'ball',mix(jewel,0xffffff,.45),P.x,P.y,P.z,.030,.030,.030,0,0,0,0,[0,.30,0,-2]);for(let i=0;i<7;i++){const a=i/7*tau;strand(D,mix(jewel,0xffffff,.25),[[P.x+Math.sin(a)*.026,P.y+Math.cos(a)*.026,P.z-.008],[P.x+Math.sin(a+.35)*.046,P.y+Math.cos(a+.35)*.046+.008,P.z-.010],[P.x+Math.sin(a+.30)*.066,P.y+Math.cos(a+.30)*.058+.030,P.z-.012]],.0085,.003,{n:7,m:4,flat:true,tip:0xffffff,fx:()=>[0,.55,.05,0]})}}
+   around(20,(i,a)=>spike(H,gold,a,.285*.70,.285*(i&1?.78:.86),.0042));ringAt(H,gold,.285*.68,.0026)
   }else if(nimbus==='snow'){
    around(6,(i,a)=>{const c=Math.cos(a),s=Math.sin(a),P=(x,y)=>[s*y+c*x,c*y-s*x,0],seg=(x0,y0,x1,y1,w)=>line(S,mix(jewel,0xffffff,.65),w,P(x0,y0),P((x0+x1)/2,(y0+y1)/2),P(x1,y1));seg(0,R*.55,0,R+.150,.0042);for(const [r,l] of [[R*.78,.040],[R+.035,.062],[R+.085,.036]])for(const d of [-1,1])seg(0,r,d*l*.8,r+l*.7,.0032);const p=P(0,R+.156);cut(S,ivory,p[0],p[1],0,.012,.020,-a)});ringAt(H,mix(jewel,0xffffff,.6),R*.72,.0026,0,.4)
   }
@@ -9701,19 +9784,28 @@ function buildDivineModel(e,root,fade=false){
  {
   const B=stand,around=(n,fn)=>{for(let i=0;i<n;i++){const a=i*tau/n;fn(i,a,Math.sin(a),Math.cos(a),rng(i*11+5))}};
   const scroll=(x,y,z,yaw,q,c,w,up=1)=>{const m=[];for(let j=0;j<=15;j++){const b=-1.1+j*.42,l=q*(1-j/18);m.push([x+Math.cos(yaw)*Math.sin(b)*l,y+up*(q*.8-Math.cos(b)*l*.8),z-Math.sin(yaw)*Math.sin(b)*l])}cord(B,c,w,m,22)};
+  // Soft mist lies around every base.
+  const haze=base==='flame'?new T.Color(0xffa860):mix(new T.Color(own?.color??kamiEntranceProfiles[k].color),0xffffff,base==='cloud'?.90:.62),fog=(n,r0,r1,size,dense)=>{for(let i=0;i<n;i++){const a=i/n*tau+.5*rng(i*3+n),r=r0+(r1-r0)*rng(i*5+n),q=.75+.6*rng(i*11+n);silk.M(B,'ball',haze,Math.sin(a)*r,.018+.034*rng(i*7+n),Math.cos(a)*r*.94,size*q*1.35,size*q*.52,size*q*.95,0,0,0,a,[0,dense*(.7+.5*rng(i+n)),.05,-3])}};
+  fog(base==='cloud'?20:12,base==='cloud'?.16:.20,base==='cloud'?.27:.32,base==='cloud'?.088:.070,base==='cloud'?.50:base==='flame'?.16:.26);
   if(base==='mist'){
    // A lacquered octagonal pedestal, like the eaves of the teahouse, with pale banks of fog.
    shape(B,0x38202b,[[-.039,.26,.198],[-.021,.296,.224],[-.008,.274,.208],[.008,.274,.208],[.016,.292,.224]],8);
    for(const y of [-.02,.012])shape(B,gold,[[y-.003,.298,.226],[y+.003,.298,.226]],8);
    around(15,(i,a,x,z,q)=>{
     const r=.247+.050*q;
-    M(B,'ball',mix(0x8ac8c3,ivory,.4+.39*q),x*r,.015+q*.018,z*r*.74,.059+.020*q,.018+.008*q,.042,0,0,0,a,[0,.08,0,0]);
+    silk.M(B,'ball',mix(0x8ac8c3,ivory,.4+.39*q),x*r*1.05,.018+q*.024,z*r*.80,.092+.026*q,.034+.012*q,.064,0,0,0,a,[0,.62,.05,-3]);
     if(i%3===0)scroll(x*r,.028,z*r*.74,a,.022+.012*q,gold,.0027)
    })
   }else if(base==='cloud'){
-   const A=mix(lining,0xffffff,.55),Z=mix(accent,lining,.55);
-   around(13,(i,a,x,z,q)=>{const r=.235+.060*q,h=.034+.022*q;M(B,'ball',mix(A,Z,.35*q),x*r*1.12,h*.55-.012,z*r,.076+.020*q,h,.062,0,0,0,a,[0,.06,0,0]);M(B,'ball',A,x*(r-.075),.020,z*(r-.075),.078,.030,.070,0,0,0,a,[0,.06,0,0]);if(i%2===0)scroll(x*(r+.050)*1.10,-.004,z*(r+.050),a,.034+.012*q,gold,.0036)});
-   for(const s of sides)for(let i=0;i<3;i++)strand(B,mix(A,Z,.16*i),[[s*.200,.016+.020*i,-.06+.07*i],[s*.270,.004+.030*i,-.08+.08*i],[s*(.325+.02*i),.026+.024*i,-.10+.07*i],[s*(.375+.03*i),.014+.030*i,-.11+.06*i]],.030-.004*i,.017,{n:12,m:7,flat:true,tip:mix(A,Z,.35),ref:[0,1,.4],fx:()=>[0,.06,0,0]})
+   const A=mix(lining,0xffffff,.70),Z=mix(accent,lining,.45);
+   // Each cloud is one scroll: a tight curl that unrolls into a long tail, with smaller curls riding on it.
+   const roll=(a,r,y,q,dir,lift=0)=>{const T0=[Math.cos(a)*dir,0,-Math.sin(a)*dir],O=[Math.sin(a),0,Math.cos(a)*.94],P=(x,h,o=0)=>[O[0]*(r+o)+T0[0]*x,y+h,O[2]*(r+o)+T0[2]*x];
+    const m=[];for(let i=0;i<=16;i++){const b=5.4-i*.40,l=q*(.16+.84*i/16);m.push(P(Math.cos(b)*l,q*.86+Math.sin(b)*l*.88,.010))}m.push(P(q*1.75,q*.50+lift,.004),P(q*2.65,q*.28+lift*1.6,-.004),P(q*3.7,q*.42+lift*2.2,-.016));
+    strand(B,A,m,q*.30,q*.20,{n:42,m:8,flat:true,tip:mix(A,Z,.30),ref:O,prof:t=>(.42+.58*Math.min(1,t*2.2))*(t>.62?Math.pow(Math.max(0,1-(t-.62)/.385),.75):1),fx:()=>[0,.32,0,0]});
+    strand(B,gold,m.slice(0,17).map(p=>[p[0]+O[0]*q*.17,p[1],p[2]+O[2]*q*.17]),q*.045,q*.035,{n:34,m:4,prof:t=>.4+.6*t});
+    M(B,'ball',A,...P(q*1.15,q*1.12,-.006),q*.62,q*.50,q*.40,0,0,0,a,[0,.32,0,0]);M(B,'ball',mix(A,Z,.14),...P(q*1.95,q*.82+lift,-.010),q*.50,q*.38,q*.34,0,0,0,a,[0,.32,0,0]);M(B,'ball',mix(A,Z,.10),...P(q*.1,q*.30,-.012),q*.95,q*.46,q*.46,0,0,0,a,[0,.32,0,0])};
+   [[-.62,.268,.060,1],[.58,.272,.052,-1],[.05,.300,.040,1],[-1.45,.262,.070,1,.012],[1.42,.262,.066,-1,.012],[-2.25,.250,.082,1,.020],[2.25,.250,.078,-1,.018],[3.14,.255,.070,1]].forEach(([a,r,q,d,l])=>roll(a,r,-.020,q,d,l));
+   for(const s of sides)for(let i=0;i<5;i++)silk.M(B,'ball',haze,s*(.300+.040*i),.016+.010*i,-.02-.016*i,.075-.010*i,.030-.004*i,.050-.006*i,0,0,0,0,[0,.55-.07*i,.05,-3]);
   }else if(base==='wave'){
    const deepSea=mix(id==='mazu'||id==='benzaiten'||motif===4&&new T.Color(robe).b<.12?0x1f6f9c:robe,0x1f7fb0,.42),foam=0xf4fbff;
    const mid=mix(deepSea,0x9fe0f4,.45),swirl=(a0,h,r0,run,w)=>{
@@ -10045,7 +10137,7 @@ function buildDivineModel(e,root,fade=false){
    ()=>{pole(gold,0,.28,.006);lantern(relic,0,.03,0,1)}],
   shiotsuchi:[()=>{M(crown,'pine',0xd8c08a,0,.07,0,.21,.09,.21);M(crown,'cyl',0xb89a5a,0,.027,0,.212,.008,.212);ball(crown,0x8a6a3a,0,.118,0,.012);
     for(const s of sides)line(crown,0xb89a5a,.003,[s*.12,.02,0],[s*.1,-.1,.03])},
-   ()=>{pole(0x8a7a5a,0,.4,.009);ball(relic,0x4aa8e8,-.035,.03,0,.035,.35);ball(relic,0xfafafa,.035,.03,0,.035,.35);loop(relic,gold,-.035,.03,0,.04,.04);loop(relic,gold,.035,.03,0,.04,.04);
+   ()=>{pole(0x8a7a5a,0,.4,.009);M(relic,'ball',0x3f9ae4,-.035,.03,0,.035,.035,.035,0,0,0,0,[0,.10,0,-2]);M(relic,'ball',0xe4f0fa,.035,.03,0,.035,.035,.035,0,0,0,0,[0,.10,0,-2]);loop(relic,gold,-.035,.03,0,.04,.04);loop(relic,gold,.035,.03,0,.04,.04);
     M(relic,'pine',0xffffff,0,-.03,.02,.025,.04,.025)}],
   takaokami:[()=>{for(const s of sides){line(crown,0x6fc0a8,.01,[s*.045,.02,.03],[s*.08,.11,.01],[s*.14,.19,-.01],[s*.15,.27,-.02]);line(crown,0x6fc0a8,.007,[s*.08,.11,.01],[s*.03,.19,0]);
      line(crown,0x6fc0a8,.007,[s*.14,.19,-.01],[s*.2,.23,-.01]);line(crown,ivory,.004,[s*.03,-.15,.115],[s*.1,-.19,.13],[s*.17,-.16,.12])}
@@ -10248,11 +10340,11 @@ function buildDivineModel(e,root,fade=false){
   if(mirror){
    relic.position.y=.142;
    loop(relic,gold,0,0,0,.074,.074);
-   M(relic,'ball',0x83dbef,0,0,0,.071,.071,.016,0,.18);
+   M(relic,'ball',0x7fdcf2,0,0,0,.071,.071,.016,0,0,0,0,[0,.12,0,-2]);
    leaf(relic,ivory,-.018,.018,.015,.009,.044,-.64,.003);ball(relic,ivory,.026,-.028,.015,.006,.7)
   }else if(k==='sea'){
-   M(relic,'ball',0x559de6,0,0,0,.047,.047,.048,0,.25);
-   ball(relic,ivory,-.016,.019,.041,.01,.8);
+   M(relic,'ball',0x3f8fe0,0,0,0,.049,.049,.049,0,0,0,0,[0,.10,0,-2]);
+   
    const curl=[];
    for(let j=0;j<18;j++){
     const a=j*.274,r=.105-.0026*j;curl.push([Math.sin(a)*r,-Math.cos(a)*r,-.005]);
@@ -10276,26 +10368,31 @@ function buildDivineModel(e,root,fade=false){
    star(relic,0,0,.016,.063,ivory);drop(idol,.081,.194,0,.074,accent)
   }
  }
- const geometries=[...studio.bake(null)],soft={rim:{value:new T.Color(own?.color??kamiEntranceProfiles[k].color).lerp(new T.Color(ivory),.35)},inner:{value:mix(lining,accent,.35)},thread:{value:new T.Color(gold)},weave:divineWeave(motif)};
+ const form={value:new T.Vector4(0,0,0,0)},geometries=[...studio.bake(null)],soft={form,rim:{value:new T.Color(own?.color??kamiEntranceProfiles[k].color).lerp(new T.Color(ivory),.35)},inner:{value:mix(lining,accent,.35)},thread:{value:new T.Color(gold)},weave:divineWeave(motif)};
  const faceMap=divineFaceMap({guide,skin,hair,iris:irisCol,sex,rouge,jewel,gold,mark,smile,war}),see=fade?{transparent:true}:{};
- const paint=divineMaterial(soft,see),skinPaint=divineMaterial(soft,{...see,map:faceMap,roughness:.62}),sheer=divineMaterial({...soft,inner:{value:mix(lining,accent,.22)}},{transparent:true,opacity:.74,depthWrite:false});
+ const paint=divineMaterial(soft,see),skinPaint=divineMaterial(soft,{...see,map:faceMap,roughness:.58},'skin'),sheer=divineMaterial({...soft,inner:{value:mix(lining,accent,.22)}},{transparent:true,opacity:.80,depthWrite:false},'silk');
  root.traverse(o=>{if(o.isMesh&&!o.userData.aura)o.material=paint});
  geometries.push(...facePaint.bake(skinPaint,'face'),...silk.bake(sheer,'silk'),studio.light.plane);
  stand.scale.set(1.26,1.08,1.26);
- const materials=[paint,skinPaint,sheer,studio.light.material];if(lanternGlow)materials.push(lanternGlow.material);
+ const materials=[paint,skinPaint,sheer,studio.light.material];
+ if(detail===1){const depth=divineDepth();materials.push(depth);root.traverse(o=>{if(o.isMesh&&o.castShadow)o.customDepthMaterial=depth})}
+ if(lanternGlow)materials.push(lanternGlow.material);
  root.scale.setScalar(f.height*(own?.scale||1));
- const model={form:f,id,k,head,eyes,torso,train,lower,orbit,sleeves,ribbons,tails,charms,scarf:scarfJoint,grip,idol,relic,glory,spin,orbitals,stand,faceMap,geometries,materials,waist:WAIST,lean:k==='rice'||k==='harvest'?-.14:-.02,stance:[(rng(id.length*31+id.charCodeAt(0)*7+id.charCodeAt(2))-.5)*.30,left==='sweep'||left==='raise'||left==='open'?-.16:right==='near'?.12:.05,(woman?.045:0)*(id.charCodeAt(1)&1?1:-1)]};
+ const model={form:f,id,k,head,eyes,torso,train,lower,orbit,sleeves,ribbons,tails,charms,drifts,scarf:scarfJoint,grip,idol,relic,glory,spin,orbitals,stand,faceMap,geometries,materials,waist:WAIST,lean:k==='rice'||k==='harvest'?-.14:-.02,stance:[(rng(id.length*31+id.charCodeAt(0)*7+id.charCodeAt(2))-.5)*.30,left==='sweep'||left==='raise'||left==='open'?-.16:right==='near'?.12:.05,(woman?.045:0)*(id.charCodeAt(1)&1?1:-1)]};
  if(guide){model.stance=[.25,.058,-.081];model.lean=0;model.lanternGlow=lanternGlow}
  // Fade the whole figure in or out; used by the apparitions on the island.
- model.fade=(a,light=1)=>{for(const m of [paint,skinPaint]){m.opacity=a;m.depthWrite=a>.5}sheer.opacity=.74*a;studio.light.uniforms.power.value=light*a;if(lanternGlow)lanternGlow.material.opacity=.53*a};
+ model.fade=(a,light=1)=>{for(const m of [paint,skinPaint]){m.opacity=a;m.depthWrite=a>.5}sheer.opacity=.80*a;studio.light.uniforms.power.value=light*a;if(lanternGlow)lanternGlow.material.opacity=.53*a};
+ // Let the figure appear from the feet upward behind a line of light: 0 = nothing yet, 1 = all of it.
+ const spot=new T.Vector3(),span=new T.Vector3();
+ model.form=q=>{if(lanternGlow)lanternGlow.visible=q>.82;if(q>=1){form.value.set(0,0,0,0);return}root.getWorldPosition(spot);root.getWorldScale(span);form.value.set(spot.y+(-.12+1.72*Math.max(0,q))*span.y,.05*span.y,0,0)};
  model.dispose=()=>{for(const g of geometries)g.dispose();for(const m of materials)m.dispose();faceMap.dispose()};
  return model
 }
 function poseDivinity(m,t){
  divineClock.value=t;
  const breathe=Math.sin(t*1.33),turn=Math.sin(t*.52),sway=Math.sin(t*.87),k=m.k;
- const [yaw,look,tilt]=m.stance;m.torso.rotation.set(.004*breathe,yaw*.45+.020*turn,.007*sway);m.torso.position.y=m.waist+.0032*breathe;
- m.head.rotation.set(.020+.018*breathe,look+.085*turn,tilt-.014*sway);
+ const [yaw,look,tilt]=m.stance;m.torso.rotation.set(.004*breathe,yaw*.45+.020*turn,-.030+.007*sway);m.torso.position.set(-.006,m.waist+.0032*breathe,0);
+ m.head.rotation.set(.020+.018*breathe,look+.085*turn,tilt+.030-.014*sway);
  const beat=(t%5.3)/5.3*5.3;m.faceMap.offset.x=beat>3.1&&beat<3.24||beat>3.42&&beat<3.52&&t%10.6>5.3?.5:0;
  m.train.rotation.set(.020+.022*sway,0,.026*turn);m.lower.rotation.y=.012*sway;
  for(let i=0;i<2;i++){
@@ -10310,7 +10407,7 @@ function poseDivinity(m,t){
   m.head.rotation.x+=.01+.024*Math.cos(.79*t)
  }
  m.scarf.rotation.set(.016*Math.sin(t*.7),.030*Math.sin(t*.52),.014*Math.sin(t*.61));
- m.grip.quaternion.copy(m.sleeves[1].quaternion).invert();
+ m.grip.quaternion.copy(m.torso.quaternion).multiply(m.sleeves[1].quaternion).invert();
  m.idol.rotation.z=m.lean+.010*sway;
  m.glory.position.y=.99+.006*Math.sin(t*.9);m.spin.rotation.z=t*.075;
  m.orbitals.rotation.y=t*.16;for(let i=0;i<m.orbitals.children.length;i++){const o=m.orbitals.children[i];o.position.y=o.userData.y+.020*Math.sin(t*.9+i*1.7);o.rotation.set(.4*Math.sin(t*.7+i),t*.8+i,.5*Math.sin(t*.6+i*2))}
@@ -10319,6 +10416,7 @@ function poseDivinity(m,t){
  if(['plain','royalGuardian','harvest'].includes(m.id))m.orbit.rotation.z=t*.083;
  if(['skyTransit','royalGuardian','hoshiwatari','raihoushin'].includes(m.id))m.relic.rotation.z=t*.42;
  if(m.id==='raihoushin')m.orbit.position.y=.181+.014*Math.sin(t*1.8);
+ for(const d of m.drifts){d.rotation.set(.012*Math.sin(t*.55),.030*Math.sin(t*.41),.010*Math.sin(t*.63));d.position.y=.012*Math.sin(t*.8)}
  for(let j=0;j<m.tails.length;j++){const tail=m.tails[j];tail.rotation.z=.060*Math.sin(1.1*t+j*.63);tail.rotation.x=.050*Math.sin(t*1.3+j*.93)}
  for(let j=0;j<m.charms.length;j++)m.charms[j].rotation.z=.10*Math.sin(1.7*t+j*.57)
 }
@@ -10326,9 +10424,14 @@ function animateDivineModel(f,t,alpha,stage){
  if(!f.model)return;
  const body=f.spirit||f.echo;poseDivinity(f.model,t);
  body.rotation.y=.16*Math.sin(t*.45);
- body.position.y=(f.echo?.22:.025)+.024*Math.sin(t*1.3)-stage.charge*.21+.32*(1-stage.departure);
- // The figure forms out of light: bright while it gathers, then solid.
- f.model.fade(f.echo?.20*alpha:alpha,(f.echo?.2:.34)*alpha+.6*stage.charge*alpha)
+ if(f.echo){
+  body.position.y=.22+.024*Math.sin(t*1.3)-stage.charge*.21+.32*(1-stage.departure);
+  f.model.fade(.20*alpha,.2*alpha+.6*stage.charge*alpha);return
+ }
+ body.position.y=.025+.018*Math.sin(t*1.3);
+ const grown=Math.min(1,Math.max(0,(stage.arrival-.05)/.90)),gone=stage.departure;
+ f.model.form(Math.min(grown,gone>=1?1:gone*.98));
+ f.model.fade(1,(.34+.55*stage.charge)*Math.min(1,stage.arrival*4)*gone)
 }
 
 function clearKamiHostTint(){if(!kamiFx)return;for(const m of kamiFx.hostOverlays||[])m.parent?.remove(m);kamiFx.hostOverlays=[];kamiFx.hostRoot=null}
@@ -10506,7 +10609,7 @@ function buildKamiFx(){disposeKamiFx();const e=kamiActive;if(!e)return;const the
  }
  `}));
  let spirit=null,model=null,echo=null;
- if(e.mode==='direct'||e.mode==='possess'&&kamiRich){const body=new T.Group();group.add(body);model=buildDivineModel(e,body,true);geometries.push(...model.geometries);materials.push(...model.materials,model.faceMap);if(e.mode==='direct')spirit=body;else{echo=body;echo.scale.multiplyScalar(.72)}}
+ if(e.mode==='direct'||e.mode==='possess'&&kamiRich){const body=new T.Group();group.add(body);model=buildDivineModel(e,body,true,kamiRich?.52:.4);geometries.push(...model.geometries);materials.push(...model.materials,model.faceMap);if(e.mode==='direct')spirit=body;else{echo=body;echo.scale.multiplyScalar(.72)}}
  const hit=new T.Mesh(G.box,hitMat);hit.userData={x:e.shrine%N,z:Math.floor(e.shrine/N),kamiId:e.id};hit.scale.set(.72,1.1,.72);hit.position.y=.5;group.add(hit);
  const entrance=buildKamiEntrance(e,group,geom,mat),world=buildKamiWorld(e,geom,mat);
  kamiFx={world,entrance,group,wave,updateLight,particles,dummy,trail,trailSamples,trailClock:0,spirit,echo,model,hit,lightMat,mist,hostMat,hostRoot:null,hostOverlays:[],geometries,materials};
@@ -10607,10 +10710,14 @@ function ensureKamiDialog(){
  })
 }
 // Stage lights are independent of the player wardrobe and world weather.
-function divineLights(sc){
- const sky=new T.HemisphereLight(0xfff5ed,0xb8acdb,1.54);
- const key=new T.DirectionalLight(0xffefd8,2.16),fill=new T.DirectionalLight(0xd5edff,.87),rim=new T.DirectionalLight(0xffdeaa,2.72);
- key.position.set(-3,4,5);fill.position.set(4,1,2);rim.position.set(2,4,-4);sc.add(sky,key,fill,rim)
+function divineLights(sc,shadow=null){
+ const sky=new T.HemisphereLight(0xfff3e8,0x9a92c8,shadow?1.50:1.54);
+ const key=new T.DirectionalLight(0xffecd2,shadow?2.62:2.16),fill=new T.DirectionalLight(0xcfe6ff,.72),rim=new T.DirectionalLight(0xffdeaa,2.9);
+ key.position.set(-3,4,5);fill.position.set(4,1,2);rim.position.set(2,4,-4);sc.add(sky,key,fill,rim);
+ if(shadow){
+  shadow.shadowMap.enabled=true;shadow.shadowMap.type=T.PCFSoftShadowMap;key.castShadow=true;key.target.position.set(0,.72,0);key.position.y+=.72;sc.add(key.target);
+  const c=key.shadow.camera;c.left=c.bottom=-1.05;c.right=c.top=1.05;c.near=3;c.far=11;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0009;key.shadow.normalBias=.010;key.shadow.radius=5
+ }
 }
 // The figure's own bounds, without the soft planes of light around it.
 function divineBox(root){
@@ -10637,22 +10744,22 @@ function divineCamera(root,model){
  camera.position.set(0,center+.32,3);camera.lookAt(0,center,0);return camera
 }
 function startDivineView(cv,e){
- const scene=new T.Scene(),root=new T.Group(),r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
- r.setSize(896,896,false);scene.add(root);divineLights(scene);
+ const scene=new T.Scene(),pivot=new T.Group(),root=new T.Group(),r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ r.setSize(896,896,false);scene.add(pivot);pivot.add(root);divineLights(scene,r);
  const model=buildDivineModel(e,root),camera=divineCamera(root,model);
  const v=divineView={renderer:r,model,root,raf:0};
  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
- let drag=null,last=0,t=.8;
- root.rotation.y=-.18;
- const detail=node('button','近看','kamiDetail'),center=camera.position.y-.32;
+ let last=0,t=.8,born=0,pinch=0;
+ const detail=node('button','近看','kamiDetail'),center=camera.position.y-.32,face=.965*root.scale.y,hands=new Map();
+ pivot.position.y=center;root.position.y=-center;root.rotation.y=-.18;
  detail.setAttribute('aria-pressed','false');
- detail.onclick=()=>{
-  const near=camera.zoom===1;
-  camera.zoom=near?2.7:1;
-  const y=near?.965*root.scale.y:center;
+ function look(z){ // the closer the view, the nearer it moves to the face
+  camera.zoom=Math.max(1,Math.min(4.5,z));
+  const y=center+(face-center)*Math.min(1,(camera.zoom-1)/1.5),near=camera.zoom>1.35;
   camera.position.y=y+.32;camera.lookAt(0,y,0);camera.updateProjectionMatrix();
   detail.textContent=near?'全身':'近看';detail.setAttribute('aria-pressed',String(near));draw()
- };
+ }
+ detail.onclick=()=>{const near=camera.zoom<=1.35;pivot.rotation.x=0;look(near?2.7:1)};
  cv.parentElement.append(detail);
  function draw(){
   if(divineView!==v)return;
@@ -10661,17 +10768,29 @@ function startDivineView(cv,e){
  function frame(ms){
   if(divineView!==v)return;
   if(!cv.isConnected||!kamiArtDialog.open){stopDivineView();return}
-  if(ms-last>=30&&!document.hidden){t+=Math.min(.08,(ms-last)*.001);last=ms;draw()}
+  if(ms-last>=30&&!document.hidden){t+=Math.min(.08,(ms-last)*.001);last=ms;if(!born)born=ms;model.form(kamiSmooth((ms-born)/1500));draw()}
   v.raf=requestAnimationFrame(frame)
  }
- cv.onpointerdown=ev=>{if(ev.isPrimary){cv.setPointerCapture(ev.pointerId);drag=[ev.clientX,root.rotation.y]}};
- cv.onpointermove=ev=>{if(drag&&ev.isPrimary){root.rotation.y=drag[1]+(ev.clientX-drag[0])*.016;draw()}};
- cv.onlostpointercapture=cv.onpointercancel=()=>drag=null;
+ const gap=()=>{const [a,b]=[...hands.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+ cv.style.touchAction='none';
+ cv.onpointerdown=ev=>{cv.setPointerCapture(ev.pointerId);hands.set(ev.pointerId,[ev.clientX,ev.clientY]);if(hands.size===2)pinch=gap()/camera.zoom};
+ cv.onpointermove=ev=>{
+  const p=hands.get(ev.pointerId);if(!p)return;
+  const dx=ev.clientX-p[0],dy=ev.clientY-p[1];hands.set(ev.pointerId,[ev.clientX,ev.clientY]);
+  if(hands.size===2){look(gap()/pinch);return}
+  if(hands.size>2)return;
+  const k=1/Math.sqrt(camera.zoom);root.rotation.y+=dx*.016*k;pivot.rotation.x=Math.max(-.42,Math.min(.55,pivot.rotation.x+dy*.007*k));draw()
+ };
+ cv.onlostpointercapture=cv.onpointercancel=ev=>{hands.delete(ev.pointerId)};
+ cv.onwheel=ev=>{ev.preventDefault();look(camera.zoom*Math.exp(-ev.deltaY*.0014))};
  cv.onkeydown=ev=>{
-  if(!['ArrowLeft','ArrowRight','Home'].includes(ev.key))return;
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(ev.key))return;
   ev.preventDefault();ev.stopPropagation();
+  if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){look(camera.zoom*(ev.key==='ArrowUp'?1.2:1/1.2));return}
+  if(ev.key==='Home')pivot.rotation.x=0;
   root.rotation.y=ev.key==='Home'?0:root.rotation.y+(ev.key==='ArrowLeft'?-.3:.3);draw()
  };
+ if(motion)model.form(0);
  draw();if(motion)v.raf=requestAnimationFrame(frame)
 }
 function showKamiArt(e,showModel=false){
@@ -10697,7 +10816,7 @@ function showKamiArt(e,showModel=false){
   if(!is3D){panel.replaceChildren(kamiPainting(e));return}
   const stage=node('div',undefined,'kamiFigure'),cv=node('canvas');
   cv.tabIndex=0;cv.setAttribute('aria-label',d.name+'神像，拖曳或按左右鍵旋轉，Home 鍵回正');
-  stage.append(cv,node('small','左右拖曳旋轉'));panel.replaceChildren(stage);
+  stage.append(cv,node('small','拖曳旋轉，雙指縮放'));panel.replaceChildren(stage);
   try{startDivineView(cv,e)}catch(err){
    console.warn('神像預覽無法啟動',err);switchMode(false);panel.append(node('small','目前無法顯示 3D 神像，已切換至立繪。'))
   }
@@ -13928,7 +14047,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=298;
+ const MORINIWA_RELEASE=299;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -15165,7 +15284,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=298')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=299')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -15173,7 +15292,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=298'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=299'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
@@ -15556,9 +15675,9 @@ async function openNewYearBag(){const r=await cloudRequest('eventBag'),list=r.ba
  book.append(node('p','打開福袋，裡面有：','sub'),box,cloudAction('回到新春祭',async()=>showCloudShop('event')),plainAction('好',()=>shrineDialog.close()))}
 // v237 最新更新: a one-time card for players who were already here, introducing what has been added lately.
 // It waits until no other window is open, and can be opened again from the ⋯ menu.
-const NEWS_ID='2026-12-news-15',NEWS_KEY='moriniwa-news-seen';
+const NEWS_ID='2026-12-news-16',NEWS_KEY='moriniwa-news-seen';
 function newsItems(){const p=cloudPlayer||{},sh=tiles.findIndex(a=>a.o==='shrine'),list=[];
- list.push(['主神神像重新雕塑','每位主神的 3D 神像都重做了：修長的身形、手繪的五官、金線織紋的多層衣袍，背後有各自的光輪，腳下是祥雲、水浪、花座或岩座。主神降臨、神殿內和神明繪卷的「3D 神像」都看得到，按「近看」可以看清楚臉。','看神明繪卷',()=>showKamiGallery()]);
+ list.push(['主神神像重新雕塑','每位主神的 3D 神像都重做了：修長的身形、手繪的五官、一縷縷的長髮、金線織紋的多層衣袍，背後有各自的光輪。主神降臨時會由下而上化為實體；在神明繪卷的「3D 神像」可以拖曳轉動、雙指放大看清楚臉。','看神明繪卷',()=>showKamiGallery()]);
  list.push(['島民搭列車、搭船、搭飛機','離島的島民會輪流搭船、搭列車，還有新開航的水上飛機：走到棧橋排隊、登機、滑行起飛，繞一圈再降落到神社島旁。主島的車站、港口和空港也有旅客上下車。到離島的「交通方式」按「看他們搭飛機」，鏡頭會一路跟著飛。','看島嶼',()=>openIsles()]);
  list.push(['連島看得到全貌','和好友連島之後，好友的神社島會完整顯示在你的海上：每一塊地、每棟建築，還有神職、動物、島民，以及他們所有的離島。點那座島選「看看那座島」可以靠近看。','看好友',()=>showCloudFriends().catch(cloudError)]);
  list.push(['語言 · Language · ภาษา','整個遊戲可以切換成中文、English 或 ไทย：在 ⋯ 選單的「語言 · Language · ภาษา」，或登入畫面上方直接選。','選擇語言',()=>openLang()]);
