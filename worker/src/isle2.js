@@ -199,13 +199,27 @@ export function linked(I) { return I.link.seg.every(s => BUILT.has(s)); }
 // v209 交通: with a pier or harbour on the shrine island islanders can come by boat, and with a sea train or seabed
 // metro they can ride the train. Either way they no longer need a finished bridge.
 const BOATS = new Set(['pier', 'harbor', 'skyport']);
-export const TRAVEL = { walk: '步行過橋', boat: '搭船', train: '搭列車' };
-export function transports(p) { const t = p.island?.tiles || []; return { boat: t.some(a => a && BOATS.has(a.o)), train: t.some(a => a && (a.r || a.ur)) }; }
-// How islanders actually travel right now: '' when they cannot reach the shrine island at all.
-export function travelMode(p, I) { const T = transports(p); return I.travel === 'boat' && T.boat ? 'boat' : I.travel === 'train' && T.train ? 'train' : linked(I) ? 'walk' : ''; }
+// v296 搭乘: 'auto' (the default) lets islanders take turns with every way there is; a seaplane joins in as soon as the
+// island can be reached at all, and needs no airfield because it lands on the sea.
+export const TRAVEL = { auto: '輪流搭乘各種交通工具', walk: '步行過橋', boat: '搭船', train: '搭列車', plane: '搭飛機' };
+export function transports(p, I) {
+  const t = p.island?.tiles || [], boat = t.some(a => a && BOATS.has(a.o)), train = t.some(a => a && (a.r || a.ur));
+  return { boat, train, plane: !!I && (boat || train || linked(I)) };
+}
+const travelOf = I => Object.hasOwn(TRAVEL, I.travel || '') ? I.travel : 'auto';
+// Every way islanders use right now ([] when they cannot reach the shrine island at all). With a railcar on the link
+// nobody walks it.
+export function travelWays(p, I) {
+  const T = transports(p, I), k = travelOf(I);
+  if (k !== 'auto' && k !== 'walk' && T[k]) return [k];
+  if (k !== 'auto') return linked(I) ? ['walk'] : [];
+  return [T.train ? 'train' : linked(I) ? 'walk' : '', T.boat ? 'boat' : '', T.plane ? 'plane' : ''].filter(Boolean);
+}
+// The main one of them: '' when there is none.
+export function travelMode(p, I) { return travelWays(p, I)[0] || ''; }
 export function setTravel(p, side, mode) {
   const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); C.ensure(Object.hasOwn(TRAVEL, mode), '沒有這種交通方式');
-  const T = transports(p); C.ensure(mode !== 'boat' || T.boat, '神社島上要先有碼頭或港口'); C.ensure(mode !== 'train' || T.train, '神社島上要先有海上列車或海底列車');
+  const T = transports(p, I); C.ensure(mode !== 'boat' || T.boat, '神社島上要先有碼頭或港口'); C.ensure(mode !== 'train' || T.train, '神社島上要先有海上列車或海底列車'); C.ensure(mode !== 'plane' || T.plane, '要先蓋好橋，或神社島有碼頭、港口、列車，飛機才會開航');
   const before = travelMode(p, I); I.travel = mode; I.rev++;
   const now = travelMode(p, I);
   if (now && !before) for (const x of alive(I)) if (x.next < I.at) x.next = I.at + HOUR;
@@ -589,13 +603,13 @@ function step(p, I, t, rnd) {
     if (ok.length) { const x = ok[rnd.int(0, ok.length)]; x.bath = t; I.lastBath = t; cheer(x, 6); if (stage(x, t) === 'elder' && (x.ext || 0) < 15) { x.ext = (x.ext || 0) + 1; x.span += 1; } log(I, t, 'bath', x.name + ' 去泡了溫泉，神清氣爽地回來了。'); }
   }
   living(p, I, t, rnd); catLife(p, I, t, rnd);
-  const mode = travelMode(p, I);
-  if (mode) {
-    const came = []; let total = 0;
+  const ways = travelWays(p, I);
+  if (ways.length) {
+    const mode = ways[Math.floor(t / HOUR) % ways.length], came = []; let total = 0;
     for (const x of people) {
       if (x.st !== 'ok' || x.next > t || x.carry) continue;
       if (x.mood < 25) { x.next = t + 3 * HOUR; continue; } // too glum to go out
-      x.next = t + ((mode === 'train' ? 4 : mode === 'boat' ? 6 : 5) + rnd.int(0, 5)) * HOUR;
+      x.next = t + ((mode === 'train' || mode === 'plane' ? 4 : mode === 'boat' ? 6 : 5) + rnd.int(0, 5)) * HOUR;
       const rk = rank(x), bonus = RANKS[rk].gift + (stage(x, t) === 'elder' ? 1 : 0) + (x.mood >= 80 ? 1 : 0) + (core(I).pray || 0);
       const g = Math.max(0, Math.min(KINDS[x.kind].gift + bonus + (rnd.int(0, 100) < 30 ? 1 : 0), faithRoom(p, t)));
       p.isleFaith.n += g; total += g; x.visits++; x.faith += g; addFaith(p, g); came.push(x.name);
@@ -609,7 +623,7 @@ function step(p, I, t, rnd) {
         if (list.length) { const k = pickW(list, R(rnd)); p.inventory = { ...inv, [k]: inv[k] - 1 }; x.carry = k; x.back = t + HOUR; log(I, t, 'take', x.name + ' 從你的背包帶走了 1 個「' + C.items[k] + '」，要拿回' + islandName(I) + '建設。'); }
       }
     }
-    if (came.length) log(I, t, 'visit', came.join('、') + ' 從' + islandName(I) + (mode === 'boat' ? '搭船' : mode === 'train' ? '搭列車' : '走') + '過來參拜' + (total ? '，+' + total + ' 信仰值。' : '（今天的參拜信仰值已滿）。'));
+    if (came.length) log(I, t, 'visit', came.join('、') + ' 從' + islandName(I) + (mode === 'walk' ? '走' : TRAVEL[mode]) + '過來參拜' + (total ? '，+' + total + ' 信仰值。' : '（今天的參拜信仰值已滿）。'));
   }
   for (const n of [...I.incidents]) if (n.until <= t) settleIncident(p, I, n, false, t, rnd);
   const away = t - (I.seen || 0) > 12 * HOUR;
@@ -705,7 +719,7 @@ function islandView(p, I, now) {
     v: 2, side: I.side, sideName: SIDE_NAMES[I.side], type: I.type, name: islandName(I), coreName: core(I).name, rev: I.rev, M, MID, GAP, row: I.row,
     cells: I.cells.map(a => a ? a.blood > now ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type, 1] : [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0),
     sharkHit: I.sharkHit && now - I.sharkHit.t < BLOOD_DAYS * DAY ? I.sharkHit : null, land: land(I), cap: cap(I),
-    shifting: I.cells.filter(a => a && a.b !== I.type).length, bath: hasBath(p, I), travel: I.travel || 'walk', mode: travelMode(p, I), transports: transports(p),
+    shifting: I.cells.filter(a => a && a.b !== I.type).length, bath: hasBath(p, I), travel: travelOf(I), mode: travelMode(p, I), ways: travelWays(p, I), transports: transports(p, I),
     people: I.people.map(x => { const sg = stage(x, now), rk = rank(x), mood = Math.round(Number.isFinite(x.mood) ? x.mood : 60), mate = x.mate ? islander(I, x.mate) : null; return {
       id: x.id, kind: x.kind, kindName: KINDS[x.kind].name, name: x.name, st: x.st, home: x.home, visits: x.visits, faith: x.faith, carry: x.carry || null, why: x.why || null, bathed: bathed(x, now),
       stage: sg, stageName: STAGES[sg], days: Math.max(0, Math.floor((now - x.since) / DAY)), mood, moodName: moodName(mood), rank: rk, rankName: RANKS[rk].name, nextRank: RANKS[rk + 1] && x.kind !== 'child' ? RANKS[rk + 1].n : 0,

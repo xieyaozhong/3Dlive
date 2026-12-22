@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="295"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="296"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -38,7 +38,7 @@
  const rel=document.querySelector('meta[name="moriniwa-release"]')?.content||'0';
  fetch('./i18n/'+I.lang+'.json?v='+rel).then(r=>r.ok?r.json():null).then(d=>{if(d){I.dict=d;I.trie=build(d);all()}reveal()}).catch(reveal)})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=295"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=296"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -258,6 +258,7 @@ dialog.isle-art button:disabled{opacity:.46}
 dialog.isle-art>button{width:100%;margin-top:8px;background:#e7d5ad;color:#1b392c}
 .isle-doing{display:flex;gap:8px;align-items:baseline;margin:4px 0 8px;padding:8px 11px;border:1px solid #9ffcf055;border-radius:11px;background:#173532;color:#e6f5ee}
 .isle-doing b{flex:none;color:#9ffcf0;font-size:12px}
+.ride-show{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px} .ride-show button{flex:1 1 30%;min-height:40px;margin:0;padding:7px 4px;border:1px solid #9ffcf077;border-radius:11px;background:#1d4742;color:#e6f5ee;font-size:12.5px;line-height:1.3}
 #isleWatch{display:flex;align-items:center;gap:9px;width:min(100%,420px);margin:3px auto;padding:6px 8px;border:1px solid #9ffcf077;background:#173532e8;color:#e6f5ee;border-radius:14px;font-size:12px;box-shadow:0 2px 10px #0005}
 #isleWatch[hidden]{display:none}
 #isleWatch .isle-face{width:38px;height:38px}
@@ -857,8 +858,8 @@ button.staff-greet{background:linear-gradient(90deg,#b8456a,#e07f8c)!important;c
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=295">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v295</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v295</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="newsMenu">最新更新</button><button id="dexMenu">收藏圖鑑</button><button id="achMenu">成就與稱號</button><button id="storyMenu">主神物語</button><button id="clubMenu">結社</button><button id="commMenu">島民委託</button><button id="rankMenu">好友供台</button><button id="festMenu" hidden>節慶與節氣</button><button id="pushMenu">通知設定</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="powerSave" aria-pressed="false">省電模式 · 關</button><button id="langMenu" translate="no">語言 · Language · ภาษา：中文</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=296">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v296</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v296</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="newsMenu">最新更新</button><button id="dexMenu">收藏圖鑑</button><button id="achMenu">成就與稱號</button><button id="storyMenu">主神物語</button><button id="clubMenu">結社</button><button id="commMenu">島民委託</button><button id="rankMenu">好友供台</button><button id="festMenu" hidden>節慶與節氣</button><button id="pushMenu">通知設定</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="powerSave" aria-pressed="false">省電模式 · 關</button><button id="langMenu" translate="no">語言 · Language · ภาษา：中文</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="blessChip" hidden role="status"></div><div id="isleWatch" hidden role="status"></div><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><button id="emoteFab" hidden aria-label="表情"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7a5a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z"/><circle cx="8" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="12" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="16" cy="11.3" r=".6" fill="#7a5a2a"/></svg></button><div id="emoteTray" hidden role="menu" aria-label="表情"></div><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="stageHUD" hidden><div class="stage-info"><strong id="stageTitle">供台</strong><span class="stage-meter"><span id="stageCount"></span><b id="stageScore"></b><span id="stageGrade" class="work-grade" hidden></span></span><span id="stageTip"></span><span id="stageTheme"></span></div><div class="stage-actions"><button id="stageUndo">復原</button><button id="stageClear">清空</button><button id="stageAuto" class="stage-auto">一鍵生成</button><button id="stageLeave">離開</button><button id="stageOffer" class="stage-go">獻上</button></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><dialog id="insideDialog" class="inside-dialog" aria-label="神社內部">
 <div class="inside-top"><span id="insideName"></span><button type="button" id="insideCenter" title="視角回正">回正</button><button type="button" id="insideWide">全景</button><button type="button" id="insideLeave">離開神殿</button></div>
 <div class="inside-stage"><canvas id="insideCanvas"></canvas><div id="insideLine" hidden role="status"></div></div>
@@ -1496,7 +1497,7 @@ function isleLinkCells(I){const g=isleGeo(I),L=I.link||{},ex=L.ex??-1;if(ex<0||!
 function renderIsle2(){isleActors=[];isleCores=[];isleCats=[];isleFx=[];isleVehicles=new Map();const list=isleList();
  if(!list.length){if(cloudMode&&cloudPlayer?.generated&&!visitor)renderIsleDormant();isleLast=new Map();return}
  const owner=visitor?'v:'+(visitor.id||''):'me';for(const I of list){try{renderIsle(I,owner)}catch(e){console.error('isle',I.side,e)}}
- for(const I of list){try{isleVehicleSetup(I)}catch(e){console.error('isle ride',I.side,e)}}}
+ for(const I of list)isleVehicleSetup(I,false);islePlaneBerths=new Set();isleAirCache=null;for(const I of list)isleVehicleSetup(I,true);isleAirCache=null}
 function renderIsle(I,owner){const g=isleGeo(I),season0=palettes[season]||palettes.summer,fresh=[],lk=owner+':'+g.side,last=linkRendering?null:isleLast.get(lk),flip=[];
  for(let v=0;v<g.M;v++)for(let u=0;u<g.M;u++){const i=v*g.M+u,c=isleCell(I,u,v),[X,Z]=g.P(u,v);
   if(!c){if(ISLE_NB.some(([du,dv])=>isleCell(I,u+du,v+dv)))add('box',0x86c2bb,X,-.203,Z,S*.98,.01,S*.98);continue}
@@ -1673,7 +1674,18 @@ function isleFigure(kind,seed,st,look={}){const g=new T.Group(),elder=look.stage
  if(look.wish){M('ball',0xffffff,.11,top+.08,0,.055,.046,.032,.5);M('ball',0xffffff,.07,top+.02,0,.014,.014,.014,.5);M('ball',0xffc24a,.11,top+.08,.026,.02,.02,.011,1.3)}
  else if(look.mood<25&&st==='ok'){M('ball',0x6f7f95,0,top+.06,0,.055,.026,.04);M('ball',0x8fb5e6,.014,top+.015,0,.009,.015,.009,.6)}
  poseFigure(av,0);av.eyes.scale.y=1;g.userData.av=av;g.userData.arms=[];return g}
-function isleFigPose(a,t){const av=a.fig.userData.av;if(!av)return;const walking=a.path.length>0&&!['rest','bath','pray','wait','ride'].includes(a.mode);
+// Passengers: stepping in, then seated with bent knees (or one hand on the rail), looking about, waving, and children
+// throwing both arms up when the plane climbs.
+function ridePose(av,a,t){av.use=null;const V=a.line||a.stop?.car;if((a.board||0)<1||!V){poseFigure(av,t,Math.sin(t*10+a.phase)*.8,'idle');return}
+ const seat=V.seats[a.seat]||[],kid=a.p?.kind==='child'||a.kid,up=V.kind==='plane'&&V.phase==='fly'&&(V.state==='toMain'?V.s:V.len-V.s)<9&&V.v>1.4,wave=Math.sin(t*.45+a.phase*2.7)>.62;
+ poseFigure(av,t,0,wave&&!up?'wave':'idle');av.neck.rotation.y+=.5*Math.sin(t*.37+a.phase);
+ if(seat[3]==='hold'){av.arms[0].rotation.x=-2.7;av.arms[0].rotation.z=.12;if(av.fore?.[0])av.fore[0].rotation.x=-.2;av.body.rotation.z+=.03*Math.sin(t*1.3+a.phase);return}
+ for(let i=0;i<2;i++){av.legs[i].rotation.x=av.longHem?-.95:-1.38;if(av.shin?.[i])av.shin[i].rotation.x=av.longHem?.7:1.25}
+ if(up&&(kid||a.seat===1))for(let i=0;i<2;i++){av.arms[i].rotation.x=-2.75;av.arms[i].rotation.z=(i?1:-1)*(.3+.12*Math.sin(t*9+i));if(av.fore?.[i])av.fore[i].rotation.x=-.15}
+}
+function isleFigPose(a,t){const av=a.fig.userData.av;if(!av)return;if(a.mode==='ride'){ridePose(av,a,t);return}
+ if(a.mode==='wait'){const V=a.line,g=V?.group.position,come=!!g&&(V.state==='toMain'&&a.end==='main'||V.state==='toIslet'&&a.end==='islet')&&Math.hypot(g.x-a.fig.position.x,g.z-a.fig.position.z)<6;av.use=null;poseFigure(av,t,0,come&&Math.sin(t*.9+a.phase)>-.2?'wave':'idle');return}
+ const walking=a.path.length>0&&!['rest','bath','pray','wait','ride'].includes(a.mode);
  if(!walking&&a.mode==='idle'&&a.p.st==='ok'&&!av.use&&!a.I.fest&&t>(a.useAt||(a.useAt=t+6+Math.random()*30))){a.useAt=t+18+Math.random()*40;startItemUse(av,t,false)}else if(walking&&av.use){av.use=null;av.body.rotation.y=0}
  poseFigure(av,t,walking?Math.sin(t*9+a.phase)*.85:0,a.mode==='pray'?'pray':a.I.fest&&a.p.st==='ok'&&!walking&&a.mode==='idle'?'wave':'idle')}
 function isleWalkable(I,i){const c=I.cells[i];return !!c&&c[1]!=='water'&&c[1]!=='rice'&&ISLE_WALK.has(c[2]||'')}
@@ -1716,25 +1728,32 @@ function isleShrineRoute(sx,sz,target=a=>['shrine','shrine_part'].includes(a.o))
 // v209 交通: how an islander gets across. On foot they follow the link; by boat they sail along it at sea level;
 // by train they board at their shore and step off beside the station on the shrine island.
 function isleMode(I){return I.mode!==undefined?I.mode:I.link?.linked?'walk':''}
-function isleCross(I){const g=isleGeo(I),L=I.link,mode=isleMode(I),[mx,mz]=g.main(L.ex,g.row),V=isleVehicles.get(I.side);
- if(V&&V.kind===mode)return {mode,over:[],sx:V.cell%N,sz:Math.floor(V.cell/N),warp:false,ride:V};
+// v296: every way islanders can take right now. Vehicles count only when one is really drawn for this island.
+function isleLine(I,kind){return isleVehicles.get((I.side||'E')+':'+kind)||null}
+function isleWays(I){const m=isleMode(I);if(!m)return [];if(!Array.isArray(I.ways))return [m];const W=I.ways.filter(k=>k==='walk'||isleLine(I,k));return W.length?W.sort((a,b)=>ISLE_WAY_ORDER.indexOf(a)-ISLE_WAY_ORDER.indexOf(b)):[m]}
+const ISLE_WAY_ORDER=['plane','train','boat','walk'],isleTurn=new Map();
+function isleNextWay(I){const W=isleWays(I),k=I.side||'E',n=isleTurn.get(k)||0;isleTurn.set(k,n+1);return W[n%W.length]||''}
+function isleCross(I,mode=isleMode(I)){const g=isleGeo(I),L=I.link,[mx,mz]=g.main(L.ex,g.row),V=isleLine(I,mode);
+ if(V)return {mode,over:[],sx:V.cell%N,sz:Math.floor(V.cell/N),warp:false,ride:V};
+ if(mode==='plane')return {mode,over:[],sx:mx,sz:mz,warp:true};
  if(mode==='train'){const st=tiles.findIndex(t=>t.r===2||t.ur===2);if(st>=0){const x=st%N,z=Math.floor(st/N),nb=ISLE_NB.map(([dx,dz])=>[x+dx,z+dz]).find(([u,v])=>valid(u,v)&&tiles[key(u,v)].h>0&&!tiles[key(u,v)].u);if(nb)return {mode,over:[],sx:nb[0],sz:nb[1],warp:true}}return {mode,over:[],sx:mx,sz:mz,warp:true}}
  return {mode,sx:mx,sz:mz,warp:false,over:isleLinkCells(I).reverse().map(c=>mode==='boat'?[c.X,-.13,c.Z]:[c.X,(c.s==='l'?c.h*.56:c.s==='s'?c.Y+.05:c.Y+.035),c.Z])}}
 function isleTrip(a,I,X,toEntry,mainPts,goal){const out=toEntry.slice(1).map(i=>isleCellPos(I,i)),entry=isleCellPos(I,toEntry[toEntry.length-1]),start=isleCellPos(I,toEntry[0]),home=isleCellPos(I,a.home);if(!mainPts.length)return false;
- if(X.ride){a.path=[...out,[...X.ride.stops.main,'ride'],...mainPts];a.back=[...mainPts].reverse().slice(1).concat([[...entry,'ride'],start,home])}
+ a.line=X.ride||null;
+ if(X.ride){const V=X.ride,G=V.gate;a.path=[...out,...(G?[G.islet]:[]),[...V.stops.main,'ride'],...(G?[G.main]:[]),...mainPts];a.back=[...mainPts].reverse().slice(1).concat([...(G?[G.main]:[]),[...(G?V.stops.islet:entry),'ride'],...(G?[G.islet,entry]:[]),start,home])}
  else if(X.warp){a.path=[...out,[...mainPts[0],'warp'],...mainPts.slice(1)];a.back=[...mainPts].reverse().slice(1).concat([[...entry,'warp'],start,home])}
  else{const pts=[...out,...X.over,...mainPts];a.path=pts;a.back=[...pts].reverse().slice(1).concat([start,home])}
  a.mode='go';a.goal=goal;a.seg=null;a.cell=a.home;return true}
 function isleMainPos(i){return [(i%N-10)*S,baseY(tiles[i])+.012,(Math.floor(i/N)-10)*S]}
-function isleToEntry(a,I){const g=isleGeo(I),entry=g.MID*g.M+(I.link.uw??g.MID);return a.cell===entry?[entry]:isleRoute(I,a.cell,i=>i===entry)}
-function islePilgrim(a){const I=a.I;if(!isleMode(I))return false;const toEntry=isleToEntry(a,I);if(!toEntry)return false;const X=isleCross(I);return isleTrip(a,I,X,toEntry,isleShrineRoute(X.sx,X.sz).map(isleMainPos),'pray')}
+function isleToEntry(a,I,way){const g=isleGeo(I),entry=isleLine(I,way)?.at??g.MID*g.M+(I.link.uw??g.MID);return a.cell===entry?[entry]:isleRoute(I,a.cell,i=>i===entry)}
+function islePilgrim(a,way=isleNextWay(a.I)){const I=a.I;if(!isleMode(I))return false;const toEntry=isleToEntry(a,I,way);if(!toEntry)return false;const X=isleCross(I,way);return isleTrip(a,I,X,toEntry,isleShrineRoute(X.sx,X.sz).map(isleMainPos),'pray')}
 // v207 泡湯: an islander walks to a hot spring on their own island, or crosses to one on the shrine island, and soaks.
 const ISLE_BATHS=new Set(['onsen','yuya','ashiyu']);var isleBathAt=0;
 function isleBathTrip(a){const I=a.I,g=isleGeo(I),own=I.cells.map((c,i)=>c&&ISLE_BATHS.has(c[2])?i:-1).filter(i=>i>=0);
  if(own.length){const t=own[Math.floor(Math.random()*own.length)],tu=t%g.M,tv=Math.floor(t/g.M),near=i=>Math.abs(i%g.M-tu)+Math.abs(Math.floor(i/g.M)-tv)===1,path=near(a.cell)?[a.cell]:isleRoute(I,a.cell,i=>near(i)&&isleWalkable(I,i));if(!path)return false;
   const pts=path.slice(1).map(i=>isleCellPos(I,i)),tub=isleCellPos(I,t);pts.push([tub[0],tub[1],tub[2]]);a.path=pts;a.back=[...pts].reverse().slice(1).concat([isleCellPos(I,path[0]),isleCellPos(I,a.home)]);a.mode='go';a.goal='bath';a.seg=null;a.cell=a.home;return true}
  if(!isleMode(I))return false;const bath=b=>!!b&&(ISLE_BATHS.has(b.o)||(!!b.hs&&b.t==='water'));if(!tiles.some(bath))return false;
- const toEntry=isleToEntry(a,I);if(!toEntry)return false;const X=isleCross(I),main=isleShrineRoute(X.sx,X.sz,bath);if(!main.length)return false;
+ const way=isleNextWay(I),toEntry=isleToEntry(a,I,way);if(!toEntry)return false;const X=isleCross(I,way),main=isleShrineRoute(X.sx,X.sz,bath);if(!main.length)return false;
  const last=main[main.length-1],lx=last%N,lz=Math.floor(last/N),nb=ISLE_NB.map(([dx,dz])=>[lx+dx,lz+dz]).find(([x,z])=>valid(x,z)&&bath(tiles[key(x,z)]));if(!nb)return false;
  return isleTrip(a,I,X,toEntry,[...main.map(isleMainPos),isleMainPos(key(nb[0],nb[1]))],'bath')}
 // ---------- v225 交通: one ferry or railcar per island ----------
@@ -1751,8 +1770,8 @@ function isleSeaBlocked(){
 }
 // The ferry's course: from the water beside the island's landing to the nearest pier or harbour it can reach, round whatever is in the way.
 function isleFerryRoute(I,g,stopI){
- const B=isleSeaBlocked(),LO=-22,HI=42,inb=(x,z)=>x>=LO&&x<=HI&&z>=LO&&z<=HI,id=(x,z)=>(x-LO)*100+(z-LO),[ex,ez]=isleGrid(stopI[0],stopI[2]);
- const starts=ISLE_NB.map(([dx,dz])=>[ex+dx,ez+dz]).filter(([x,z])=>!B.has(x,z)).sort((a,b)=>Math.hypot(a[0]-10,a[1]-10)-Math.hypot(b[0]-10,b[1]-10));if(!starts.length)return null;
+ const L0=isleLinkGrid(I),B=isleSeaBlocked(),LO=-22,HI=42,inb=(x,z)=>x>=LO&&x<=HI&&z>=LO&&z<=HI,id=(x,z)=>(x-LO)*100+(z-LO),[ex,ez]=isleGrid(stopI[0],stopI[2]);
+ const starts=ISLE_NB.map(([dx,dz])=>[ex+dx,ez+dz]).filter(([x,z])=>!B.has(x,z)&&!L0.has(x+','+z)).sort((a,b)=>Math.hypot(a[0]-10,a[1]-10)-Math.hypot(b[0]-10,b[1]-10));if(!starts.length)return null;
  // A pier is boarded from its own planks; a harbour from the ground beside it.
  const goals=new Map();
  for(let i=0;i<tiles.length;i++){const a=tiles[i];if(!a.h||(a.o!=='pier'&&a.o!=='harbor'))continue;const x=i%N,z=Math.floor(i/N);let stop=i;
@@ -1819,7 +1838,7 @@ function isleVehicleMesh(kind){
   M('box',0x3a5a8a,0,.17,-.42,.1,.18,.08);M('ball',0xf0c8a0,0,.31,-.42,.045,.05,.045);M('pine',0xd8c08a,0,.37,-.42,.1,.06,.1);M('cyl',0x7a5a3a,.17,.2,-.5,.008,.74,.008,0,.3,0,-.22);
   M('cyl',dark,0,.17,.6,.008,.2,.008);M('ball',0xffd88a,0,.29,.6,.035,.045,.035,.9);
   group.scale.setScalar(1.12);
-  seats=[[-.08,.076,.36],[.08,.076,.2],[-.08,.076,.04],[.08,.076,-.12]]
+  seats=[[-.082,.076,.3],[.082,.076,.02],[.082,.076,.31],[-.082,.076,.01]].map(q=>[...q,'sit'])
  }else{
   // An open-sided railcar in the colours of the sea train (or a pale pod on a future island): low walls, four posts, a roof.
   const neo=futureIsland,side=neo?0xe8edf5:0x2f6f73,band=neo?0x8fd0ff:0xeee6d0,dark=0x24282b;
@@ -1829,16 +1848,24 @@ function isleVehicleMesh(kind){
   for(const z of [-.425,.425]){M('box',side,0,.17,z,.36,.14,.02);M('ball',0xfff2c0,0,.17,z+Math.sign(z)*.014,.035,.035,.012,1)}
   for(const sx of [-1,1])for(const z of [-.4,.4])M('box',dark,sx*.165,.41,z,.02,.36,.02);
   M('box',neo?0xc5cedd:0x6b7073,0,.6,0,.42,.03,.94);M('box',neo?0x9fd8ff:0x7c8285,0,.622,0,.3,.02,.84,neo?.5:0);
-  seats=[[-.08,.105,.2],[.08,.105,-.2],[-.08,.105,-.02],[.08,.105,.26]]
+  for(const z of [.24,-.24])M('box',0xa9814f,0,.165,z,.3,.03,.1);
+  M('cyl',dark,0,.575,0,.008,.7,.008,0,Math.PI/2);
+  seats=[[-.085,.105,.24,'sit'],[.085,.105,-.24,'sit'],[.07,.105,.05,'hold'],[-.07,.105,-.08,'hold'],[.085,.105,.25,'sit']]
  }
  return {group,body,seats}
 }
-function isleVehicleSetup(I){
- const mode=isleMode(I);if(mode!=='boat'&&mode!=='train')return;
- const g=isleGeo(I),entry=g.MID*g.M+((I.link||{}).uw??g.MID);if(!I.cells[entry])return;
- const stopI=isleCellPos(I,entry),route=mode==='train'?isleRailRoute(I,g):isleFerryRoute(I,g,stopI);if(!route)return;
+// Where the ferry lies: the shore cell nearest the way across that has open water not under the bridge or the trestle.
+function isleFerryLanding(I,g,gate){const B=isleSeaBlocked(),L=isleLinkGrid(I),[ex,,ez]=isleCellPos(I,gate),C=[];for(let i=0;i<I.cells.length;i++)if(i===gate||isleWalkable(I,i)){const [X,,Z]=isleCellPos(I,i),[x,z]=isleGrid(X,Z);if(ISLE_NB.some(([dx,dz])=>!B.has(x+dx,z+dz)&&!L.has((x+dx)+','+(z+dz))))C.push([Math.hypot(X-ex,Z-ez)+I.cells[i][0]*.25,i])}
+ for(const [,i] of C.sort((a,b)=>a[0]-b[0]).slice(0,12))if(i===gate||isleRoute(I,gate,k=>k===i))return i;return gate}
+function isleLinkGrid(I){return new Set(isleLinkCells(I).map(c=>isleGrid(c.X,c.Z).join(',')))}
+// Ships and railcars first, then the planes, which keep clear of all of them.
+function isleVehicleSetup(I,air){const m=isleMode(I),W=!m?[]:Array.isArray(I.ways)?I.ways:[m];
+ for(const k of W)try{if(air){if(k==='plane')islePlaneLine(I)}else if(k==='boat'||k==='train')isleGroundLine(I,k)}catch(e){console.error('isle ride',I.side,k,e)}}
+function isleGroundLine(I,mode){
+ const g=isleGeo(I),gate=g.MID*g.M+((I.link||{}).uw??g.MID);if(!I.cells[gate])return;
+ const entry=mode==='boat'?isleFerryLanding(I,g,gate):gate,stopI=isleCellPos(I,entry),route=mode==='train'?isleRailRoute(I,g):isleFerryRoute(I,g,stopI);if(!route)return;
  let len=0;const cum=[0];for(let i=1;i<route.pts.length;i++){len+=Math.hypot(route.pts[i][0]-route.pts[i-1][0],route.pts[i][1]-route.pts[i-1][1],route.pts[i][2]-route.pts[i-1][2]);cum.push(len)}
- const V={I,kind:mode,pts:route.pts,cum,len,s:0,state:'islet',pax:[],out:[],queue:{islet:[],main:[]},away:new Set(),dwell:0,idle:0,gap:0,fx:0,ph:Math.random()*6,speed:mode==='boat'?1.15:1.7,stops:{islet:stopI,main:route.stop},cell:route.cell,...isleVehicleMesh(mode)};
+ const V={I,kind:mode,pts:route.pts,cum,len,s:0,state:'islet',pax:[],out:[],queue:{islet:[],main:[]},away:new Set(),dwell:0,idle:0,gap:0,fx:0,ph:Math.random()*6,speed:mode==='boat'?1.15:1.7,stops:{islet:stopI,main:route.stop},cell:route.cell,at:entry,...isleVehicleMesh(mode)};
  if(mode==='train')isleRailRender(I);
  else{
   // A few planks out to where the ferry lies, and a mooring post with a lamp.
@@ -1846,54 +1873,173 @@ function isleVehicleSetup(I){
   for(const u of [.42,.58,.74])add('box',0x9b7a54,x0+(bx-x0)*u*1.25,y0-.03+(ISLE_SEA_Y+.1-y0)*u,z0+(bz-z0)*u*1.25,wide?.13:.5,.04,wide?.5:.13);
   const px=x0+(bx-x0)*.95+(wide?0:.3),pz=z0+(bz-z0)*.95+(wide?.3:0);add('cyl',0x6b5845,px,-.05,pz,.03,.5,.03);add('ball',0xffd88a,px,.24,pz,.04,.045,.04,0,0,0,.9);glow(px,.24,pz,.4)
  }
- const p=isleVehicleAt(V,0);V.yaw=p.yaw;world.add(V.group);isleVehicles.set(I.side||'E',V);isleVehiclePlace(V,0,0)
+ const p=isleVehicleAt(V,0);V.yaw=p.yaw;world.add(V.group);isleVehicles.set((I.side||'E')+':'+mode,V);isleVehiclePlace(V,0,0)
 }
 function isleVehicleAt(V,s){const P=V.pts,C=V.cum;let i=1;while(i<P.length-1&&C[i]<s)i++;const a=P[i-1],b=P[i],u=Math.min(1,Math.max(0,(s-C[i-1])/Math.max(.0001,C[i]-C[i-1]))),flat=Math.hypot(b[0]-a[0],b[2]-a[2]);
  return {x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u,z:a[2]+(b[2]-a[2])*u,yaw:flat>.001?Math.atan2(b[0]-a[0],b[2]-a[2]):V.yaw||0,pitch:Math.atan2(b[1]-a[1],Math.max(.001,flat))}}
+// People getting in walk to the door and step up into a seat; people already in it go where it goes, tilt and all.
+const rideQ=new T.Quaternion(),rideQ2=new T.Quaternion(),rideUp=new T.Vector3(0,1,0);
+function isleSeatPax(V,dt){V.group.updateMatrixWorld(true);
+ for(const a of [...V.pax,...V.out]){const seat=V.seats[a.seat],fit=V.fit||1,low=seat[3]==='hold'?0:.062*fit,q=isleSeatV.set(seat[0],seat[1],seat[2]);V.body.localToWorld(q);q.y-=low;const f=a.fig,p0=a.from;
+  if((a.board||0)<1){const via=a.via,b=via||p0,d1=via?Math.hypot(via.x-p0.x,via.z-p0.z):0,d2=Math.max(.05,Math.hypot(q.x-b.x,q.z-b.z)),d=d1+d2;a.board=Math.min(1,(a.board||0)+dt*(a.stepIn||.95)/Math.max(.45,d));const w=a.board*d;
+   if(via&&w<d1){const k=w/d1;f.position.set(p0.x+(via.x-p0.x)*k,p0.y+(via.y-p0.y)*k,p0.z+(via.z-p0.z)*k);f.rotation.set(0,Math.atan2(via.x-p0.x,via.z-p0.z),0)}
+   else{const k0=(w-d1)/d2,k=k0*k0*(3-2*k0);f.position.set(b.x+(q.x-b.x)*k,b.y+(q.y-b.y)*k+Math.sin(Math.PI*k)*(.12+Math.max(0,q.y-b.y)*.3),b.z+(q.z-b.z)*k);f.rotation.set(0,Math.atan2(q.x-b.x,q.z-b.z),0);f.scale.setScalar(1+(fit-1)*k)}}
+  else{f.scale.setScalar(fit);f.position.copy(q);V.body.getWorldQuaternion(rideQ);f.quaternion.copy(rideQ).multiply(rideQ2.setFromAxisAngle(rideUp,(a.seat%2?.22:-.22)+(seat[4]||0)))}
+ }
+}
 function isleVehiclePlace(V,t,dt){
  const p=isleVehicleAt(V,V.s),boat=V.kind==='boat',back=boat&&(V.state==='toIslet'||V.state==='islet'&&V.turned),want=p.yaw+(back?Math.PI:0),turn=Math.atan2(Math.sin(want-V.yaw),Math.cos(want-V.yaw));
  V.yaw+=turn*Math.min(1,dt*(boat?2.4:6));
  V.group.position.set(p.x,p.y+(boat?.012*Math.sin(t*1.6+V.ph):0),p.z);V.group.rotation.y=V.yaw;
  V.body.rotation.x=boat?.02*Math.sin(t*1.1+V.ph):-p.pitch*Math.cos(V.yaw-p.yaw);V.body.rotation.z=boat?.035*Math.sin(t*1.3+V.ph):0;
- V.group.updateMatrixWorld(true);
- for(const a of [...V.pax,...V.out]){const q=isleSeatV.set(...V.seats[a.seat]);V.body.localToWorld(q);a.board=Math.min(1,(a.board||0)+dt/.4);
-  const k=a.board*a.board*(3-2*a.board),f=a.fig;f.position.set(a.from.x+(q.x-a.from.x)*k,a.from.y+(q.y-a.from.y)*k+Math.sin(Math.PI*k)*.12,a.from.z+(q.z-a.from.z)*k);f.rotation.set(0,V.yaw+(a.seat%2?.25:-.25),0)}
+ isleSeatPax(V,dt)
 }
 // Docked: let people off one at a time, then take on whoever is waiting, and leave once everyone expected is aboard.
 function isleVehicleStep(V,t,dt){
  const end=V.state==='islet'||V.state==='main'?V.state:null;
  for(const a of [...V.away])if(a.mode==='idle'||a.mode==='rest'||!isleActors.includes(a))V.away.delete(a);
  if(end){
-  if(V.out.length){V.gap-=dt;if(V.gap<=0){const a=V.out.shift(),q=a.path[0];V.gap=.45;if(q)a.path[0]=[q[0],q[1],q[2]];a.mode=a.hold||'return';a.seg=null;if(end==='main')V.away.add(a)}}
+  if(V.out.length){V.gap-=dt;if(V.gap<=0){const a=V.out.shift(),q=a.path[0];V.gap=.45;if(q)a.path[0]=[q[0],q[1],q[2]];a.mode=a.hold||'return';a.seg=null;a.fig.rotation.set(0,V.yaw,0);a.fig.scale.setScalar(1);if(end==='main')V.away.add(a)}}
   else{
    const q=V.queue[end];
-   while(q.length&&V.pax.length<V.seats.length){const a=q.shift();if(!isleActors.includes(a))continue;a.mode='ride';a.seat=V.seats.findIndex((_,k)=>!V.pax.some(b=>b.seat===k));a.board=0;a.from=a.fig.position.clone();V.pax.push(a);V.away.delete(a);V.dwell=1.6}
-   V.dwell-=dt;V.idle+=dt;
+   // one at a time, after a moment in the queue
+   V.step=(V.step||0)-dt;while(q.length&&!isleActors.includes(q[0]))q.shift();
+   if(q.length&&V.pax.length<V.seats.length&&V.step<=0&&q[0].waited>.8){const a=q.shift();V.step=.6;a.mode='ride';a.seat=V.seats.findIndex((_,k)=>!V.pax.some(b=>b.seat===k));a.board=0;a.from=a.fig.position.clone();a.via=V.gate?new T.Vector3(...V.stops[end]):null;if(!V.pax.length)V.hold=0;V.pax.push(a);V.away.delete(a);V.dwell=1.6}
+   V.dwell-=dt;V.idle+=dt;V.hold=(V.hold||0)+dt;
    const other=end==='islet'?'main':'islet',full=V.pax.length>=V.seats.length;let go=false;
    if(V.pax.length)go=V.dwell<=0&&(end==='islet'||full||!V.away.size||V.idle>150);
    else if(V.queue[other].length)go=V.dwell<=0;
    else if(end==='main'&&!V.away.size&&V.idle>6)go=true;
-   if(go){V.state=end==='islet'?'toMain':'toIslet';V.idle=0;V.turned=false}
+   // Nobody is left on the step, and friends on their way to the stop are waited for.
+   if(go&&(V.pax.some(a=>a.board<1)||end==='islet'&&V.pax.length&&!full&&V.hold<22&&isleActors.some(a=>a.line===V&&a.mode==='go'&&a.path.some(q=>q[3]==='ride'))))go=false;
+   if(go&&V.kind==='plane'&&end==='islet'&&planeBusy(V))go=false;
+   if(go){V.phase='back';V.v=0;V.spun=0;V.state=end==='islet'?'toMain':'toIslet';V.idle=0;V.turned=false}
   }
  }else{
-  const dir=V.state==='toMain'?1:-1,ramp=Math.min(1,(V.s+.3)/1.2,(V.len-V.s+.3)/1.2);
-  V.s+=dir*V.speed*Math.max(.25,ramp)*dt;
+  const dir=V.state==='toMain'?1:-1;if(V.kind==='plane')islePlaneMove(V,t,dt,dir);else{const ramp=Math.min(1,(V.s+.3)/1.2,(V.len-V.s+.3)/1.2);
+  V.s+=dir*V.speed*Math.max(.25,ramp)*dt}
   if(dir>0?V.s>=V.len:V.s<=0){V.s=dir>0?V.len:0;V.state=dir>0?'main':'islet';V.turned=dir<0;V.out=V.pax;V.pax=[];V.gap=.5;V.dwell=1.2;V.idle=0}
   else if(V.kind==='boat'&&(V.fx-=dt)<=0){V.fx=.5;const g=V.group.position;sharkRipple(g.x-Math.sin(V.yaw)*.45,g.z-Math.cos(V.yaw)*.45,.55,.9)}
  }
- isleVehiclePlace(V,t,dt)
+ if(V.kind==='plane')islePlanePlace(V,t,dt);else isleVehiclePlace(V,t,dt)
 }
 // An islander reaches a stop: join the queue there and stand facing the berth. With no vehicle after all, arrive as before.
 function isleRideAsk(a){
- const V=isleVehicles.get(a.I.side||'E');if(!V){const q=a.path[0];a.path[0]=[q[0],q[1],q[2],'warp'];return}
- a.end=a.mode==='go'?'islet':'main';a.hold=a.mode;a.mode='wait';a.waited=0;a.fig.rotation.x=0;V.queue[a.end].push(a)
+ const V=a.line;if(!V||!V.group.parent){const q=a.path[0];a.path[0]=[q[0],q[1],q[2],'warp'];return}
+ a.end=a.mode==='go'?'islet':'main';a.hold=a.mode;a.mode='wait';a.waited=0;a.waitAt=a.fig.position.clone();a.fig.rotation.x=0;V.queue[a.end].push(a)
 }
 function isleRideWait(a,t,dt){
  if(a.mode!=='wait')return;
- const V=isleVehicles.get(a.I.side||'E'),f=a.fig;a.waited+=dt;
- if(!V||a.waited>240){if(V){const q=V.queue[a.end],k=q.indexOf(a);if(k>=0)q.splice(k,1)}const q=a.path[0];if(q)a.path[0]=[q[0],q[1],q[2],'warp'];a.mode=a.hold||'return';return}
+ const V=a.line,f=a.fig;a.waited+=dt;
+ if(!V||!V.group.parent||a.waited>240){if(V){const q=V.queue[a.end],k=q.indexOf(a);if(k>=0)q.splice(k,1)}const q=a.path[0];if(q)a.path[0]=[q[0],q[1],q[2],'warp'];a.mode=a.hold||'return';return}
+ // A little queue: two abreast, facing the berth, with their eyes on whatever is coming in.
+ const k=Math.max(0,V.queue[a.end].indexOf(a)),E=V.pts[a.end==='islet'?0:V.pts.length-1],w=a.waitAt,ex=E[0]-w.x,ez=E[2]-w.z,l=Math.hypot(ex,ez)||1,sd=k%2?.11:-.11,bk=.17*Math.floor(k/2),x=w.x-ex/l*bk-ez/l*sd,z=w.z-ez/l*bk+ex/l*sd,mx=x-f.position.x,mz=z-f.position.z,m=Math.hypot(mx,mz);
+ if(m>.01){const st=Math.min(m,dt*.4);f.position.x+=mx/m*st;f.position.z+=mz/m*st}
  const g=V.group.position,want=Math.atan2(g.x-f.position.x,g.z-f.position.z),turn=Math.atan2(Math.sin(want-f.rotation.y),Math.cos(want-f.rotation.y));f.rotation.y+=turn*Math.min(1,dt*3)
 }
+
+// ---------- v296 水上飛機 ----------
+// It needs no airfield: it lies nose-in at a small jetty, is pushed back, turns round, runs across open water, climbs,
+// circles to the other shore and comes down on the sea there.
+const PLANE={dock:1.9*S,back:1.2,run:3.1},PLANE_CURVES=[[5.5,0,0],[8,0,0],[11,0,0],[15,0,0],[8,5,-5],[8,-5,5],[8,7,7],[8,-7,-7],[11,9,0],[11,-9,0],[11,0,9],[11,0,-9],[14,10,-10],[14,-10,10]];var islePlaneBerths=new Set(),isleAirCache=null;
+const airKey=(x,z)=>(x+90)*400+(z+90);
+// What a plane must keep clear of: no water strip through `block`, and no flying lower than `top`.
+function isleAirMap(){if(isleAirCache)return isleAirCache;
+ const top=new Map(),block=new Set(),put=(x,z,y,solid=true)=>{const k=airKey(x,z);if(!(top.get(k)>=y))top.set(k,y);if(solid)block.add(k)},tall=new Set(['shrine','shrine_part','pagoda','castle']);
+ for(let i=0;i<tiles.length;i++){const a=tiles[i];if(!a.h&&!a.o)continue;put(i%N,Math.floor(i/N),(a.h||0)*.56+(tall.has(a.o)||isCityObject(a.o)?2.7:a.o?1.2:.3));
+  if(a.h&&['harbor','skyport'].includes(a.o)){const [dx,dz]=coastDir(i),x=i%N,z=Math.floor(i/N);for(let k=1;k<9;k++)for(const w of [-1,0,1])put(x+dx*k-dz*w,z+dz*k+dx*w,a.o==='harbor'?1:a.h*.56+1)}}
+ for(const J of isleList()){const g=isleGeo(J);for(let i=0;i<J.cells.length;i++)if(J.cells[i]){const [X,Z]=g.P(i%g.M,Math.floor(i/g.M));put(...isleGrid(X,Z),J.cells[i][0]*.56+1.3)}for(const c of isleLinkCells(J))put(...isleGrid(c.X,c.Z),c.Y+1)}
+ const R=seaRailLine();if(R)for(let u=-24;u<=45;u++)put(R.axis==='x'?u:R.k,R.axis==='x'?R.k:u,1.7);
+ for(const V of isleVehicles.values())if(V.kind==='boat')for(let k=1;k<V.pts.length;k++){const a=V.pts[k-1],b=V.pts[k],n=Math.ceil(Math.hypot(b[0]-a[0],b[2]-a[2])/.4)||1;for(let q=0;q<=n;q++)put(...isleGrid(a[0]+(b[0]-a[0])*q/n,a[2]+(b[2]-a[2])*q/n),.9)}
+ for(const C of linkCache.values())if(C.box&&C.L){const [x0,z0]=isleGrid(C.box.min.x,C.box.min.z),[x1,z1]=isleGrid(C.box.max.x,C.box.max.z);for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++)put(x,z,C.top||4)}
+ return isleAirCache={top,block}}
+// Shores with room for a plane: open water straight out, and room for the wings beside it.
+function planeShores(cells,air,need){const out=[];
+ for(const c of cells)for(const [dx,dz] of ISLE_NB){let ok=true;for(let k=1;ok&&k<=need;k++)for(const w of k===1?[0]:[-1,0,1])if(air.block.has(airKey(c.x+dx*k-dz*w,c.z+dz*k+dx*w))||islePlaneBerths.has(airKey(c.x+dx*k-dz*w,c.z+dz*k+dx*w))){ok=false;break}
+  if(ok)out.push({...c,n:[dx,dz],score:c.y*1.6+c.far*.2})}
+ return out.sort((a,b)=>a.score-b.score)}
+// The way between two berths: straight out over the water, one long curve through the air, straight in again.
+function planeCourse(A,B,air,run0=PLANE.run){const at=(E,d,w=0)=>[E.X+E.n[0]*d-E.n[1]*w,E.Z+E.n[1]*d+E.n[0]*w],lift=PLANE.dock+run0,sm=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+ // wide or tight, straight out or swinging to one side: the first curve that clears everything on the way
+ for(const [K,wa,wb] of PLANE_CURVES){const p=[at(A,lift),at(A,lift+K,wa),at(B,lift+K,wb),at(B,lift)],Q=[];let len=0;const cum=[];
+  for(let i=0;i<=56;i++){const u=i/56,v=1-u,w=[v*v*v,3*v*v*u,3*v*u*u,u*u*u];Q.push([0,1].map(k=>w[0]*p[0][k]+w[1]*p[1][k]+w[2]*p[2][k]+w[3]*p[3][k]));if(i)len+=Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]);cum.push(len)}
+  for(const H of [2.5,3.3,4.3,5.6,7.2]){const run=Math.min(H*3.5,len/2);if(1.5*H/run>.74)continue;let ok=true;const pts=[];
+   for(let i=0;ok&&i<Q.length;i++){const y=A.base+(B.base-A.base)*sm(cum[i]/len)+H*sm(Math.min(cum[i],len-cum[i])/run),[gx,gz]=isleGrid(...Q[i]);for(const [ox,oz] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const top=air.top.get(airKey(gx+ox,gz+oz));if(top!==undefined&&y<top+.35){ok=false;break}}pts.push([Q[i][0],y,Q[i][1]])}
+   if(!ok)continue;const sea=(E,L)=>L.map(d=>{const [x,z]=at(E,d);return [x,E.base,z]}),a=sea(A,[PLANE.dock,PLANE.dock+PLANE.back,PLANE.dock+Math.max(PLANE.back+.2,run0*.75)]),b=sea(B,[PLANE.dock+Math.max(PLANE.back+.2,run0*.75),PLANE.dock+PLANE.back,PLANE.dock]);
+   return {pts:[...a,...pts,...b],H,len}}}
+ return null}
+function islePlaneLine(I){const air=isleAirMap(),g=isleGeo(I),mid=g.MID*g.M+g.MID,ent=g.MID*g.M+((I.link||{}).uw??g.MID),from=I.cells[ent]?ent:mid,ec=isleCellPos(I,ent);
+ const mine=[];for(let i=0;i<I.cells.length;i++)if(i!==ent&&isleWalkable(I,i)){const [X,Z]=g.P(i%g.M,Math.floor(i/g.M)),[x,z]=isleGrid(X,Z);mine.push({i,x,z,X,Z,y:I.cells[i][0]*.56,base:ISLE_SEA_Y,far:Math.hypot(X-ec[0],Z-ec[2])<2?12:0})}
+ const land=[];for(let i=0;i<tiles.length;i++){const a=tiles[i];if(!(a.h>0)||a.u||!['path','grass'].includes(a.t)||a.b)continue;const free=!a.o||['flower','firefly'].includes(a.o);if(!free&&!PLANE_SOFT.has(a.o))continue;const x=i%N,z=Math.floor(i/N),X=(x-10)*S,Z=(z-10)*S;land.push({i,x,z,X,Z,y:a.f?.6:a.h*.56,base:a.f?a.h*.56-.16:ISLE_SEA_Y,far:Math.hypot(X-ec[0],Z-ec[2])*.35+(free?0:15)})}
+ // a few shores on every side, the best first; a short run if nothing longer fits
+ // When the shrine island has no shore left, two islands' planes share a jetty there and take turns (see planeBusy).
+ const other=[...isleVehicles.values()].filter(V=>V.kind==='plane').map(V=>V.quay);
+ for(const [need,run,share] of [[7,PLANE.run],[5,PLANE.run],[4,2],...(other.length?[[7,PLANE.run,1],[5,PLANE.run,1],[4,2,1]]:[])]){const pick=(L,n,ok)=>{const by=new Map(),out=[];for(const c of L){const k=c.n.join(),m=by.get(k)||0;if(m>=n)continue;if(!ok(c))continue;by.set(k,m+1);out.push(c)}return out.sort((a,b)=>a.score-b.score)},
+   A=pick(planeShores(mine,air,need),2,c=>c.i===from||!!isleRoute(I,from,i=>i===c.i));if(!A.length)continue;
+  const B=share?other:pick(planeShores(land,air,need).slice(0,60),3,c=>{const r=isleShrineRoute(c.x,c.z);c.walk=r.length;return r.length>1||ISLE_NB.some(([dx,dz])=>valid(c.x+dx,c.z+dz)&&['shrine','shrine_part'].includes(tiles[key(c.x+dx,c.z+dz)].o))});
+  let best=null;for(const a of A)for(const b of B){const s0=a.score+b.score;if(best&&s0>=best.sc)continue;const C=planeCourse(a,b,air,run);if(!C)continue;const sc=s0+Math.abs(C.len-30)*.09+C.H*.25;if(!best||sc<best.sc)best={a,b,C,sc}}
+  if(!best)continue;const {a,b,C}=best,E=[planeBerth(a),b.berth||planeBerth(b)];b.berth=E[1];
+  let len=0;const cum=[0];for(let i=1;i<C.pts.length;i++){len+=Math.hypot(...[0,1,2].map(k=>C.pts[i][k]-C.pts[i-1][k]));cum.push(len)}
+  for(const q of [a,b])for(let k=0;k<4;k++)for(const w of [-1,0,1])islePlaneBerths.add(airKey(q.x+q.n[0]*k-q.n[1]*w,q.z+q.n[1]*k+q.n[0]*w));
+  const V={I,kind:'plane',pts:C.pts,cum,len,s:0,state:'islet',pax:[],out:[],queue:{islet:[],main:[]},away:new Set(),dwell:0,idle:0,gap:0,fx:0,ph:Math.random()*6,v:0,rpm:0,spun:0,phase:'',stops:{islet:E[0].step,main:E[1].step},gate:{islet:E[0].wait,main:E[1].wait},cell:b.i,at:a.i,quay:b,base:[a.base,b.base],...islePlaneMesh()};
+  V.yaw=isleVehicleAt(V,0).yaw+Math.PI;world.add(V.group);world.add(V.shade);isleVehicles.set((I.side||'E')+':plane',V);islePlanePlace(V,0,0);return V}
+ return null}
+function planeBusy(V){for(const W of isleVehicles.values())if(W!==V&&W.kind==='plane'&&W.quay===V.quay&&W.state!=='islet'&&!(W.state==='toIslet'&&W.s<W.len*.65))return true;return false}
+// The jetty: a step down from the shore, planks alongside the plane, a windsock and a lamp.
+function planeBerth(E){const [nx,nz]=E.n,lx=-nz,lz=nx,Y=E.base+.1,at=(n,l)=>[E.X+nx*n+lx*l,E.Z+nz*n+lz*l],B=(c,n,l,y,sn,sy,sl,e=0)=>{const [x,z]=at(n,l);add('box',c,x,y,z,nx?sn:sl,sy,nx?sl:sn,0,0,0,e)},neo=futureIsland,wood=neo?0xc9d2e2:0x9b7a54,post=neo?0x7d8aa0:0x6b5845,top=E.base===ISLE_SEA_Y?E.y:E.base+.16,drop=top-Y;
+ B(wood,.62,.17,Y-.02,.42,.04,.76);B(wood,1.02,.42,Y-.02,.78,.04,.26);for(let k=0;k<4;k++)B(neo?0x8fd0ff:0x7d6043,.72+k*.2,.42,Y+.003,.012,.006,.26,neo?.5:0);
+ const n=Math.max(1,Math.min(9,Math.round(drop/.13)));for(let k=0;k<n;k++)B(wood,.47+(k+.5)*.18/n,.1,top-(k+1)*drop/(n+1),.09,.035,.34);
+ if(E.base===ISLE_SEA_Y)for(const [a,b] of [[.8,-.16],[.8,.55],[1.38,.31],[1.38,.53]]){const [x,z]=at(a,b);add('cyl',post,x,Y-.2,z,.022,.5,.022)}
+ const [wx,wz]=at(.84,.55);add('cyl',0xf3f0e6,wx,Y+.42,wz,.012,.86,.012);for(let k=0;k<3;k++){const [x,z]=at(.84,.61+k*.1);add('cyl',k%2?0xf3f0e6:0xe8703a,x,Y+.8-k*.012,z,.045-k*.009,.1,.045-k*.009,nx?Math.PI/2:0,0,nx?0:Math.PI/2)}
+ const [px,pz]=at(1.38,.53);add('ball',0xffd88a,px,Y+.13,pz,.034,.04,.034,0,0,0,.9);glow(px,Y+.13,pz,.4);
+ const p=(n,l)=>{const [x,z]=at(n,l);return [x,Y+.004,z]};return {wait:p(.68,.2),step:p(1.22,.42)}}
+// Small things at the water's edge a jetty may be built past.
+const PLANE_SOFT=new Set(['tree','pine','sakura','maple','bamboo','rock','lamp','jizo','iris','camellia','ginkgo','willow','sunflower','lavender','reeds','cosmos','hydrangea','wisteria','bench','torii','kareeda','charred','holotree','holoflower','komainu','windbell']);
+var planeShadeMat=null,planeShadeGeo=null;
+function islePlaneMesh(){const group=new T.Group(),body=new T.Group();group.add(body);const neo=futureIsland,hull=neo?0xe8edf5:0xf3ead6,trim=neo?0x3aa6c8:0xb8402f,wing=neo?0xf6f9fc:0xf8f1df,dark=neo?0x24303c:0x3d3128,gold=0xe9c46a,PI=Math.PI;
+ const M=(g,c,x,y,z,sx,sy,sz,e=0,rx=0,ry=0,rz=0,to=body)=>{const m=new T.Mesh(G[g],material(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);to.add(m);return m};
+ // hull: an open cabin with two benches, tapering to the tail
+ M('box',hull,0,.215,-.03,.29,.15,.72);M('box',trim,0,.196,-.03,.296,.026,.722);M('box',hull,0,.235,-.47,.2,.115,.22,0,-.08);M('box',hull,0,.258,-.62,.11,.075,.16,0,-.1);
+ M('box',dark,0,.287,-.09,.23,.012,.54);for(const q of [-1,1])M('box',trim,q*.135,.3,-.09,.026,.034,.58);M('box',trim,0,.3,-.38,.29,.034,.026);for(const z of [-.13,-.33])M('box',0x9b6a45,0,.3,z,.22,.02,.08);
+ // engine and spinning propeller
+ M('cyl',hull,0,.222,.4,.128,.17,.128,0,PI/2);M('cyl',trim,0,.222,.475,.132,.05,.132,0,PI/2);M('cyl',dark,0,.222,.503,.095,.014,.095,0,PI/2);
+ const prop=new T.Group();prop.position.set(0,.222,.53);body.add(prop);M('ball',gold,0,0,.012,.036,.036,.05,0,0,0,0,prop);for(const r of [0,PI/2]){M('box',0x6a4a30,0,0,0,.46,.042,.012,0,.25,0,r,prop)}
+ // windscreen and pilot, with a scarf in the wind
+ M('box',0xb8e4ee,0,.345,.27,.21,.085,.01,.18,-.5);M('box',0x6b4a2f,0,.33,.15,.115,.12,.085);M('ball',0xf0c8a0,0,.432,.152,.045,.05,.045);M('ball',0x5a3a24,0,.45,.143,.05,.045,.05);M('box',0x24282b,0,.443,.196,.07,.022,.012);
+ const scarf=new T.Group();scarf.position.set(.02,.392,.11);body.add(scarf);M('box',0xd8452f,0,0,0,.09,.024,.05,0,0,0,0,scarf);M('box',0xd8452f,.012,.004,-.085,.034,.01,.13,0,.1,0,0,scarf);
+ // low wings, tail with a gold moon, two floats on struts
+ for(const q of [-1,1]){M('box',wing,q*.41,.19,.1,.58,.024,.27,0,0,0,q*.07);M('box',trim,q*.655,.2075,.1,.09,.026,.272,0,0,0,q*.07);M('box',trim,q*.4,.2025,.1,.05,.004,.272,0,0,0,q*.07);M('box',wing,q*.15,.287,-.625,.24,.018,.13);M('box',trim,q*.25,.288,-.625,.045,.02,.132);
+  M('box',hull,q*.215,.0,.03,.088,.074,.78);M('box',hull,q*.215,0,.42,.062,.074,.062,0,0,PI/4);M('box',trim,q*.215,-.03,.03,.09,.018,.782);for(const z of [.22,-.16])M('cyl',dark,q*.17,.09,z,.011,.18,.011,0,0,0,q*.42);
+  M('ball',q>0?0xff6b5b:0x7dffa6,q*.705,.212,.1,.016,.014,.022,1.3)}
+ M('box',trim,0,.375,-.63,.02,.19,.15,0,-.12);M('cyl',gold,0,.385,-.63,.045,.024,.045,0,0,0,PI/2);M('ball',0xfff2c0,0,.48,-.65,.014,.014,.014,1.2);
+ if(neo)for(const q of [-1,1])M('box',0x8fefff,q*.148,.24,-.03,.006,.016,.7,1.2);
+ if(!planeShadeMat){planeShadeMat=new T.MeshBasicMaterial({color:0x0b2a30,transparent:true,opacity:.2,depthWrite:false});planeShadeGeo=new T.CircleGeometry(1,20)}
+ const shade=new T.Mesh(planeShadeGeo,planeShadeMat);shade.rotation.x=-PI/2;shade.renderOrder=2;
+ return {group,body,prop,scarf,shade,fit:.84,seats:[[-.07,.262,-.03,'sit'],[.07,.262,-.06,'sit'],[-.07,.262,-.24,'sit'],[.07,.262,-.27,'sit']]}}
+// Push back, turn round, run, climb, cruise, come down, run out, and glide in to the jetty.
+function islePlaneMove(V,t,dt,dir){let gone=dir>0?V.s:V.len-V.s;const left=V.len-gone,near=(a,b)=>V.v+Math.max(-dt*a,Math.min(dt*b,0));
+ if(V.phase==='back'){V.v=Math.min(.55,V.v+dt*.5);gone+=Math.min(V.v,.12+Math.max(0,PLANE.back-gone)*1.6)*dt;if(gone>=PLANE.back-.012){V.phase='spin';V.spun=0}}
+ else if(V.phase==='spin'){V.v=0;V.spun=Math.min(1,V.spun+dt/2.6);if(V.spun>=1)V.phase='fly'}
+ else{const want=Math.min(3.1,.3+(gone-PLANE.back)*.95,.24+left*.62);V.v+=Math.max(-dt*4,Math.min(dt*1.7,want-V.v));gone+=Math.max(.12,V.v)*dt}
+ V.s=dir>0?gone:V.len-gone}
+function islePlanePlace(V,t,dt){const p=isleVehicleAt(V,V.s),a=isleVehicleAt(V,Math.max(0,V.s-.4)),b=isleVehicleAt(V,Math.min(V.len,V.s+.4)),dir=V.state==='toMain'||V.state==='main'?1:-1,moving=V.state==='toMain'||V.state==='toIslet',flying=moving&&V.phase==='fly',PI=Math.PI,
+  base=V.base[V.s<V.len/2?0:1],alt=p.y-base,air=Math.min(1,Math.max(0,alt/.5)),wet=1-air,wrap=q=>Math.atan2(Math.sin(q),Math.cos(q));
+ const flat=Math.hypot(b.x-a.x,b.z-a.z)>.05,fwd=flat?Math.atan2((b.x-a.x)*dir,(b.z-a.z)*dir):V.yaw;
+ // At rest and while being pushed back the nose points at the shore; after the turn it points along the course.
+ let yaw=fwd;if(moving&&V.phase==='back')yaw=fwd+PI;else if(moving&&V.phase==='spin'){const k=V.spun*V.spun*(3-2*V.spun);yaw=fwd+PI*(1-k)}
+ V.yaw=flying||!moving?V.yaw+wrap(yaw-V.yaw)*Math.min(1,dt*6||1):yaw;
+ const y0=isleVehicleAt(V,Math.max(0,V.s-1.1)),y1=isleVehicleAt(V,Math.min(V.len,V.s+1.1)),bend=flying?wrap(y1.yaw-y0.yaw)*dir:0,rise=flying?(b.y-a.y)*dir/.8:0,bob=.012*Math.sin(t*1.5+V.ph)*wet;
+ V.group.position.set(p.x,p.y+bob,p.z);V.group.rotation.y=V.yaw;
+ const nose=-Math.atan(rise)*.85-(flying&&wet>.5&&V.v>1.1?.07:0)+.014*Math.sin(t*1.2+V.ph)*wet,roll=-Math.max(-.62,Math.min(.62,bend*.72))*air+.02*Math.sin(t*1.05+V.ph)+.03*Math.sin(t*.8+V.ph)*air,k=Math.min(1,dt*4||1);
+ V.body.rotation.x+=(nose-V.body.rotation.x)*k;V.body.rotation.z+=(roll-V.body.rotation.z)*k;
+ // the propeller winds up once someone has sat down, and stops at the jetty
+ V.rpm+=((moving?30:V.pax.some(q=>q.board>=1)?14:0)-V.rpm)*Math.min(1,dt*1.4);V.prop.rotation.z+=V.rpm*dt;V.scarf.rotation.x=(.5-Math.min(1,V.rpm/14)*.45)+.09*Math.sin(t*13)*Math.min(1,V.rpm/14);V.scarf.rotation.y=.16*Math.sin(t*9)*Math.min(1,V.rpm/14);
+ V.shade.position.set(p.x,Math.min(p.y,ISLE_SEA_Y)-.045,p.z);V.shade.scale.setScalar(.34+.05*Math.min(4,alt));V.shade.visible=V.base[0]===V.base[1]&&alt>.12;
+ // spray on the run, a splash as the floats touch down, rings while it turns
+ if(moving&&base===ISLE_SEA_Y&&wet>.6&&(V.fx-=dt)<=0){const v=V.phase==='fly'?V.v:.6,sx=Math.sin(V.yaw),cz=Math.cos(V.yaw);V.fx=v>1?.1:.45;sharkRipple(p.x-sx*.3,p.z-cz*.3,v>1?.7:.5,.9);if(v>1)for(const q of [-1,1])sparkle(p.x-sx*.35+cz*q*.2,ISLE_SEA_Y+.05,p.z-cz*.35-sx*q*.2,0xffffff,1,.26,.12,.35)}
+ if(flying&&V.wasAir&&air<.12&&base===ISLE_SEA_Y){sharkRipple(p.x,p.z,2.3,1.5);sparkle(p.x,ISLE_SEA_Y+.08,p.z,0xffffff,12,.34,.7,.5)}V.wasAir=air>.12?1:0;
+ isleSeatPax(V,dt)}
+
 function isleBoat(a,on){if(!on){if(a.boat)a.boat.visible=false;return}if(!a.boat){const b=new T.Group(),hull=new T.Mesh(G.box,material(0x8a5a2a)),rim=new T.Mesh(G.box,material(0x6a4020)),bow=new T.Mesh(G.pine,material(0x8a5a2a));
   hull.scale.set(.2,.06,.42);hull.position.y=-.03;rim.scale.set(.22,.02,.44);rim.position.y=.005;bow.scale.set(.1,.14,.03);bow.rotation.x=Math.PI/2;bow.position.set(0,-.03,.27);b.add(hull,rim,bow);a.fig.add(b);a.boat=b}a.boat.visible=true}
 function isleStep(a,t,dt){const f=a.fig,arms=f.userData.arms;isleFigPose(a,t);
@@ -1911,6 +2057,16 @@ function isleStep(a,t,dt){const f=a.fig,arms=f.userData.arms;isleFigPose(a,t);
 function coreSpin(t){
  for(const c of homeCores){const {grp,gem,ring,ring2}=c;grp.position.y=c.Y+Math.sin(t*1.6+c.Y)*.045;gem.rotation.y=t*.9;ring.rotation.z=t*.7;ring2.rotation.z=-t*1.1}
  for(const c of isleCores){const {grp,gem,ring,ring2}=c;grp.position.y=c.Y+Math.sin(t*1.6+c.Y)*(c.dormant?.03:.05);gem.rotation.y=t*.9;ring.rotation.z=t*.7;ring2.rotation.z=-t*1.1}}
+// v296: one to three islanders set out together, and the island takes turns with every way it has.
+function isleDepart(side,way,ask=false){const lists=isleList().filter(I=>(!side||(I.side||'E')===side)&&isleMode(I)).sort(()=>Math.random()-.5);
+ for(const I of lists){const sd=I.side||'E',here=isleActors.filter(a=>(a.I.side||'E')===sd&&a.p.st==='ok'),out=here.filter(a=>['go','wait','ride','pray','return'].includes(a.mode)).length;if(out>=4&&!ask)continue;
+  const idle=here.filter(a=>a.mode==='idle'&&(ask||!a.path.length));if(!idle.length)continue;
+  const first=idle[Math.floor(Math.random()*idle.length)],rest=idle.filter(a=>a!==first).sort((a,b)=>(b.p.name===first.p.mate)-(a.p.name===first.p.mate)||Math.random()-.5),n=ask?3:1+Math.floor(Math.random()*3),kind=way||isleNextWay(first.I),went=[];
+  for(const a of [first,...rest].slice(0,n))if(islePilgrim(a,kind)){a.kind=kind;went.push(a)}
+  if(went.length)return went}
+ return []}
+// 「看他們搭…」: a few islanders set out right now and the camera goes along.
+function isleRideShow(side,way){const went=isleDepart(side,way,true);if(!went.length){message('島民現在都在忙，等一下再試試。');return}const a=went.sort((x,y)=>x.path.length-y.path.length)[0];islePilgrimAt=Math.max(islePilgrimAt,isleClock+25);isleWatchStart(side,a.p.id)}
 function animateIsle2(t){const dt=Math.min(.1,Math.max(0,t-(isleClock||t)));isleClock=t;
  try{animateLinks(t)}catch(e){console.error('linkWalk',e);for(const w of linkWalkers){scene.remove(w.av.root)}linkWalkers=[]}
  coreSpin(t);
@@ -1921,7 +2077,7 @@ function animateIsle2(t){const dt=Math.min(.1,Math.max(0,t-(isleClock||t)));isle
  for(const V of isleVehicles.values())isleVehicleStep(V,t,dt);
  if(!document.hidden)for(const f of isleFx||[])if(Math.random()<f.rate*dt)sparkle(f.x+(Math.random()-.5)*f.spread,f.y,f.z+(Math.random()-.5)*f.spread,f.cols[Math.floor(Math.random()*f.cols.length)],1,f.size,.08,f.rise);
  if(!isleActors.length)return;
- if(t>islePilgrimAt){islePilgrimAt=t+30+Math.random()*40;const idle=isleActors.filter(a=>a.mode==='idle'&&!a.path.length&&isleMode(a.I));if(idle.length)islePilgrim(idle[Math.floor(Math.random()*idle.length)])}
+ if(t>islePilgrimAt){const went=isleDepart();islePilgrimAt=t+(went.length?13+Math.random()*15:5)}
  if(t>isleBathAt){const idle=isleActors.filter(a=>a.mode==='idle'&&!a.path.length&&a.I.bath),went=idle.length&&isleBathTrip(idle[Math.floor(Math.random()*idle.length)]);isleBathAt=t+(went?24+Math.random()*30:isleActors.some(a=>a.I.bath)?5:40)}
  for(const a of isleActors)isleStep(a,t,dt)}
 
@@ -1939,7 +2095,7 @@ function isleNotify(){try{isleDockUI()}catch(e){}const b=$('isleNotice');if(!b)r
  if(cloudMode&&cloudPlayer?.generated&&!visitor&&!list.length){let hinted=false;try{hinted=localStorage.getItem('moriniwa-isle2-hint')==='1'}catch(e){}b.hidden=hinted;b.textContent='東方海上漂著一個沉睡的核心裝置';return}
  if(!list.length){b.hidden=true;return}const seen=isleSeenAt(),fresh=list.reduce((n,I)=>n+I.log.filter(e=>e.t>seen).length,0),n=list.reduce((m,I)=>m+I.incidents.length,0),eggs=isleEggsReady(),w=list.reduce((m,I)=>m+I.people.filter(p=>p.st!=='gone'&&p.wish?.have).length,0);
  b.hidden=!n&&!fresh&&!eggs&&!w;b.textContent='島嶼群 · '+[n?n+' 件事等你決定':'',w?w+' 個心願可以實現':'',eggs?'主神培養的核心孵化了！':'',!n&&!eggs&&!w&&fresh?fresh+' 則新消息':''].filter(Boolean).join(' · ')}
-function isleRefresh(){const list=isleList(),sig=list.length?list.map(I=>[I.side,I.type,I.rev,I.land,I.people.length,I.people.map(p=>p.st+p.kind[0]+(p.stage||'')[0]+(p.wish?'w':'')+(p.mood<25?'s':'')).join(''),I.link.seg.join(''),I.shifting||0,I.bath?1:0,I.mode||'',I.fest?1:0,(I.cats||[]).map(c=>c.id).join('')].join(':')).join('|'):'none:'+!!(cloudMode&&cloudPlayer?.generated&&!visitor);if(sig!==isleSig){isleSig=sig;dirty=true}isleNotify()}
+function isleRefresh(){const list=isleList(),sig=list.length?list.map(I=>[I.side,I.type,I.rev,I.land,I.people.length,I.people.map(p=>p.st+p.kind[0]+(p.stage||'')[0]+(p.wish?'w':'')+(p.mood<25?'s':'')).join(''),I.link.seg.join(''),I.shifting||0,I.bath?1:0,I.mode||'',(I.ways||[]).join('/'),I.fest?1:0,(I.cats||[]).map(c=>c.id).join('')].join(':')).join('|'):'none:'+!!(cloudMode&&cloudPlayer?.generated&&!visitor);if(sig!==isleSig){isleSig=sig;dirty=true}isleNotify()}
 function isleAgo(t){const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.floor(m/60)+' 小時前':Math.floor(m/1440)+' 天前'}
 function isleLeft(t){const m=Math.max(1,Math.round((t-Date.now())/60000));return m<60?m+' 分鐘':Math.floor(m/60)+' 小時'+(m%60?' '+(m%60)+' 分':'')}
 // ── v230 島民頭像、島民誌與觀察動向 ─────────────────────────────────────────────────────────────
@@ -2024,16 +2180,20 @@ const ISLE_WORK={farmer:'正在田裡鋤地',fisher:'正在甩竿釣魚',woodcut
 const ISLE_TRAITS=['開朗愛笑','安靜內向','熱心助人','有點固執','好奇心旺盛','慢條斯理','愛操心','樂天知命','嘴硬心軟','做事認真','愛開玩笑','害羞怕生'],ISLE_HOBBIES=['看夕陽','收集貝殼','哼歌','做木雕','看雲','餵貓','種盆栽','聽海浪','說故事','數星星','摺紙','釣魚'];
 function isleActorOf(side,id){return isleActors.find(a=>a.p.id===id&&(a.I.side||'E')===side)||null}
 // What an islander is up to right now, read from the figure on the isle.
+const RIDE_WORDS={
+ boat:{to:'正走去碼頭搭船',home:'正走去碼頭，要搭船回家',wait:'正在碼頭等船',board:'正在上船',sit:'坐在船上等開船',off:'船靠岸了，正要下船',go:'正搭船前往神社島',back:'正搭船回島上'},
+ train:{to:'正走去車站搭列車',home:'正走去車站，要搭列車回家',wait:'正在月台等列車',board:'正在上列車',sit:'坐在列車上等發車',off:'列車到站了，正要下車',go:'正搭列車前往神社島',back:'正搭列車回島上'},
+ plane:{to:'正走去棧橋搭飛機',home:'正走去棧橋，要搭飛機回家',wait:'正在棧橋等飛機',board:'正在登上飛機',sit:'坐在飛機上等起飛',off:'飛機降落了，正要下機',go:'正搭飛機前往神社島',back:'正搭飛機回島上'}};
 function isleDoing(a){
- const p=a.p,I=a.I,train=I.mode==='train',carry=p.carry?'帶著「'+(cloudItemNames[p.carry]||p.carry)+'」':'';
+ const p=a.p,I=a.I,R=RIDE_WORDS[a.line?.kind],soon=R&&a.path.some(q=>q[3]==='ride'),carry=p.carry?'帶著「'+(cloudItemNames[p.carry]||p.carry)+'」':'';
  if(p.st==='sick')return '生病了，在家休養';if(p.st==='hurt')return '受了傷，在家休養';
  switch(a.mode){
-  case 'go':return a.goal==='bath'?'正前往溫泉泡湯':'正走向神社參拜';
+  case 'go':return soon?R.to:a.goal==='bath'?'正前往溫泉泡湯':'正走向神社參拜';
   case 'pray':return '正在神社前參拜';
   case 'bath':return '正在泡溫泉';
-  case 'return':return carry?carry+'回島上':'正在回家的路上';
-  case 'wait':return '在等'+(train?'列車':'渡船')+(a.hold==='go'?'，要去神社島':'，要回島上');
-  case 'ride':return '搭著'+(train?'列車':'渡船')+(a.hold==='go'?'前往神社島':'回島上');
+  case 'return':return soon?R.home:carry?carry+'回島上':'正在回家的路上';
+  case 'wait':return R?R.wait:'正在等船';
+  case 'ride':return !R?'正在路上':(a.board||0)<1?R.board:a.line.out.includes(a)?R.off:a.line.state==='islet'||a.line.state==='main'?R.sit:a.hold==='go'?R.go:R.back;
   default:return I.fest&&p.st==='ok'?'正在參加島上的祭典':p.stage==='elder'&&a.path.length?'拄著拐杖慢慢散步':a.path.length?(p.kind==='child'?'在島上跑來跑去':'在島上散步'):a.fig.userData.av?.use?(p.stage==='elder'?'坐著看大家忙':ISLE_WORK[p.kind]||'正忙著手上的活'):'在家附近歇息'
  }
 }
@@ -2090,6 +2250,8 @@ function isleWatchTick(t,dt){
  if(!a){w.lost+=dt;if(w.lost>5){const p=isleBySide(w.side)?.people.find(x=>x.id===w.id);message((p?.name||'這位島民')+' 現在不在島上，停止觀察。');isleWatchStop(true)}return}
  w.lost=0;a.fig.getWorldPosition(isleWatchAt);const k=Math.min(1,dt*4);
  pan.x+=(isleWatchAt.x-pan.x)*k;pan.y+=(isleWatchAt.y+.2-pan.y)*k;pan.z+=(isleWatchAt.z-pan.z)*k;
+ // step back a little while they fly, and come close again afterwards
+ const fly=a.mode==='ride'&&a.line?.kind==='plane'&&a.line.phase==='fly';if(fly!==!!w.fly){w.fly=fly;w.settle=2.4;if(fly){w.near=zoom;w.zoom=Math.max(zoom,3.1/viewAspect())}else w.zoom=w.near||w.zoom}
  if(w.settle>0){w.settle-=dt;zoom+=(w.zoom-zoom)*Math.min(1,dt*3.2)}
  updateCamera(true);w.last=pan.clone();
  if(t-w.at>.4){w.at=t;const tx=document.getElementById('isleWatchText');if(tx)tx.lastChild.textContent=isleDoing(a)}
@@ -2737,7 +2899,7 @@ function linkFull(F,own,sat,O,dx,dz,taken,used){const pieces=linkPieces(F);if(!p
  // the picture itself, kept until something in it changes
  const sig=linkPicSig(F)+'|'+[season,timeOfDay,animalEnabled,caveCutaway,!!auto].join()+'|'+[L.ox,L.oz,L.rot].map(v=>v.toFixed(2)).join(',');let C=linkCache.get(F.uid);
  if(!C||C.sig!==sig){if(C)linkDrop(C);let R=null;try{R=linkFullGroup(F)}catch(e){console.error('link full',e)}C={sig,grp:null,...(R||{})};if(C.grp){C.grp.position.set(L.ox,L.oy,L.oz);C.grp.rotation.y=L.rot;C.grp.scale.setScalar(L.s)}linkCache.set(F.uid,C)}
- C.L={ox:L.ox,oy:L.oy,oz:L.oz,rot:L.rot,s:L.s};C.box=new T.Box3(new T.Vector3(Math.min(...boxes.map(b=>b.x0)),-3,Math.min(...boxes.map(b=>b.z0))),new T.Vector3(Math.max(...boxes.map(b=>b.x1)),6,Math.max(...boxes.map(b=>b.z1))));L.box=C.box;
+ C.L={ox:L.ox,oy:L.oy,oz:L.oz,rot:L.rot,s:L.s};C.box=new T.Box3(new T.Vector3(Math.min(...boxes.map(b=>b.x0)),-3,Math.min(...boxes.map(b=>b.z0))),new T.Vector3(Math.max(...boxes.map(b=>b.x1)),6,Math.max(...boxes.map(b=>b.z1))));L.box=C.box;C.top=Math.max(1,...pieces.flatMap(p=>p.land.map(q=>q[1]*L.s)))+1.9;
  used.add(F.uid);
  // the land in our world: where islanders can step off the bridge, and where the label sits
  for(const p of pieces)for(const q of p.land){const w=linkXf(L,q[0],q[1],q[2]);L.land.push([w[0],w[1],w[2],q[3],p.at])}
@@ -2969,10 +3131,11 @@ function openIsle(side,focusId){const I=isleBySide(side);if(!I){openIsles();retu
   for(const [k,v] of Object.entries(LK)){const x=RS[k];if(!x)continue;const b=node('button',undefined,'link-kind restyle-kind'+(k===cur?' current':'')+(k===isleRestyleKind?' on':''));b.dataset.kind=k;b.append(node('b',v.name),node('span',price(x),x.change&&!x.faith&&!x.pieces&&!x.raise?'restyle-free':''));b.disabled=k===cur;b.onclick=()=>{isleRestyleKind=k;openIsle(sd)};row.append(b)}
   rc.append(row);const X=RS[isleRestyleKind],K2=LK[isleRestyleKind];if(X&&K2){rc.append(node('p',K2.name+'：'+(K2.blurb||'')+'。','small restyle-blurb'),cloudAction('把整座橋改成'+K2.name+'（'+(price(X)==='免費'?'免費':price(X).replace('+',''))+'）',async()=>isleRestyle(sd,isleRestyleKind),cloudPlayer.faith<X.faith||!X.change))}
   restyleCard=rc}}
- const TR=I.transports||{},tc=node('div',undefined,'isle-card'),tnames={walk:'步行過橋',boat:'搭船',train:'搭列車'},trow=node('div',undefined,'link-kinds');
- tc.append(node('p',I.mode?'島民現在'+tnames[I.mode]+'往來神社島。':'島民現在還到不了神社島：把橋蓋完，或改搭船、搭列車。','small'));
- for(const [k,ok,note] of [['walk',true,'要蓋好橋'],['boat',!!TR.boat,TR.boat?'不用橋・稍慢':'神社島要有碼頭或港口'],['train',!!TR.train,TR.train?'不用橋・最快':'神社島要有海上或海底列車']]){const b=node('button',undefined,'link-kind'+(k===(I.travel||'walk')?' on':''));b.dataset.travel=k;b.append(node('b',tnames[k]),node('span',note));b.disabled=!ok;b.onclick=async()=>{try{await cloudRequest('isleTravel',{side:sd,mode:k});dirty=true;isleRefresh();openIsle(sd)}catch(e){message(e.message)}};trow.append(b)}
- tc.append(trow,node('p','搭船或搭列車時，島民不必過橋，也不會從橋上落海。碼頭是可以放在神社島水邊的物塊；列車要靠島嶼生成時出現。','small'));
+ const TR=I.transports||{},tc=node('div',undefined,'isle-card'),tnames={auto:'輪流搭乘',walk:'步行過橋',boat:'搭船',train:'搭列車',plane:'搭飛機'},trow=node('div',undefined,'link-kinds'),chosen=I.travel||'walk',ways=isleWays(I);
+ tc.append(node('p',!I.mode?'島民現在還到不了神社島：把橋蓋完，或在神社島水邊放碼頭。':chosen==='auto'?'島民現在會輪流使用：'+ways.map(k=>tnames[k]).join('、')+'。':'島民現在往來神社島的方式：'+tnames[ways[0]||I.mode]+'。','small'));
+ for(const [k,ok,note] of [['auto',true,'有什麼搭什麼'],['walk',true,'要蓋好橋'],['boat',!!TR.boat,TR.boat?'不用橋・稍慢':'神社島要有碼頭或港口'],['train',!!TR.train,TR.train?'不用橋・最快':'神社島要有海上或海底列車'],['plane',!!TR.plane,TR.plane?'水上起降・最快':'要先有橋、碼頭或列車']]){const b=node('button',undefined,'link-kind'+(k===chosen?' on':''));b.dataset.travel=k;b.append(node('b',tnames[k]),node('span',note));b.disabled=!ok;b.onclick=async()=>{try{await cloudRequest('isleTravel',{side:sd,mode:k});dirty=true;isleRefresh();openIsle(sd)}catch(e){message(e.message)}};trow.append(b)}
+ tc.append(trow);{const RS=ways.filter(k=>k!=='walk');if(RS.length&&I.people.some(p=>p.st==='ok')){const w=node('div',undefined,'ride-show');for(const k of RS){const b=node('button',{plane:'看他們搭飛機',train:'看他們搭列車',boat:'看他們搭船'}[k]);b.dataset.ride=k;b.onclick=()=>isleRideShow(sd,k);w.append(b)}tc.append(w)}}
+ tc.append(node('p','搭船、搭列車或搭飛機時，島民不必過橋，也不會從橋上落海。碼頭是可以放在神社島水邊的物塊；列車要靠島嶼生成時出現；飛機在海面起降，只要島邊有夠長的空海面就會開航。','small'));
  book.append(node('h3','連接神社島'),lc,...(restyleCard?[restyleCard]:[]),node('h3','交通方式'),tc);appendIsleCats(I);book.append(node('h3','島民'));appendIslePeople(I,focusId);
  book.append(cloudAction('允許島民帶走背包物塊 · '+(I.take?'開':'關'),async()=>{await cloudRequest('isleTake',{side:sd,on:!I.take});openIsle(sd)}),node('p','島民來參拜時，約 '+I.takeChance+'% 會從背包帶走 1 個普通或稀有物塊回去建設（不會拿主神、活動或極稀有物塊）。','small'));
  if(I.stock.length)book.append(node('p','倉庫：'+I.stock.map(k=>cloudItemNames[k]||k).join('、')+'（等島嶼長大就會用上）','small'));
@@ -5139,6 +5302,7 @@ function metroCell(x,z,a,n,X,Z){const geo=metroStuff(),gs=glassStuff(),ax=metroA
  cyberGlow(X+ddx*.2,MY+.08,Z+ddz*.2,.6);lanterns.push([X,MY+.1,Z])}
 function renderMetro(){metroRun=null;if(auto)return;const L=metroLineCache;if(!L)return;const group=new T.Group(),body=new T.Group();group.add(body);const M=(g,c,x,y,z,sx,sy,sz,e=0)=>{const m=new T.Mesh(G[g],material(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);body.add(m)};
  for(const zc of [.6,0,-.6]){M('box',0x22508f,0,.1,zc,.27,.19,.54);M('box',0xffc24a,0,.06,zc,.276,.025,.54,.5);M('box',0x0f2033,0,.15,zc,.275,.065,.48);M('box',0xf3f7f8,0,.197,zc,.22,.014,.52);for(const sd of [-1,1])for(let w=0;w<3;w++)M('box',0x9ff6ff,sd*.139,.15,zc-.16+w*.16,.006,.042,.1,1.2)}
+ for(let k=0;k<9;k++){const q=k%2?1:-1,z=[.6,0,-.6][k%3]+[-.16,0,.16][(k*7>>1)%3];M('ball',[0xffd8b8,0xf0b48c,0xffc9a2][k%3],q*.137,.146,z,.017,.022,.019);M('ball',[0x2a2320,0x5a3a24,0xd8d2c8][k%3],q*.134,.158,z,.02,.017,.021)}
  M('ball',0x22508f,0,.1,.88,.135,.095,.16);M('ball',0x0f2033,0,.13,.95,.1,.05,.08);M('ball',0xfff4c4,0,.07,1.03,.03,.024,.02,1.5);M('ball',0x22508f,0,.1,-.88,.135,.095,.16);M('ball',0xff6b5b,0,.08,-1.03,.024,.02,.02,1.3);
  world.add(group);metroRun={group,body,L,metro:true,y:METRO_Y-.165,v:1.6,dwell:4,E:11,station:L.station>=0?((L.axis==='x'?L.station%N:Math.floor(L.station/N))-10)*S:null}}
 // v199 未來都市 maglev: a neon guideway on slender pylons replaces the sea railway, and a sleek hover train runs on it.
@@ -5150,11 +5314,12 @@ function renderMaglevTrack(L){const R=railHalf||26,c=(L.k-10)*S,P=(along,across,
   P(u,side*.5,.13,1.2,.16,.42,0x313b47);P(u,side*.5,.215,1.16,.01,.38,0x56626e);P(u,side*.31,.222,1.16,.006,.02,cyberCyan,1.3);
   for(const e of [-.5,.5])P(u+e,side*.66,.52,.05,.6,.05,0x222a33);P(u,side*.55,.84,1.3,.04,.5,0x1c232d);P(u,side*.31,.82,1.3,.02,.02,cyberPink,1.4);
   P(u+.2,side*.69,.6,.42,.16,.02,cyberCyan,1.2);P(u-.32,side*.69,.6,.14,.2,.02,0xffc65a,1.1);cyberGlow(wx,.68,wz,1.1,true);lanterns.push([wx,.68,wz])}}
-function renderMaglevTrain(L){const group=new T.Group(),body=new T.Group();group.add(body);const M=(g,c,x,y,z,sx,sy,sz,e=0,rx=0)=>{const m=new T.Mesh(G[g],material(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.x=rx;body.add(m)};
+function renderMaglevTrain(L){const group=new T.Group(),body=new T.Group();group.add(body);const M=(g,c,x,y,z,sx,sy,sz,e=0,rx=0)=>{const m=new T.Mesh(G[g],material(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.x=rx;body.add(m)},M2=(g,c,x,y,z,sx,sy,sz)=>{const m=new T.Mesh(G[g],material(c,0));m.position.set(x,y,z);m.scale.set(sx,sy,sz);body.add(m);return m};
  const W=0xe9eef3;for(const zc of [.55,-.55]){M('box',W,0,.13,zc,.34,.16,1.02);M('box',0xcfd7df,0,.235,zc,.28,.05,.98);M('box',0x0b0f15,0,.17,zc,.345,.06,.92);for(const sd of [-1,1]){M('box',cyberCyan,sd*.174,.17,zc,.006,.024,.88,1.5);M('box',cyberPink,sd*.172,.075,zc,.006,.02,.98,1.5)}M('box',cyberPink,0,.03,zc,.3,.012,.98,1.8);M('box',0x2a3442,0,.05,zc,.36,.04,1.02)}
  M('pine',W,0,.13,1.28,.17,.5,.08,0,Math.PI/2);M('pine',0x0b0f15,0,.175,1.2,.12,.32,.03,0,Math.PI/2);M('box',0xe6fbff,0,.1,1.5,.14,.016,.016,1.6);
  M('pine',W,0,.13,-1.2,.17,.34,.08,0,-Math.PI/2);M('box',0xff4d6d,0,.13,-1.36,.16,.016,.016,1.6);
- world.add(group);trainRun={group,body,L,maglev:true,y:.33,v:3.6,dwell:3.5,station:L.station>=0?((L.axis==='x'?L.station%N:Math.floor(L.station/N))-10)*S:null}}
+ const heads=[];for(let k=0;k<8;k++){const q=k%2?1:-1,z=[.8,.45,-.3,-.65][k>>1],h=[M2('ball',[0xffd8b8,0xf0b48c,0xffc9a2][k%3],q*.168,.168,z,.022,.026,.024),M2('ball',[0x2a2320,0x5a3a24,0xd8d2c8,0x35507a][k%4],q*.164,.18,z-.004,.025,.022,.027)];for(const m of h)m.visible=false;heads.push(h)}
+ world.add(group);trainRun={group,body,L,maglev:true,y:.33,v:3.6,dwell:6.5,heads,seats:[.45,-.45,.8,-.65,.45,-.45,.8,-.65].map((z,k)=>[0,.05,z,'cabin']),fit:.4,station:L.station>=0?((L.axis==='x'?L.station%N:Math.floor(L.station/N))-10)*S:null}}
 function seaRailLine(){const r=[];for(let i=0;i<tiles.length;i++)if(tiles[i].r&&!tiles[i].h)r.push(i);if(r.length<N)return null;for(const axis of ['x','z']){const by=new Map();for(const i of r){const k=axis==='x'?Math.floor(i/N):i%N;by.set(k,(by.get(k)||0)+1)}for(const [k,c] of by)if(c===N){const st=r.find(i=>(axis==='x'?Math.floor(i/N):i%N)===k&&tiles[i].r===2);return {axis,k,station:st??-1}}}return null}
 function renderSeaRail(){const L=seaRailLine();if(!L)return;const R=railHalf||26;if(futureIsland)return renderMaglevTrack(L);const c=(L.k-10)*S,P=(along,across,y,sa,sy,sc,col,e=0,rx=0)=>L.axis==='x'?add('box',col,along,y,c+across,sa,sy,sc,rx,0,0,e):add('box',col,c+across,y,along,sc,sy,sa,rx,0,0,e);
  for(let u=-R;u<=R;u+=.34)P(u,0,-.2,.07,.03,.38,0x5a4a3c);for(const sd of [-1,1])P(0,sd*.12,-.175,R*2,.024,.024,0x8f969a);
@@ -5166,14 +5331,15 @@ function renderSeaRail(){const L=seaRailLine();if(!L)return;const R=railHalf||26
   glow(L.axis==='x'?u-.36:c+side*.32,.5,L.axis==='x'?c+side*.32:u-.36,.6);lanterns.push(L.axis==='x'?[u-.36,.5,c+side*.32]:[c+side*.32,.5,u-.36])}
 }
 function renderTrain(){trainRun=null;if(auto)return;const L=seaRailLine();if(!L)return;if(futureIsland)return renderMaglevTrain(L);const group=new T.Group(),body=new T.Group();group.add(body);const M=(g,c,x,y,z,sx,sy,sz,e=0)=>{const m=new T.Mesh(G[g],material(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);body.add(m)};
- for(const [k,zc] of [[0,.66],[1,-.66]]){M('box',0x24282b,0,.03,zc,.34,.08,1.12);M('box',0x2f6f73,0,.16,zc,.44,.2,1.26);M('box',0xeee6d0,0,.36,zc,.44,.2,1.26);M('box',0x6b7073,0,.49,zc,.47,.05,1.28);M('box',0x7c8285,0,.53,zc,.34,.04,1.18);
-  for(const sd of [-1,1])for(let w=0;w<4;w++)M('box',0xf2d38a,sd*.222,.38,zc-.42+w*.28,.006,.1,.2,.55);
+ for(const [k,zc] of [[0,.66],[1,-.66]]){M('box',0x24282b,0,.03,zc,.34,.08,1.12);M('box',0x2f6f73,0,.16,zc,.44,.2,1.26);M('box',0x6b7073,0,.49,zc,.47,.05,1.28);M('box',0x7c8285,0,.53,zc,.34,.04,1.18);
+  // v296: open windows between cream pillars, so you can see right through and who is riding, benches back to back and a lit ceiling
+  for(const e of [-.61,.61])M('box',0xeee6d0,0,.36,zc+e,.44,.2,.04);for(const sd of [-1,1]){M('box',0xeee6d0,sd*.21,.275,zc,.02,.035,1.26);M('box',0xeee6d0,sd*.21,.45,zc,.02,.035,1.26);for(let w=0;w<4;w++)M('box',0xeee6d0,sd*.21,.36,zc-.45+w*.3,.02,.18,.045)}M('box',0x9b6a45,0,.275,zc,.05,.05,1.16);M('box',0xffe6ae,0,.458,zc,.09,.01,1.12,.95);
   if(!k){M('box',0x2b3a40,0,.38,zc+.632,.3,.11,.006);M('ball',0xfff2c0,0,.2,zc+.64,.04,.04,.02,1);M('box',0x3d4246,0,.6,zc+.1,.03,.12,.3);M('box',0x3d4246,0,.67,zc+.1,.26,.015,.015)}else{M('box',0x2b3a40,0,.38,zc-.632,.3,.11,.006);M('ball',0xff6b5b,0,.2,zc-.64,.03,.03,.02,1)}}
- M('box',0x24282b,0,.3,0,.3,.3,.08);world.add(group);trainRun={group,body,L,station:L.station>=0?((L.axis==='x'?L.station%N:Math.floor(L.station/N))-10)*S:null}}
-function animateTrain(t,r=trainRun){if(!r)return;const c=(r.L.k-10)*S,E=r.E||24,v=r.v||2.2,dwell=r.dwell||5,legs=[];
+ M('box',0x24282b,0,.3,0,.3,.3,.08);world.add(group);trainRun={group,body,L,dwell:8,fit:.88,seats:[.36,.93,-.36,-.93].flatMap(z=>[[-.1,.07,z,'cabin'],[.1,.07,z,'cabin']]),station:L.station>=0?((L.axis==='x'?L.station%N:Math.floor(L.station/N))-10)*S:null}}
+function animateTrain(t,r=trainRun){if(!r)return;r.docked=false;const c=(r.L.k-10)*S,E=r.E||24,v=r.v||2.2,dwell=r.dwell||5,legs=[];
  const plan=dir=>{const a=-E*dir,b=E*dir,st=r.station;if(st===null)return [{from:a,to:b,T:2*E/v,ease:0}];return [{from:a,to:st,T:1.45*Math.abs(st-a)/v,ease:1},{from:st,to:st,T:dwell,ease:0},{from:st,to:b,T:1.45*Math.abs(b-st)/v,ease:2}]};
- const seq=[...plan(1),{hide:6},...plan(-1),{hide:6}],total=seq.reduce((n,s)=>n+(s.hide||s.T),0);let q=t%total,dir=1;
- for(const s of seq){const d=s.hide||s.T;if(q>d){q-=d;if(s.hide)dir=-dir;continue}if(s.hide){r.group.visible=false;return}const u=q/d,e=s.ease===1?1-(1-u)*(1-u):s.ease===2?u*u:u,pos=s.from+(s.to-s.from)*e;r.group.visible=true;
+ const st0=r.station!==null,seq=[...plan(1),{hide:6},...plan(-1),{hide:6}],total=seq.reduce((n,s)=>n+(s.hide||s.T),0);let q=t%total,dir=1;
+ for(const s of seq){const d=s.hide||s.T;if(q>d){q-=d;if(s.hide)dir=-dir;continue}if(s.hide){r.group.visible=false;return}const u=q/d,e=s.ease===1?1-(1-u)*(1-u):s.ease===2?u*u:u,pos=s.from+(s.to-s.from)*e;r.group.visible=true;r.docked=st0&&s.from===s.to;r.left=r.docked?d-q:0;
   if(r.L.axis==='x'){r.group.position.set(pos,r.y??-.2,c);r.group.rotation.y=dir>0?Math.PI/2:-Math.PI/2}else{r.group.position.set(c,r.y??-.2,pos);r.group.rotation.y=dir>0?0:Math.PI}r.body.position.y=r.maglev?.022*Math.sin(t*2.4):r.metro?.004*Math.sin(t*5):.006*Math.sin(t*9);return}}
 
 function vesselMesh(kind){const group=new T.Group(),body=new T.Group();group.add(body);const M=(g,c,x,y,z,sx,sy,sz,e=0,rx=0,ry=0,rz=0)=>{const m=new T.Mesh(G[g],material(c,e));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);body.add(m);return m};
@@ -5184,16 +5350,58 @@ function vesselMesh(kind){const group=new T.Group(),body=new T.Group();group.add
   for(const sx of [-1,1])for(const sz of [-1,1]){M('cyl',0x2b3946,sx*.17,.0,sz*.22,.045,.05,.045);M('cyl',C,sx*.17,-.03,sz*.22,.032,.01,.032,1.25)}const glow=new T.Sprite(cityGlowMaterial(C));glow.position.set(0,-.08,0);glow.scale.set(.8,.4,1);group.add(glow)}
  else{const wood=0x8a6544,gold=0xd6b473;M('box',wood,0,0,0,.22,.08,.5);M('box',wood,0,.05,.27,.2,.05,.1,0,-.55);M('box',wood,0,.05,-.27,.2,.05,.1,0,.55);for(const s of [-1,1])M('box',gold,s*.11,.05,0,.012,.02,.5);M('cyl',0x6b4f36,0,.22,.02,.01,.36,.01);M('box',0xf3eee0,0,.26,.035,.2,.22,.008);M('box',0xd8452f,0,.3,.04,.06,.06,.01);M('ball',0xd8452f,0,.1,.26,.022,.03,.022,.8);for(const s of [-1,1])M('ball',0xf6f8fa,s*.08,-.07,s*.12,.12,.04,.09,.15)}
  group.scale.setScalar(kind==='ship'?1.35:kind==='flyer'?1.3:1.2);world.add(group);return {group,body}}
+// ---------- v296 旅客: people who use the shrine island's own station, harbour, sky port and sky boats ----------
+// They walk up from a shrine, wait on the platform, get in when it stops, go away with it and come back another time;
+// a couple of others on the train are only passing through.
+var rideFolk=[],rideClock=0;
+const FOLK_KINDS=['merchant','gardener','child','teamaster','farmer','apprentice','fisher','monk'];
+function renderRiders(){rideFolk=[];if(auto)return;const stops=[],W=(x,z)=>[(x-10)*S,(z-10)*S];
+ // the nearest open ground to a stop from which a shrine can be reached
+ const way=(x,z,far=4)=>{const L=[];for(let dx=-far;dx<=far;dx++)for(let dz=-far;dz<=far;dz++){const u=x+dx,v=z+dz;if(!valid(u,v))continue;const a=tiles[key(u,v)];if(a.h>0&&!a.u&&(a.t==='path'||a.t==='grass')&&ISLE_WALK.has(a.o||''))L.push([Math.abs(dx)+Math.abs(dz)+a.h*.3,u,v])}L.sort((a,b)=>a[0]-b[0]);for(const [,u,v] of L.slice(0,10)){const r=isleShrineRoute(u,v);if(r.length>1)return r}return L.length?[key(L[0][1],L[0][2])]:null};
+ if(trainRun&&trainRun.L.station>=0&&trainRun.seats){const L=trainRun.L,sx=L.station%N,sz=Math.floor(L.station/N),X=L.axis==='x',side=X?(get(sx,sz+1).h?1:-1):(get(sx+1,sz).h?1:-1),c=(L.k-10)*S,u=((X?sx:sz)-10)*S,y=trainRun.maglev?.222:.112,r=way(X?sx:sx+side,X?sz+side:sz);
+  if(r)stops.push({car:trainRun,r,n:3,through:trainRun.maglev||powerSave?0:2,slots:[-.2,.12,-.02,.3].map((q,k)=>X?[u+q,y,c+side*(.4+(k%2)*.13)]:[c+side*(.4+(k%2)*.13),y,u+q]),})}
+ for(const v of vessels){const i=v.i,x=i%N,z=Math.floor(i/N),[X,Z]=W(x,z),[dx,dz]=coastDir(i),Y=tiles[i].h*.56;if(!v.seats)continue;const r=way(x,z,3);if(!r)continue;
+  if(v.kind==='ship')stops.push({car:v,r,n:2,lead:[[X+dx*.3,Y+.07,Z+dz*.3],[X+dx*S*.78,.165,Z+dz*S*.78]],slots:[[X+dx*S*1.14,.165,Z+dz*S*1.14],[X+dx*S*.92,.165,Z+dz*S*.92]]});
+  else if(v.kind==='flyer')stops.push({car:v,r,n:2,slots:[[X-dx*.3+dz*.25,Y+.07,Z-dz*.3+dx*.25],[X-dx*.3-dz*.12,Y+.07,Z-dz*.3-dx*.12]]});
+  else stops.push({car:v,r,n:1,slots:[isleMainPos(i)]})}
+ let left=powerSave?4:10;
+ for(const R of stops.sort((a,b)=>(b.car===trainRun)-(a.car===trainRun)).slice(0,5)){R.gap=0;R.trip=0;R.was=false;R.pts=R.r.map(isleMainPos);R.folk=[];
+  for(let k=0;k<R.n+(R.through||0)&&left>0;k++,left--){const sd=R.r[0]*7+k*31+(R.car.i||0),kind=FOLK_KINDS[(sd+k)%FOLK_KINDS.length],kid=kind==='child',fig=isleFigure(kind,sd,'ok',{stage:!kid&&k===2?'elder':'adult',mood:70}),off=[(rng(sd+2)-.5)*.3,(rng(sd+4)-.5)*.3],a={stop:R,fig,kid,k,off,phase:rng(sd)*6,speed:.42+rng(sd+6)*.12,path:[],seg:null,wait:0,mode:'wait',board:0,seat:-1};
+   world.add(fig);R.folk.push(a);rideFolk.push(a);
+   if(k===0||k>=R.n){a.mode='ride';a.seat=k?[3,6][k-R.n]??5:0;a.board=1;a.trip=-1;a.stay=k>=R.n;a.from=new T.Vector3(...R.slots[0])}
+   else if(k===1){const s0=R.slots[k%R.slots.length];fig.position.set(...s0);a.mode='wait'}
+   else{const e=R.pts[R.pts.length-1];fig.position.set(e[0]+off[0],e[1],e[2]+off[1]);a.mode='pray';a.wait=4+rng(sd)*12}}}
+}
+function folkPath(a,back){const R=a.stop,o=q=>[q[0]+a.off[0],q[1],q[2]+a.off[1]],land=R.pts.map(o),slot=R.slots[a.k%R.slots.length];a.path=back?[...(R.lead?[...R.lead].reverse():[]),...land]:[...land.reverse(),...(R.lead||[]),slot];a.seg=null;a.mode='walk';a.then=back?'pray':'wait'}
+function animateRiders(t){const dt=Math.min(.1,Math.max(0,t-(rideClock||t)));rideClock=t;if(!rideFolk.length)return;const seen=new Set();
+ for(const a of rideFolk){const R=a.stop,V=R.car,g=V.group,f=a.fig,av=f.userData.av,here=g.visible&&V.docked;
+  if(!seen.has(R)){seen.add(R);R.gap-=dt;if(R.was&&!here)R.trip++;R.was=here;if(V.heads){const n=R.folk.filter(q=>q.mode==='ride'&&q.board>=1).length;V.heads.forEach((h,k)=>{for(const m of h)m.visible=n>0&&k<n+3})}}
+  if(a.mode==='ride'){
+   const seat=V.seats[a.seat],q=isleSeatV.set(seat[0],seat[1],seat[2]),size=(V.base0?g.scale.x/V.base0:1),fit=V.fit||1;g.updateMatrixWorld(true);V.body.localToWorld(q);if(seat[3]==='sit')q.y-=.062*fit;
+   if(a.board<1){const p=a.from,d=Math.max(.45,Math.hypot(q.x-p.x,q.z-p.z));a.board=Math.min(1,a.board+dt*.9/d);const k=a.board*a.board*(3-2*a.board);f.position.set(p.x+(q.x-p.x)*k,p.y+(q.y-p.y)*k+Math.sin(Math.PI*k)*.12,p.z+(q.z-p.z)*k);f.rotation.set(0,Math.atan2(q.x-p.x,q.z-p.z),0);f.scale.setScalar(1+(fit-1)*k);f.visible=true;ridePose(av,a,t);continue}
+   f.visible=g.visible&&!V.heads;f.scale.setScalar(fit*size);f.position.copy(q);V.body.getWorldQuaternion(rideQ);f.quaternion.copy(rideQ).multiply(rideQ2.setFromAxisAngle(rideUp,V===trainRun?(seat[0]>0?.9:-.9):a.seat%2?.3:-.3));if(f.visible)ridePose(av,a,t);
+   if(!a.stay&&here&&R.trip>a.trip&&V.left>1.4&&R.gap<=0){R.gap=.8;const slot=R.slots[a.k%R.slots.length];a.mode='off';a.board=0;a.from=q.clone();a.to=slot;f.visible=true}
+   continue}
+  if(a.mode==='off'){const p=a.from,s=a.to;a.board=Math.min(1,a.board+dt*.95/Math.max(.45,Math.hypot(s[0]-p.x,s[2]-p.z)));const k=a.board*a.board*(3-2*a.board);f.position.set(p.x+(s[0]-p.x)*k,p.y+(s[1]-p.y)*k+Math.sin(Math.PI*k)*.12,p.z+(s[2]-p.z)*k);f.rotation.set(0,Math.atan2(s[0]-p.x,s[2]-p.z),0);const fit=V.fit||1;f.scale.setScalar(fit+(1-fit)*k);poseFigure(av,t,Math.sin(t*10+a.phase)*.8);if(a.board>=1){a.seat=-1;folkPath(a,true)}continue}
+  if(a.mode==='walk'){if(!a.path.length){a.mode=a.then;a.wait=a.mode==='pray'?3+Math.random()*9:0;continue}
+   const [nx,ny,nz]=a.path[0],dx=nx-f.position.x,dz=nz-f.position.z,d=Math.hypot(dx,dz),st=a.speed*dt;if(!a.seg)a.seg={fy:f.position.y,len:Math.max(.001,d)};
+   if(d<=st){f.position.set(nx,ny,nz);a.path.shift();a.seg=null}else{f.position.x+=dx/d*st;f.position.z+=dz/d*st;const k=1-Math.max(0,d-st)/a.seg.len,r=Math.min(1,Math.max(0,(k-.35)/.3));f.position.y=a.seg.fy+(ny-a.seg.fy)*r+(Math.abs(ny-a.seg.fy)>.1?Math.sin(Math.PI*r)*.1:0);f.rotation.y=Math.atan2(dx,dz)}
+   poseFigure(av,t,Math.sin(t*9+a.phase)*.8);continue}
+  if(a.mode==='pray'){a.wait-=dt;poseFigure(av,t,0,a.wait>2&&a.wait<6?'pray':'idle');if(a.wait<=0)folkPath(a,false);continue}
+  // waiting on the platform: watch for it, wave it in, get on when there is time and a free seat
+  const slot=R.slots[a.k%R.slots.length],p=g.position,want=g.visible?Math.atan2(p.x-f.position.x,p.z-f.position.z):f.rotation.y,turn=Math.atan2(Math.sin(want-f.rotation.y),Math.cos(want-f.rotation.y));f.rotation.y+=turn*Math.min(1,dt*2.5);poseFigure(av,t,0,g.visible&&!here&&Math.hypot(p.x-f.position.x,p.z-f.position.z)<7?'wave':'idle');
+  if(here&&V.left>2.4&&R.gap<=0){const seat=V.seats.map((_,k)=>k).filter(k=>!R.folk.some(q=>q.mode==='ride'&&q.seat===k)).sort((x,y)=>{const D=k=>{const q=isleSeatV.set(V.seats[k][0],V.seats[k][1],V.seats[k][2]);V.body.localToWorld(q);return Math.hypot(q.x-slot[0],q.z-slot[2])};return D(x)-D(y)})[0];if(seat!==undefined){R.gap=.7;a.mode='ride';a.seat=seat;a.board=0;a.trip=R.trip;a.from=f.position.clone()}}
+ }}
 function renderVessels(){vessels=[];if(auto)return;const open=(x,z)=>!valid(x,z)||!get(x,z).h;
  for(let i=0;i<tiles.length;i++){const a=tiles[i];if(!a.h)continue;const x=i%N,z=Math.floor(i/N),X=(x-10)*S,Z=(z-10)*S,Y=a.h*.56;
   if(a.o==='harbor'){const [dx,dz]=coastDir(i),px=-dz,pz=dx;let side=0;for(const s of [1,-1])if(!side&&open(x+dx+px*s,z+dz+pz*s))side=s;let hx,hz,lx,lz;if(side){hx=X+dx*S*1.02+px*side*S*.6;hz=Z+dz*S*1.02+pz*side*S*.6;lx=x+px*side;lz=z+pz*side}else if(open(x+dx*2,z+dz*2)){hx=X+dx*S*2.15;hz=Z+dz*S*2.15;lx=x;lz=z}else continue;
-   let k=1;while(k<10&&open(lx+dx*k,lz+dz*k))k++;const D=k>=4?Math.min(7,k-2)*S:0;vessels.push({kind:'ship',...vesselMesh('ship'),home:{x:hx,y:.03,z:hz},dir:[dx,dz],D,alt:0,period:96,offset:rng(i+3)*96,ph:rng(i)*6})}
-  if(a.o==='skyport'){const [dx,dz]=coastDir(i);let top=Y;for(let k=1;k<9;k++){const cx=x+dx*k,cz=z+dz*k;if(valid(cx,cz))top=Math.max(top,get(cx,cz).h*.56)}vessels.push({kind:'flyer',...vesselMesh('flyer'),home:{x:X,y:Y+.42,z:Z},dir:[dx,dz],D:5.5*S,alt:top+1.5,period:72,offset:rng(i+5)*72,ph:rng(i)*6})}
-  if(a.o==='pier'&&a.f){let d=null;for(const [dx,dz] of [[0,1],[1,0],[-1,0],[0,-1]])if(!d&&open(x+dx,z+dz))d=[dx,dz];if(!d)continue;vessels.push({kind:'skyboat',...vesselMesh('skyboat'),home:{x:X+d[0]*S*.78,y:Y-.04,z:Z+d[1]*S*.78},dir:d,D:4*S,alt:Y-.9,period:110,offset:rng(i+7)*110,ph:rng(i)*6})}}
+   let k=1;while(k<10&&open(lx+dx*k,lz+dz*k))k++;const D=k>=4?Math.min(7,k-2)*S:0;vessels.push({kind:'ship',...vesselMesh('ship'),home:{x:hx,y:.03,z:hz},dir:[dx,dz],D,alt:0,period:96,offset:rng(i+3)*96,ph:rng(i)*6,i,base0:1.35,fit:.72,seats:[[.066,.136,.25,'hold'],[-.066,.136,.2,'hold'],[0,.136,-.345,'hold']]})}
+  if(a.o==='skyport'){const [dx,dz]=coastDir(i);let top=Y;for(let k=1;k<9;k++){const cx=x+dx*k,cz=z+dz*k;if(valid(cx,cz))top=Math.max(top,get(cx,cz).h*.56)}vessels.push({kind:'flyer',...vesselMesh('flyer'),home:{x:X,y:Y+.42,z:Z},dir:[dx,dz],D:5.5*S,alt:top+1.5,period:72,offset:rng(i+5)*72,ph:rng(i)*6,i,base0:1.3,fit:.6,seats:[[0,.045,.04,'cabin'],[0,.045,-.13,'cabin']]})}
+  if(a.o==='pier'&&a.f){let d=null;for(const [dx,dz] of [[0,1],[1,0],[-1,0],[0,-1]])if(!d&&open(x+dx,z+dz))d=[dx,dz];if(!d)continue;vessels.push({kind:'skyboat',...vesselMesh('skyboat'),home:{x:X+d[0]*S*.78,y:Y-.04,z:Z+d[1]*S*.78},dir:d,D:4*S,alt:Y-.9,period:110,offset:rng(i+7)*110,ph:rng(i)*6,i,base0:1.2,fit:.62,seats:[[0,.05,.16,'sit'],[0,.05,-.14,'sit']]})}}
  for(const v of vessels)v.group.position.set(v.home.x,v.home.y,v.home.z)}
 function animateVessels(t){const ease=u=>u<=0?0:u>=1?1:u*u*(3-2*u);for(const v of vessels){const [dx,dz]=v.dir,out=Math.atan2(dx,dz),inn=Math.atan2(-dx,-dz),c=(t+v.offset)%v.period,g=v.group,h=v.home,bob=Math.sin(t*1.3+v.ph);
  const plan=v.kind==='ship'?[34,56,66]:v.kind==='flyer'?[24,42,50]:[62,78,86];let u=0,yaw=out,scale=1,vis=true;
- if(!v.D){u=0}else if(c<plan[0]){u=0;yaw=c<4?inn+(out-inn)*ease(c/4):out}else if(c<plan[1]){u=ease((c-plan[0])/(plan[1]-plan[0]));scale=Math.min(1,(plan[1]-c)/3)}else if(c<plan[2]){vis=false}else{u=1-ease((c-plan[2])/(v.period-plan[2]));yaw=inn;scale=Math.min(1,(c-plan[2])/3)}
+ v.docked=!v.D||c>4.2&&c<plan[0];v.left=v.D?plan[0]-c:9;if(!v.D){u=0;v.docked=c%30>8;v.left=30-c%30}else if(c<plan[0]){u=0;yaw=c<4?inn+(out-inn)*ease(c/4):out}else if(c<plan[1]){u=ease((c-plan[0])/(plan[1]-plan[0]));scale=Math.min(1,(plan[1]-c)/3)}else if(c<plan[2]){vis=false}else{u=1-ease((c-plan[2])/(v.period-plan[2]));yaw=inn;scale=Math.min(1,(c-plan[2])/3)}
  g.visible=vis;if(!vis)continue;g.scale.setScalar(Math.max(.05,scale)*(v.kind==='ship'?1.35:v.kind==='flyer'?1.3:1.2));const lift=v.kind==='ship'?0:ease(Math.min(1,u*1.6));
  g.position.set(h.x+dx*v.D*u,h.y+(v.alt-h.y)*lift+(v.kind==='ship'?.018:v.kind==='flyer'?.035:.05)*bob,h.z+dz*v.D*u);g.rotation.y=yaw;v.body.rotation.z=(v.kind==='ship'?.03:.06)*Math.sin(t*1.1+v.ph);v.body.rotation.x=v.kind==='skyboat'?.04*Math.sin(t*.9+v.ph):0}}
 
@@ -8279,7 +8487,7 @@ renderFauna();buildWaterfalls();renderBridges();if(tiles.some(a=>a.f)&&primaryRe
 for(const b of batch.values()){const inst=new T.InstancedMesh(G[b.g],b.m,b.data.length);b.data.forEach((m,i)=>inst.setMatrixAt(i,m));if(b.colors){const color=new T.Color();b.colors.forEach((c,i)=>inst.setColorAt(i,color.set(c)))}if(plantBatches.has(b)){b.mesh=inst;inst.instanceMatrix.setUsage(T.DynamicDrawUsage);inst.computeBoundingSphere();inst.boundingSphere.radius+=1}inst.instanceMatrix.needsUpdate=true;world.add(inst)}
 // Warm pools of illumination; limit active lights to keep mobile rendering responsive.
 for(let i=0;i<Math.min(4,lanterns.length);i++){const pos=lanterns[Math.floor(i*lanterns.length/Math.min(4,lanterns.length))];const light=new T.PointLight(0xffc678,timeOfDay==='night'?3.8:timeOfDay==='sunset'?2.1:.45,2.5,1.8);light.position.set(...pos);world.add(light)}
-buildCityLights();renderAirTraffic();renderVessels();renderTrain();renderMetro();renderVolcanoFx();rebuildChores();renderIslandFires();fireAlertUI();if(visitor)refreshVisitorMarker();updateSeaField();refreshMarine();refreshFireflies();lighting();dirty=false;stats()}
+buildCityLights();renderAirTraffic();renderVessels();renderTrain();renderMetro();try{renderRiders()}catch(e){rideFolk=[];console.error('riders',e)}renderVolcanoFx();rebuildChores();renderIslandFires();fireAlertUI();if(visitor)refreshVisitorMarker();updateSeaField();refreshMarine();refreshFireflies();lighting();dirty=false;stats()}
 function lighting(){const dusk=timeOfDay==='sunset';night=timeOfDay==='night';scene.background=dusk?sunsetSky:night?new T.Color(0x223c38):daySky;scene.fog.color.set(dusk?0xd6a690:night?0x223c38:0x9cadab);
 hemi.color.set(dusk?0xffd2b2:0xc6d9dc);hemi.groundColor.set(dusk?0x6d5368:0x344b3c);hemi.intensity=night?.85:dusk?1.25:2.0;
 sun.position.set(dusk?-19:-10,dusk?6:20,dusk?-8:8);sun.intensity=night?.48:dusk?2.5:2.8;sun.color.set(night?0xb6c7d3:dusk?0xffa45e:0xffe2b3);
@@ -13251,7 +13459,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=295;
+ const MORINIWA_RELEASE=296;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -14488,7 +14696,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=295')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=296')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -14496,7 +14704,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=295'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=296'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
@@ -14879,8 +15087,9 @@ async function openNewYearBag(){const r=await cloudRequest('eventBag'),list=r.ba
  book.append(node('p','打開福袋，裡面有：','sub'),box,cloudAction('回到新春祭',async()=>showCloudShop('event')),plainAction('好',()=>shrineDialog.close()))}
 // v237 最新更新: a one-time card for players who were already here, introducing what has been added lately.
 // It waits until no other window is open, and can be opened again from the ⋯ menu.
-const NEWS_ID='2026-12-news-13',NEWS_KEY='moriniwa-news-seen';
+const NEWS_ID='2026-12-news-14',NEWS_KEY='moriniwa-news-seen';
 function newsItems(){const p=cloudPlayer||{},sh=tiles.findIndex(a=>a.o==='shrine'),list=[];
+ list.push(['島民搭列車、搭船、搭飛機','離島的島民會輪流搭船、搭列車，還有新開航的水上飛機：走到棧橋排隊、登機、滑行起飛，繞一圈再降落到神社島旁。主島的車站、港口和空港也有旅客上下車。到離島的「交通方式」按「看他們搭飛機」，鏡頭會一路跟著飛。','看島嶼',()=>openIsles()]);
  list.push(['連島看得到全貌','和好友連島之後，好友的神社島會完整顯示在你的海上：每一塊地、每棟建築，還有神職、動物、島民，以及他們所有的離島。點那座島選「看看那座島」可以靠近看。','看好友',()=>showCloudFriends().catch(cloudError)]);
  list.push(['語言 · Language · ภาษา','整個遊戲可以切換成中文、English 或 ไทย：在 ⋯ 選單的「語言 · Language · ภาษา」，或登入畫面上方直接選。','選擇語言',()=>openLang()]);
  list.push(['本島專屬核心','每座神社島都有一顆跟它一起生成的核心（森林、山城、雲海、龍宮、異域神殿……），免費安放在海岸，長出的新陸地就是這座島自己的景物。','看島嶼',()=>openIsles()]);
@@ -16107,6 +16316,6 @@ async function showAdminStats(){const s=(await cloudRequest('adminStats')).admin
  const vers=node('div',undefined,'stat-table');for(const c of s.clients||[]){const r=node('div',undefined,'stat-row');r.append(node('span',c.v?'v'+c.v:'舊版'),node('b',String(c.n)),node('small','近 7 天'));vers.append(r)}
  const sec=(t,el,note)=>{const w=node('div',undefined,'shop-section');w.append(node('h4',t));if(note)w.append(node('p',note,'small'));w.append(el);return w};
  book.append(cards,sec('最近 14 天簽到人數',chart,'柱子是每天簽到的玩家數，下方的 + 是當天的新玩家。'),sec('近 7 天的遊戲動作',acts),sec('島上最常見的物塊',blocks,'所有玩家島上擺放的數量'),sec('活動參與',joined,'參與過的玩家人數與比例'),sec('近 7 天的版本',vers),node('p','更新於 '+new Date(s.at).toLocaleString('zh-TW',{hour12:false}),'small'),cloudAction('重新整理',()=>showAdminStats()),plainAction('回到後台',()=>showAdmin().catch(cloudError)))}
-function animate(now){requestAnimationFrame(animate);if(inside)return; /* v289: the island rests while you are inside a hall */if(powerSave){if(now-psLast<30)return;psLast=now}restoreWeatherLighting();autoStep(now);if(dirty)rebuild();const t=now*.001;animateSea(t);animateSky(t);animateWeather(t);if(primaryRealm==='cosmos'&&timeOfDay!=='night')seaU.uFog.value.set(timeOfDay==='sunset'?0x2a2050:0x0e1236);animateShrineMotions(t);animateIslandFires(t);animateFlies(t);animateResidents(t);animateFauna(t);animateKami(t);animateWaterfalls(t);animateMarine(t);try{animateSharks(t)}catch(e){for(const sh of [...sharks])try{sharkDrop(sh)}catch(x){sharks=[]}}animateCaves(t);animateBridges(t);animateChores();animateIsle2(t);animateLinkLife(t);animateCyber(t);animateHolo(t);animateAirTraffic(t);animateVessels(t);animateTrain(t);animateTrain(t,metroRun);animateVolcano(t);animateVisitor(t);animateGuests(t);animateWanderer(t);try{animateYokai(t)}catch(e){try{dropYokai()}catch(x){yokai=null}}try{animateBride(t)}catch(e){try{dropBride()}catch(x){bride=null}}try{animateImmerse(t)}catch(e){console.error('immerse',e)}animateSunsetFlare(t);audioFrameWatch();if(!garaLive.size||!shrineDialog.open)renderer.render(scene,viewCamera());renderResidentSpeech()}
+function animate(now){requestAnimationFrame(animate);if(inside)return; /* v289: the island rests while you are inside a hall */if(powerSave){if(now-psLast<30)return;psLast=now}restoreWeatherLighting();autoStep(now);if(dirty)rebuild();const t=now*.001;animateSea(t);animateSky(t);animateWeather(t);if(primaryRealm==='cosmos'&&timeOfDay!=='night')seaU.uFog.value.set(timeOfDay==='sunset'?0x2a2050:0x0e1236);animateShrineMotions(t);animateIslandFires(t);animateFlies(t);animateResidents(t);animateFauna(t);animateKami(t);animateWaterfalls(t);animateMarine(t);try{animateSharks(t)}catch(e){for(const sh of [...sharks])try{sharkDrop(sh)}catch(x){sharks=[]}}animateCaves(t);animateBridges(t);animateChores();animateIsle2(t);animateLinkLife(t);animateCyber(t);animateHolo(t);animateAirTraffic(t);animateVessels(t);animateTrain(t);animateTrain(t,metroRun);try{animateRiders(t)}catch(e){for(const a of rideFolk)a.fig.visible=false;rideFolk=[];console.error('riders',e)}animateVolcano(t);animateVisitor(t);animateGuests(t);animateWanderer(t);try{animateYokai(t)}catch(e){try{dropYokai()}catch(x){yokai=null}}try{animateBride(t)}catch(e){try{dropBride()}catch(x){bride=null}}try{animateImmerse(t)}catch(e){console.error('immerse',e)}animateSunsetFlare(t);audioFrameWatch();if(!garaLive.size||!shrineDialog.open)renderer.render(scene,viewCamera());renderResidentSpeech()}
 for(const [id,k,label] of [['undo','undo','復原'],['fireflyToggle','firefly','螢火蟲'],['shot','camera','截圖'],['record','video','錄影'],['fit','fit','重設取景'],['reset','reset','新島'],['shrineBook','book','神社圖鑑'],['animalBook','rabbit','島上生靈'],['marineBook','water','海洋生靈'],['kamiBook','stamp','神明顯現錄'],['autoStop','stop','停止'],['more','more','']])iconLabel($(id),k,label);$('more').setAttribute('aria-label','更多功能');iconLabel($('toolToggle'),'plus','建造工具');animalSettings();seaSettings();fallSettings();kamiSettings();marineSettings();skySettings();weatherUI();caveSettings();autoUI('待命');repairComplexes(tiles);syncShrines();syncResidents();rebuild();$('load').hidden=true;const outfitGalleryId=new URLSearchParams(location.search).get('outfit');if(outfitGalleryId){showOutfitGallery(outfitGalleryId)}else{save();requestAnimationFrame(animate);loadFriendHash();initMoriniwaPWA();initCloud();}
 </script><script>{const e=document.getElementById('loadStep');if(e&&window.__i18nIs(e,'下載遊戲資料…'))e.textContent='載入 3D 引擎…'}setTimeout(()=>{const l=document.getElementById('load'),e=document.getElementById('loadStep');if(!l.hidden&&e)e.textContent='網路較慢，仍在載入中…'},12000);setTimeout(()=>{const l=document.getElementById('load');if(!l.hidden){const w=document.createElement('div'),t=document.createElement('span'),b=document.createElement('button');w.className='load-in';t.textContent='無法載入 3D 引擎，請確認網路或使用 Safari / Chrome 重新開啟。';b.textContent='重新載入';b.style.cssText='padding:10px 22px;border-radius:999px;border:1px solid #dec79c;background:#dec79c;color:#1c2b26;font:600 15px system-ui';b.onclick=()=>location.reload();w.append(t,b);l.replaceChildren(w)}},45000)</script><div id="photoGuide" hidden></div><div id="photoFlash" hidden></div><div id="photoBar" hidden><div class="photo-row" id="photoFrames"></div><div class="photo-row" id="photoRatios"></div><div class="photo-main"><button id="photoExit">離開</button><button id="photoShutter" aria-label="拍照"></button><button id="photoMark" aria-pressed="true">署名</button></div></div></body></html>
