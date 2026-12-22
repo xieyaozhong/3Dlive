@@ -189,7 +189,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 294, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 295, configured: !!env.FIREBASE_PROJECT_ID });
     const inv = /^\/i\/([A-Fa-f0-9]{12})\/?$/.exec(url.pathname);
     if (inv && (request.method === 'GET' || request.method === 'HEAD')) return invitePage(inv[1].toUpperCase(), await env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' }).invite(inv[1].toUpperCase()));
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);

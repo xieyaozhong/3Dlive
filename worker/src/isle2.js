@@ -728,6 +728,18 @@ export function view(p, now) {
     linkPieces: Object.fromEntries(Object.keys(LINKS).map(k => [k, p.shards?.['link_' + k] || 0])) };
 }
 
+// v295 連島全貌: a linked friend's 離島, light enough to draw beside your own (no logs, wishes or incidents).
+export function linkView(p, now) {
+  return isles(p).map(I => ({
+    v: 2, side: I.side, type: I.type, name: islandName(I), rev: I.rev, M, MID, GAP, row: I.row,
+    cells: I.cells.map(a => a ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0),
+    link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I) },
+    fest: I.fest && I.fest.until > now ? I.fest.until : 0,
+    people: I.people.filter(x => x.st !== 'gone' && x.st !== 'away').map(x => ({ id: x.id, kind: x.kind, st: x.st, home: x.home, stage: stage(x, now), mood: Math.round(Number.isFinite(x.mood) ? x.mood : 60) })),
+    cats: (I.cats || []).map(c => ({ id: c.id, name: c.name, seed: c.seed })),
+  }));
+}
+
 // Emulator tests only: index.js strips every _test field from real requests.
 export function rewind(p, hours) {
   const d = Math.max(0, Math.min(24 * 30, Number(hours) || 0)) * HOUR; if (!d) return;

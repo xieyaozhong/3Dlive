@@ -1,6 +1,6 @@
 // v290 連島: two friends join their shrine islands with a bridge or an undersea tunnel. One invites, the other accepts
 // (or both invite each other); either can cut it at any time. Up to three links each. The linked islands are sent
-// to the page small enough to draw beside your own, and islanders walk across.
+// to the page small enough to draw beside your own, and islanders walk across. v295: in full, with their 離島.
 import * as C from './core.js';
 
 export const MAX = 3, KINDS = { rope: '吊橋', stone: '石橋', tunnel: '海底隧道' }, INVITE_DAYS = 7;
@@ -80,7 +80,7 @@ export function view(p, now) {
 
 // The linked friends' islands, packed small: each tile as [height, ground, object]. A link whose friend has
 // gone (unfriended, island removed, or their side of the link cut) is left out.
-export function islands(p, db, look) {
+export function islands(p, db, look, isleView) {
   const out = [];
   for (const l of p.links || []) {
     const o = db.get(l.uid);
@@ -91,6 +91,10 @@ export function islands(p, db, look) {
       tiles: t.map(a => [a.h | 0, (a.t || 'grass')[0], a.o === 'shrine_part' ? '' : (a.o || ''), a.u ? 1 : 0]),
       shrines: C.shrineAnchors(o.island).map(i => ({ i, size: t[i].complex?.size || 1, family: t[i].complex?.family || '', name: t[i].lore?.name || '神社' })),
       residents: C.shrineAnchors(o.island).reduce((n, i) => n + (t[i].residents || []).length, 0),
+      // v295: the whole island as their visitors see it, their 離島, and which end of the bridge they chose, so it
+      // lands where they asked.
+      island: { tiles: t, bridges: o.island.bridges || [], pets: o.island.pets || [], feature: o.island.feature || '', theme: o.island.theme || '', terrain: o.island.terrain || '' },
+      isles: isleView ? isleView(o) : [], theirAt: (o.links || []).find(x => x.uid === p.uid)?.at || 'main',
     });
   }
   return out;

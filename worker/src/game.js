@@ -268,7 +268,7 @@ export function handle(db, auth, d, now, rnd) {
   if (action === 'guestSync') { const p = read(uid); return { guests: guestView(p, now) }; }
 
   // v290 連島: the linked friends' islands, read-only and light (no player state is sent back).
-  if (action === 'linkIslands') { const p = db.get(uid); C.ensure(p, '請先登入'); return { linkIslands: LK.islands(p, db, W.publicLook) }; }
+  if (action === 'linkIslands') { const p = db.get(uid); C.ensure(p, '請先登入'); return { linkIslands: LK.islands(p, db, W.publicLook, o => I2.linkView(o, now)) }; }
 
   if (action === 'friends') {
     const p = db.get(uid); C.ensure(p, '請先登入');
