@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="296"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="297"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -38,7 +38,7 @@
  const rel=document.querySelector('meta[name="moriniwa-release"]')?.content||'0';
  fetch('./i18n/'+I.lang+'.json?v='+rel).then(r=>r.ok?r.json():null).then(d=>{if(d){I.dict=d;I.trie=build(d);all()}reveal()}).catch(reveal)})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=296"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=297"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#record.active{background:#a44839;color:white}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -858,8 +858,8 @@ button.staff-greet{background:linear-gradient(90deg,#b8456a,#e07f8c)!important;c
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=296">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v296</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v296</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="newsMenu">最新更新</button><button id="dexMenu">收藏圖鑑</button><button id="achMenu">成就與稱號</button><button id="storyMenu">主神物語</button><button id="clubMenu">結社</button><button id="commMenu">島民委託</button><button id="rankMenu">好友供台</button><button id="festMenu" hidden>節慶與節氣</button><button id="pushMenu">通知設定</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="powerSave" aria-pressed="false">省電模式 · 關</button><button id="langMenu" translate="no">語言 · Language · ภาษา：中文</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
+</script><div id="view"></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=297">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v297</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button><div id="moreMenu" hidden><button id="undo">復原</button><button id="fireflyToggle" class="active" aria-pressed="true">螢火蟲</button><button id="shot">截圖</button><button id="record">錄影</button><button id="fit">重設取景</button><button id="shrineBook">神社圖鑑與參拜</button><button id="friendsMenu">好友神社</button><button id="pwaUpdate">版本更新 · v297</button><button id="cloudMenu">雲端帳號</button><button id="guideMenu">新手指引</button><button id="newsMenu">最新更新</button><button id="dexMenu">收藏圖鑑</button><button id="achMenu">成就與稱號</button><button id="storyMenu">主神物語</button><button id="clubMenu">結社</button><button id="commMenu">島民委託</button><button id="rankMenu">好友供台</button><button id="festMenu" hidden>節慶與節氣</button><button id="pushMenu">通知設定</button><button id="pwaInstall">加到主畫面</button><button id="animalBook">島上生靈</button><button id="marineBook">海洋生靈</button><button id="marineToggle" aria-pressed="true">海洋生態</button><button id="kamiBook">神明顯現錄</button><button id="kamiToggle" aria-pressed="true">神明顯現</button><button id="kamiQuality" aria-pressed="true">神影細節</button><button id="animalToggle" aria-pressed="true">小動物</button><button id="seaFx" aria-pressed="true">海面特效</button><button id="powerSave" aria-pressed="false">省電模式 · 關</button><button id="langMenu" translate="no">語言 · Language · ภาษา：中文</button><button id="skyFx" aria-pressed="true">天空特效</button><button id="immerseToggle" aria-pressed="true">沉浸模式</button><button id="isleMenu">島嶼群</button><div id="weatherControls"><label for="weatherSelect">島嶼天氣 <span id="weatherStatus"></span></label><select id="weatherSelect"><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button><button id="fallFx" aria-pressed="true">瀑布特效</button><button id="caveView" aria-pressed="false">洞窟剖視</button><button id="reset">新島</button><div id="musicSettings"><label for="musicVolume">配樂音量 <output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"><span id="musicTitle" role="status">原創島嶼配樂</span><button id="musicRetry" type="button">重新啟用聲音</button><label for="weatherVolume">環境與天氣音量 <output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"><button id="weatherSound" aria-pressed="true">環境音效 · 開</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span></div></div></div></div>
 <div id="bottom"><div id="stats"></div><div id="fireAlert" hidden role="status"><span id="fireAlertText"></span><button id="fireLocate">定位火災</button><button id="fireRescue">撲滅此處</button></div><button id="kamiNotice" hidden aria-live="polite"></button><div id="blessChip" hidden role="status"></div><div id="isleWatch" hidden role="status"></div><div id="choreBar" hidden></div><button id="wanderNotice" hidden aria-live="polite"></button><button id="isleNotice" hidden aria-live="polite"></button><button id="isleSwitch" hidden>看第二島嶼</button><button id="emoteFab" hidden aria-label="表情"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#7a5a2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 4 5.5z"/><circle cx="8" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="12" cy="11.3" r=".6" fill="#7a5a2a"/><circle cx="16" cy="11.3" r=".6" fill="#7a5a2a"/></svg></button><div id="emoteTray" hidden role="menu" aria-label="表情"></div><div id="visitHUD" hidden><div class="visit-info"><strong id="visitOwner"></strong><span id="visitTarget"></span><div class="visit-actions"><button id="visitPray" disabled>參拜</button><button id="visitUse" hidden>使用道具</button><button id="visitShrines">神社</button><button id="visitFriends">好友</button><button id="visitHome">回家</button><button id="visitSync" hidden>同步</button><span id="visitSyncStatus" aria-live="polite"></span></div></div><div class="visit-directions" aria-label="依畫面方向移動"><button data-vdir="0,-1" aria-label="向畫面上方移動">↑</button><button data-vdir="-1,0" aria-label="向畫面左方移動">←</button><button data-vdir="0,1" aria-label="向畫面下方移動">↓</button><button data-vdir="1,0" aria-label="向畫面右方移動">→</button><span class="visit-direction-label">依畫面方向移動</span></div></div><div id="stageHUD" hidden><div class="stage-info"><strong id="stageTitle">供台</strong><span class="stage-meter"><span id="stageCount"></span><b id="stageScore"></b><span id="stageGrade" class="work-grade" hidden></span></span><span id="stageTip"></span><span id="stageTheme"></span></div><div class="stage-actions"><button id="stageUndo">復原</button><button id="stageClear">清空</button><button id="stageAuto" class="stage-auto">一鍵生成</button><button id="stageLeave">離開</button><button id="stageOffer" class="stage-go">獻上</button></div></div><div id="guideWorld" class="action-guide" hidden></div><div id="message" role="status">歡迎來到森庭。拖曳旋轉島嶼，選擇工具後點擊地面建造。</div><div id="buildBanner" hidden role="status"><span id="buildText">神域生成中</span><span class="build-bar"><i id="buildFill"></i></span><button id="buildSkip">略過</button></div><div class="panel"><div id="dock"><button id="toolToggle" aria-expanded="false" aria-controls="toolBody">建造工具</button><button id="activeTool" aria-label="切換至觀景模式">觀景</button><button id="autoQuick" aria-label="開啟自動建構設定">自動</button><button id="bookQuick" aria-label="神社圖鑑與參拜">神社</button><dialog id="insideDialog" class="inside-dialog" aria-label="神社內部">
 <div class="inside-top"><span id="insideName"></span><button type="button" id="insideCenter" title="視角回正">回正</button><button type="button" id="insideWide">全景</button><button type="button" id="insideLeave">離開神殿</button></div>
 <div class="inside-stage"><canvas id="insideCanvas"></canvas><div id="insideLine" hidden role="status"></div></div>
@@ -2547,9 +2547,9 @@ function openInside(i,viewOnly=''){
   try{
    const root=new T.Group(),m=buildDivineModel({...e,mode:'direct',seed:i},root);
    poseDivinity(m,.8);root.updateMatrixWorld(true);
-   const bounds=new T.Box3().setFromObject(root),scale=1.395/Math.max(.2,bounds.max.y-bounds.min.y);
-   root.scale.multiplyScalar(scale);root.position.set(0,.524-bounds.min.y*scale,-2.429);sc.add(root);
-   const halo=new T.PointLight(0xffcd78,.59,3,1.65);halo.position.set(0,1.36,-1.84);sc.add(halo);god={root,m,halo};hall.mirror.visible=false
+   const bounds=divineBox(root),scale=1.80/Math.max(.2,bounds.max.y-bounds.min.y);
+   root.scale.multiplyScalar(scale);root.position.set(0,.524-bounds.min.y*scale,-2.429);sc.add(root);m.fade(1,.42);
+   const halo=new T.PointLight(0xffcd78,.2,3,1.65);halo.position.set(0,1.62,-1.20);sc.add(halo);god={root,m,halo};hall.mirror.visible=false
   }catch(err){console.error('inside deity',err)}
  }
  const label=$('insideName');label.textContent=d.name;label.append(node('small',god?d.kami[0]+'在殿內':d.kami[0]));
@@ -2712,7 +2712,7 @@ function insideFrame(now){
   }
  }
  for(const s of I.staff){poseFigure(s,t*.9+3,0,I.done?'pray':'idle');if(I.done)s.body.rotation.x+=.24*Math.max(0,Math.sin(t*1.4))}
- if(I.god){poseDivinity(I.god.m,t);I.god.halo.intensity=(I.done?1.24:.55)+.13*Math.sin(t*2.2)}
+ if(I.god){poseDivinity(I.god.m,t);I.god.halo.intensity=(I.done?.42:.18)+.05*Math.sin(t*2.2)}
  for(const p of hall.shide)p.rotation.z=.056*Math.sin(t*1.3+p.position.x*3);
  for(const f of hall.flames){f.scale.y=.92+.14*Math.sin(t*9+f.position.x*38);f.rotation.z=.1*Math.sin(t*7+f.position.z*14)}
  insideCamera(I,w,h);
@@ -2776,7 +2776,7 @@ function closeInside(){
  I.act?.res();I.walk?.res?.();I.act?.coin?.material.dispose();
  $('insideCenter').onclick=$('insideWide').onclick=null;
  I.av.dispose();for(const s of I.staff)s.dispose();I.hall.dispose();
- for(const geo of I.god?.m.geometries||[])geo.dispose();
+ I.god?.m.dispose();
  I.r.dispose();I.r.forceContextLoss?.();
  const dlg=$('insideDialog');if(dlg.open)dlg.close();
  if(!I.viewOnly&&worship?.i===I.i){
@@ -8998,150 +8998,743 @@ const divinePalettes={
 };
 // v277: the cel-shaded (動漫) deity style was removed; forget the old choice so nothing stale is left on the device.
 try{localStorage.removeItem('moriniwa-deity-style')}catch{}
-function buildDivineModel(e,root){
- const k=entranceKey(e),f=divineForm(e),[robe,lining,gold,hair,skin,accent,jewel]=kamiExtraOf(e)?.pal||divinePalettes[k];
- const studio=figureStudio(),{M,shape,cord}=studio,ivory=0xfff4db,ink=0x282039;
- const own=kamiExtraOf(e),id=own?.id||k;
- const elder=(k==='mountain'&&!['makemake','makami','takeminakata','kiritomoshi'].includes(id))||k==='harvest'||id==='odin',maiden=['rice','water','forest','skyTransit','trade'].includes(k);
- const regal=k==='royalGuardian'||k==='plain',astral=k==='net'||k==='skyTransit'||k==='cityGuard';
- const sides=[-1,1],tau=2*Math.PI;
+// v297 主神 3D 神像: tall, sculpted figures that follow the paintings. Everything below is original artwork.
+// One clock drives the wind in the cloth and hair (vertex shader), so a deity costs almost nothing to animate.
+var divineClock={value:0};
+// build (m/f/e: man, woman, elder) · hair · free hand · hand with the treasure · shoulders · nimbus · base · weave · scarf
+const DIVINE_LOOK={
+ sea:['m','long','sweep','out','cloud','wave','wave',4,'arch'],
+ water:['f','long','low','near','feather','wave','wave',4,'swirl'],
+ rice:['f','long','chest','hold','cloud','flame','flame',0,'trail'],
+ harvest:['e','long','chest','near','cloud','sun','cloud',0,'trail'],
+ mountain:['e','long','low','out','leaf','rock','rock',2,''],
+ forest:['f','long','open','out','leaf','leaf','flower',1,'arch'],
+ plain:['m','long','sweep','high','cloud','sun','cloud',3,'arch'],
+ trade:['m','tied','open','out','cloud','coin','cloud',3,'loops'],
+ cityGuard:['m','tied','low','out','armor','gate','disc',2,'trail'],
+ net:['m','long','sweep','high','feather','star','disc',5,'arch'],
+ skyTransit:['f','long','sweep','out','star','star','disc',5,'swirl'],
+ royalGuardian:['m','long','open','out','wing','sun','cloud',3,'loops'],
+ makemake:['m','wild','open','out','wing','sun','rock',2,'trail'],
+ zeus:['e','long','raise','high','toga','bolt','cloud',1,'trail'],
+ odin:['e','long','open','out','fur','rune','rock',2,'trail'],
+ mazu:['f','hime','chest','near','cloud','cloud','wave',4,'loops'],
+ raihoushin:['f','bob','open','high','star','star','disc',5,'swirl'],
+ hoshiwatari:['m','tied','chest','near','star','star','disc',5,'swirl'],
+ kiritomoshi:['f','updo','low','high','cloud','lamp','cloud',1,'arch'],
+ tenjin:['m','tied','chest','hold','cloud','plum','flower',1,'trail'],
+ hachimanGod:['m','wild','low','out','armor','moon','cloud',3,'trail'],
+ takeminakata:['m','wild','bless','out','fur','rope','rock',2,'trail'],
+ sakuya:['f','long','raise','high','petal','plum','flower',1,'loops'],
+ benzaiten:['f','updo','chest','near','petal','wave','wave',4,'loops'],
+ ebisuGod:['m','tied','open','out','cloud','coin','wave',4,'trail'],
+ tanabataGod:['f','updo','open','near','star','star','cloud',5,'swirl'],
+ makami:['m','wild','low','out','fur','moon','rock',2,'trail'],
+ sumiyoshi:['m','tied','open','hold','cloud','wave','wave',4,'arch'],
+ munakata:['f','hime','bless','hold','petal','wave','wave',4,'loops'],
+ shiotsuchi:['e','long','open','hold','leaf','wave','wave',4,'trail'],
+ takaokami:['m','long','bless','out','cloud','dragon','wave',4,''],
+ seoritsu:['f','long','sweep','hold','petal','wave','wave',4,'swirl'],
+ toyouke:['f','updo','chest','near','cloud','sun','flower',0,'loops'],
+ ukemochi:['f','braid','chest','near','leaf','sun','flower',0,'trail'],
+ iwanaga:['f','long','low','near','cloud','rock','rock',2,'arch'],
+ shirayama:['f','hime','open','near','petal','snow','cloud',1,'loops'],
+ kayano:['f','long','open','near','leaf','leaf','flower',1,'swirl'],
+ itakeru:['m','wild','low','hold','leaf','leaf','flower',1,'trail'],
+ ubusuna:['m','tied','bless','hold','cloud','rope','cloud',0,'trail'],
+ uzume:['f','updo','raise','high','petal','plum','flower',1,'swirl'],
+ omoikane:['m','tied','bless','near','star','star','disc',5,'trail'],
+ sarutahiko:['e','long','sweep','out','fur','sun','rock',2,'trail'],
+ sukunahikona:['m','wild','open','high','leaf','leaf','flower',1,'trail']
+};
+// Six woven patterns, drawn once each and tiled over the robes as gold thread.
+const divineWeaves=[];
+function divineWeave(kind){
+ if(divineWeaves[kind])return divineWeaves[kind];
+ const N0=512,cv=document.createElement('canvas');cv.width=cv.height=N0;
+ const g=cv.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,N0,N0);g.strokeStyle=g.fillStyle='#fff';g.lineCap=g.lineJoin='round';
+ const tau=2*Math.PI;
+ const at=(x,y,draw,rot=0,k=1)=>{for(const dx of [-N0,0,N0])for(const dy of [-N0,0,N0]){if(x+dx<-190||x+dx>N0+190||y+dy<-190||y+dy>N0+190)continue;g.save();g.translate(x+dx,y+dy);g.rotate(rot);g.scale(k,k);draw();g.restore()}};
+ const spiral=(r,turns,w)=>{g.lineWidth=w;g.beginPath();for(let i=0;i<=46;i++){const a=i/46*turns*tau,q=r*(1-i/50);g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.stroke()};
+ const petal=(r,w)=>{g.beginPath();g.moveTo(0,0);g.bezierCurveTo(w,-r*.35,w*.9,-r*.95,0,-r);g.bezierCurveTo(-w*.9,-r*.95,-w,-r*.35,0,0);g.fill()};
+ const blossom=(r,n=5)=>{for(let i=0;i<n;i++){g.save();g.rotate(i*tau/n);petal(r,r*.42);g.restore()}g.save();g.fillStyle='#000';g.beginPath();g.arc(0,0,r*.24,0,tau);g.fill();g.restore();g.beginPath();g.arc(0,0,r*.13,0,tau);g.fill()};
+ const cloud=()=>{for(const s of [-1,1]){g.save();g.scale(s,1);g.translate(30,0);spiral(29,1.55,6);g.restore()}g.save();g.translate(0,-30);spiral(25,1.45,6);g.restore();g.lineWidth=6;g.beginPath();g.moveTo(-64,24);g.quadraticCurveTo(0,54,64,24);g.stroke();g.beginPath();g.moveTo(-40,46);g.quadraticCurveTo(10,66,92,38);g.stroke()};
+ if(kind===4){
+  for(let row=-1;row<10;row++)for(let i=-1;i<6;i++){
+   const x=(i+(row&1?.5:0))*102.4,y=row*51.2+40;
+   g.save();g.beginPath();g.arc(x,y,51.2,Math.PI,0);g.closePath();g.fillStyle='#000';g.fill();
+   for(const [r,w] of [[48,5],[36,3.6],[24,3.4],[12,3]]){g.lineWidth=w;g.beginPath();g.arc(x,y,r,Math.PI,0);g.stroke()}g.restore()
+  }
+ }else if(kind===2){
+  g.lineWidth=5;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+   const x=i*128+64,y=j*128+64;
+   at(x,y,()=>{for(const [r,w] of [[61,5],[44,2.6]]){g.lineWidth=w;g.beginPath();g.moveTo(0,-r);g.lineTo(r,0);g.lineTo(0,r);g.lineTo(-r,0);g.closePath();g.stroke()}
+    if((i+j)&1){for(let q=0;q<4;q++){g.save();g.rotate(q*tau/4);petal(27,9);g.restore()}}else{g.beginPath();g.moveTo(0,-23);g.lineTo(23,0);g.lineTo(0,23);g.lineTo(-23,0);g.closePath();g.fill()}})
+  }
+ }else if(kind===5){
+  const rnd=i=>rng(i*7+31),star=[];
+  for(let i=0;i<15;i++)star.push([(i%4+.18+.64*rnd(i))*128,(Math.floor(i/4)+.18+.64*rnd(i+60))*128,8+13*rnd(i+90)]);
+  g.lineWidth=2.6;for(let i=1;i<star.length;i++)if(i%4){g.globalAlpha=.62;g.beginPath();g.moveTo(star[i-1][0],star[i-1][1]);g.lineTo(star[i][0],star[i][1]);g.stroke()}
+  g.globalAlpha=1;for(const [x,y,r] of star)at(x,y,()=>{for(let q=0;q<4;q++){g.save();g.rotate(q*tau/4);petal(r*1.75,r*.3);g.restore()}g.beginPath();g.arc(0,0,r*.36,0,tau);g.fill()});
+  for(const [x,y,r] of [[128,384,58],[392,128,70]])at(x,y,()=>{g.lineWidth=3.4;for(const q of [r,r*.86]){g.beginPath();g.arc(0,0,q,0,tau);g.stroke()}g.lineWidth=2.4;g.beginPath();g.ellipse(0,0,r,r*.36,.5,0,tau);g.stroke()})
+ }else if(kind===3){
+  for(const [x,y,r] of [[128,128,0],[384,384,0]])at(x,y,()=>{for(const [q,w] of [[86,6],[74,2.6]]){g.lineWidth=w;g.beginPath();g.arc(0,0,q,0,tau);g.stroke()}blossom(60,8)},r);
+  for(const [x,y,r] of [[384,120,0],[128,392,0]])at(x,y,cloud,r,.98)
+ }else{
+  // Vines with blossoms (1) or with rice ears (0).
+  g.lineWidth=5;
+  const vine=y=>{g.beginPath();for(let x=-20;x<=N0+20;x+=8)g.lineTo(x,y+42*Math.sin(x/N0*tau*2));g.stroke()};
+  for(const y of [128,384])at(0,0,()=>vine(y));
+  for(let j=0;j<2;j++)for(let i=0;i<4;i++){
+   const x=i*128+64,up=(i&1)?-1:1,y=128+j*256+up*42;
+   if(kind)at(x,y+up*26,()=>blossom(j^(i&1)?37:29),i*.6);
+   else at(x,y+up*16,()=>{for(let q=0;q<7;q++){g.save();g.translate((q-3)*5,-q*9*up*-1);g.rotate((q&1?.7:-.7)+(up>0?Math.PI:0));petal(21,6);g.restore()}},.2*up);
+   at(x+64,y-up*42,()=>{g.save();g.scale(1,up);spiral(23,1.3,4);g.restore();for(const s of [-1,1]){g.save();g.rotate(s*1.1);g.translate(0,-22);petal(29,9);g.restore()}})
+  }
+ }
+ const tex=new T.CanvasTexture(cv);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4;tex.generateMipmaps=true;
+ return divineWeaves[kind]=tex
+}
+// Painted silk, lacquer, skin and gold in one material. aFx holds metal, glow, sway and thread per vertex.
+function divineMaterial(look,flags={}){
+ const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.7,side:T.DoubleSide,forceSinglePass:true,...flags});
+ m.onBeforeCompile=sh=>{
+  Object.assign(sh.uniforms,{uTime:divineClock,uRim:look.rim,uInner:look.inner,uThread:look.thread,uWeave:{value:look.weave}});
+  sh.vertexShader='attribute vec4 aFx;attribute vec2 aUv;varying vec4 vFx;varying vec2 vWeave;uniform float uTime;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   vFx=aFx;vWeave=aUv;
+   float gust=uTime*1.35+position.y*6.+position.x*3.1;
+   transformed+=aFx.z*vec3(sin(gust)*.030+sin(gust*2.3+position.z*9.)*.008,sin(gust*1.4+1.7)*.009,cos(gust*.86+position.x*5.)*.026);`);
+  sh.fragmentShader='varying vec4 vFx;varying vec2 vWeave;uniform float uTime;uniform vec3 uRim,uInner,uThread;uniform sampler2D uWeave;\n'+sh.fragmentShader
+   .replace('#include <color_fragment>',`#include <color_fragment>
+   float cloth=step(.0005,vFx.w),thread=cloth*texture2D(uWeave,vWeave).r*vFx.w;
+   diffuseColor.rgb=mix(diffuseColor.rgb,uThread,thread);
+   if(!gl_FrontFacing&&cloth>.5){diffuseColor.rgb=uInner*(.62+.2*diffuseColor.g);thread=0.;}`)
+   .replace('#include <opaque_fragment>',`
+   {
+    float metal=clamp(vFx.x+thread*.8,0.,1.),face=clamp(dot(normal,geometryViewDir),0.,1.);
+    vec3 r=reflect(-geometryViewDir,normal);
+    float sky=smoothstep(-.42,.9,r.y),band=exp(-20.*pow(r.y-.16-.14*r.x,2.)),spark=pow(max(0.,dot(r,normalize(vec3(-.42,.6,.68)))),22.);
+    vec3 gild=diffuseColor.rgb*(.25+.72*sky*sky+.66*band)+vec3(1.,.88,.62)*(.22*band*sky+.85*spark);
+    outgoingLight=mix(outgoingLight,gild,metal*.84);
+    float edge=pow(1.-face,3.);
+    outgoingLight+=uRim*edge*(.16+.30*clamp(normal.y*.7+.3,0.,1.))*(1.-.6*metal);
+    outgoingLight+=diffuseColor.rgb*(1.-metal)*edge*.34;
+    outgoingLight+=diffuseColor.rgb*vFx.y*(1.05+.30*sin(uTime*2.1+vWeave.x*9.));
+   }
+   #include <opaque_fragment>`)
+ };
+ m.customProgramCacheKey=()=>'divine297';
+ return m
+}
+// The face is painted: left half with open eyes, right half with the eyes closed.
+function divineFaceMap(o){
+ const W=640,cv=document.createElement('canvas');cv.width=W*2;cv.height=W;
+ const g=cv.getContext('2d'),mix=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t);
+ const css=(c,a=1)=>{const h=new T.Color(c).getHexString();return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4),16)+','+a+')'};
+ const {skin,hair,iris,sex,rouge,jewel,gold,mark,smile,war}=o,f=sex==='f',old=sex==='e';
+ const ink=mix(hair,0x140c1a,.78),shade=mix(skin,0xa8432f,.42),deep=mix(skin,0x6a2a2a,.55),lip=f?mix(skin,0xc9203a,.70):mix(skin,0xa84a42,.5);
+ const soft=(x,y,rx,ry,c,a)=>{g.save();g.translate(x,y);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,css(c,a));q.addColorStop(.5,css(c,a*.55));q.addColorStop(1,css(c,0));g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore()};
+ const path=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=6)g.bezierCurveTo(...p.slice(i,i+6))};
+ const brush=(pts,w,c,a=1)=>{ // tapered stroke through points [x,y,width]
+  const curve=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],p[1],p[2]??1))),n=26,L=[],R=[];
+  for(let i=0;i<=n;i++){const p=curve.getPoint(i/n),d=curve.getTangent(i/n),k=Math.hypot(d.x,d.y)||1,h=w*p.z*.5;L.push([p.x-d.y/k*h,p.y+d.x/k*h]);R.push([p.x+d.y/k*h,p.y-d.x/k*h])}
+  g.beginPath();for(const p of [...L,...R.reverse()])g.lineTo(p[0],p[1]);g.closePath();g.fillStyle=css(c,a);g.fill()
+ };
+ for(const shut of [0,1]){
+  g.save();g.beginPath();g.rect(shut*W,0,W,W);g.clip();g.translate(shut*W+W/2,W/2);g.scale(W/.26,-W/.28);
+  g.fillStyle=css(skin);g.fillRect(-.13,-.14,.26,.28);
+  // modelling: temples, eye hollows, sides of the nose, below the lip and jaw
+  for(const s of [-1,1]){
+   soft(s*.118,-.01,.034,.14,shade,.42);soft(s*.047,.014,.034,.017,shade,f?.24:.34);soft(s*.021,-.004,.011,.024,shade,f?.18:.32);
+   soft(s*.064,-.045,.03,.02,f?0xff7a78:shade,f?.34:.16);soft(s*.088,-.082,.03,.03,shade,.32);if(old){soft(s*.05,-.038,.03,.01,deep,.3)}
+  }
+  soft(0,.088,.12,.03,ink,.38);soft(0,-.058,.017,.008,deep,.30);soft(0,-.0965,.022,.006,deep,f?.2:.26);soft(0,-.136,.06,.016,shade,.5);
+  soft(0,.045,.05,.03,0xffffff,.22);soft(.001,-.03,.0055,.03,0xffffff,.32);soft(0,-.048,.007,.006,0xffffff,.34);
+  for(const s of [-1,1])soft(s*.058,-.024,.02,.009,0xffffff,.2);
+  brush([[.0035,.004,.1],[.0062,-.026,.7],[.0085,-.044,.3]],.0022,deep,.32);
+  for(const s of [-1,1])brush([[s*.0030,-.0555,.5],[s*.0065,-.0565,1],[s*.0098,-.0528,.3]],.0024,deep,.62);
+  // mouth
+  const up=smile?.0042:.0014,mw=f?.0165:.0195,my=-.0785;
+  path(-mw,my+up,-.009,my+.0055,-.004,my+.0068,0,my+.0045,.004,my+.0068,.009,my+.0055,mw,my+up,.007,my-.0012,-.007,my-.0012,-mw,my+up);g.fillStyle=css(mix(lip,0x5a1420,.22),f?.95:.72);g.fill();
+  path(-mw*.9,my+up*.8,-.007,my-.0015,.007,my-.0015,mw*.9,my+up*.8,.010,my-.0105,-.010,my-.0105,-mw*.9,my+up*.8);g.fillStyle=css(lip,f?.95:.62);g.fill();
+  soft(0,my-.0045,.007,.0026,0xffffff,f?.55:.3);
+  brush([[-mw-.001,my+up+.0004,.3],[-.008,my-.0002,1],[0,my+.0011,.8],[.008,my-.0002,1],[mw+.001,my+up+.0004,.3]],.0019,mix(deep,0x2a0a12,.55),.9);
+  for(const s of [-1,1]){
+   g.save();g.scale(s,1);
+   const T0=old?.0062:f?.0142:.0098,B0=old?-.0135:f?-.0185:-.0150,ox=f?.0715:.0720,oy=f?.0012:.0030;
+   const lid=()=>path(.0235,-.0112,.0300,T0*.55,.0385,T0,.0490,T0,.0590,T0*.98,.0660,T0*.55,ox,oy,.0640,B0*.72,.0540,B0,.0440,B0,.0350,B0,.0280,-.0148,.0235,-.0112);
+   // painted corner of the eye, as on the scrolls
+   soft(.070,.004,.022,.0135,rouge,f?.72:.52);soft(.047,T0+.006,.030,.008,rouge,f?.30:.17);
+   if(shut){
+    brush([[.0235,-.0105,.3],[.036,-.0150,.8],[.050,-.0156,1],[.063,-.0100,1],[.0765,-.0005,.25]],.0052,ink)
+   }else{
+    g.save();lid();g.fillStyle='#fdf8f3';g.fill();g.clip();
+    soft(.047,T0+.003,.034,.012,0x5a4a6a,.62);
+    const ix=.0476,iy=(T0+B0)*.5+.0022,r=old?.0112:f?.0152:.0128;
+    g.beginPath();g.ellipse(ix,iy,r*.94,r,0,0,7);g.fillStyle=css(mix(iris,0x0c0814,.74));g.fill();
+    g.save();g.beginPath();g.ellipse(ix,iy,r*.82,r*.88,0,0,7);g.clip();
+    const q=g.createLinearGradient(0,iy+r,0,iy-r);q.addColorStop(0,css(mix(iris,0x0c0814,.72)));q.addColorStop(.48,css(iris));q.addColorStop(1,css(mix(iris,0xffffff,.55)));g.fillStyle=q;g.fillRect(ix-r,iy-r,2*r,2*r);
+    g.lineWidth=.0004;for(let i=0;i<22;i++){const a=i/22*6.283;g.strokeStyle=css(mix(iris,i%2?0xffffff:0x100818,.5),.45);g.beginPath();g.moveTo(ix+Math.cos(a)*r*.4,iy+Math.sin(a)*r*.4);g.lineTo(ix+Math.cos(a)*r*.84,iy+Math.sin(a)*r*.86);g.stroke()}
+    g.restore();
+    g.beginPath();g.ellipse(ix,iy+.0004,r*.34,r*.40,0,0,7);g.fillStyle='#0b0710';g.fill();
+    soft(ix,iy+r*.95,r*1.25,r*.62,0x0c0814,.72);
+    g.fillStyle='#fff';g.beginPath();g.ellipse(ix-s*r*.36,iy+r*.34,r*.25,r*.27,0,0,7);g.fill();g.globalAlpha=.8;g.beginPath();g.arc(ix+s*r*.40,iy-r*.42,r*.12,0,7);g.fill();g.globalAlpha=1;
+    g.restore();
+    // upper lash with its wing, crease, lower lash
+    brush([[.0222,-.0122,.25],[.0290,T0*.42,.62],[.0385,T0*.93,.95],[.0495,T0*1.02,1.08],[.0610,T0*.80,1.15],[.0700,oy+.0022,1],[.0820,oy+.0092,.08]],f?.0052:.0049,ink);
+    if(f)for(let i=0;i<4;i++)brush([[.0600+i*.0046,T0*(.86-i*.13),1],[.0655+i*.0052,T0*(1.10-i*.10)+.0032,.1]],.0021,ink);
+    brush([[.0290,T0+.0030,.2],[.0430,T0+.0070,1],[.0580,T0+.0064,1],[.0720,T0*.55+.0040,.2]],.0016,deep,.72);
+    brush([[.0400,B0-.0002,.15],[.0540,B0+.0008,.9],[.0660,B0*.55,.9],[.0715,oy-.0010,.4]],.0018,mix(ink,deep,.35),.85)
+   }
+   // brow
+   const by=old?.026:f?.0315:.0245,bc=old?mix(hair,0x6a6070,.35):mix(hair,0x1c1220,f?.45:.62);
+   if(old){for(let i=0;i<9;i++)brush([[.020+i*.006,by+.001*i,.7],[.028+i*.0068,by+.0075+i*.0008,1],[.040+i*.0070,by+.009-i*.0004,.1]],.0052,i%2?bc:mix(bc,0xffffff,.35),.92)}
+   else if(f)brush([[.0225,by-.0022,.55],[.0360,by+.0034,1],[.0560,by+.0062,.9],[.0755,by-.0010,.1]],.0046,bc,.88);
+   else if(smile)brush([[.0200,by+.0015,.7],[.0330,by+.0088,1.05],[.0560,by+.0120,1],[.0800,by+.0030,.08]],.0066,bc,.92);
+   else{brush([[.0195,by-.0020,.75],[.0320,by+.0042,1.1],[.0560,by+.0132,1],[.0830,by+.0118,.08]],.0072,bc,.94);brush([[.0210,by+.0002,.3],[.0400,by+.0095,.5],[.0600,by+.0148,.1]],.004,bc,.7)}
+   if(war)for(let j=0;j<2;j++)brush([[.0640+j*.006,-.0360-j*.0085,.2],[.0800+j*.003,-.0320-j*.0085,1],[.0980,-.0240-j*.0085,.1]],.0052,war,.86);
+   if(old)for(let j=0;j<2;j++)brush([[.076,.004-j*.007,.7],[.086,.007-j*.012,.1]],.0016,deep,.5);
+   g.restore()
+  }
+  if(old)for(let j=0;j<2;j++)brush([[-.030,.058+j*.012,.1],[0,.055+j*.012,1],[.030,.058+j*.012,.1]],.0017,deep,.3);
+  // the mark on the brow
+  g.save();g.translate(0,.053);const M=(c,k)=>{g.fillStyle=css(c);const w=.0052*k,h=.0118*k;
+   if(mark==='sun'){g.beginPath();g.arc(0,0,.0056*k,0,7);g.fill();for(let i=0;i<8;i++){g.save();g.rotate(i*.7854);g.beginPath();g.moveTo(-.0016*k,.0070);g.lineTo(0,.0132*k);g.lineTo(.0016*k,.0070);g.fill();g.restore()}}
+   else if(mark==='flower'){for(let i=0;i<5;i++){g.save();g.rotate(i*1.2566);g.beginPath();g.ellipse(0,.0066*k,.0036*k,.0056*k,0,0,7);g.fill();g.restore()}}
+   else if(mark==='wave'){path(0,-h,w*1.5,-h*.3,w*1.2,h*.4,0,h,-w*1.2,h*.4,-w*1.5,-h*.3,0,-h);g.fill();for(const s of [-1,1])brush([[s*.004,-.004,.2],[s*.0115,-.0015,1],[s*.0135,.0065,.1]],.0032*k,c)}
+   else if(mark==='flame'){path(0,h*1.1,w*.3,h*.4,w*1.7,.001,0,-h*.8,-w*1.7,.001,-w*.3,h*.4,0,h*1.1);g.fill();for(const s of [-1,1])brush([[s*.0062,-.0062,.9],[s*.0102,.0015,.6],[s*.0080,.0092,.1]],.0032*k,c)}
+   else if(mark==='moon'){g.beginPath();g.arc(0,0,.0095*k,.2,Math.PI-.2,true);g.arc(0,.0052,.0085*k,Math.PI-.02,.02);g.fill();g.beginPath();g.arc(0,.0058,.0026*k,0,7);g.fill()}
+   else{path(0,h,w*.35,h*.35,w*.6,h*.2,w,0,w*.6,-h*.2,w*.35,-h*.35,0,-h,-w*.35,-h*.35,-w*.6,-h*.2,-w,0,-w*.6,h*.2,-w*.35,h*.35,0,h);g.fill();for(const s of [-1,1]){g.beginPath();g.arc(s*.0098,0,.0015*k,0,7);g.fill()}}};
+  M(gold,1.22);M(jewel,.92);g.restore();
+  g.restore()
+ }
+ const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;tex.repeat.set(.5,1);return tex
+}
+// The same drawing calls as figureStudio, plus woven cloth, tapered strands and the four surface values.
+function divineStudio(metals){
+ const batches=new Map(),v=new T.Vector3(),n=new T.Vector3(),mat=new T.Matrix4(),normal=new T.Matrix3(),rgb=new T.Color(),
+  quat=new T.Quaternion(),angle=new T.Euler(),at=new T.Vector3(),size=new T.Vector3(),tau=2*Math.PI;
+ const bag=p=>{if(!batches.has(p))batches.set(p,{pos:[],nor:[],col:[],fx:[],uv:[],idx:[]});return batches.get(p)};
+ function M(parent,g,c,x,y,z,sx,sy,sz,rz=0,light=0,rx=0,ry=0,fx=null){
+  const geo=typeof g==='string'?figureShapes[g]:g,{pos,nor,col,idx,fx:F,uv}=bag(parent),base=pos.length/3,a=geo.attributes.position,b=geo.attributes.normal;
+  mat.compose(at.set(x,y,z),quat.setFromEuler(angle.set(rx,ry,rz)),size.set(sx,sy,sz));normal.getNormalMatrix(mat);
+  rgb.set(c);const metal=fx?fx[0]:metals.has(rgb.getHex())?1:0,glow=fx?fx[1]:light>.3?light*.55:0,sway=fx?.[2]||0;rgb.multiplyScalar(1+Math.min(light,.3));
+  for(let i=0;i<a.count;i++){
+   v.fromBufferAttribute(a,i).applyMatrix4(mat);n.fromBufferAttribute(b,i).applyMatrix3(normal).normalize();
+   const tint=geo.userData.tints?.[i]??1;pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);col.push(rgb.r*tint,rgb.g*tint,rgb.b*tint);F.push(metal,glow,sway,0);uv.push(0,0)
+  }
+  const ind=geo.index?.array;
+  if(ind)for(let i=0;i<ind.length;i++)idx.push(base+ind[i]);else for(let i=0;i<a.count;i++)idx.push(base+i)
+ }
+ // A sheet given by point(u,v). u runs around the figure, v from the top down; both are lists of positions.
+ function cloth(parent,us,vs,point,paint,fx,uv,wrap=false,flip=false){
+  const {pos,nor,col,idx,fx:F,uv:U}=bag(parent),base=pos.length/3,w=us.length,h=vs.length,p=new Float32Array(w*h*3),q=new Float32Array(w*h*3),tri=[];
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   const k=j*w+i,xyz=point(us[i],vs[j]),c=paint(us[i],vs[j]),s=fx(us[i],vs[j]),t=uv?uv(us[i],vs[j]):[0,0];
+   p[k*3]=xyz[0];p[k*3+1]=xyz[1];p[k*3+2]=xyz[2];col.push(c.r,c.g,c.b);F.push(s[0],s[1],s[2],s[3]);U.push(t[0],t[1]);
+   if(i&&j){const a=k-w-1,b=k-w,d=k-1;if(flip)tri.push(a,b,d,b,k,d);else tri.push(a,d,b,b,d,k)}
+  }
+  const A=new T.Vector3(),B=new T.Vector3(),C=new T.Vector3();
+  for(let i=0;i<tri.length;i+=3){
+   const [a,b,c]=[tri[i]*3,tri[i+1]*3,tri[i+2]*3];A.fromArray(p,a);B.fromArray(p,b).sub(A);C.fromArray(p,c).sub(A);B.cross(C);
+   for(const k of [a,b,c]){q[k]+=B.x;q[k+1]+=B.y;q[k+2]+=B.z}
+  }
+  // Rows that repeat a position (colour borders) and the closing seam share one normal.
+  const join=(a,b)=>{for(let c=0;c<3;c++){const s=q[a*3+c]+q[b*3+c];q[a*3+c]=q[b*3+c]=s}};
+  if(wrap)for(let j=0;j<h;j++)join(j*w,j*w+w-1);
+  for(let j=1;j<h;j++)if(vs[j]-vs[j-1]<2e-4)for(let i=0;i<w;i++)join((j-1)*w+i,j*w+i);
+  for(let i=1;i<w;i++)if(us[i]-us[i-1]<2e-4)for(let j=0;j<h;j++)join(j*w+i-1,j*w+i);
+  for(let k=0;k<w*h;k++){const l=Math.hypot(q[k*3],q[k*3+1],q[k*3+2])||1;pos.push(p[k*3],p[k*3+1],p[k*3+2]);nor.push(q[k*3]/l,q[k*3+1]/l,q[k*3+2]/l)}
+  for(const i of tri)idx.push(base+i)
+ }
+ const grid=(k,...marks)=>{const a=Array.from({length:k+1},(_,i)=>i/k);for(const m of marks)a.push(m-6e-5,m+6e-5);return a.filter(x=>x>=0&&x<=1).sort((x,y)=>x-y)};
+ function strand(parent,c,pts,w,th,o={}){
+  const curve=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),k=o.n||14,m=o.m||6,ref=o.ref||[0,0,1],rows=new Map();
+  const prof=o.prof||(t=>Math.min(1,.55+3*t)*Math.sqrt(Math.max(0,1-Math.pow(t,2.4)))),A=new T.Color(c),Z=new T.Color(o.tip??c),out=new T.Color(),F=o.fx||(()=>[0,0,0,0]);
+  const row=t=>{let r=rows.get(t);if(!r){const p=curve.getPoint(t),d=curve.getTangent(t),q=new T.Vector3(...(typeof ref==='function'?ref(t,p):ref));q.addScaledVector(d,-q.dot(d)).normalize();r={p,q,b:new T.Vector3().crossVectors(d,q),k:prof(t)};rows.set(t,r)}return r};
+  cloth(parent,grid(m),grid(k),(u,t)=>{const r=row(t),a=u*tau,x=Math.cos(a)*w*r.k,y=Math.sin(a)*th*r.k;return [r.p.x+r.b.x*x+r.q.x*y,r.p.y+r.b.y*x+r.q.y*y,r.p.z+r.b.z*x+r.q.z*y]},
+   (u,t)=>{const a=u*tau;return out.copy(A).lerp(Z,o.fade?o.fade(t):t).multiplyScalar(o.flat?1:(.80+.24*Math.sin(a))*(1+.13*Math.cos(a*3+1)))},(u,t)=>F(t),null,true,true)
+ }
+ function shape(parent,c,rows,count=16,pleats=0){
+  const geo=new T.BufferGeometry(),a=[],idx=[],tints=[];
+  for(const [j,[y,w,d,x=0,z=0,tint=1]] of rows.entries())for(let i=0;i<count;i++){
+   const u=i*tau/count,f=pleats?Math.cos(pleats*u):0,r=1+f*.053;a.push(x+Math.sin(u)*w*r,y,z+Math.cos(u)*d*r);tints.push(tint*(1+f*.11));
+   const k=j*count+i,l=j*count+(i+1)%count;if(j)idx.push(k-count,l-count,k,k,l-count,l)
+  }
+  for(const j of [0,rows.length-1]){
+   const base=a.length/3;for(let i=0;i<count;i++){const k=j*count+i;a.push(a[k*3],a[k*3+1],a[k*3+2]);tints.push(tints[k])}
+   for(let i=1;i<count-1;i++)if(j)idx.push(base,base+i,base+i+1);else idx.push(base,base+i+1,base+i)
+  }
+  geo.setAttribute('position',new T.Float32BufferAttribute(a,3));geo.setIndex(idx);geo.computeVertexNormals();geo.userData.tints=tints;M(parent,geo,c,0,0,0,1,1,1);geo.dispose()
+ }
+ function cord(parent,c,r,points,segments=8){
+  const g=new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),segments,r,6,false);M(parent,g,c,0,0,0,1,1,1);g.dispose()
+ }
+ function bake(material,tag){
+  const list=[];
+  for(const [parent,d] of batches){
+   const geo=new T.BufferGeometry();
+   for(const [name,key,w] of [['position','pos',3],['normal','nor',3],['color','col',3],['aFx','fx',4],['aUv','uv',2],['uv','uv',2]].slice(0,tag==='face'?6:5))geo.setAttribute(name,new T.Float32BufferAttribute(d[key],w));
+   geo.setIndex(d.idx);geo.computeBoundingSphere();list.push(geo);const mesh=new T.Mesh(geo,material);if(tag)mesh.userData[tag]=true;parent.add(mesh)
+  }
+  batches.clear();return list
+ }
+ return {M,shape,cord,cloth,strand,grid,bake}
+}
+function buildDivineModel(e,root,fade=false){
+ const k=entranceKey(e),f=divineForm(e),own=kamiExtraOf(e),id=own?.id||k,tau=2*Math.PI,sides=[-1,1],ivory=0xfff4db,ink=0x282039;
+ let [robe,lining,gold,hair,skin,accent,jewel]=own?.pal||divinePalettes[k];
+ const [sex,hairStyle,left,right,mantle,nimbus,base,motif,scarf]=DIVINE_LOOK[id]||DIVINE_LOOK[k]||DIVINE_LOOK.plain;
+ const woman=sex==='f',elder=sex==='e',tan=id==='makemake'||id==='ukemochi'||id==='takeminakata';
+ const smile=['uzume','ebisuGod','sakuya','mazu','kayano','trade','ubusuna'].includes(id);
+ if(!tan)skin=new T.Color(skin).lerp(new T.Color(0xffe6d6),woman?.62:elder?.30:.48).getHex();
+ const mix=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t),dark=(c,q=.57)=>new T.Color(c).multiplyScalar(q),V=(x,y,z)=>new T.Vector3(x,y,z);
+ const goldShine=mix(gold,ivory,.33).getHex(),metals=new Set([gold,goldShine,new T.Color(gold).getHex()]);
+ const studio=divineStudio(metals),{M,shape,cord,cloth,strand,grid}=studio,silk=divineStudio(metals),facePaint=divineStudio(metals);
  const joint=(parent,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
- const lower=joint(root),torso=joint(root,0,.335),head=joint(torso,0,.319,.005),eyes=joint(head,0,-.003),
-  train=joint(head,0,.05,-.088),crown=joint(head,0,.102,0),orbit=joint(head,0,.068,-.117);
+ // 1 = crown of the head at 1.09: a little under seven heads tall. The head keeps the old measure, so every crown still fits.
+ const HEAD=.60,WAIST=.60,shoulder=woman?.106:elder?.142:.136;
+ const lower=joint(root),torso=joint(root,0,WAIST),head=joint(torso,0,.394,.008);head.scale.setScalar(HEAD);
+ const eyes=joint(head),train=joint(head,0,.05,-.088),crown=joint(head,0,.102,0),orbit=joint(head,0,.068,-.117);
+ const glory=joint(root,0,.99,-.235),spin=joint(glory),orbitals=joint(root,0,.62,0),stand=joint(root);
  const sleeves=[],ribbons=[],tails=[],charms=[];
- const dark=(c,q=.57)=>new T.Color(c).multiplyScalar(q);
  const ball=(p,c,x,y,z,r,light=0)=>M(p,'dot',c,x,y,z,r,r,r,0,light);
  const cut=(p,c,x,y,z,w,h=w,rz=0)=>M(p,'gem',c,x,y,z,w,h,w*.64,rz,.22);
  const leaf=(p,c,x,y,z,w,h,rz=0,d=w*.46)=>M(p,'leaf',c,x,y,z,w,h,d,rz);
  const loop=(p,c,x,y,z,w,h,rx=0,rz=0)=>M(p,'ring',c,x,y,z,w,h,Math.min(w,h),rz,.14,rx);
  const line=(p,c,r,...pts)=>cord(p,c,r,pts,Math.max(4,pts.length*2));
- function flower(p,x,y,z,r,c){
-  for(let i=0;i<5;i++){
-   const a=tau*i/5;
-   leaf(p,c,x+Math.sin(a)*r*.49,y+Math.cos(a)*r*.49,z,.345*r,.55*r,-a)
+ function flower(p,x,y,z,r,c){for(let i=0;i<5;i++){const a=tau*i/5;leaf(p,c,x+Math.sin(a)*r*.49,y+Math.cos(a)*r*.49,z,.345*r,.55*r,-a)}ball(p,gold,x,y,z+.22*r,.32*r,.15)}
+ function star(p,x,y,z,r,c=gold){for(let i=0;i<4;i++){const a=i*tau/4;cut(p,c,x+Math.sin(a)*r*.44,y+Math.cos(a)*r*.44,z,r*.2,r*.63,-a)}ball(p,ivory,x,y,z+.003,r*.18,.6)}
+ function drop(p,x,y,z,len,c){const charm=joint(p,x,y,z);charms.push(charm);M(charm,'cyl',gold,0,-len*.4,0,.0023,len*.8,.0023);ball(charm,gold,0,-len*.57,0,.006);cut(charm,c,0,-len*.91,0,.01,.021)}
+ function tassel(p,x,y,z,len,c){const g=joint(p,x,y,z);charms.push(g);line(g,gold,.0022,[0,0,0],[0,-len*.4,.002]);ball(g,gold,0,-len*.42,0,.0085);cut(g,jewel,0,-len*.30,0,.007,.011);
+  M(g,'cyl',gold,0,-len*.50,0,.0075,.009,.0075);strand(g,c,[[0,-len*.50,0],[0,-len*.75,0],[0,-len,0]],.0085,.0085,{n:4,prof:t=>.75+.45*t,fx:()=>[0,0,.12,0]})}
+ // ── Face: a sculpted mask with a painted map. ──
+ const iris=({sea:0x1b8fd0,water:0x18a5b8,forest:0x3f9a58,net:0x7f62f0,skyTransit:0xa362e0,cityGuard:0x3a8fd0,royalGuardian:0xd08a2a,mountain:0x6a9a6a})[k]||0xc8781e;
+ const vivid=(()=>{const h={},g={};new T.Color(jewel).getHSL(h);new T.Color(accent).getHSL(g);return h.s*(1-Math.abs(2*h.l-1))>g.s*(1-Math.abs(2*g.l-1))?jewel:accent})();
+ const irisCol=(own?mix(iris,vivid,.55):new T.Color(iris)).getHex();
+ const mark=({rice:'flame',harvest:'sun',plain:'sun',royalGuardian:'sun',sea:'wave',water:'wave',forest:'flower',zeus:'sun',sakuya:'flower',tenjin:'flower',hachimanGod:'moon',makami:'moon',kayano:'flower',uzume:'flower',shirayama:'flower',mazu:'flame',toyouke:'sun'})[id]||(motif===4?'wave':'');
+ const rouge=({sea:0x3f6ad8,net:0x7a4ae0,skyTransit:0xb45ae0,forest:0x5fa05a,cityGuard:0x4a6ac0,water:0x5f9ae0,takaokami:0x3fa890,raihoushin:0x7a4ae0})[id]||0xd8392f;
+ const war=['rice','makami','takeminakata','makemake','takaokami','sarutahiko'].includes(id)?(id==='takaokami'?0x3f9a86:0xc83028):0;
+ const w0=woman?.945:elder?1.03:1;
+ // y, half width, front depth, back depth
+ const profile=[[-.1265,.012,.086,.0],[-.1215,.029,.0955,.01],[-.112,.043,.1005,.02],[-.098,woman?.053:.060,.103,.035],[-.078,woman?.068:.075,.1035,.05],[-.055,.084,.1045,.062],[-.028,.097,.106,.075],
+  [.002,.1045,.1065,.085],[.032,.1085,.109,.09],[.06,.1095,.1085,.092],[.088,.104,.099,.09],[.112,.086,.078,.075],[.13,.056,.049,.05],[.142,.012,.012,.012]];
+ const row=y=>{let i=1;while(i<profile.length-1&&profile[i][0]<y)i++;const a=profile[i-1],b=profile[i],t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0]))),q=t*t*(3-2*t)*.35+t*.65;return [1,2,3].map(j=>a[j]+(b[j]-a[j])*q)};
+ const ga=(x,s)=>Math.exp(-x*x/(s*s));
+ const faceAt=(a,y)=>{
+  const [w,d,b]=row(y),s=Math.sin(a),c=Math.cos(a),x=s*w*w0;let z=c>0?Math.pow(c,.80)*d:c*b;
+  if(c>.2){
+   const ax=Math.abs(x),bridge=y>-.047?.0225*Math.pow(Math.max(0,Math.min(1,(.024-y)/.071)),1.15):.0225*ga(y+.047,.0082),sig=.0072+.0050*Math.max(0,Math.min(1,(.01-y)/.05));
+   z+=bridge*ga(x,sig)*(woman?.86:1);
+   z+=.0055*ga(ax-.0085,.0062)*ga(y+.0525,.0062);
+   z-=(elder?.0085:.0066)*ga(ax-.040,.021)*ga(y+.001,.0165);
+   z+=(woman?.0012:.0040)*ga(y-.026,.0100)*ga(ax-.045,.040);
+   z+=(elder?.006:woman?.0022:.0036)*ga(ax-.066,.022)*ga(y+.036,.016);
+   z+=.0056*ga(x,.0185)*(ga(y+.0735,.0046)+1.05*ga(y+.0850,.0052))-.0026*ga(x,.02)*ga(y+.0785,.0021)-.0032*ga(x,.024)*ga(y+.0970,.0052);
+   z+=(woman?.0030:.0058)*ga(x,.0205)*ga(y+.1130,.0100);
   }
-  ball(p,gold,x,y,z+.22*r,.32*r,.15)
+  return [x,y,z]
+ };
+ {
+  const vs=[],us=grid(46);for(let j=0;j<=54;j++)vs.push(.142-.2685*j/54);
+  const spread=u=>{const q=2*u-1;return 2.15*(q*.62+q*q*q*.38)},white=new T.Color(1,1,1);
+  facePaint.cloth(head,us,vs,(u,y)=>faceAt(spread(u),y),()=>white,()=>[0,0,0,0],(u,y)=>{const p=faceAt(spread(u),y);return [Math.max(.004,Math.min(.996,p[0]/.26+.5)),Math.max(.004,Math.min(.996,(p[1]+.14)/.28))]});
  }
- function star(p,x,y,z,r,c=gold){
-  for(let i=0;i<4;i++){
-   const a=i*tau/4;
-   cut(p,c,x+Math.sin(a)*r*.44,y+Math.cos(a)*r*.44,z,r*.2,r*.63,-a)
-  }
-  ball(p,ivory,x,y,z+.003,r*.18,.6)
- }
- function drop(p,x,y,z,len,c){
-  const charm=joint(p,x,y,z);charms.push(charm);
-  M(charm,'cyl',gold,0,-len*.4,0,.0023,len*.8,.0023);
-  ball(charm,gold,0,-len*.57,0,.006);
-  cut(charm,c,0,-len*.91,0,.01,.021)
- }
- // A soft chin, tinted cheekbones and a rounded forehead with a recessed hairline.
- const smile=['uzume','ebisuGod','sakuya','mazu','kayano'].includes(id)||k==='trade';
- const sharp=elder||k==='cityGuard'||k==='sea'||id==='hachimanGod';
- const jaw=maiden?.082:sharp?.098:.09;
- shape(head,skin,[[-.125,.012,.017,0,.035,.62],[-.116,.049,.046,0,.034,.86],
-  [-.098,jaw,.071,0,.027,.965],[-.078,.107,.087,0,.019,1.015],[-.05,.12,.102,0,.013,1.01],
-  [-.025,.125,.111,0,.008,1.03],[.007,.124,.112,0,.008,1.015],[.037,.123,.111,0,.008,.975],
-  [.067,.117,.103,0,.004,.84],[.101,.096,.082,0,.001,.73],[.137,.035,.039,0,0,.66]],36);
- const iris=({sea:0x1085ae,water:0x138894,forest:0x328356,net:0x7856e5,skyTransit:0x9c59cb,cityGuard:0x2c7aa2,
-  royalGuardian:0x9d492d,mountain:0x607859})[k]||0xb15b1a;
- const irisCol=own?new T.Color(iris).lerp(new T.Color(jewel),.24):new T.Color(iris);
  for(const s of sides){
-  M(head,'leaf',skin,s*.12,-.025,.003,.018,.026,.015,-s*.2);
-  const yaw=s*.38,h=maiden?.0235:elder?.0148:.0198;
-  const X=s*.048;
-  M(eyes,'ball',0xfff7ed,X,0,.111,.028,h,.006,s*.117,.1,0,yaw);
-  M(eyes,'ball',0x27192e,X,.0007,.116,.0187,h*1.016,.0065,0,0,0,yaw);
-  M(eyes,'ball',irisCol,X,-h*.098,.119,.0152,h*.878,.004,0,.17,0,yaw);
-  M(eyes,'ball',0x1c1528,X,h*.16,.121,.0104,h*.711,.004,0,0,0,yaw);
-  M(eyes,'leaf',irisCol.clone().lerp(new T.Color(ivory),.37),X,-h*.637,.123,.0093,h*.19,.0025,0,.28,0,yaw);
-  ball(eyes,0xfffafa,X-.0057,h*.416,.126+s*.002,.0055,.89);
-  ball(eyes,0xfff2c8,X+.0066,-h*.408,.125-s*.002,.0026,.67);
-  line(eyes,ink,maiden?.0041:.0036,[s*.021,h*.35,.119],[s*.037,h*.91,.117],[s*.054,h*1.07,.111],[s*.071,h*.81,.103],[s*.079,h*.48,.098],[s*.085,h*.78,.092]);
-  if(maiden)for(let i=0;i<2;i++)line(eyes,ink,.0019,[s*(.067+i*.006),h*(.91-i*.2),.106-i*.004],[s*(.074+i*.006),h*(1.19-i*.13),.102-i*.005]);
-  line(eyes,0x773e4a,.0018,[s*.059,-.85*h,.109],[s*.07,-.54*h,.105],[s*.076,-.12*h,.101]);
-  const brow=elder?0xfff1dd:maiden?0x663433:0x342838,b=sharp?.027:.034;
-  line(head,brow,elder?.0056:.0033,[s*.028,b,.117],[s*.045,b+(sharp?.006:.004),.112],[s*.063,b+.006,.104],[s*.075,b+.002,.098]);
-  M(head,'leaf',elder?0xc17d57:0xf69e8a,s*.073,-.032,.099,.019,.006,.003,0,0,.15,s*.648);
-  if(['rice','sea','forest','net','skyTransit','water'].includes(k)){
-   const c=k==='rice'?robe:jewel;
-   for(let j=0;j<2;j++)M(head,'leaf',c,s*(.079+j*.003),-.026-j*.01,.100-j*.004,.012-j*.003,.0027,.0027,s*.39,.2,0,s*.68)
-  }
+  M(head,'ball',skin,s*.1065*w0,-.012,-.012,.010,.025,.017,s*-.12);M(head,'leaf',mix(skin,0xb0504a,.38),s*.112*w0,-.010,-.006,.006,.014,.008,s*-.12);
+  ball(head,gold,s*.112*w0,-.040,-.004,.0085);drop(head,s*.112*w0,-.045,-.002,woman?.092:.07,jewel)
  }
- M(head,'leaf',dark(skin,.925),0,-.035,.117,.0051,.0067,.004);
- M(head,'leaf',0xc77262,0,-.039,.118,.0037,.0016,.002);
- const lip=smile?.022:.016;
- line(head,0x8e4145,.0024,[-lip,smile?-.053:-.058,.113],[0,-.061,.115],[lip,smile?-.053:-.058,.113]);
- M(head,'leaf',0xffb198,0,-.066,.112,.009,.002,.002);
- cut(head,gold,0,.047,.117,.011,.015);
- cut(head,jewel,0,.047,.121,.007,.011);
- ball(head,ivory,-.002,.051,.126,.0026,.46);
- // Swept locks follow the temples; the longer locks pivot behind the shoulders.
- M(head,'ball',dark(hair,.71),0,.021,-.047,.142,.146,.116);
- shape(head,hair,[[.04,.138,.098,0,-.026,.73],[.079,.135,.123,0,-.018],[.117,.116,.106,0,-.018,1.16],[.146,.084,.078,0,-.018],[.162,.028,.036,0,-.021]],24);
- for(const s of sides){
-  for(let i=0;i<3;i++){
-   const q=s*(.093+i*.016),tip=maiden?-.153-i*.027:-.089-i*.035;
-   shape(head,i===1?dark(hair,.75):hair,[[tip,.002,.005,q+s*.023,.052-.032*i,.6],
-    [tip+.043,.014,.016,q+s*.018,.056-.031*i,.83],[.004,.022,.034,q+s*.014,.051-.029*i,1.03],
-    [.063,.029,.039,q,.048-.019*i,1.21],[.106,.029,.034,q*.61,.036],[.14,.016,.019,q*.34,.024]],10)
-  }
-  // Tapered fringe with a visible forehead for the jewel.
-  const fall=maiden?.027:.045;
-  shape(head,hair,[[fall,.002,.004,s*.082,.092],[.057,.024,.013,s*.07,.095],[.079,.04,.021,s*.052,.092,1.1],[.107,.045,.027,s*.042,.071,1.25],[.135,.034,.022,s*.039,.042],[.153,.013,.009,s*.03,.022]],12);
-  if(k==='net'||k==='sea'||k==='cityGuard'||k==='skyTransit')shape(head,dark(hair,1.27),[[-.009,.002,.003,s*.082,.098],[.039,.01,.008,s*.078,.102],[.084,.022,.015,s*.061,.099],[.124,.019,.016,s*.015,.064]],10);
-  ball(head,gold,s*.132,-.024,.064,.012,.18);
-  drop(head,s*.132,-.027,.066,maiden?.088:.055,jewel)
+ // ── Hair: a cap with combed ridges, then tapered locks. ──
+ const glint=mix(hair,mix(accent,lining,.35),.40),deepHair=dark(hair,.62);
+ const wild=hairStyle==='wild',hat=['tenjin','odin','shiotsuchi','sukunahikona','raihoushin','omoikane'].includes(id);
+ {
+  const lim=a=>{const q=Math.abs(a);return q<.80?1.02+.05*Math.cos(q*5):q<1.45?1.06+(q-.80)/.65*.86:1.92+Math.min(1,(q-1.45)/.9)*.52};
+  const comb=a=>.5+.5*Math.cos(a*31+2*Math.sin(a*7));
+  cloth(head,grid(72),grid(15),(u,v)=>{
+   const a=(u-.5)*tau,ph=v*lim(a),r=1+.020*comb(a)*Math.sin(Math.min(1.57,ph))+(v>.93?-.03*(v-.93)/.07:0),part=ga(a,.10)*Math.max(0,Math.sin(ph))*(ph<1.5?.022:0);
+   return [Math.sin(a)*Math.sin(ph)*.1300*r,.014+Math.cos(ph)*.1520*r-part*.3,-.015+Math.cos(a)*Math.sin(ph)*(Math.cos(a)>0?.1275:.142)*r-part]
+  },(u,v)=>{const a=(u-.5)*tau,ph=v*lim(a),ring=ga(ph-.98,.17)*(.55+.45*Math.cos(a*17));return mix(hair,0x000000,.30-.30*comb(a)).lerp(glint,.62*Math.max(0,ring)).multiplyScalar(.98)},()=>[0,0,0,0],null,true);
  }
- const length=({mountain:.317,harvest:.365,cityGuard:.292,royalGuardian:.416,net:.46,sea:.415,trade:.344,rice:.4})[k]||.54;
- const tied=k==='trade'||k==='royalGuardian'||k==='cityGuard'||k==='harvest';
- for(let i=-3;i<=3;i++){
-  const x=i*.033,a=Math.abs(i)/3,bottom=-length+a*.059+(i%2?.016:0);
-  const wave=k==='water'||k==='sea'?.049:k==='skyTransit'?-.055:0;
-  const spread=tied?.74:k==='forest'?1.74:1.39;
-  shape(train,i%2?dark(hair,.79):hair,[[bottom,.002,.004,x*spread+wave,-.165,.69],
-   [bottom+.04,.023,.017,x*spread+wave*.63,-.15,.85],[bottom+.095,.034,.024,x*spread*.95,-.121],
-   [-.151,.037,.029,x*(tied?.38:1.15)-wave*.42,-.084],[-.076,.041,.04,x*1.12,-.071+a*.044,1.08],
-   [.018,.036,.037,x,-.041+a*.049,1.16],[.111,.024,.024,x*.63,.017]],12)
- }
- if(tied){
-  M(train,'cyl',gold,0,-.149,-.084,.079,.031,.046);
-  for(const s of sides)leaf(train,accent,s*.041,-.16,-.133,.065,.031,-s*.34);
-  flower(train,0,-.153,-.149,.03,gold)
+ const swayed=(q,p=1.5)=>t=>[0,0,q*Math.pow(t,p),0];
+ const outward=(t,p)=>[p.x*1.2,.02,p.z||.01];
+ const lock=(p,pts,w,th,o={})=>strand(p,o.c||hair,pts,w,th,{n:15,m:6,ref:outward,tip:o.tip||mix(hair,glint,.55),fade:t=>t*t*.8,...o});
+ if(hairStyle==='hime'){
+  for(let i=-5;i<=5;i++){const a=i*.155,x=Math.sin(a);lock(head,[[x*.045,.146,.052],[x*.098,.122,.099],[x*.118,.082,.112],[x*.122,.040-.006*(i&1),.111]],.0165,.0065,{c:i&1?deepHair:hair,prof:t=>Math.min(1,.5+2*t)*(t>.86?1-(t-.86)*2.6:1),n:9})}
+  for(const s of sides)for(let j=0;j<2;j++)lock(head,[[s*.095,.075,.062-j*.02],[s*.117,.0,.066-j*.025],[s*.119,-.085,.066-j*.02],[s*.116,-.158,.070-j*.012]],.0185,.0085,{c:j?deepHair:hair,prof:t=>Math.min(1,.6+2*t)*(t>.9?1-(t-.9)*4:1),n:9})
+ }else if(wild){
+  for(let i=0;i<9;i++){const a=(i-4)*.27,x=Math.sin(a),q=(i%3)*.012;lock(head,[[x*.040+.004,.145,.045],[x*.096,.128,.092],[x*.125,.088-q,.115],[x*.128+(i&1?.012:-.010),.036-q*1.4,.122-.02*Math.abs(x)]],.0185,.0075,{c:i&1?deepHair:hair,n:9})}
  }else{
   for(const s of sides){
-   line(train,gold,.004,[s*.136,-.008,.021],[s*.112,-.044,-.07],[s*.069,-.083,-.109],[0,-.101,-.12]);
-   for(let j=1;j<4;j++)ball(train,j%2?gold:jewel,s*j*.024,-.101+j*j*.002,-.122+j*.004,.007)
+   lock(head,[[s*.004,.150,.044],[s*.032,.128,.090],[s*.070,.094,.1115],[s*.0975,.040,.100],[s*.113,-.022,.080],[s*.119,-.090,.074]],.0205,.0078);
+   lock(head,[[s*.003,.148,.050],[s*.021,.122,.0985],[s*.052,.090,.1155],[s*.081,.052,.1135],[s*.0965,.010,.1010]],.0135,.0060,{c:mix(hair,glint,.18),n:12});
+   if(!elder)lock(head,[[s*.002,.146,.053],[s*(s>0?.018:.010),.112,.1070],[s*.032,.078,.1205],[s*.050,.046,.1190],[s*.0590,.024,.1160]],.0072,.0040,{c:mix(hair,glint,.3),n:10})
   }
-  cut(train,jewel,0,-.125,-.125,.017,.031)
  }
- if(elder){
-  for(let i=-2;i<=2;i++){
-   const x=.027*i,y=-.245+.049*Math.abs(i);
-   shape(head,i%2?dark(hair,.74):hair,[[y,.002,.004,x*1.14,.149],[y+.046,.022,.017,x,.143],[-.117,.03,.022,x,.119],[-.09,.031,.021,x,.092],[-.065,.02,.011,x,.079]],10)
+ // Long side locks fall in front of the shoulders.
+ if(hairStyle!=='bob')for(const s of sides){
+  const L=wild?.62:woman?1.12:1;
+  lock(head,[[s*.100,.060,.050],[s*.122,-.03,.054],[s*.129,-.14,.072],[s*.140,-.25*L,.128],[s*.136,-.40*L,.180],[s*.150,-.54*L,.176],[s*.126,-.68*L,.190]],.0300,.0120,{n:20,fx:swayed(.55,2.4)});
+  lock(head,[[s*.098,.055,.030],[s*.128,-.05,.030],[s*.140,-.16,.052],[s*.160,-.26*L,.108],[s*.166,-.40*L,.150],[s*.186,-.52*L,.140]],.0260,.0110,{c:deepHair,n:18,fx:swayed(.55,2.4)})
+ }
+ // Back hair streams to one side as if the air around the deity were rising.
+ const gust=-1;
+ if(hairStyle==='bob'){
+  for(let i=-6;i<=6;i++){const a=Math.PI+i*.27,x=Math.sin(a),z=Math.cos(a);lock(head,[[x*.10,.08,z*.10-.013],[x*.134,.0,z*.132-.013],[x*.140,-.07,z*.136-.013],[x*.118,-.135,z*.116-.010]],.027,.010,{c:i&1?deepHair:hair,prof:t=>Math.min(1,.6+2*t)*(t>.85?1-(t-.85)*3:1),n:9})}
+ }else{
+  const tied=hairStyle==='tied',up=hairStyle==='updo',N=wild?19:tied||up?17:25,long=wild?.52:up?.86:elder?.98:woman?1.24:1.10;
+  for(let i=0;i<N;i++){
+   const q=(i/(N-1))*2-1,aq=Math.abs(q),r=rng(i*13+7),r2=rng(i*17+3),y0=tied?.10:.0,len=long*(1-.20*aq-.22*r);
+   const x0=tied?q*.02:q*.108,z0=tied?-.135-.02*r:-.112+.075*aq*aq,fan=wild?.40:.34;
+   const X=t=>x0*(1+.55*t)+q*fan*t*t+gust*(wild?.10:.30)*Math.pow(t,1.7)*(.45+.9*r2)+.075*Math.sin(t*6.2+i*.7)*t,Z=t=>z0-(tied?.05:.065)*Math.min(1,t*3)-.19*t-.045*Math.sin(t*4.6+i)*t;
+   const pts=[];if(!tied)pts.push([x0*.80,.085,z0+.02]);else pts.push([x0,.12,-.10]);
+   for(const t of [0,.14,.32,.52,.74,1])pts.push([X(t),y0-len*t+(wild?.06*Math.sin(t*3):0)+(t>.7?.05*r2:0),Z(t)]);
+   lock(train,pts.map(([x,y,z])=>[x,y-.05,z+.088]),(wild?.036:.043)*(1-.26*r),.0160,{c:i%3===1?deepHair:i%3?mix(hair,glint,.10):hair,n:wild?14:22,m:6,ref:(t,p)=>[p.x*.6,.12,-1],fx:swayed(.95,1.8),tip:mix(hair,glint,.85),prof:t=>Math.min(1,.55+3*t)*(1-.42*t)*Math.pow(Math.max(0,1-Math.pow(t,4)),.7)})
   }
-  for(const s of sides)leaf(head,0xfff3dd,s*.037,-.063,.114,.043,.013,-s*.28,.012)
+  if(tied){M(train,'cyl',gold,0,.066,-.028,.036,.030,.036,0,0,.9);loop(train,accent,0,.071,-.034,.041,.041,.9);for(const s of sides)strand(train,accent,[[0,.068,-.040],[s*.034,.060,-.066],[s*.056+gust*.03,-.050,-.086],[s*.066+gust*.13,-.22,-.115],[s*.050+gust*.27,-.40,-.150]],.017,.003,{n:14,fx:swayed(1),tip:gold})}
+  if(up)for(const s of sides){
+   M(head,'ball',hair,s*.050,.150,-.046,.052,.050,.048);M(head,'ball',deepHair,s*.098,.098,-.066,.042,.052,.046);
+   lock(head,[[s*.02,.17,-.05],[s*.085,.235,-.058],[s*.145,.190,-.060],[s*.118,.110,-.062],[s*.06,.09,-.07]],.020,.014,{prof:()=>1,n:14});
+   loop(head,gold,s*.052,.150,-.044,.053,.050,0,.2*s)
+  }
+  if(hairStyle==='braid')for(const s of sides)for(let i=0;i<9;i++){M(head,'ball',i&1?deepHair:hair,s*(.128+.012*Math.sin(i*1.2)),-.12-i*.062,.09+Math.min(.09,i*.03),.033-.0016*i,.040,.030,s*(i&1?.5:-.5),0,0,0,[0,0,.04*i,0]);if(i===8)M(head,'cyl',gold,s*.13,-.655,.18,.018,.02,.018)}
  }
- const glint=new T.Color(hair).lerp(new T.Color(lining),.17);
+ const beard=elder||id==='tenjin'||id==='ebisuGod'||id==='sumiyoshi';
+ if(beard){
+  const full=elder,B=mix(hair,ivory,elder?.25:0);
+  if(full)for(let i=-6;i<=6;i++){
+   const x=i*.0135,a=Math.abs(i)/6,L=.44-.23*a-.03*rng(i+40);
+   lock(head,[[x*1.12,-.098+.055*a*a,.088-.024*a],[x*1.18,-.140,.112-.022*a],[x*1.05,-.10-L*.45,.150-.02*a],[x*.72,-.10-L*.75,.166-.02*a],[x*.42+.010*Math.sin(i*2),-.10-L,.172]],.0165,.0095,{c:i&1?mix(B,0x000000,.16):B,tip:mix(B,0xffffff,.4),n:14,ref:[0,0,1],fx:swayed(.35,2)})
+  }else for(let i=-1;i<=1;i++)lock(head,[[i*.008,-.108,.100],[i*.009,-.135,.108],[i*.004,-.178+.014*Math.abs(i),.110]],.0085,.006,{n:8,ref:[0,0,1]});
+  for(const s of sides)for(let j=0;j<(full?3:1);j++)lock(head,[[s*.0035,-.0655+j*.001,.1190],[s*(.022+j*.004),-.0710+j*.002,.1150],[s*(.041+j*.008),-.094-j*.004,.1020],[s*(.050+j*.011),full?-.165+j*.02:-.112,full?.110-.004*j:.092]],full?.0085:.0045,full?.0065:.0035,{c:j===1?mix(B,0x000000,.14):B,n:11,ref:[0,0,1],tip:mix(B,0xffffff,.3)})
+ }
+ // ── Body under the robes. ──
+ const chest=woman?.094:.114,waist=woman?.064:.080,bare=mantle==='toga'||id==='makemake';
+ shape(torso,skin,[[.262,.043,.036,0,-.004,.9],[.285,woman?.030:.037,.034,0,-.004,.84],[.318,woman?.0275:.0345,.0335,0,.0],[.352,woman?.029:.0355,.036,0,.004]],18);
+ // The robe's body with its crossed collars.
+ shape(torso,robe,[[-.05,waist*1.10,.066],[0,waist*1.04,.063],[.05,waist*1.10,.066],[.115,chest*.96,woman?.080:.076,0,.002],[.158,chest*1.04,woman?.086:.080,0,.004],[.20,chest*1.10,.074,0,0],[.236,shoulder*.92,.057,0,-.004],[.262,shoulder*.56,.044,0,-.006],[.276,.050,.040,0,-.006]],30);
+ const chestZ=(x,y)=>{const t=Math.max(0,Math.min(1,y/.27)),w=waist*1.06+(chest*1.12-waist*1.06)*Math.sin(Math.min(1,t*1.35)*1.57)*(1-Math.max(0,t-.8)*1.7),d=.063+.022*Math.sin(Math.min(1,t*1.5)*1.57)*(1-Math.max(0,t-.62)*1.35);return d*Math.sqrt(Math.max(.05,1-(x/(w*1.12))**2))};
+ const band3=(c,off,w,lift,s,fx)=>{ // one collar, from behind the neck across the chest
+  const curve=[[s*.030,.312,-.040],[s*(.050+off*.3),.300,-.012],[s*(.052+off),.268,.030],[s*(.030+off),.216,0],[s*(.004+off),.166,0],...(s<0?[[s*(-.004+off*.6),.146,0]]:[[s*(-.024+off*.9),.110,0],[s*(-.054+off*.7),.030,0]])].map(([x,y,z],i)=>[x,y,(i<3?z+.008*(i===2):chestZ(x,y))+lift]);
+  strand(torso,c,curve,w,.0052,{n:20,m:8,ref:(t,p)=>[p.x*2.2,t<.25?.8:.12,t<.12?-.5:1],prof:()=>1,flat:true,fx:()=>fx||[0,0,0,0]})
+ };
+ for(const [off,c,w,lift] of [[-.001,lining,.0135,.0085],[.0125,accent,.0110,.0115],[.0245,robe,.0125,.0140]])for(const s of [-1,1])band3(mix(c,0xffffff,.05),off,w,lift+(s>0?.0035:0),s);
+ for(const s of [-1,1])band3(gold,.0355,.0032,.0185+(s>0?.003:0),s,[1,0,0,0]);
+ cloth(torso,grid(8),grid(8),(u,v)=>{const y=.306-.119*v,x=(u-.5)*2*(.034+.030*Math.sin(Math.min(1,v*2.2)*1.571)-.060*v*v),q=Math.min(1,v*2.1),m=q*q*(3-2*q),nz=.0338*Math.sqrt(Math.max(.02,1-(x/.040)**2));return [x,y,nz*(1-m)+(chestZ(x,y)+.0012)*m]},(u,v)=>new T.Color(skin).multiplyScalar(.86+.12*Math.min(1,v*1.6)-.08*Math.abs(2*u-1)-.05*Math.exp(-(((v-.24)/.05)**2))*Math.abs(2*u-1)),()=>[0,0,0,0]);
+ // ── Robes from the waist down: three layers and a train. ──
+ const inkSilk=mix(robe,0x0b0616,.50),seam=goldShine,G1=new T.Color(gold),GS=new T.Color(goldShine);
+ const wind=-.062;
+ function skirt(o){
+  const at=(u,v)=>{
+   const open=o.open?o.open+o.spread*v*v*(1-.25*v):0,a=open+(tau-2*open)*u,c=Math.cos(a),s=Math.sin(a),back=Math.max(0,-c),q=Math.pow(v,o.flare||1.55);
+   const folds=.6*Math.cos(o.folds*a+o.ph+.9*Math.sin(2*a+o.ph))+.4*Math.cos(Math.round(o.folds*1.6)*a+o.ph*2.3),r=1+o.amp*folds*(.10+.9*Math.pow(v,1.15));
+   const x=s*(o.x0+(o.x1-o.x0)*q)*r+wind*Math.pow(v,2.1)*(.55+.55*back),z=c*(o.z0+(o.z1-o.z0)*q)*r-(o.trail||0)*Math.pow(v,2.6)*back*back;
+   const edge=o.open?Math.pow(Math.abs(2*u-1),6):0;
+   return [x,o.top+(o.hem-o.top)*v+(o.lift||0)*edge*v*v+.010*folds*v*v*(o.open?1:.4),z]
+  };
+  const us=o.open?grid(o.nx,.012,.030,.036,.964,.970,.988):grid(o.nx),vs=grid(o.ny,.800,.808,.905,.914,.978);
+  const base=new T.Color(o.c),deep=new T.Color(o.deep),rim=new T.Color(o.band);
+  cloth(lower,us,vs,at,(u,v)=>{
+   const side=o.open?Math.min(u,1-u):1;
+   if(v>.978||side<.012)return G1.clone();if((v>.905&&v<.914)||(side>.030&&side<.036)||(v>.800&&v<.808))return GS.clone().multiplyScalar(.9);
+   if(v>.808||side<.030)return rim.clone().multiplyScalar(.86+.2*Math.cos(o.folds*u*tau));
+   const open=o.open||0,a=open+(tau-2*open)*u,fold=.6*Math.cos(o.folds*a+o.ph+.9*Math.sin(2*a+o.ph))+.4*Math.cos(Math.round(o.folds*1.6)*a+o.ph*2.3);
+   return base.clone().lerp(deep,Math.pow(v,1.7)*o.shade).multiplyScalar(.90+.24*fold*(.25+.75*v))
+  },(u,v)=>{
+   const side=o.open?Math.min(u,1-u):1,line=v>.978||side<.012||(v>.905&&v<.914)||(side>.030&&side<.036)||(v>.800&&v<.808);
+   return [line?1:0,0,.62*v*v*(o.open?1:.5),line?.001:(v>.808||side<.030?.92:.10+.62*Math.pow(v,1.4))*o.thread]
+  },(u,v)=>[u*o.tile,v*o.tile*.42],!o.open);
+  return at
+ }
+ skirt({c:mix(lining,0xffffff,.35),deep:lining,band:mix(lining,0xffffff,.2),top:.60,hem:.030,x0:waist*.98,z0:.058,x1:.200,z1:.165,folds:16,amp:.070,ph:1.1,nx:84,ny:12,shade:.6,thread:.32,tile:7,trail:.02});
+ const front=skirt({c:mix(robe,lining,.10),deep:inkSilk,band:mix(accent,lining,.18),top:.60,hem:.056,x0:waist*1.08,z0:.066,x1:.268,z1:.215,folds:13,amp:.085,ph:.4,nx:104,ny:20,shade:.62,thread:.80,tile:8,trail:.08,open:.15,spread:.30,lift:.03});
+ const coatC=mantle==='armor'?mix(accent,robe,.45):mix(robe,accent,elder?.10:.22);
+ skirt({c:coatC,deep:mix(coatC,0x0b0616,.42),band:mix(mix(robe,accent,.5),0x0b0616,.30),top:.612,hem:.034,x0:waist*1.18,z0:.076,x1:woman?.352:.362,z1:.262,folds:10,amp:.105,ph:2.2,nx:112,ny:24,shade:.60,thread:.95,tile:9,trail:woman?.21:.17,open:.50,spread:.42,lift:.05,flare:1.35});
+ for(const s of sides)M(lower,'ball',mix(lining,0xffffff,.4),s*.040+wind*.5,.022,.138,.026,.020,.048);
+ // Pointed over-panels hang from the sash and lift a little in the wind.
+ if(mantle!=='armor')[[-.62,.60,1],[.62,.52,0],[-1.32,.74,2],[1.32,.66,2],[-2.10,.88,0],[2.10,.84,0],[3.14,.94,1]].forEach(([a0,len,q],n)=>{
+  const c=q===1?mix(accent,robe,.15):q?mix(lining,accent,.22):mix(robe,accent,.30),d=mix(c,0x0b0616,.30);
+  cloth(lower,grid(10,.07,.93),grid(18,.95),(u,v)=>{
+   const w=(.36+.20*Math.sin(Math.min(1,v*1.15)*2.2))*(v>.62?Math.pow(Math.max(0,1-(v-.62)/.40),.72):1),a=a0+(u-.5)*2*w*(1-.18*v),y=.598-len*.60*v,k=Math.pow(1-(y-.034)/.578,1.35);
+   const X=waist*1.24+((woman?.352:.362)-waist*1.18)*k+.012,Zr=.082+(.262-.076)*k+.012,b=Math.max(0,-Math.cos(a)),pl=1+.040*Math.cos(u*15+n)*v+.05*v*v;
+   return [Math.sin(a)*X*pl+wind*Math.pow(1-y/.612,2.1)*(.55+.55*b)*1.05,y+.012*Math.cos(u*15+n)*v,Math.cos(a)*Zr*pl-.17*Math.pow(k,1.9)*b*b]
+  },(u,v)=>{const b=u<.07||u>.93||v>.95;return b?G1.clone():c.clone().lerp(d,.8*v*v).multiplyScalar(.92+.16*Math.cos(u*15+n))},(u,v)=>{const b=u<.07||u>.93||v>.95;return [b?1:0,0,.50*v*v,b?.001:.45+.5*v]},(u,v)=>[u*.7+n*.3,v*1.3*len]);
+ });
+ // The front panel, sash, knot, cords and tassels.
+ {
+  const P=(u,v)=>{const y=v*.70,[x,yy,z]=front(0,Math.min(1,y)),w=.030+.017*v;return [(u-.5)*2*w+wind*Math.pow(y,2.1)*.55,yy,Math.abs(z)*1.0+.017+.004*Math.cos((u-.5)*9)]};
+  const us=grid(10,.09,.18,.82,.91),vs=grid(16,.90,.955);
+  cloth(lower,us,vs,P,(u,v)=>{const b=u<.09||u>.91||v>.955;return b?G1.clone():(u<.18||u>.82||v>.90)?new T.Color(accent):mix(lining,accent,.10+.35*v)},(u,v)=>{const b=u<.09||u>.91||v>.955;return [b?1:0,0,.20*v*v,b?.001:.85]},(u,v)=>[u*.62+.19,v*2.1]);
+  const [px,py]=P(.5,.955),pz=P(.5,.955)[2];for(let i=-2;i<=2;i++)tassel(lower,px+i*.019,py-.004,pz+.004,.052,i&1?gold:accent);
+  const c=P(.5,.42);if(motif===5)star(lower,c[0],c[1],c[2]+.006,.030);else flower(lower,c[0],c[1],c[2]+.004,.021,jewel)
+ }
+ for(const [y,c,h,r] of [[-.006,accent,.066,1.17],[.030,gold,.006,1.19],[-.040,gold,.007,1.20],[-.008,lining,.014,1.205]])M(torso,'cyl',c,0,y,0,waist*r,h,.0720*r);
+ {
+  // A clasp of beaten gold with the jewel of the deity.
+  M(torso,'ball',gold,0,-.006,.085,.031,.029,.011);for(let i=0;i<8;i++){const a=i*tau/8;leaf(torso,goldShine,Math.sin(a)*.031,-.006+Math.cos(a)*.029,.086,.0085,.0145,-a,.006)}
+  M(torso,'ball',jewel,0,-.006,.094,.0165,.0165,.0085,0,.6);ball(torso,ivory,-.005,.001,.1025,.0032,.7);
+  for(const s of sides){
+   for(let j=0;j<4;j++){const a=.42+j*.27;M(torso,'soft',j&1?accent:gold,s*Math.sin(a)*waist*1.24,-.006,Math.cos(a)*.090,.026,.036,.012,0,0,0,s*a)}
+   line(torso,gold,.0030,[s*.020,-.030,.090],[s*.055,-.078,.092],[s*.092,-.060,.060],[s*.100,-.028,.030]);
+   line(torso,mix(accent,ivory,.2),.0042,[s*.012,-.032,.092],[s*.034,-.100,.104],[s*.028,-.180,.124]);tassel(torso,s*.028,-.180,.124,.105,s<0?accent:robe);
+   tassel(torso,s*.092,-.040,.066,.17,jewel);
+   strand(torso,accent,[[s*.010,.0,-.080],[s*.060,.045,-.105],[s*.105,.040,-.115],[s*.080,-.010,-.105],[s*.012,-.006,-.084]],.024,.006,{prof:()=>1,n:16,ref:[0,.3,-1],fx:()=>[0,0,0,.6]});
+   strand(torso,accent,[[s*.008,-.01,-.085],[s*.040,-.15,-.135],[s*.055+wind,-.34,-.235],[s*.085+wind*1.6,-.52,-.33]],.030,.004,{prof:t=>.7+.5*t,n:16,ref:[0,.2,-1],fx:t=>[0,0,.8*t*t,.6],tip:gold})
+  }
+  M(torso,'ball',gold,0,0,-.092,.018,.020,.012);cut(torso,jewel,0,0,-.103,.010,.014)
+ }
+ // ── Arms, wide sleeves and hands. ──
+ const poses={open:[[.080,-.128,.012],[.196,-.170,.118]],raise:[[.112,-.075,.012],[.232,.020,.090]],chest:[[.072,-.146,.004],[-.040,-.150,.140]],hold:[[.090,-.130,.018],[.158,-.088,.142]],
+  out:[[.112,-.106,.014],[.236,-.092,.098]],high:[[.118,-.062,.026],[.206,.040,.112]],near:[[.078,-.142,.018],[.088,-.112,.168]],
+  low:[[.066,-.140,-.012],[.128,-.262,.040]],bless:[[.084,-.128,.018],[.096,-.012,.148]],sweep:[[.114,-.070,-.004],[.268,-.092,.052]]};
+ const handAt=[];
  for(const s of sides){
-  const ll=maiden?.252:sharp?.136:.18;
-  const px=maiden?.127:.145;
-  shape(head,dark(hair,.72),[[-ll,.001,.003,s*(px+.016),.134,.74],[-ll+.047,.014,.012,s*(px-.002),.137,.96],
-   [-.102,.02,.017,s*.12,.096,1.09],[-.041,.016,.024,s*.113,.077],[.047,.022,.031,s*.106,.078],[.093,.018,.023,s*.086,.059]],12);
-  shape(head,hair,[[-ll+.012,.001,.003,s*px,.149],[-ll+.06,.009,.008,s*(px-.011),.145,1.22],
-   [-.096,.013,.013,s*.109,.105],[-.024,.011,.018,s*.107,.092],[.049,.014,.019,s*.094,.093],[.09,.011,.014,s*.077,.08]],10);
-  line(head,glint,.0022,[s*.064,.094,.102],[s*.091,.061,.103],[s*.102,.015,.104],[s*.106,-.053,.107],[s*.114,-.111,.124]);
-  if(maiden){
-   for(let i=0;i<3;i++)leaf(head,i===1?gold:glint,s*(.035+i*.01),.083-i*.006,.117-i*.001,.003,.009,s*.39,.003);
-   if(['forest','trade'].includes(k)||id==='mazu'){
-    M(head,'ball',hair,s*.112,.086,-.077,.064,.069,.061);
-    loop(head,gold,s*.122,.087,-.03,.048,.043,0,.2*s)
+  const kind=s<0?left:right,[E,W]=poses[kind],arm=joint(torso,s*shoulder,.236,-.004);sleeves.push(arm);
+  const pts=[[0,.004,0],[E[0]*.55,E[1]*.50+.006,E[2]*.4],E,[(E[0]+W[0])*.5,(E[1]+W[1])*.5-.004,(E[2]+W[2])*.5],W].map(([x,y,z])=>V(s*x,y,z)),curve=new T.CatmullRomCurve3(pts);
+  const end=curve.getPoint(1),dir=curve.getTangent(1),naked=mantle==='toga'&&s<0||id==='makemake'&&s<0;
+  const frames=new Map(),frame=t=>{let q=frames.get(t);if(!q){const p=curve.getPoint(Math.min(1,t)),d=curve.getTangent(Math.min(1,t));if(t>1)p.addScaledVector(d,(t-1)*.17);const D=V(0,-1,0);D.addScaledVector(d,d.y).add(V(0,0,-.22)).addScaledVector(d,d.z*.22).normalize();q={p,D,B:V().crossVectors(d,D)};frames.set(t,q)}return q};
+  const sleeve=(c,deep,trim,L,thick,t1,thread,main)=>{
+   const us=grid(26),vs=main?grid(26,.885,.897,.970):grid(14,.955);
+   cloth(arm,us,vs,(u,v)=>{
+    const t=main?v*t1:.52+v*(t1-.52),{p,D,B}=frame(t),a=u*tau,co=Math.cos(a),si=Math.sin(a),h=.050+L*Math.pow(Math.max(0,(t-.16)/.84),1.25),top=.050-.012*t;
+    const d=Math.max(0,-co),down=co>0?-co*top:Math.pow(d,1.12)*h,w=(thick-.010*t)*(co>0?1:1-.18*d+.55*d*(1-d)),fold=(.010*Math.sin(d*7+t*9)+.007*Math.sin(t*23+d*3))*d*Math.min(1,h/.12);
+    return [p.x+D.x*down+B.x*(si*w+fold),p.y+D.y*down+B.y*(si*w+fold),p.z+D.z*down+B.z*(si*w+fold)]
+   },(u,v)=>{
+    if(v>(main?.970:.955))return G1.clone();if(main&&v>.885&&v<.897)return GS.clone();if(main&&v>.897)return trim.clone();
+    const d=Math.max(0,-Math.cos(u*tau));return new T.Color(c).lerp(deep,main?.62*d*v:.2).multiplyScalar(.92+.14*Math.sin(v*21+d*3))
+   },(u,v)=>{const d=Math.max(0,-Math.cos(u*tau)),b=v>(main?.970:.955)||main&&v>.885&&v<.897;return [b?1:0,0,.42*d*v*v,b?.001:(main?(v>.897?.95:.12+.75*d*v):.25)*thread]},(u,v)=>[u*2.4,v*2.0],true,false)
+  };
+  if(naked){
+   const R=t=>.034+.010*ga(t-.22,.16)-.004*ga(t-.5,.08)+.004*ga(t-.66,.12)-.012*t;
+   cloth(arm,grid(16),grid(22),(u,t)=>{const {p,D,B}=frame(t),a=u*tau,r=R(t);return [p.x+(D.x*Math.cos(a)+B.x*Math.sin(a))*r,p.y+(D.y*Math.cos(a)+B.y*Math.sin(a))*r,p.z+(D.z*Math.cos(a)+B.z*Math.sin(a))*r]},(u,t)=>new T.Color(skin).multiplyScalar(.90+.10*Math.cos(u*tau+2)),()=>[0,0,0,0],null,true,false);
+   for(const [t,r] of [[.30,1.10],[.34,1.10],[.86,1.25],[.92,1.25]]){const q=frame(t),d=curve.getTangent(t),g=joint(arm,q.p.x,q.p.y,q.p.z);g.quaternion.setFromUnitVectors(V(0,1,0),d);M(g,'cyl',gold,0,0,0,R(t)*r,.012,R(t)*r)}
+  }else{
+   const L=(woman?.300:.262)*(mantle==='armor'?.72:1);
+   sleeve(mix(lining,0xffffff,.4),mix(lining,accent,.2),null,L*.82,.036,1.10,.4,false);
+   sleeve(accent,dark(accent,.8),null,L*.91,.043,1.05,.5,false);
+   sleeve(mantle==='armor'?coatC:mix(robe,accent,.06),inkSilk,mix(accent,robe,.25),L,.052,1,1,true)
+  }
+  M(torso,'ball',naked?skin:mantle==='armor'?coatC:mix(robe,accent,.06),s*(shoulder-.010),.230,-.004,naked?.044:.053,naked?.044:.050,naked?.044:.053);
+  // Hands: fingers are jointed tubes over a shaped palm.
+  const grab=s>0,wrist=end.clone().addScaledVector(dir,naked?.012:.026),hand=joint(arm,wrist.x,wrist.y,wrist.z);
+  const Y=grab?V(dir.x*.5,0,1).normalize():kind==='raise'||kind==='bless'?V(s*.18,.94,.22).normalize():kind==='low'?V(s*.34,-.90,.20).normalize():kind==='sweep'?V(s*.93,.06,.30).normalize():kind==='chest'?V(-s*.86,.12,.30).normalize():V(s*.62,.05,.70).normalize();
+  let X=grab?V(0,1,0):kind==='raise'||kind==='bless'?V(-s,.18,0):kind==='low'?V(0,.1,1):kind==='sweep'?V(s*-.30,.42,.85):kind==='chest'?V(0,1,.1):V(s*-.75,.30,.55);X.addScaledVector(Y,-X.dot(Y)).normalize();
+  const Z=V().crossVectors(X,Y);hand.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X,Y,Z));
+  const flip=grab?-s:kind==='open'?s:kind==='raise'?s:s; // which way the palm faces
+  strand(hand,skin,[[0,-.040,0],[0,-.012,0],[0,.012,0],[0,.030,0]],.0195,.0098,{n:9,m:10,flat:true,prof:t=>t<.5?.72+.56*t:1-.30*(t-.5)});
+  for(let i=0;i<4;i++){
+   const x=(i-1.5)*.0098,l=[.036,.041,.039,.030][3-i],r=.0052;
+   if(grab)cord(hand,skin,r,[[x,.022,.001*flip],[x,.036,.008*flip],[x,.036,.024*flip],[x,.022,.031*flip],[x,.010,.026*flip]],10);
+   else{const c=(kind==='bless'&&i<2?.022:.006)*flip;cord(hand,skin,r,[[x,.020,0],[x*1.25,.020+l*.45,c*.25],[x*1.32,.020+l*.80,c*.8],[x*1.30,.020+l*(c>.012||c<-.012?.86:1.02),c*1.7]],8)}
+   if(!grab)ball(hand,skin,x*1.30,.020+l*(kind==='bless'&&i<2?.86:1.02),(kind==='bless'&&i<2?.022:.006)*flip*1.7,.0051)
+  }
+  if(grab)cord(hand,skin,.0060,[[.018,-.006,.004*flip],[.026,.012,.012*flip],[.018,.026,.026*flip],[.006,.030,.034*flip]],9);
+  else cord(hand,skin,.0060,[[.014,-.012,.002*flip],[.027,.006,.006*flip],[.031,.024,.010*flip],[.029,.038,.014*flip]],9);
+  if(s<0)M(hand,'cyl',gold,0,-.030,0,.0175,.008,.0135);
+  handAt.push(grab?hand.position.clone().addScaledVector(Y,.022).addScaledVector(Z,.017*flip):hand.position.clone())
+ }
+ // ── Shoulders. ──
+ const shawl=(c,trim,lobes,depth,x0,z0,lift,thread)=>{ // a scalloped cloud collar, embroidered and edged with gold
+  const reach=u=>{const a=u*tau;return 1+depth*(Math.pow(Math.abs(Math.cos(a*lobes/2)),.7)-.5)};
+  const open=v=>.30+.26*v,turn=(u,v)=>open(v)+(tau-2*open(v))*u;
+  cloth(torso,grid(80,.012,.988),grid(10,.80,.86,.955),(u,v)=>{const a=turn(u,v),s=Math.sin(a),c2=Math.cos(a),q=v*reach(a/tau),r=.052+(x0-.052)*Math.pow(q,.82),d=.050+(z0-.050)*Math.pow(q,.72),y=.290+lift-.018*q-.062*q*q-.020*Math.pow(Math.abs(s),3)*q*q-(c2>0?.050:.030)*Math.pow(Math.abs(c2),2)*q*q;return [s*r,y,c2*d-.004+(c2>0?.010*q:0)]},
+   (u,v)=>v>.955||u<.012||u>.988?G1.clone():v>.80&&v<.86?GS.clone():v>.86?new T.Color(trim):mix(c,trim,.35*v).multiplyScalar(.94+.10*Math.cos(u*tau*lobes)),(u,v)=>{const b=v>.955||v>.80&&v<.86||u<.012||u>.988;return [b?1:0,0,0,b?.001:thread]},(u,v)=>[u*3.2,v*.62])
+ };
+ const plume=(p,c,tip,x,y,z,a,l,w,s,o={})=>{ // one feather or leaf, pointing away from the shoulder at angle a (0 = down)
+  const dx=Math.sin(a)*s,dy=-Math.cos(a),b=o.back||0;
+  strand(p,c,[[x,y,z],[x+dx*l*.34,y+dy*l*.34+.10*l,z-b*l*.3+(o.puff??.012)],[x+dx*l*.70,y+dy*l*.70+.06*l,z-b*l*.7+(o.puff??.012)],[x+dx*l,y+dy*l,z-b*l]],w,.0035,{n:9,m:5,tip,ref:o.ref||[dx*.6+.01,.35,1-b],prof:t=>Math.min(1,.45+2.6*t)*Math.pow(Math.max(0,1-Math.pow(t,o.sharp||4)),.6),fx:t=>[o.metal||0,o.glow||0,(o.sway??.15)*t*t,0]});
+  if(o.quill)line(p,o.quill,.0014,[x,y,z+.004],[x+dx*l*.40,y+dy*l*.40+.09*l,z-b*l*.4+(o.puff??.012)+.004],[x+dx*l*.92,y+dy*l*.92+.01*l,z-b*l*.92+.004])
+ };
+ if(mantle==='armor'){
+  // Laced pauldrons, a breastplate and tassets, all edged in gold.
+  for(const s of sides)for(let i=0;i<4;i++){
+   const R=.060+.0075*i,y0=.292-.041*i,x=shoulder-.020+.013*i;
+   cloth(torso,grid(18,.045,.955),grid(5,.12,.80),(u,v)=>{const a=(u-.5)*2.5,c=Math.cos(a),q=v*.056;return [s*(x+R*c+(i?0:-.030*(1-v)*c)+.012*v),y0-q*(i?1:1.15)+(i?0:.010*(1-v))-.012*Math.sin(a)*Math.sin(a),R*1.22*Math.sin(a)-.004]},(u,v)=>u<.045||u>.955||v>.80||v<.12&&i===0?G1.clone():v<.12?new T.Color(jewel):mix(i&1?accent:robe,0x120a18,.22).multiplyScalar(.95+.25*v),(u,v)=>[u<.045||u>.955||v>.80||v<.12&&i===0?1:.35,0,0,u<.045||u>.955||v>.80?.001:.75],(u,v)=>[u*1.3,v*.42+i*.3],false,s>0);
+   for(let j=-2;j<=2;j++)line(torso,lining,.0019,[s*(x+R*Math.cos(j*.42)+.010),y0-.050,R*1.22*Math.sin(j*.42)],[s*(x+R*Math.cos(j*.42)+.020),y0-.072,R*1.24*Math.sin(j*.42)])
+  }
+  cloth(torso,grid(28,.05,.95),grid(12,.09,.36,.40,.66,.70,.93),(u,v)=>{const a=(u-.5)*3.0,y=.218-.200*v,w=(waist*1.10+(chest*1.17-waist*1.10)*Math.pow(1-v,.8))*1.04,cz=.074+.032*Math.sin(Math.min(1,(1-v)*1.5)*1.57);return [Math.sin(a)*w,y-.016*Math.cos(a*2)*(v<.1?1:0),Math.cos(a)*cz+.012]},(u,v)=>{const b=u<.05||u>.95||v<.09||v>.93||v>.36&&v<.40||v>.66&&v<.70;return b?G1.clone():mix(robe,0x120a18,.30)},(u,v)=>{const b=u<.05||u>.95||v<.09||v>.93||v>.36&&v<.40||v>.66&&v<.70;return [b?1:.4,0,0,b?.001:.85]},(u,v)=>[u*1.8,v*1.1]);
+  M(torso,'ball',gold,0,.140,.118,.026,.026,.009);cut(torso,jewel,0,.140,.127,.012,.017);
+  for(let i=-2;i<=2;i++)for(let j=0;j<4;j++){
+   const a=i*.62+(i?.0:0);cloth(lower,grid(5,.10,.90),grid(3,.70),(u,v)=>{const b=a+(u-.5)*.50,y=.562-.044*j-.046*v,q=(.60-y)*.30;return [Math.sin(b)*(waist*1.30+q+.012),y,Math.cos(b)*(.088+q*.95+.016)]},(u,v)=>u<.10||u>.90||v>.70?G1.clone():mix(j&1?accent:robe,0x120a18,.26),(u,v)=>{const b=u<.10||u>.90||v>.70;return [b?1:.4,0,0,b?.001:.7]},(u,v)=>[u*.4+i*.2,v*.3+j*.2])
+  }
+ }else if(mantle==='fur'){
+  const pelt=mix(id==='makami'?0xf4f6fa:id==='takeminakata'?0xb48a5c:hair,id==='takeminakata'?0x8a6238:ivory,.25);
+  const F=(a,q)=>{const sx=Math.sin(a),cz=Math.cos(a),sh=Math.abs(sx);return [sx*(.050+(.072+.052*sh)*q),.294-.012*q-.060*q*q-.018*sh*q,cz*(.046+.068*q)-.002]};
+  cloth(torso,grid(44),grid(7),(u,v)=>F(u*tau,v*.92),(u,v)=>mix(pelt,0x2a2028,.34-.12*v),()=>[0,0,0,0],null,true);
+  for(let r=0;r<6;r++)for(let i=0;i<30;i++){
+   const a=(i+r*.5)/30*tau+.10*(rng(i+r*40)-.5),q=rng(i*7+r*31),k0=.10+.155*r,A=F(a,k0),B=F(a+.10*(q-.5),k0+.19),C=F(a+.24*(q-.5),k0+.34+.10*q);
+   strand(torso,mix(pelt,0x2a2028,.24-.10*q),[[A[0],A[1]+.004,A[2]],[B[0]*1.05,B[1]+.013,B[2]*1.07],[C[0],C[1]+.002-.006*q,C[2]]],.0185,.0085,{n:5,m:5,tip:mix(pelt,0xffffff,.35),ref:[Math.sin(a),.8,Math.cos(a)],prof:t=>Math.min(1,.7+t)*Math.pow(1-t,.55)*1.1,fx:t=>[0,0,.10*t,0]})
+  }
+  for(const s of sides){M(torso,'ball',gold,s*.082,.224,.094,.021,.021,.010);cut(torso,jewel,s*.082,.224,.104,.010,.013)}
+  for(let j=0;j<3;j++)line(torso,gold,.0028,[-.082,.222-j*.004,.100],[-.03,.196-j*.014,.116+j*.004],[.03,.196-j*.014,.116+j*.004],[.082,.222-j*.004,.100])
+ }else if(mantle==='toga'){
+  cloth(torso,grid(12,.06,.94),grid(24),(u,v)=>{const a=-.85+v*3.2,x=.128-.250*v,y=.262-.250*v+(u-.5)*.115,z=(Math.sin(Math.min(1,v*1.15)*Math.PI)*.052+.066)+.008*Math.cos(u*19);return [x*(v<.06?.9:1),y+(v<.12?.02:0),v<.02?-.01:Math.max(chestZ(x,y)+.014,z*.9)+.006*Math.cos(u*21+v*3)]},(u,v)=>u<.06||u>.94?G1.clone():mix(accent,lining,.30+.30*Math.cos(u*21+v*3)),(u,v)=>{const b=u<.06||u>.94;return [b?1:0,0,0,b?.001:.55]},(u,v)=>[u*.6,v*1.6],false,true);
+  M(torso,'ball',gold,.112,.250,.060,.026,.026,.012);cut(torso,jewel,.112,.250,.072,.012,.016);
+  for(let i=0;i<7;i++)plume(torso,accent,lining,.120+.004*i,.258-.012*i,-.02-.012*i,.25+.05*i,.30-.02*i,.030,1,{back:.45,sway:.5,sharp:6})
+ }else{
+  shawl(mix(accent,robe,.25),mix(lining,accent,.28),8,.34,woman?.158:.192,woman?.112:.120,-.004,.85);
+  shawl(mix(robe,lining,.12),accent,8,.40,woman?.112:.134,.090,.006,.9);
+  if(mantle==='feather'||mantle==='wing'){
+   const big=mantle==='wing',A=big?mix(lining,0xffffff,.5):mix(lining,jewel,.18),Z=big?mix(lining,gold,.34):mix(accent,jewel,.45);
+   for(const s of sides){
+    for(let r=0;r<3;r++)for(let i=0;i<8;i++){const t=i/7;plume(torso,mix(A,Z,.24*r),Z,s*(.070+.086*Math.sin(.25+t*1.9)),.268-.020*r-.030*t,.085-.185*t,1.05-.16*r-.1*t,(big?.145:.120)+.030*r,.0165,s,{back:-.45+t*1.2,puff:.016,sharp:5,ref:[s*.8,.6,.5-t]})}
+    for(let i=0;i<9;i++)plume(ribbon(s),mix(A,Z,.10*(i%3)),Z,s*.020,.045-.016*i,-.012-.004*i,(big?1.62:1.18)-i*(big?.135:.098),(big?.50:.44)-.018*Math.abs(i-3),.0245,s,{back:.32,sway:.42,sharp:5,puff:-.02,quill:goldShine,ref:[0,.25,1]})
    }
+  }else if(mantle==='leaf'){
+   for(const s of sides)for(let r=0;r<3;r++)for(let i=0;i<7;i++){const t=i/6,q=rng(i*5+r*17);plume(torso,mix(r&1?accent:robe,lining,.15+.25*q),mix(accent,gold,.35*q),s*(.074+.090*Math.sin(.25+t*1.9)),.272-.020*r-.030*t,.082-.180*t,1.02-.15*r+.2*(q-.5),.098+.030*q+.014*r,.0215,s,{back:-.4+t*1.1,puff:.016,sharp:2.2,quill:goldShine,ref:[s*.8,.6,.5-t]})}
+  }else if(mantle==='petal'){
+   for(const s of sides)for(let r=0;r<2;r++)for(let i=0;i<6;i++){const t=i/5;plume(torso,mix(lining,jewel,.30+.35*r),mix(lining,0xffffff,.4),s*(.072+.080*Math.sin(.3+t*1.8)),.270-.018*r-.026*t,.080-.170*t,1.0-.18*r,.092+.020*r,.0330,s,{back:-.4+t*1.1,puff:.020,sharp:7,ref:[s*.8,.6,.5-t]})}
+   for(const s of sides)flower(torso,s*.092,.222,.098,.026,mix(lining,jewel,.4))
+  }else if(mantle==='star'){
+   for(const s of sides)for(let i=0;i<5;i++){const a=.55+i*.30,l=.150-.014*Math.abs(i-1);cut(torso,i&1?jewel:gold,s*(shoulder+.022+Math.sin(a)*l*.42),.262+Math.cos(a)*l*.34-.012*i,-.012-.010*i,.0125,l*.55,-s*a);cut(torso,ivory,s*(shoulder+.030+Math.sin(a)*l*.52),.262+Math.cos(a)*l*.42-.012*i,-.006-.010*i,.0045,l*.42,-s*a)}
   }
-  if(elder)for(let j=0;j<3;j++){
-   const x=.026+j*.018;
-   line(head,glint,.0027,[s*x,-.083,.12-j*.009],[s*x,-.111,.142-j*.013],[s*(x+.004),-.153+j*.014,.157-j*.013])
+  if(mantle==='cloud')for(const s of sides){
+   // Gilt shoulder guards in the shape of rolling clouds.
+   for(let i=0;i<3;i++){const c=[];for(let j=0;j<=16;j++){const a=-.6+j*.36,r=(.036-.006*i)*(1-j/20);c.push([s*(shoulder+.030+.016*i+Math.sin(a)*r),.262-.024*i+Math.cos(a)*r*.75,.040-.036*i+.010*Math.sin(j*.5)])}cord(torso,gold,.0052-.0007*i,c,26)}
+   cut(torso,jewel,s*(shoulder+.030),.262,.050,.010,.014)
   }
+ }
+ function ribbon(s){while(ribbons.length<2)ribbons.push(joint(torso,(ribbons.length?1:-1)*.035,.215,-.088));return ribbons[s<0?0:1]}
+ ribbon(1);
+ {
+  // A necklace of beads that rests on the collar.
+  const n=woman?17:13;for(let i=0;i<=n;i++){const a=(i/n-.5)*2.7,x=Math.sin(a)*.079,y=.250-.074*Math.cos(a)*Math.cos(a)*(woman?1:1.15);if(mantle!=='armor'&&mantle!=='fur')ball(torso,i%3?mix(jewel,ivory,.5):gold,x,y,Math.max(chestZ(x,y)+.022,.052+.052*Math.cos(a)),i%3?.0052:.0068,i%3?.2:0)}
+  if(mantle!=='armor'&&mantle!=='fur'){const y=.250-.074*(woman?1:1.15)-.012,z=chestZ(0,y)+.026;M(torso,'ball',gold,0,y,z,.014,.016,.006);cut(torso,jewel,0,y,z+.006,.0085,.012);tassel(torso,0,y-.012,z,.050,accent)}
+ }
+ // ── The celestial scarf: sheer silk that arches behind the head and over the arms. ──
+ const scarfJoint=joint(torso,0,.18,-.10);
+ if(scarf){
+  const o=scarfJoint.position,A=mix(lining,mix(accent,vivid,.6),.40),Z=mix(accent,vivid,.40);
+  const spiral=[];for(let i=0;i<=17;i++){const q=i/17,a=-1.15+q*6.05,r=.555-.150*q+.03*Math.sin(q*9);spiral.push([Math.sin(a)*r-.05*(1-q)*(1-q),-.545+.96*Math.pow(q,1.12)+.030*Math.sin(q*13),Math.cos(a)*r*.80-.03])}
+  const loops=[-1,1].map(s=>[[s*.020,.205,-.110],[s*.150,.300,-.165],[s*.310,.268,-.180],[s*.392,.120,-.130],[s*.300,.005,-.010],[s*.236,-.070,.075],[s*.300,-.190,.060],[s*.470,-.225,-.050],[s*(s<0?.560:.520),-.345,-.120],[s*(s<0?.450:.410),-.450,-.060],[s*(s<0?.440:.385),-.545,.030],[s*(s<0?.600:.540),-.585,-.030]]);
+  const runs=scarf==='swirl'?[spiral]:scarf==='loops'?loops:scarf==='arch'?[[[-.640,-.560,-.14],[-.570,-.470,-.08],[-.470,-.420,.03],[-.430,-.270,.04],[-.33,-.130,.05],[-.238,.000,.095],[-.285,.110,.0],[-.365,.270,-.12],[-.355,.450,-.17],[-.235,.600,-.19],[-.055,.672,-.20],[.130,.635,-.19],[.275,.505,-.17],[.345,.330,-.13],[.310,.170,-.05],[.232,.055,.070],[.265,-.085,.085],[.365,-.200,.01],[.355,-.350,-.05],[.290,-.440,.05],[.330,-.520,.10],[.440,-.575,.04]]]
+   :[[[-.030,.235,-.095],[-.130,.215,-.140],[-.250,.105,-.170],[-.290,-.045,-.165],[-.245,-.190,-.170],[-.320,-.330,-.200],[-.460,-.400,-.190],[-.520,-.520,-.120]],[[.030,.235,-.095],[.110,.215,-.140],[.205,.110,-.170],[.225,-.040,-.165],[.170,-.190,-.180],[.190,-.330,-.220],[.280,-.440,-.200],[.270,-.540,-.140]]];
+  runs.forEach((raw,run)=>{
+   const w=scarf==='arch'||scarf==='swirl'?.028:.033,curve=new T.CatmullRomCurve3(raw.map(([x,y,z])=>V(x-o.x,y-o.y,z-o.z))),frames=new Map(),both=scarf==='arch'||scarf==='swirl';
+   const fr=t=>{let q=frames.get(t);if(!q){const c=curve.getPoint(t),d=curve.getTangent(t),n0=V(0,0,1).addScaledVector(d,-d.z).normalize(),b=V().crossVectors(d,n0),end=both?Math.abs(2*t-1):t,tw=.35+.85*Math.sin(t*(both?19:8)+run*1.3)*(both?.45+.55*end:1);
+    q={c,end,x:b.clone().multiplyScalar(Math.cos(tw)).addScaledVector(n0,Math.sin(tw)),y:n0.clone().multiplyScalar(Math.cos(tw)).addScaledVector(b,-Math.sin(tw)),k:(both?.80+.45*Math.pow(end,2.5):Math.min(1,.4+3*t)*(1+.25*t))*(end>.90?Math.pow(Math.max(.04,(1-end)/.10),.6):1)};frames.set(t,q)}return q};
+   silk.cloth(scarfJoint,grid(8,.06,.94),both?grid(128,.010,.990):grid(52,.975),(u,t)=>{const q=fr(t),a=(u-.5)*2*w*q.k,bow=.013*Math.cos((u-.5)*3.1)*q.k+.0045*Math.sin(t*(both?150:60))*Math.abs(2*u-1);return [q.c.x+q.x.x*a+q.y.x*bow,q.c.y+q.x.y*a+q.y.y*bow,q.c.z+q.x.z*a+q.y.z*bow]},
+    (u,t)=>u<.06||u>.94||(both&&t<.010)||t>(both?.990:.975)?G1.clone():A.clone().lerp(Z,.08+.86*Math.pow(fr(t).end,1.7)).multiplyScalar(.96+.10*Math.cos(t*40)),(u,t)=>{const b=u<.06||u>.94||(both&&t<.010)||t>(both?.990:.975);return [b?1:0,b?.12:.34,.20+.80*fr(t).end**2,b?.001:.42]},(u,t)=>[u*.5,t*(both?9:3.6)]);
+   for(const t of both?[0,1]:[1]){const q=fr(t).c;drop(scarfJoint,q.x,q.y,q.z,.07,jewel)}
+  })
+ }
+ // ── The nimbus behind the deity: gold tracery, with one motif per kind of god. ──
+ {
+  const H=glory,S=spin,R=.285,ringAt=(p,c,r,w,z=0,glow=0)=>{const g=new T.TorusGeometry(r,w,6,72);M(p,g,c,0,0,z,1,1,.6,0,0,0,0,[metals.has(new T.Color(c).getHex())?1:0,glow,0,0]);g.dispose()};
+  const around=(n,fn)=>{for(let i=0;i<n;i++){const a=i*tau/n;fn(i,a,Math.sin(a),Math.cos(a))}};
+  const spike=(p,c,a,r0,r1,w,o={})=>strand(p,c,[[Math.sin(a)*r0,Math.cos(a)*r0,0],[Math.sin(a+(o.bend||0)*.5)*(r0+r1)*.5,Math.cos(a+(o.bend||0)*.5)*(r0+r1)*.5,0],[Math.sin(a+(o.bend||0))*r1,Math.cos(a+(o.bend||0))*r1,0]],w,w*.42,{n:6,m:4,prof:t=>Math.min(1,.7+2*t)*Math.pow(1-t,.75),flat:true,fx:()=>[o.glow?0:1,o.glow||0,0,0],tip:o.tip});
+  const curl=(p,c,a,r,q,w,flip=1,glow=0)=>{const m=[];for(let j=0;j<=14;j++){const b=j*.42*flip,l=q*(1-j/17),x=Math.sin(b)*l,y=r+q*.2-Math.cos(b)*l;m.push([Math.sin(a)*y+Math.cos(a)*x,Math.cos(a)*y-Math.sin(a)*x,0])}strand(p,c,m,w,w*.7,{n:20,m:5,prof:t=>1-.62*t,flat:true,fx:()=>[glow?0:1,glow,0,0]})};
+  ringAt(H,gold,R,.0052);ringAt(H,goldShine,R-.018,.0022);
+  if(nimbus==='sun'){
+   ringAt(H,gold,R*.60,.0030);around(36,(i,a)=>spike(S,i%3?goldShine:gold,a,R+.010,R+(i%3?.062:.135),i%3?.0062:.0105,{bend:i%3?0:.05}));around(12,(i,a,x,y)=>{leaf(H,gold,x*R*.80,y*R*.80,0,.012,.040,-a,.004);ball(H,jewel,x*(R-.009),y*(R-.009),.006,.0082,.5)})
+  }else if(nimbus==='wave'){
+   around(14,(i,a)=>{curl(S,i&1?mix(jewel,ivory,.35):gold,a,R+.022,.036,.0075,1,i&1?.35:0);curl(S,gold,a+.18,R+.012,.020,.0042,-1)});around(7,(i,a,x,y)=>{ball(H,mix(jewel,ivory,.4),x*(R+.115),y*(R+.115),0,.010,.8);ball(H,ivory,x*(R+.140),y*(R+.140),0,.005,.8)});ringAt(H,gold,R*.62,.0024)
+  }else if(nimbus==='flame'){
+   around(16,(i,a)=>{const l=i&1?.070:.128,P=(b,r)=>[Math.sin(a+b)*r,Math.cos(a+b)*r,0];for(const [w,c,tip,q,z] of [[1,0xc8301a,0xff9a3a,1,0],[.55,0xff8a2a,0xffe08a,.74,.005]])strand(S,c,[P(-.05,R+.004),P(.055,R+l*.30*q),P(-.015,R+l*.62*q),P(.085,R+l*q)].map(p=>[p[0],p[1],z]),(i&1?.013:.019)*w,.006,{n:10,m:5,tip,flat:true,prof:t=>Math.min(1,.55+2.4*t)*Math.pow(1-t,.8)*1.15,fx:()=>[0,.42,0,0]})});ringAt(H,gold,R*.66,.0030);around(9,(i,a,x,y)=>cut(H,jewel,x*(R-.009),y*(R-.009),.004,.0085,.013,-a))
+  }else if(nimbus==='leaf'){
+   around(2,j=>{const s=j?1:-1;for(let i=0;i<17;i++){const a=s*(Math.PI-.16-i*.168),q=rng(i+9*j);for(const d of [-1,1]){const r=R+d*.030,b=a+s*.10;M(S,'leaf',i%4===3?goldShine:mix(accent,lining,.1+.4*q),Math.sin(b)*r,Math.cos(b)*r,.004*d,.0115,.034,.004,-a+s*(1.57-d*.62),0,0,0,[i%4===3?1:0,.12,0,0])}if(i%4===1)flower(S,Math.sin(a)*(R+.012),Math.cos(a)*(R+.012),.010,.024,mix(lining,vivid,.6))}});ringAt(H,gold,R*.64,.0024)
+  }else if(nimbus==='rock'){
+   around(11,(i,a,x,y)=>{const q=.026+.016*rng(i+3);M(S,G.rock,i&1?0x9a948c:0x6e6a72,x*(R+.062),y*(R+.062),0,q,q*1.5,q*.7,-a,0);cut(S,i&1?gold:jewel,x*(R+.062),y*(R+.062),q*.55,.008,.017,-a)});around(24,(i,a)=>spike(H,gold,a,R*.72,R*(i&1?.82:.92),.004));ringAt(H,gold,R*.70,.0034)
+  }else if(nimbus==='star'){
+   for(const [r,tl,c] of [[R+.050,.30,gold],[R+.085,-.24,goldShine]]){const g=new T.TorusGeometry(r,.0028,5,80);M(H,g,c,0,0,0,1,1,1,0,0,1.1*Math.sign(tl),tl,[1,0,0,0]);g.dispose()}
+   around(12,(i,a,x,y)=>{star(S,x*(R+(i%3?.006:.030)),y*(R+(i%3?.006:.030)),.004,i%3?.020:.052,i%3?ivory:gold);if(i%3===0)spike(S,gold,a,R+.055,R+.150,.0065)});ringAt(H,mix(jewel,ivory,.3),R*.80,.0026,0,.6);around(24,(i,a)=>spike(H,gold,a,R*.82,R*(i%6?.87:.92),.0028))
+  }else if(nimbus==='gate'){
+   for(const q of [0,Math.PI/4]){const g=new T.TorusGeometry(R+.052,.0048,5,4);M(q?S:H,g,q?mix(jewel,ivory,.2):gold,0,0,0,1,1,.7,q,0,0,0,[q?0:1,q?.55:0,0,0]);g.dispose()}
+   around(8,(i,a,x,y)=>{M(H,'box',gold,x*(R+.030),y*(R+.030),0,.013,.050,.008,-a);M(H,'box',jewel,x*(R+.030),y*(R+.030),.005,.005,.036,.006,-a,.9);spike(H,gold,a,R+.055,R+(i&1?.095:.140),.0085)});ringAt(H,gold,R*.70,.0028)
+  }else if(nimbus==='coin'){
+   around(10,(i,a,x,y)=>{const g=new T.TorusGeometry(.024,.0062,6,24),cx=x*(R+.040),cy=y*(R+.040);M(S,g,gold,cx,cy,0,1,1,.6);g.dispose();for(let q=0;q<4;q++)M(S,'box',goldShine,cx+Math.sin(q*tau/4)*.010,cy+Math.cos(q*tau/4)*.010,0,q&1?.004:.016,q&1?.016:.004,.006);spike(H,gold,a+.314,R+.008,R+.072,.0075)});around(20,(i,a,x,y)=>ball(H,i&1?jewel:ivory,x*(R-.009),y*(R-.009),.004,.0062,.4));ringAt(H,gold,R*.64,.0028)
+  }else if(nimbus==='bolt'){
+   around(10,(i,a)=>{const c=Math.cos(a),s=Math.sin(a),P=(x,y)=>[s*y+c*x,c*y-s*x],z=[[.0,R+.006],[.016,R+.050],[-.010,R+.056],[.010,R+(i&1?.105:.150)]];for(let j=1;j<4;j++){const p=P(...z[j-1]),q=P(...z[j]);strand(S,0xffe680,[[...p,0],[(p[0]+q[0])/2,(p[1]+q[1])/2,0],[...q,0]],.0075*(1-.2*j),.004,{n:3,m:4,flat:true,prof:()=>1,tip:0xffffff,fx:()=>[0,.75,0,0]})}spike(H,gold,a+.314,R+.008,R+.070,.008)});for(const s of sides)for(let i=0;i<12;i++){const a=s*(Math.PI-.2-i*.22);leaf(H,goldShine,Math.sin(a)*R*.80,Math.cos(a)*R*.80,0,.0085,.026,-a+s*1.0,.004)}
+  }else if(nimbus==='rune'){
+   around(16,(i,a)=>{const c=Math.cos(a),s=Math.sin(a),P=(x,y)=>[s*y+c*x,c*y-s*x,0],seg=(x0,y0,x1,y1)=>line(H,mix(jewel,ivory,.2),.0030,P(x0,R+.030+y0),P((x0+x1)/2,R+.030+(y0+y1)/2),P(x1,R+.030+y1));seg(0,-.018,0,.018);const q=i%4;if(q===0)seg(0,.018,.012,.006);else if(q===1){seg(0,.018,.010,.008);seg(0,.004,.010,-.006)}else if(q===2){seg(-.010,.008,.010,-.004)}else{seg(0,.018,-.010,.004);seg(0,.018,.010,.004)}});ringAt(H,gold,R+.064,.0056);around(8,(i,a)=>spike(S,i&1?goldShine:gold,a,R+.068,R+(i&1?.105:.160),.0095));ringAt(H,gold,R*.66,.0030)
+  }else if(nimbus==='cloud'){
+   around(9,(i,a)=>{curl(H,gold,a-.10,R+.020,.032,.0062,1);curl(H,goldShine,a+.10,R+.020,.032,.0062,-1);curl(H,mix(lining,jewel,.25),a,R+.066,.022,.0050,i&1?1:-1,.3)});around(18,(i,a)=>spike(S,gold,a,R*.62,R*(i&1?.72:.80),.0045));ringAt(H,gold,R*.60,.0026)
+  }else if(nimbus==='lamp'){
+   around(12,(i,a,x,y)=>{M(H,'ball',0xff9a3a,x*(R+.034),y*(R+.034),0,.0155,.0195,.0155,0,0,0,0,[0,.85,0,0]);for(const d of [-1,1])M(H,'cyl',gold,x*(R+.034),y*(R+.034)+d*.0185,0,.0105,.0055,.0105);line(H,accent,.0018,[x*(R+.034),y*(R+.034)-.020,0],[x*(R+.034),y*(R+.034)-.040,0]);spike(H,gold,a+.262,R+.006,R+.055,.006)});ringAt(H,gold,R*.68,.0026)
+  }else if(nimbus==='plum'){
+   around(10,(i,a,x,y)=>flower(S,x*(R+.016),y*(R+.016),.006,i&1?.032:.050,mix(lining,vivid,i&1?.25:.75)));around(20,(i,a,x,y)=>{const r=R+.080+.030*rng(i+5);M(S,'leaf',mix(lining,jewel,.4),x*r,y*r,.02*(rng(i)-.5),.008,.014,.003,a*2.3,0,0,0,[0,.16,0,0])});around(20,(i,a)=>spike(H,gold,a,R*.66,R*(i&1?.74:.84),.0040));ringAt(H,gold,R*.64,.0026)
+  }else if(nimbus==='moon'){
+   const g=new T.TorusGeometry(R+.055,.026,8,64,Math.PI*1.34);g.rotateZ(-Math.PI*1.17+Math.PI/2+Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const a=Math.atan2(p.getX(i),-p.getY(i)),q=Math.pow(Math.max(0,Math.cos(a*.72)),.8),r=Math.hypot(p.getX(i),p.getY(i)),m=R+.055,l=(m+(r-m)*q)/r;p.setXYZ(i,p.getX(i)*l,p.getY(i)*l,p.getZ(i)*q*.4)}g.computeVertexNormals();M(H,g,goldShine,0,0,0,1,1,1,0,0,0,0,[1,.10,0,0]);g.dispose();
+   around(24,(i,a)=>spike(S,gold,a,R*.70,R*(i%3?.80:.92),.0045));ringAt(H,gold,R*.68,.0028);for(let i=-2;i<=2;i++)star(H,Math.sin(i*.42)*(R+.075),Math.cos(i*.42)*(R+.075),0,.030-.005*Math.abs(i),ivory)
+  }else if(nimbus==='rope'){
+   for(const q of [0,Math.PI]){const c=[];for(let i=0;i<=96;i++){const a=i/96*tau,b=a*13+q,r=R+.034+.0105*Math.cos(b);c.push([Math.sin(a)*r,Math.cos(a)*r,.0105*Math.sin(b)])}cord(H,q?0xd9b978:0xf0dba6,.0125,c,190)}
+   for(let i=-2;i<=2;i++){const a=i*.52,x=Math.sin(a)*(R+.034),y=Math.cos(a)*(R+.034);for(let j=0;j<4;j++)M(H,'box',ivory,x+(j&1?.010:-.004),y-.030-j*.021,.014+.002*j,.021,.024,.0022,j&1?.28:-.28,.1)}around(18,(i,a)=>spike(S,gold,a,R+.056,R+(i%3?.085:.135),.0070))
+  }else if(nimbus==='dragon'){
+   // A cloud dragon coils once around the ring.
+   const c=[],n=34;for(let i=0;i<=n;i++){const t=i/n,a=-.55-t*5.55,r=R+.045+.020*Math.sin(t*19);c.push([Math.sin(a)*r,Math.cos(a)*r,.050*Math.sin(t*12.5)+.02])}
+   const body=mix(lining,0xffffff,.35);strand(H,body,c,.029,.027,{n:88,m:8,prof:t=>t<.05?.75+t*5:Math.pow(1-(t-.05)/.95,.55),fx:t=>[0,.08,0,0],tip:mix(jewel,lining,.4)});
+   const q=new T.CatmullRomCurve3(c.map(p=>V(...p)));for(let i=1;i<42;i++){const t=i/43,p=q.getPoint(t),a=Math.atan2(p.x,p.y),l=.030*Math.pow(1-t,.5);strand(H,jewel,[[p.x+Math.sin(a)*l*.7,p.y+Math.cos(a)*l*.7,p.z],[p.x+Math.sin(a+.06)*(l+.012),p.y+Math.cos(a+.06)*(l+.012),p.z],[p.x+Math.sin(a+.12)*(l+.024),p.y+Math.cos(a+.12)*(l+.024),p.z-.004]],.0065,.004,{n:4,m:4,fx:()=>[0,.3,0,0]})}
+   const h=q.getPoint(0),g=joint(H,h.x,h.y,h.z+.018);g.rotation.set(.50,.25,-.95);g.scale.setScalar(1.55);const jade=mix(jewel,lining,.25),pale=mix(body,0xffffff,.3); // +y is the way it looks
+   strand(g,body,[[0,-.030,-.006],[0,.004,.004],[0,.034,.006],[0,.070,-.002],[0,.092,-.004]],.031,.024,{n:12,m:10,flat:true,prof:t=>t<.35?.86+.5*t:t<.6?1.035-1.5*(t-.35):.66+.25*Math.sin((t-.6)*7.8)*(t<.99?1:.6)});
+   strand(g,pale,[[0,.010,-.020],[0,.046,-.030],[0,.078,-.030]],.018,.009,{n:7,m:7,flat:true});M(g,'ball',0xc8404a,0,.052,-.019,.012,.024,.005);
+   for(const s of sides){
+    M(g,'ball',pale,s*.010,.088,.010,.0085,.0095,.007);ball(g,ink,s*.0105,.0945,.0125,.0026);
+    M(g,'ball',gold,s*.0215,.032,.0205,.0070,.0095,.0055,s*.5,.6);M(g,'ball',ink,s*.0220,.034,.0245,.0024,.0070,.0030,s*.5);strand(g,jade,[[s*.008,.044,.024],[s*.020,.040,.031],[s*.034,.020,.028],[s*.044,-.006,.022]],.0062,.0042,{n:8,m:4});
+    strand(g,gold,[[s*.013,.004,.020],[s*.026,-.034,.042],[s*.024,-.076,.056],[s*.036,-.112,.054]],.0066,.0060,{n:12,m:5,prof:t=>1-.85*t});strand(g,gold,[[s*.026,-.040,.044],[s*.044,-.056,.056],[s*.050,-.080,.066]],.0046,.0042,{n:6,m:4,prof:t=>1-.85*t});
+    cord(g,ivory,.0016,[[s*.012,.086,.008],[s*.046,.104,.016],[s*.082,.082,.026],[s*.112,.098,.022]],14);
+    for(let j=0;j<6;j++)strand(g,j&1?jade:pale,[[s*(.022+.002*j),.006-j*.007,.004-.004*j],[s*(.046+.004*j),-.024-j*.012,.004-.004*j],[s*(.052+.008*j),-.070-j*.015,-.004]],.0115,.0045,{n:8,m:4,tip:jade,ref:[0,.2,1],fx:t=>[0,.12,.10*t,0]})
+   }
+   M(H,'ball',mix(jewel,ivory,.5),.035,R+.120,.045,.024,.024,.024,0,0,0,0,[0,.55,0,0]);ringAt(H,gold,R*.70,.0026)
+  }else if(nimbus==='snow'){
+   around(6,(i,a)=>{const c=Math.cos(a),s=Math.sin(a),P=(x,y)=>[s*y+c*x,c*y-s*x,0],seg=(x0,y0,x1,y1,w)=>line(S,mix(jewel,0xffffff,.65),w,P(x0,y0),P((x0+x1)/2,(y0+y1)/2),P(x1,y1));seg(0,R*.55,0,R+.150,.0042);for(const [r,l] of [[R*.78,.040],[R+.035,.062],[R+.085,.036]])for(const d of [-1,1])seg(0,r,d*l*.8,r+l*.7,.0032);const p=P(0,R+.156);cut(S,ivory,p[0],p[1],0,.012,.020,-a)});ringAt(H,mix(jewel,0xffffff,.6),R*.72,.0026,0,.4)
+  }
+  // Two soft planes of light: one behind the figure, one under its feet.
+  const uniforms={tone:{value:new T.Color(kamiEntranceProfiles[k].color).lerp(new T.Color(own?.color??kamiEntranceProfiles[k].color),.7)},edge:{value:new T.Color(ivory)},uTime:divineClock,power:{value:1},n:{value:({sun:18,bolt:10,star:12,wave:14,snow:6,gate:8})[nimbus]||12}};
+  const light=new T.ShaderMaterial({uniforms,transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,vertexShader:'varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`varying vec2 st;uniform vec3 tone,edge;uniform float uTime,power,n;
+   void main(){vec2 p=st*2.-1.;float r=length(p),a=atan(p.y,p.x);
+    float ray=pow(.5+.5*cos(a*n+uTime*.11),7.)*.60+pow(.5+.5*cos(a*(n*2.+1.)-uTime*.17),11.)*.36;ray*=smoothstep(.10,.42,r)*(1.-smoothstep(.40,.98,r));
+    float core=exp(-7.*r*r)*.62,ring=exp(-pow((r-.46)*17.,2.))*.20,l=(core+ring+ray*.62)*power*(1.-smoothstep(.85,1.,r));
+    gl_FragColor=vec4(mix(edge,tone,smoothstep(.0,.55,r)),clamp(l,0.,.9));
+    #include <colorspace_fragment>
+   }`});
+  const plane=new T.PlaneGeometry(1.30,1.30),glow=new T.Mesh(plane,light),floor=new T.Mesh(plane,light);glow.position.z=-.035;floor.rotation.x=-Math.PI/2;floor.scale.setScalar(.80);floor.position.y=.012;
+  for(const m of [glow,floor]){m.userData.aura=true;m.renderOrder=-1;m.raycast=()=>{}}glory.add(glow);stand.add(floor);studio.light={uniforms,material:light,plane}
+ }
+ // ── What the deity stands on. ──
+ {
+  const B=stand,around=(n,fn)=>{for(let i=0;i<n;i++){const a=i*tau/n;fn(i,a,Math.sin(a),Math.cos(a),rng(i*11+5))}};
+  const scroll=(x,y,z,yaw,q,c,w,up=1)=>{const m=[];for(let j=0;j<=15;j++){const b=-1.1+j*.42,l=q*(1-j/18);m.push([x+Math.cos(yaw)*Math.sin(b)*l,y+up*(q*.8-Math.cos(b)*l*.8),z-Math.sin(yaw)*Math.sin(b)*l])}cord(B,c,w,m,22)};
+  if(base==='cloud'){
+   const A=mix(lining,0xffffff,.55),Z=mix(accent,lining,.55);
+   around(13,(i,a,x,z,q)=>{const r=.235+.060*q,h=.034+.022*q;M(B,'ball',mix(A,Z,.35*q),x*r*1.12,h*.55-.012,z*r,.076+.020*q,h,.062,0,0,0,a,[0,.06,0,0]);M(B,'ball',A,x*(r-.075),.020,z*(r-.075),.078,.030,.070,0,0,0,a,[0,.06,0,0]);if(i%2===0)scroll(x*(r+.050)*1.10,-.004,z*(r+.050),a,.034+.012*q,gold,.0036)});
+   for(const s of sides)for(let i=0;i<3;i++)strand(B,mix(A,Z,.16*i),[[s*.200,.016+.020*i,-.06+.07*i],[s*.270,.004+.030*i,-.08+.08*i],[s*(.325+.02*i),.026+.024*i,-.10+.07*i],[s*(.375+.03*i),.014+.030*i,-.11+.06*i]],.030-.004*i,.017,{n:12,m:7,flat:true,tip:mix(A,Z,.35),ref:[0,1,.4],fx:()=>[0,.06,0,0]})
+  }else if(base==='wave'){
+   const deepSea=mix(id==='mazu'||id==='benzaiten'||motif===4&&new T.Color(robe).b<.12?0x1f6f9c:robe,0x1f7fb0,.42),foam=0xf4fbff;
+   const mid=mix(deepSea,0x9fe0f4,.45),swirl=(a0,h,r0,run,w)=>{
+    const pts=[],rc=h*.27;for(let j=0;j<=13;j++){const t=j/13,rise=Math.min(1,t/.62),q=Math.max(0,(t-.62)/.38)*4.6,a=a0+run*rise+Math.sin(Math.min(q,3.6))*rc*2.6,r=r0+.050*rise+.012*q/4.6;pts.push([Math.sin(a)*r,-.010+(h-(1-Math.cos(q))*rc*(1-.10*q/4.6))*(q?1:Math.pow(Math.sin(rise*1.571),1.7)),Math.cos(a)*r*.94])}
+    const ref=(t,p)=>[p.x*3,.55,p.z*3];
+    strand(B,deepSea,pts,w,.012,{n:26,m:7,tip:foam,fade:t=>t<.55?0:Math.pow((t-.55)/.45,1.6),ref,prof:t=>t<.5?.70+.60*t:1-.98*(t-.5),fx:t=>[0,.05+.08*t,0,0]});
+    for(const [k0,c,f] of [[1.030,mid,.42],[1.055,foam,.13]])strand(B,c,pts.map(p=>[p[0]*k0,p[1]+.004*(k0-1)*30,p[2]*k0]),w*f,.007,{n:22,m:4,flat:true,tip:foam,ref,prof:t=>t<.5?.55+.9*t:1-1.1*(t-.5),fx:()=>[0,.10,0,0]});
+    const e=pts[9];for(let j=0;j<7;j++){const u=rng(j*7+a0*31),v=rng(j*13+a0*17);ball(B,foam,e[0]*(1+.13*(u-.3))+.030*(v-.5),e[1]+.034*(v-.35)+.012,e[2]*(1+.13*(u-.3))+.030*(u-.5),.0030+.0050*u*v,.32)}
+   };
+   cloth(B,grid(72),grid(9,.94),(u,v)=>{const a=u*tau,r=.030+.300*v;return [Math.sin(a)*r,.010+.007*Math.sin(v*17-a*3)*v-(v>.94?.010*(v-.94)/.06:0),Math.cos(a)*r*.94]},(u,v)=>v>.94?mix(foam,mid,.8):deepSea.clone().lerp(mid,.35+.35*Math.sin(v*17-u*tau*3)),(u,v)=>[0,.06,0,0],null,true);
+   for(const [a0,h,r0,run,w] of [[2.30,.235,.262,.95,.062],[3.75,.180,.268,.80,.054],[4.95,.115,.276,.62,.040],[1.30,.130,.272,.66,.043],[.35,.066,.286,.46,.027],[5.75,.072,.286,.46,.028],[3.10,.130,.312,.70,.042]])swirl(a0,h,r0,run,w);
+   around(10,(i,a,x,z)=>scroll(x*.290,-.004,z*.268,a,.020,foam,.0026))
+  }else if(base==='rock'){
+   around(12,(i,a,x,z,q)=>{const r=.205+.050*q,c=mix(i&1?0x77707a:0x948d88,robe,.12);M(B,G.rock,c,x*r*1.1,.010+.016*q,z*r,.058+.024*q,.040+.040*q*(z<0?1.5:.6),.054,a*2);if(i%3===0)M(B,G.rock,mix(c,0xffffff,.15),x*(r+.085),.030+.045*q,z*(r+.075),.020,.030,.018,a);if(i%3===1)leaf(B,mix(accent,0x6f9a46,.6),x*(r+.02),.050+.030*q,z*(r+.02),.030,.010,0,.022);if(i%4===2)cut(B,mix(jewel,ivory,.2),x*(r+.050),.040+.03*q,z*(r+.045),.013,.040,x*-.4)});
+   M(B,'cyl',0x6c6670,0,.002,0,.225,.030,.200)
+  }else if(base==='flower'){
+   for(let r=0;r<3;r++)around(14-r*2,(i,a0)=>{const a=a0+r*.22,x=Math.sin(a),z=Math.cos(a),R0=.115+.012*r,L=.178-.040*r,h=.026+.052*r;strand(B,mix(lining,vivid,.95-.12*r),[[x*R0,.004,z*R0],[x*(R0+L*.45),.004+h*.20,z*(R0+L*.45)],[x*(R0+L*.85),h*.72,z*(R0+L*.85)],[x*(R0+L),h*1.12,z*(R0+L)]],.044-.004*r,.0050,{n:9,m:6,tip:mix(vivid,0xffffff,.55),fade:t=>t*t,ref:[-x*.25,1,-z*.25],prof:t=>Math.sin(Math.min(1,.16+t*.94)*Math.PI*.92)**.62,fx:t=>[0,.42-.22*t,0,0]})});
+   around(10,(i,a,x,z,q)=>{leaf(B,mix(accent,0x5f9a4a,.55),x*.325,.006,z*.305,.030,.008,0,.016);if(i%2)flower(B,x*.31,.026,z*.29,.020,mix(lining,jewel,.4))})
+  }else if(base==='flame'){
+   around(19,(i,a,x,z,q)=>{const h=(.070+.090*q)*(z<0?1.45:.62),r=.232;for(const [w,c,tip,k0,o] of [[1,0xc8301a,0xff9a3a,1,0],[.55,0xff8a2a,0xffe08a,.72,.008]])strand(B,c,[[x*(r+o),.0,z*(r+o)*.92],[x*(r+.034+o),h*.30*k0,z*(r+.030+o)],[x*(r+.016+o)+z*.016,h*.66*k0,z*(r+.014+o)-x*.016],[x*(r+.044+o)-z*.012,h*k0,z*(r+.040+o)+x*.012]],.026*w,.010,{n:9,m:5,tip,ref:[x,.2,z],flat:true,prof:t=>Math.min(1,.6+2*t)*Math.pow(1-t,.75)*1.1,fx:t=>[0,.42,.14*t,0]})});
+   around(13,(i,a,x,z)=>scroll(x*.215,-.004,z*.200,a,.027,gold,.0032));M(B,'cyl',mix(robe,ink,.4),0,.002,0,.205,.014,.185)
+  }else{
+   for(const [r,c,w,y,g] of [[.285,gold,.0060,.014,0],[.268,mix(jewel,ivory,.25),.0030,.017,.8],[.205,gold,.0040,.018,0]]){const t=new T.TorusGeometry(r,w,6,72);M(B,t,c,0,y,0,1,1,1,0,0,Math.PI/2,0,[g?0:1,g,0,0]);t.dispose()}
+   M(B,'cyl',mix(robe,ink,.55),0,.004,0,.283,.014,.283);around(24,(i,a,x,z)=>M(B,'box',i%6?mix(jewel,ivory,.2):gold,x*.236,.0145,z*.236,.0045,.004,i%6?.020:.044,0,0,0,a,[i%6?0:1,i%6?.8:0,0,0]));
+   around(6,(i,a,x,z)=>{cut(B,i&1?jewel:gold,x*.325,.050,z*.325,.013,.036);cut(B,ivory,x*.325,.050,z*.325,.006,.046)})
+  }
+ }
+ // Small treasures drift in a slow circle around the figure.
+ for(let i=0;i<9;i++){
+  const a=i/9*tau,q=rng(i*23+11),r=.410+.080*q,x=Math.sin(a)*r,z=Math.cos(a)*r,y=-.46+.60*rng(i*7+2),g=joint(orbitals,x,y,z);g.userData.y=y;
+  if(['flame','lamp'].includes(nimbus)){M(g,'ball',0xffa040,0,0,0,.0095,.0125,.0095,0,0,0,0,[0,.95,0,0]);strand(g,0xffc060,[[0,.006,0],[.004,.020,0],[-.002,.036,0]],.006,.005,{n:5,m:4,tip:0xfff4c8,fx:()=>[0,.95,.05,0]})}
+  else if(['leaf','plum'].includes(nimbus)||base==='flower'){const c=nimbus==='leaf'&&i%2?mix(accent,lining,.3):mix(lining,jewel,.45);strand(g,c,[[0,-.014,0],[.004,.0,.004],[0,.016,0]],.0095,.0025,{n:6,m:4,tip:mix(c,0xffffff,.4),fx:()=>[0,.18,0,0]})}
+  else if(base==='wave'){M(g,'ball',mix(jewel,ivory,.45),0,0,0,.0075+.004*q,.0100+.005*q,.0075+.004*q,0,0,0,0,[0,.40,0,0]);ball(g,0xffffff,-.003,.004,.007,.0025,.9)}
+  else if(nimbus==='coin'){const t=new T.TorusGeometry(.0125,.0036,6,18);M(g,t,gold,0,0,0,1,1,.8);t.dispose()}
+  else if(nimbus==='rock'||base==='rock'){M(g,G.rock,i&1?0x8f8a90:mix(accent,0x7a7672,.5),0,0,0,.012,.017,.011,a);if(i&1)cut(g,jewel,0,0,.010,.005,.010)}
+  else star(g,0,0,0,.016+.008*q,i&1?gold:ivory)
  }
  // Each region contributes its own silhouette, in addition to the animation palette.
  const crest=(x,y,z,r,c)=>{cut(crown,gold,x,y,z,r,r*1.38);cut(crown,c,x,y,z+.006,r*.66,r)};
@@ -9189,7 +9782,7 @@ function buildDivineModel(e,root){
      leaf(crown,i%2?gold:0xe7a83e,s*(.023+.113*Math.sin(t)),.012+.01*i,.102-i*.017,.014,.039,-s*(.22+i*.093));
      M(head,'ball',i%2?0xf0e8dc:hair,s*(.066+.066*Math.sin(t*2.15)),.112-i*.023,.055-i*.012,.033,.038,.035)
     }
-    for(let i=0;i<4;i++)M(head,'ball',hair,s*(.023+i*.016),-.132+i*.009,.134-i*.01,.027,.039,.024)
+    
    }
    crest(0,-.009,.116,.018,accent)
   },()=>{
@@ -9208,10 +9801,10 @@ function buildDivineModel(e,root){
    M(crown,'ball',robe,0,.041,-.002,.129,.109,.122);band(gold,.022,.132,.021);
    for(const s of sides){
     for(let j=0;j<4;j++)leaf(crown,j%2?lining:accent,s*(.13+.015*j),.052+.021*j,.011,.022,.089,-s*(.96-j*.177));
-    for(let i=0;i<4;i++)M(torso,'ball',i%2?0x9897a1:0xb4b6bf,s*(.079+.03*i),.163-.009*i,.041,.046,.042,.063);
+    
    }
    crest(0,.045,.117,.035,jewel);
-   const bird=joint(torso,-.236,.196,-.012);
+   const bird=joint(torso,-.176,.268,.010);bird.scale.setScalar(.92);
    M(bird,'ball',0x13172f,0,.04,0,.043,.064,.045,.37);
    ball(bird,0x18233b,-.02,.095,.015,.038);
    M(bird,'pine',ink,-.067,.092,.022,.015,.052,.017,1.49);
@@ -9233,7 +9826,7 @@ function buildDivineModel(e,root){
    for(const s of sides){
     loop(crown,ivory,s*.056,.024,.098,.04,.042);
     ball(crown,ink,s*.056,.024,.098,.026);ball(crown,gold,s*.056,.024,.123,.01);
-    for(let i=0;i<4;i++)leaf(torso,i%2?gold:accent,s*(.158+.018*i),.121-i*.02,-.097,.029,.121,-s*(1.24-i*.19),.021)
+    
    }
    cut(crown,gold,0,.006,.128,.031,.055)
   },()=>{
@@ -9275,7 +9868,7 @@ function buildDivineModel(e,root){
    ()=>{pole(0x7a4a32,.03,.3,.008);M(idol,'cyl',gold,0,.185,0,.012,.02,.012);M(idol,'pine',0xf7f2e6,0,.23,0,.017,.07,.017);ball(idol,ink,0,.262,0,.006);
     line(relic,0x5a3a30,.005,[0,-.06,.01],[.04,0,.01],[.075,.07,.01],[.07,.13,.01]);flower(relic,.04,.005,.02,.024,0xff9ac0);flower(relic,.08,.075,.02,.022,0xffffff);flower(relic,.068,.135,.02,.02,0xff9ac0)}],
   hachimanGod:[()=>{M(crown,'ball',robe,0,.03,-.005,.122,.085,.122);band(ink,.005,.125,.02);band(gold,.02,.124,.008);
-    for(const s of sides){line(crown,gold,.007,[s*.025,.03,.112],[s*.07,.12,.1],[s*.115,.2,.075]);M(crown,'soft',robe,s*.125,-.03,-.02,.03,.09,.13)}
+    for(const s of sides){strand(crown,gold,[[s*.012,.035,.124],[s*.070,.072,.128],[s*.138,.150,.108],[s*.156,.262,.080],[s*.128,.345,.060]],.0195,.0055,{n:18,m:6,ref:[0,0,1],fx:()=>[1,0,0,0],prof:t=>Math.min(1,.45+1.6*t)*Math.pow(Math.max(0,1-Math.pow(t,3)),.7)});strand(crown,robe,[[s*.120,.020,.050],[s*.158,-.020,.052],[s*.176,-.075,.020]],.034,.010,{n:8,prof:()=>1,ref:[s,0,.4]});line(crown,gold,.0035,[s*.112,.045,.075],[s*.170,.008,.080],[s*.196,-.070,.045]);for(let j=0;j<3;j++)M(crown,'soft',j&1?accent:robe,s*(.128+.012*j),-.034-.036*j,-.048,.030,.032,.130,s*.25)}
     crest(0,.035,.118,.028,jewel);halo(gold,.19,0,.006)},
    ()=>{line(idol,0x5a2a1a,.008,[0,-.3,0],[.045,-.16,0],[.06,0,0],[.045,.16,0],[0,.3,0]);line(idol,ivory,.0022,[0,-.3,0],[0,.3,0]);
     line(idol,0xd8c8a0,.004,[-.025,-.22,.02],[-.025,.25,.02]);cut(idol,0xd8d8e0,-.025,.27,.02,.012,.032);for(let j=0;j<3;j++)leaf(idol,ivory,-.025+(j-1)*.01,-.2,.02,.006,.03,(j-1)*.4);
@@ -9313,7 +9906,8 @@ function buildDivineModel(e,root){
    ()=>{pole(0x4a3326,.02,.32,.007);lantern(relic,0,-.03,0,1.15)}],
   makami:[()=>{for(const s of sides){M(crown,'pine',0xe6e8e8,s*.075,.075,-.005,.04,.11,.03,-s*.2);M(crown,'pine',0xe8a0a0,s*.075,.068,.012,.02,.07,.012,-s*.2);
      for(let j=0;j<3;j++)leaf(crown,j%2?0xe6e8e8:0xc8ccd0,s*(.118+j*.012),-.04-j*.035,.03,.03,.06,s*.5)}
-    crest(0,-.004,.113,.022,0xd8443a);cord(lower,0xe6e8e8,.035,[[0,.2,-.13],[.07,.24,-.22],[.11,.34,-.25],[.09,.44,-.23]],12);cord(lower,0xffffff,.02,[[.1,.4,-.245],[.085,.47,-.225]],6)},
+    crest(0,-.004,.113,.022,0xd8443a);{const g=joint(root,0,.50,-.12),P=[[0,0,0],[.09,-.10,-.12],[.24,-.08,-.17],[.36,.06,-.14],[.40,.22,-.10]];tails.push(g);strand(g,0xdfe3ea,P,.066,.050,{n:24,m:12,flat:true,tip:0xffffff,ref:[0,.2,1],prof:t=>(.3+.7*Math.sin(Math.min(1,t*1.4)*1.571))*Math.pow(Math.max(0,1-Math.pow(t,5)),.6),fx:t=>[0,.03,.3*t*t,0]});
+     for(let n=0;n<14;n++){const q=new T.CatmullRomCurve3(P.map(p=>V(...p))),t0=.12+.055*n,p=q.getPoint(t0),e=q.getPoint(Math.min(1,t0+.18)),o=(n%4-1.5)*.03;strand(g,n&1?0xffffff:0xc4cbd6,[[p.x+o*.3,p.y+o,p.z+.046],[(p.x+e.x)/2+o*.3,(p.y+e.y)/2+o*1.3,p.z+.054],[e.x,e.y+o,e.z+.034]],.014,.006,{n:7,m:4,tip:0xffffff,ref:[0,.2,1],fx:()=>[0,.03,.3*t0*t0,0]})}}},
    ()=>{pole(0x6b5845,.03,.34,.009);M(relic,'box',ivory,0,.02,0,.06,.11,.006);M(relic,'box',0xd8443a,0,.02,.004,.03,.03,.003);
     M(relic,'box',ink,0,.055,.004,.035,.006,.003);M(relic,'box',ink,0,-.015,.004,.035,.006,.003);for(const s of sides)drop(relic,s*.03,-.035,0,.05,0xd8443a)}],
   sumiyoshi:[()=>{for(let i=-1;i<=1;i++){crest(i*.05,.06-.01*Math.abs(i),.075,.03,i?lining:ivory);line(crown,0x8fd0f0,.007,[i*.05-.03,.02,.09],[i*.05,.05,.1],[i*.05+.03,.02,.09])}
@@ -9376,7 +9970,7 @@ function buildDivineModel(e,root){
    ()=>{M(idol,'cyl',ivory,0,.09,.02,.022,.16,.022,Math.PI/2);for(const s of sides)M(idol,'cyl',gold,s*.085,.09,.02,.026,.012,.026,Math.PI/2);
     M(idol,'box',ivory,0,.02,.028,.13,.13,.003);for(let i=0;i<4;i++)M(idol,'box',ink,-.04+i*.027,.02,.031,.004,.09,.002);M(idol,'box',0xd8443a,.045,-.03,.031,.02,.02,.002)}],
   sarutahiko:[()=>{M(crown,'cyl',ink,0,.035,.085,.026,.024,.026);M(crown,'cyl',gold,0,.049,.085,.02,.004,.02);line(crown,ivory,.003,[-.09,0,.06],[0,.03,.09],[.09,0,.06]);
-    M(head,'cyl',0xd8443a,0,-.03,.165,.013,.09,.013,0,0,Math.PI/2);ball(head,0xd8443a,0,-.03,.21,.014);
+    strand(head,mix(skin,0xb83a28,.35),[[0,-.004,.106],[0,-.028,.122],[0,-.045,.150],[0,-.044,.190],[0,-.034,.222]],.0135,.0135,{n:14,m:9,flat:true,tip:mix(skin,0xb02a1c,.62),ref:[0,1,.2],prof:t=>(.55+.62*Math.sin(Math.min(1,t*1.5)*1.571))*Math.pow(Math.max(0,1-Math.pow(t,7)),.6)*(1-.12*t)});
     for(const s of sides){for(let j=0;j<3;j++)leaf(crown,0xffffff,s*(.12+j*.014),-.01-j*.03,.02,.02,.05,s*.4);leaf(crown,0x4a8a4a,s*.1,.03,.05,.022,.04,-s*.7)}},
    ()=>{pole(0x8a3a2a,0,.42,.008);loop(relic,gold,0,.04,0,.035,.035);for(const s of sides){loop(relic,gold,s*.03,.02,0,.014,.014);loop(relic,gold,s*.036,-.005,0,.012,.012)}
     cut(relic,gold,0,.085,0,.012,.03);M(relic,'box',ivory,0,-.06,.012,.03,.06,.003)}],
@@ -9394,16 +9988,12 @@ function buildDivineModel(e,root){
   }
   line(crown,gold,.006,[-.11,-.027,.073],[0,.006,.106],[.11,-.027,.073]);crest(0,-.005,.111,.021,robe);
   for(let i=-4;i<=4;i++){
-   const u=i/4,au=Math.abs(u),h=.495-.321*au*au,x=.474*u;
-   const t=joint(root,0,.17,-.124);
-   tails.push(t);
-   const z=-.196+.119*au,q=x*(1.074-.126*au);
-   shape(t,i%2?0xffe4bf:0xffefd2,[[-.104,.017,.033,x*.29,-.012,.64],[-.012,.068,.062,x*.491,-.086,.77],
-    [h*.32,.076,.075,x*.795,z*.92,.92],[h*.52,.075,.064,x*.943,z,1.06],
-    [h*.76,.06,.052,x,z,1.1],[h*.895,.037,.033,(x+q)*.5,z-.015,1.04],[h,.003,.004,q,z-.008]],16);
-   shape(t,0xd9442d,[[h*.735,.063,.054,x,z,.8],[h*.773,.061,.051,x,z]],16);
-   shape(t,0xf4b653,[[h*.778,.059,.051,x,z],[h*.811,.052,.048,x+(q-x)*.1,z-.003]],16);
-   shape(t,0xfffaf1,[[h*.813,.053,.048,x+(q-x)*.12,z-.003],[h*.94,.031,.027,q,z-.009],[h+.049,.002,.004,q+.05*u,z+.013]],14);
+   // Nine soft tails, open like a fan; each has a gilt band and a flame-coloured tip.
+   const u=i/4,au=Math.abs(u),g=joint(root,u*.030,.46,-.110),L=.62-.10*au*au,a=u*1.42,S=Math.sin(a),C=Math.cos(a);tails.push(g);
+   const P=[[0,0,0],[S*L*.20,C*L*.10-.075*(1-au*.3),-.085],[S*L*.54,C*L*.30-.050*au,-.135-.020*(i&1)],[S*L*.86,C*L*.66,-.120],[S*L*.96,C*L*.92+.040*au,-.090],[S*L*.88-u*.030,C*L*1.05+.095*au,-.070]],white=mix(hair,0xffffff,.45);
+   strand(g,mix(white,skin,.16),P,.088,.062,{n:30,m:14,tip:accent,fade:t=>t<.70?0:Math.pow((t-.70)/.30,1.1),ref:[0,.25,1],flat:true,prof:t=>(.20+.80*Math.sin(Math.min(1,t*1.28+.02)*1.571))*(t>.62?Math.pow(Math.max(0,1-(t-.62)/.385),.62):1),fx:t=>[0,.04+.10*t,.30*t*t,0]});
+   for(let n=0;n<16;n++){const t0=.16+.050*n,q=new T.CatmullRomCurve3(P.map(p=>V(...p))),p=q.getPoint(t0),d=q.getTangent(t0),e=q.getPoint(Math.min(1,t0+.15)),w=.080*Math.sin(Math.min(1,t0*1.28)*1.571)*(t0>.62?Math.max(.2,1-(t0-.62)/.40):1),o=(n%4-1.5)*.62,sx=-d.y*Math.sin(o),sy=d.x*Math.sin(o),z=.050*Math.cos(o)*(w/.080);
+    strand(g,t0>.70?mix(white,accent,.40):mix(white,i&1?accent:skin,.08),[[p.x+sx*w*.9,p.y+sy*w*.9,p.z+z],[(p.x+e.x)/2+sx*w*1.12,(p.y+e.y)/2+sy*w*1.12,(p.z+e.z)/2+z*1.15],[e.x+sx*w*.92,e.y+sy*w*.92,e.z+z*.8]],.0150,.0060,{n:7,m:4,tip:t0>.60?mix(white,accent,.55):white,ref:[0,.2,1],fx:()=>[0,.05,.30*t0*t0,0]})}
   }
  }else if(k==='forest'){
   for(const s of sides){
@@ -9468,269 +10058,10 @@ function buildDivineModel(e,root){
   if(k==='skyTransit')star(crown,0,.133,.024,.049);
   crest(0,-.011,.107,.02,jewel)
  }
-
- // Stepped layers keep the pattern continuous over the folds and around the back.
- const hem=elder?.228:astral?.183:.207,folds=astral?8:12,segments=folds*4;
- const enamel=(p,c,y,r,d,h)=>M(p,'cyl',c,0,y,0,r,h,d);
- shape(lower,lining,[[.008,hem*.98,.156,0,0,.72],[.023,hem,.157],[.10,hem*.88,.142],[.32,.109,.085]],segments,folds);
- shape(lower,robe,[[.048,hem*1.02,.165,0,0,.74],[.058,hem*1.04,.169],[.08,hem*1.016,.166],
-  [.188,hem*.813,.134],[.27,.135,.111],[.337,.12,.096,0,0,.72]],segments,folds);
- shape(lower,gold,[[.058,hem*1.05,.171],[.067,hem*1.044,.17]],segments,folds);
- shape(lower,accent,[[.079,hem*1.023,.168],[.093,hem*.997,.164]],segments,folds);
- // Embroidered front opening and overlapping mantle panels.
- shape(lower,lining,[[.028,.063,.01,0,.169],[.079,.056,.016,0,.166],[.18,.047,.015,0,.139],[.28,.034,.012,0,.114],[.33,.031,.011,0,.092]],16);
- for(const s of sides){
-  shape(lower,accent,[[.038,.022,.006,s*.089,.148,.78],[.068,.034,.018,s*.086,.152],
-   [.175,.026,.021,s*.071,.128],[.25,.024,.018,s*.058,.108],[.326,.03,.018,s*.043,.09]],12);
-  line(lower,gold,.004,[s*.063,.042,.164],[s*.054,.108,.166],[s*.043,.185,.143],[s*.033,.27,.119],[s*.025,.318,.104]);
-  for(let j=0;j<3;j++){
-   const h=.087+j*.063;
-   cut(lower,gold,s*(.086-.01*j),h,.172-j*.013,.01,.019)
-  }
-  for(let j=0;j<3;j++){
-   const x=s*(.132+j*.024);
-   if(k==='forest'||k==='water'||k==='skyTransit')leaf(lower,j%2?lining:accent,x,.153+j*.027,.082-j*.017,.029,.09,s*(.49+j*.15));
-   else cut(lower,j===0?gold:lining,x,.145+j*.018,.087-j*.019,.018,.045,s*.54)
-  }
- }
- if(astral)star(lower,0,.095,.186,.035);
- else flower(lower,0,.095,.186,.027,accent);
- shape(torso,robe,[[-.029,.122,.098],[.048,.116,.096],[.116,.137,.099],[.157,.142,.084],[.181,.095,.069],[.19,.057,.042]],22);
- enamel(torso,skin,.193,.047,.04,.077);
- shape(torso,lining,[[.038,.019,.011,0,.099],[.139,.07,.019,0,.082],[.184,.052,.019,0,.047]],12);
- for(const s of sides){
-  const a=s===1?.002:0;
-  line(torso,accent,.018,[s*.068,.178,.056],[s*.046,.14,.091],[s*.019,.104,.103+a],[-s*.043,.039,.091+a]);
-  line(torso,gold,.005,[s*.05,.177,.066],[s*.031,.139,.106],[s*.004,.105,.119+a],[-s*.054,.045,.105+a]);
-  const mantle=joint(torso,s*.117,.154,-.01);
-  for(let i=0;i<3;i++){
-   leaf(mantle,i===1?gold:robe,s*(.018+.015*i),-.011-i*.017,0,.075,.023,s*-.34,.083);
-   if(k==='forest'||k==='skyTransit'||k==='water')leaf(mantle,i%2?lining:accent,s*(.046+.018*i),.003-i*.029,.068,.018,.072,-s*1.13)
-  }
-  if(k==='cityGuard'||k==='royalGuardian'||k==='mountain'){
-   for(let i=0;i<3;i++)cut(mantle,i===1?lining:gold,s*(.026+i*.025),.003+i*.008,.049,.024,.065,-s*(.68+i*.18))
-  }
-  ball(torso,gold,s*.119,.133,.082,.022);
-  cut(torso,jewel,s*.12,.133,.097,.013,.018);
-  line(torso,gold,.0031,[s*.12,.13,.098],[s*.085,.091,.105],[s*.05,.081,.114],[0,.093,.125]);
-  // Two continuous silk streamers lift and settle with the shoulders.
-  const ribbon=joint(torso,s*.115,.133,-.103);ribbons.push(ribbon);
-  const tip=astral?.269:elder?.185:.236;
-  shape(ribbon,astral?accent:lining,[[-.419,.002,.003,s*tip,-.125],[-.386,.03,.01,s*(tip-.008),-.137],
-   [-.333,.045,.012,s*(tip-.014),-.144],[-.25,.041,.015,s*(tip-.073),-.137],[-.178,.031,.014,s*(tip-.097),-.112],
-   [-.09,.043,.014,s*.12,-.102],[.004,.042,.014,s*.072,-.056],[.024,.034,.014,0,-.01]],12);
-  line(ribbon,gold,.0038,[s*tip,-.411,-.115],[s*(tip+.013),-.338,-.13],[s*(tip-.042),-.25,-.128],
-   [s*(tip-.074),-.18,-.104],[s*.153,-.088,-.094],[s*.106,.001,-.05],[s*.015,.027,-.001]);
-  if(k==='forest')for(let j=0;j<3;j++)leaf(ribbon,j%2?jewel:accent,s*(.153+j*.022),-.217-j*.036,-.11,.016,.044,s*.99);
-  const arm=joint(torso,s*.123,.131,.006);sleeves.push(arm);
-  const flare=elder?.117:astral?.088:.101;
-  shape(arm,robe,[[-.217,flare,.085,0,-.016,.67],[-.204,flare+.004,.09,0,-.017],[-.17,flare*.93,.083,0,-.014],
-   [-.105,.077,.071,0,-.008],[-.035,.068,.067],[.021,.055,.059],[.041,.033,.04]],20);
-  M(arm,'cyl',lining,0,-.22,-.016,flare*.97,.021,.086);
-  M(arm,'cyl',gold,0,-.208,-.016,flare+.006,.012,.092);
-  M(arm,'cyl',accent,0,-.181,-.015,flare+.002,.019,.09);
-  M(arm,'cyl',gold,0,-.167,-.014,flare*.955,.005,.086);
-  line(arm,gold,.004,[s*.032,-.033,.058],[s*.048,-.092,.051],[s*.061,-.166,.053]);
-  if(k==='water'||k==='sea')loop(arm,lining,0,-.116,.067,.027,.027);
-  else if(astral)star(arm,0,-.113,.067,.03);
-  else flower(arm,0,-.114,.067,.023,gold);
-  // Turn the free palm outward. Curl the other hand around the relic.
-  const hold=s>0;
-  M(arm,'ball',skin,0,-.24,.056,.028,.034,.023,-s*.08);
-  for(let j=0;j<4;j++){
-   const x=(j-1.5)*.012,len=[.021,.024,.021,.016][j],bend=hold?-.85:-.27;
-   M(arm,'leaf',skin,x,-.26,.066,.0074,len,.0078,(j-1.5)*.088,0,bend);
-   M(arm,'leaf',skin,x,-.26-len*(hold?.53:.91),hold?.088:.074,.0068,.011,.007,0,0,hold?-1.67:-.6)
-  }
-  M(arm,'leaf',skin,-s*.023,-.239,.077,.012,.022,.012,-s*.54,0,-.47);
-  M(arm,'leaf',skin,-s*.016,-.25,.09,.01,.013,.011,-s*.37,0,-.95)
- }
- enamel(torso,accent,.01,.134,.107,.058);
- for(const y of [-.016,.033])enamel(torso,gold,y,.136,.109,.009);
- for(const s of sides){
-  loop(torso,gold,s*.038,.009,.115,.04,.019,0,.31*s);
-  line(lower,gold,.004,[0,.332,.116],[s*.065,.293,.126],[s*.128,.276,.078],[s*.145,.291,0]);
-  drop(lower,s*.094,.271,.134,.079,accent)
- }
- loop(torso,gold,0,.01,.122,.034,.034);cut(torso,jewel,0,.01,.128,.023,.03);
- ball(torso,ivory,-.006,.018,.145,.0045,.4);
- // A pleated outer coat cut to the individual silhouette. All of its panels,
- // thread and inlay bake into the existing joints, including the reverse.
- const motif=({rice:0,harvest:0,trade:3,mountain:2,forest:1,water:4,sea:4,royalGuardian:3,
-  plain:3,cityGuard:2,net:5,skyTransit:5})[k];
- const brocade=({mazu:3,odin:2,makemake:1,zeus:2,sakuya:1,tenjin:1,hoshiwatari:5,
-  sumiyoshi:4,munakata:4,ebisuGod:4,shiotsuchi:4,uzume:1,raihoushin:5,shirayama:1})[id]??motif;
- const wide=elder||regal||k==='cityGuard',cloud=brocade===4||brocade===1,inkSilk=dark(robe,.46);
- const goldShine=new T.Color(gold).lerp(new T.Color(ivory),.33);
- function textile(parent,nx,ny,point,paint){
-  const pos=[],index=[],colors=[];
-  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
-   const u=i/nx,v=j/ny,xyz=point(u,v),col=paint(u,v);
-   pos.push(...xyz);colors.push(col.r,col.g,col.b);
-   if(i&&j){const l=j*(nx+1)+i;index.push(l-nx-2,l-nx-1,l,l-nx-2,l,l-1)}
-  }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(index);
-  geo.computeVertexNormals();geo.userData.paint=colors;
-  M(parent,geo,ivory,0,0,0,1,1,1);
-  // Flip only the normals and winding, so the underside has a dark lining.
-  const ns=geo.attributes.normal.array;
-  for(let i=0;i<ns.length;i++)ns[i]*=-1;
-  geo.setIndex(index.reverse());geo.userData.paint=colors.map(v=>v*.91);
-  M(parent,geo,ivory,0,0,0,1,1,1);geo.dispose()
- }
- const count=wide?10:12,arc=(tau-.96)/count;
- const inkBraid=new T.Color(accent).lerp(inkSilk,.42);
- for(let b=0;b<count;b++){
-  const c=.48+arc*(b+.5),flank=Math.sin(c),edge=Math.abs(flank);
-  const panel=(u,v,lift=0)=>{
-   const q=2*u-1,a=c+arc*.508*q+Math.sin(Math.PI*v)*.051*flank;
-   const fold=(1-v)*(.021+.012*edge)*Math.cos(q*1.57);
-   const rise=cloud?.049*q*q:wide?.023*Math.abs(q):.035*q*q;
-   const drop=.032+.045*Math.pow(Math.max(0,Math.cos(c)),3)+(b%2?.011:0)+rise;
-   const y=drop+(.332-drop)*v;
-   const drape=Math.pow(1-v,1.24);
-   const w=.133+(.097+(wide?.017:.01)+.021*edge)*drape+fold+lift;
-   const d=.108+.085*drape+fold*.75+lift;
-   return [Math.sin(a)*w,y,Math.cos(a)*d-.027*drape]
-  };
-  const hue=b%2?new T.Color(robe):new T.Color(robe).lerp(new T.Color(accent),.23);
-  textile(lower,8,8,panel,(u,v)=>{
-   const col=hue.clone().lerp(inkSilk,.66*Math.pow(1-v,2));
-   return col.multiplyScalar((.65+.68*Math.sin(u*Math.PI))*(1-.23*Math.pow(v,5)))
-  });
-  for(const [lo,hi,col] of [[.003,.039,gold],[.042,.128,inkBraid],[.13,.146,goldShine]]){
-   textile(lower,8,1,(u,t)=>panel(u,lo+(hi-lo)*t,.0026),u=>new T.Color(col).multiplyScalar(.81+.45*Math.sin(Math.PI*u)))
-  }
-  const edgeColor=new T.Color(gold);
-  textile(lower,1,6,(u,v)=>panel(.947+.046*u,v,.0015),(_,v)=>edgeColor.clone().multiplyScalar(.62+.48*v));
-  // Local motifs follow the curving surface instead of sitting in a flat plane.
-  const stitch=(col,r,uv)=>line(lower,col,r,...uv.map(([u,v])=>panel(u,v,.005)));
-  if(brocade===4){
-   for(let i=0;i<2;i++)stitch(i?lining:gold,.0024,[[.12,.25+i*.07],[.33,.36+i*.07],[.53,.39+i*.07],[.75,.34+i*.07],[.87,.25+i*.07]])
-  }else if(brocade===1||brocade===0){
-   stitch(gold,.0021,[[.5,.18],[.5,.41],[.44,.59]]);
-   for(const j of [-1,1])stitch(j<0?lining:gold,.0038,[[.5,.28],[.5+.16*j,.34],[.5+.25*j,.45]])
-  }else{
-   const v=brocade===5?.51:.445;
-   stitch(gold,.0025,[[.5,.195],[.2,.327],[.5,v],[.8,.327],[.5,.195]]);
-   if(brocade===5)stitch(lining,.002,[[.5,.51],[.5,.6],[.685,.663],[.685,.81]])
-  }
-  const bead=panel(.5,.32,.008);
-  ball(lower,b%2?jewel:goldShine,...bead,.0062,.3)
- }
- // Woven middle sash and pair of loops at the back.
- for(const s of sides){
-  M(torso,'leaf',inkBraid,s*.071,.006,-.115,.096,.055,.03,s*.305);
-  M(torso,'leaf',accent,s*.065,.01,-.134,.079,.041,.022,s*.305);
-  line(torso,gold,.0033,[0,.002,-.153],[s*.062,.008,-.156],[s*.115,.032,-.147],[s*.145,.062,-.13]);
-  for(let j=0;j<4;j++)ball(torso,j%2?jewel:gold,s*(.061+j*.015),.01+j*.001,.112-.011*j,.0065,.18)
- }
- cut(torso,gold,0,.008,-.163,.03,.036);cut(torso,jewel,0,.008,-.177,.018,.024);
- for(let j=0;j<5;j++){
-  const v=.036*j;
-  cut(lower,j%2?gold:accent,0,.14+v,.165-v*.295,.007,j%2?.013:.009)
- }
- // Long floating hagoromo, stepped guard plates or leaf-shaped feathers.
- for(let j=0;j<2;j++){
-  const s=j?1:-1,p=ribbons[j];
-  const yarn=(u,v,lift=0)=>{
-   const a=v*Math.PI*1.42,tip=.014+.038*Math.sin(v*Math.PI);
-   const dx=(u-.5)*2*tip,flutter=.018*Math.sin(2*a)+.008*Math.sin(Math.PI*u);
-   return [s*(.05+.224*v+.086*Math.sin(1.5*a)+dx),-.011-.382*v+.077*Math.sin(a*1.36)+dx*.46,
-    -.014-.148*v+flutter+.057*Math.cos(a)+dx*.41+lift]
-  };
-  const spin=brocade===5||brocade===4;
-  if(spin||maiden&&id!=='rice'||regal){
-   textile(p,4,20,yarn,(u,v)=>new T.Color(lining).lerp(new T.Color(accent),.31+.59*v).multiplyScalar(.72+.37*Math.sin(Math.PI*u)));
-   for(const x of [.02,.91])textile(p,1,20,(u,v)=>yarn(x+.07*u,v,.002),()=>new T.Color(gold));
-   const q=yarn(.5,1,.003);cut(p,gold,...q,.014,.023);
-   drop(p,...q,.066,jewel)
-  }
-  const arm=sleeves[j];
-  for(let i=0;i<3;i++){
-   const x=s*(.027+.013*i);
-   if(wide)M(arm,'leaf',i===1?gold:inkBraid,x,-.009-.02*i,.044,.055,.023,.037,s*.29);
-   else M(arm,'leaf',i===1?gold:lining,x,-.022-.022*i,.057,.011,.035,.009,s*.64);
-  }
-  for(const d of [-1,1]){
-   line(arm,gold,.0028,[d*.07,-.178,.043],[d*.045,-.161,.071],[0,-.149,.082]);
-   ball(arm,jewel,d*.041,-.156,.079,.006,.21)
-  }
- }
- // The shoulder and waist layers also distinguish the schools from behind.
- const scales=['odin','hachimanGod','cityGuard','royalGuardian','takeminakata'].includes(id);
- const petals=['sakuya','shirayama','forest','kayano','iwanaga','uzume'].includes(id);
- const tide=['sea','water','seoritsu','munakata','sumiyoshi','benzaiten','takaokami'].includes(id);
- const scholar=['tenjin','omoikane','plain','itakeru','ubusuna','sukunahikona'].includes(id);
- for(let j=0;j<2;j++){
-  const s=j?1:-1,arm=sleeves[j],silk=ribbons[j];
-  // Recessed cuff with a narrow inner sleeve and a separate wrist.
-  const w=elder?.117:astral?.088:.101;
-  M(arm,'cyl',inkSilk,0,-.231,-.015,w*.874,.004,.075);
-  M(arm,'cyl',dark(robe,.28),0,-.233,-.014,w*.729,.004,.061);
-  M(arm,'cyl',accent,0,-.234,.038,.04,.012,.035);
-  M(arm,'cyl',lining,0,-.239,.046,.033,.01,.028);
-  line(arm,gold,.0035,[-w*.8,-.234,-.016],[0,-.234,-.082],[w*.8,-.234,-.016]);
-  if(scales){
-   for(let i=0;i<3;i++){
-    const x=s*(.157+.021*i),y=.156-.03*i;
-    M(torso,'soft',inkSilk,x,y,0,.139,.043,.196,-s*.2);
-    M(torso,'soft',i===1?accent:robe,x,y+.006,.002,.142,.031,.195,-s*.21);
-    M(torso,'soft',gold,x,y+.018,.004,.145,.008,.202,-s*.21,.12);
-    for(let u=-1;u<=1;u++)ball(torso,i===1?ivory:gold,x+u*.039,y-.008*u*s,.101,.007)
-   }
-   for(let i=0;i<3;i++)M(lower,'soft',i%2?gold:inkSilk,s*(.14+.021*i),.251-.038*i,.052,.068,.057,.109,-s*.34);
-   cut(torso,jewel,s*.213,.17,.072,.017,.046,-s*.48);
-  }else if(petals||tide){
-   const n=petals?5:4;
-   for(let i=0;i<n;i++){
-    const angle=i*.273+(petals?.32:.72),x=s*(.134+.023*i),y=.13-i*.014;
-    const petal=petals?(i%2?jewel:accent):(i%2?lining:accent);
-    M(torso,'leaf',petal,x,y,.032,.029,.076,.034,-s*angle);
-    M(torso,'leaf',goldShine,x,y,.064,.003,.052,.004,-s*angle)
-   }
-   if(petals)flower(torso,s*.137,.141,.104,.035,lining);
-   else{
-    for(let i=0;i<3;i++)line(silk,i===1?gold:lining,.005,
-     [s*.036,0,0],[s*.147,.055-i*.028,-.019],[s*.269,-.051-i*.024,-.097],[s*.246,-.173-i*.026,-.121]);
-    for(let i=0;i<3;i++)ball(silk,jewel,s*(.24+.007*i),-.17-i*.024,-.12,.009,.36)
-   }
-  }else if(astral){
-   for(let i=0;i<4;i++){
-    const length=.118-.014*i;
-    cut(torso,i%2?lining:accent,s*(.164+.019*i),.171-.039*i,-.092,.027,length,-s*(.8+i*.219));
-    cut(torso,i%2?gold:jewel,s*(.171+.021*i),.177-.036*i,-.08,.009,length*.93,-s*(.8+i*.219))
-   }
-   for(let i=0;i<3;i++)line(arm,i%2?accent:jewel,.0023,[s*(-.043+.021*i),-.042,.059],[s*(-.041+.021*i),-.081,.059],[s*(-.068+.021*i),-.106,.049],[s*(-.068+.021*i),-.151,.048]);
-  }else if(scholar||id==='mazu'){
-   shape(torso,scholar?accent:robe,[[-.01,.027,.012,s*.082,.091],[.076,.036,.017,s*.091,.098],[.141,.039,.021,s*.104,.08],[.177,.031,.022,s*.092,.029]],12);
-   line(torso,gold,.0035,[s*.066,.041,.11],[s*.061,.088,.113],[s*.077,.137,.104],[s*.084,.171,.072]);
-   flower(torso,s*.092,.106,.118,.021,goldShine);
-   if(id==='mazu')for(let n=0;n<5;n++){
-    const a=.16+n*.267;
-    ball(torso,ivory,s*.132*Math.sin(a),.06+.078*(1-Math.cos(a)),.131-.027*Math.sin(a),.0076,.16)
-   }
-  }else if(elder||id==='makami'){
-   for(let i=0;i<5;i++)M(torso,'leaf',i%2?lining:dark(lining,.78),s*(.093+i*.025),.162-.012*i,.055,.028,.056,.041,-s*(.79+.19*i))
-  }else{
-   for(let i=0;i<3;i++)M(torso,'leaf',i===1?gold:accent,s*(.115+i*.021),.159-.009*i,.041,.029,.063,.02,-s*1.09);
-   flower(torso,s*.141,.124,.099,.024,goldShine)
-  }
-  if(id==='rice'||id==='harvest'||id==='toyouke'){
-   line(lower,gold,.0028,[s*.124,.098,.154],[s*.132,.153,.141],[s*.097,.225,.132]);
-   for(let i=0;i<5;i++)leaf(lower,goldShine,s*(.139-i*.007),.128+.018*i,.151-.004*i,.006,.015,-s*.54)
-  }
- }
- if(id==='zeus'||id==='odin'||id==='makemake'){
-  const sash=id==='zeus'?accent:inkSilk;
-  for(let i=-1;i<=1;i++)line(torso,i===0?sash:gold,i===0?.022:.004,
-   [-.146,.163-i*.022,.057],[-.069,.125-i*.021,.105],[.012,.083-i*.019,.133],[.113,.042-i*.022,.1]);
-  loop(torso,gold,-.12,.153,.094,.037,.036);cut(torso,jewel,-.12,.153,.105,.024,.03);
- }
  // A held object is attached to the palm. Counter-rotation keeps tall objects upright.
- const grip=joint(sleeves[1],0,-.229,.088),idol=joint(grip),relic=joint(idol,0,.194,0);
- const pole=(c,y,h,r=.008)=>M(idol,'cyl',c,0,y,0,r,h,r);
+ const IDOL=1.12,grip=joint(sleeves[1],handAt[1].x,handAt[1].y,handAt[1].z),idol=joint(grip),relic=joint(idol,0,.194,0);idol.scale.setScalar(IDOL);
+ const reach=-(WAIST+.236+handAt[1].y-.075)/IDOL; // long staves are planted beside the feet
+ const pole=(c,y,h,r=.008)=>{let top=y+h/2,low=y-h/2;if(h>.28){low=reach;M(idol,'cyl',gold,0,low+.012,0,r*1.7,.03,r*1.7);M(idol,'pine',gold,0,low-.014,0,r*1.6,.03,r*1.6,Math.PI);for(const q of [.30,.62])M(idol,'cyl',gold,0,low+(top-low)*q,0,r*1.45,.012,r*1.45)}M(idol,'cyl',c,0,(top+low)/2,0,r,top-low,r)};
  const lantern=(p,x,y,z,size)=>{
   const obj=joint(p,x,y,z);obj.scale.setScalar(size);
   M(obj,'ball',0xff9c3b,0,0,0,.057,.071,.054,0,.38);
@@ -9819,53 +10150,52 @@ function buildDivineModel(e,root){
    star(relic,0,0,.016,.063,ivory);drop(idol,.081,.194,0,.074,accent)
   }
  }
- const gesture=({mazu:[.7,.56,.86,.56],odin:[.46,.54,.51,.4],zeus:[1.16,.73,.39,.71],makemake:[1.08,.69,.38,.53],raihoushin:[1.34,.68,.37,.68],hoshiwatari:[.82,.69,.66,.6]})[id]||{
-  rice:[.94,.55,.42,.59],harvest:[.55,.60,.35,.47],forest:[1.1,.53,.5,.39],
-  mountain:[.38,.48,.43,.37],sea:[.93,.64,.49,.4],water:[1.19,.59,.65,.68],
-  plain:[.53,.71,.74,.53],trade:[.84,.67,.71,.57],royalGuardian:[.48,.68,.45,.37],
-  cityGuard:[.42,.56,.69,.45],net:[.84,.4,.65,.91],skyTransit:[1.3,.65,.48,.52]
- }[k];
- const geometries=studio.bake();
+ const geometries=[...studio.bake(null)],soft={rim:{value:new T.Color(own?.color??kamiEntranceProfiles[k].color).lerp(new T.Color(ivory),.35)},inner:{value:mix(lining,accent,.35)},thread:{value:new T.Color(gold)},weave:divineWeave(motif)};
+ const faceMap=divineFaceMap({skin,hair,iris:irisCol,sex,rouge,jewel,gold,mark,smile,war}),see=fade?{transparent:true}:{};
+ const paint=divineMaterial(soft,see),skinPaint=divineMaterial(soft,{...see,map:faceMap,roughness:.62}),sheer=divineMaterial({...soft,inner:{value:mix(lining,accent,.22)}},{transparent:true,opacity:.74,depthWrite:false});
+ root.traverse(o=>{if(o.isMesh&&!o.userData.aura)o.material=paint});
+ geometries.push(...facePaint.bake(skinPaint,'face'),...silk.bake(sheer,'silk'),studio.light.plane);
+ stand.scale.set(1.26,1.08,1.26);
+ const materials=[paint,skinPaint,sheer,studio.light.material];
  root.scale.setScalar(f.height*(own?.scale||1));
- return {form:f,id,k,head,eyes,torso,train,lower,orbit,sleeves,ribbons,tails,charms,grip,idol,relic,gesture,geometries}
+ const model={form:f,id,k,head,eyes,torso,train,lower,orbit,sleeves,ribbons,tails,charms,scarf:scarfJoint,grip,idol,relic,glory,spin,orbitals,stand,faceMap,geometries,materials,waist:WAIST,lean:k==='rice'||k==='harvest'?-.14:-.02,stance:[(rng(id.length*31+id.charCodeAt(0)*7+id.charCodeAt(2))-.5)*.30,left==='sweep'||left==='raise'||left==='open'?-.16:right==='near'?.12:.05,(woman?.045:0)*(id.charCodeAt(1)&1?1:-1)]};
+ // Fade the whole figure in or out; used by the apparitions on the island.
+ model.fade=(a,light=1)=>{for(const m of [paint,skinPaint]){m.opacity=a;m.depthWrite=a>.5}sheer.opacity=.74*a;studio.light.uniforms.power.value=light*a};
+ model.dispose=()=>{for(const g of geometries)g.dispose();for(const m of materials)m.dispose();faceMap.dispose()};
+ return model
 }
 function poseDivinity(m,t){
- const breathe=Math.sin(t*1.53),turn=Math.sin(t*.74),sway=Math.sin(t*1.19),k=m.k;
- m.torso.rotation.z=.014*sway;m.torso.position.y=.335+.003*breathe;
- m.lower.scale.set(1+.008*sway,1,1-.008*sway);
- m.head.rotation.set(.013+.024*breathe,.124*turn,-.017*sway);
- const blink=Math.max(0,1-Math.abs((t%4.85)-3.16)*8);
- m.eyes.scale.y=1-.93*blink;
- m.train.rotation.x=.052+.071*sway;m.train.rotation.z=.049*turn;
- m.lower.rotation.y=.027*sway;
+ divineClock.value=t;
+ const breathe=Math.sin(t*1.33),turn=Math.sin(t*.52),sway=Math.sin(t*.87),k=m.k;
+ const [yaw,look,tilt]=m.stance;m.torso.rotation.set(.004*breathe,yaw*.45+.020*turn,.007*sway);m.torso.position.y=m.waist+.0032*breathe;
+ m.head.rotation.set(.020+.018*breathe,look+.085*turn,tilt-.014*sway);
+ const beat=(t%5.3)/5.3*5.3;m.faceMap.offset.x=beat>3.1&&beat<3.24||beat>3.42&&beat<3.52&&t%10.6>5.3?.5:0;
+ m.train.rotation.set(.020+.022*sway,0,.026*turn);m.lower.rotation.y=.012*sway;
  for(let i=0;i<2;i++){
   const s=i?1:-1,arm=m.sleeves[i],silk=m.ribbons[i];
-  arm.rotation.z=s*(m.gesture[i]+(i?.056:.11)*Math.sin(t*1.24+i));
-  arm.rotation.x=-m.gesture[i+2]+.078*Math.cos(t+i);
-  silk.rotation.set(.09+.091*Math.cos(t*1.7+i),s*.11*turn,s*(.065+.082*Math.sin(t*1.28+i*.75)))
+  arm.rotation.set(.018*Math.sin(t*.9+i),0,s*(i?.014:.030)*Math.sin(t*.8+i*1.4));
+  silk.rotation.set(.020*Math.cos(t*.95+i),s*.030*turn,s*.022*Math.sin(t*.83+i*.75))
  }
+ m.scarf.rotation.set(.016*Math.sin(t*.7),.030*Math.sin(t*.52),.014*Math.sin(t*.61));
  m.grip.quaternion.copy(m.sleeves[1].quaternion).invert();
- m.idol.rotation.z=(k==='rice'||k==='harvest'?-.17:-.04)+.035*sway;
+ m.idol.rotation.z=m.lean+.010*sway;
+ m.glory.position.y=.99+.006*Math.sin(t*.9);m.spin.rotation.z=t*.075;
+ m.orbitals.rotation.y=t*.16;for(let i=0;i<m.orbitals.children.length;i++){const o=m.orbitals.children[i];o.position.y=o.userData.y+.020*Math.sin(t*.9+i*1.7);o.rotation.set(.4*Math.sin(t*.7+i),t*.8+i,.5*Math.sin(t*.6+i*2))}
  if(m.id==='hoshiwatari')m.orbit.rotation.z=t*.165;
- else if(['net','cityGuard','skyTransit'].includes(k))m.orbit.rotation.y=t*.53;
+ else if(['net','cityGuard','skyTransit'].includes(m.id))m.orbit.rotation.y=t*.4;
  if(['plain','royalGuardian','harvest'].includes(m.id))m.orbit.rotation.z=t*.083;
  if(['skyTransit','royalGuardian','hoshiwatari','raihoushin'].includes(m.id))m.relic.rotation.z=t*.42;
  if(m.id==='raihoushin')m.orbit.position.y=.181+.014*Math.sin(t*1.8);
- for(let j=0;j<m.tails.length;j++){
-  const tail=m.tails[j];tail.rotation.z=.116*Math.sin(1.38*t+j*.63);tail.rotation.x=.12*Math.sin(t*1.66+j*.93)
- }
- for(let j=0;j<m.charms.length;j++)m.charms[j].rotation.z=.18*Math.sin(2.15*t+j*.57)
+ for(let j=0;j<m.tails.length;j++){const tail=m.tails[j];tail.rotation.z=.060*Math.sin(1.1*t+j*.63);tail.rotation.x=.050*Math.sin(t*1.3+j*.93)}
+ for(let j=0;j<m.charms.length;j++)m.charms[j].rotation.z=.10*Math.sin(1.7*t+j*.57)
 }
 function animateDivineModel(f,t,alpha,stage){
  if(!f.model)return;
  const body=f.spirit||f.echo;poseDivinity(f.model,t);
  body.rotation.y=.16*Math.sin(t*.45);
  body.position.y=(f.echo?.22:.025)+.024*Math.sin(t*1.3)-stage.charge*.21+.32*(1-stage.departure);
- if(f.spiritMat){
-  f.spiritMat.opacity=alpha;f.spiritMat.depthWrite=alpha>.5;
-  f.spiritMat.emissiveIntensity=.018+.20*(1-alpha)
- }
- if(f.echoMat)f.echoMat.opacity=.17*alpha
+ // The figure forms out of light: bright while it gathers, then solid.
+ f.model.fade(f.echo?.20*alpha:alpha,(f.echo?.2:.34)*alpha+.6*stage.charge*alpha)
 }
 
 function clearKamiHostTint(){if(!kamiFx)return;for(const m of kamiFx.hostOverlays||[])m.parent?.remove(m);kamiFx.hostOverlays=[];kamiFx.hostRoot=null}
@@ -10042,11 +10372,11 @@ function buildKamiFx(){disposeKamiFx();const e=kamiActive;if(!e)return;const the
  #include <colorspace_fragment>
  }
  `}));
- let spirit=null,spiritMat=null,model=null,echo=null,echoMat=null;
- if(e.mode==='direct'||e.mode==='possess'&&kamiRich){const body=new T.Group();group.add(body);model=buildDivineModel(e,body);geometries.push(...model.geometries);const m=mat(new T.MeshStandardMaterial({vertexColors:true,transparent:true,opacity:.85,depthWrite:false,roughness:.83,emissive:tint,emissiveIntensity:.15}));body.traverse(o=>{if(o.isMesh)o.material=m});if(e.mode==='direct'){spirit=body;spiritMat=m}else{echo=body;echoMat=m;echo.scale.multiplyScalar(.72)}}
+ let spirit=null,model=null,echo=null;
+ if(e.mode==='direct'||e.mode==='possess'&&kamiRich){const body=new T.Group();group.add(body);model=buildDivineModel(e,body,true);geometries.push(...model.geometries);materials.push(...model.materials,model.faceMap);if(e.mode==='direct')spirit=body;else{echo=body;echo.scale.multiplyScalar(.72)}}
  const hit=new T.Mesh(G.box,hitMat);hit.userData={x:e.shrine%N,z:Math.floor(e.shrine/N),kamiId:e.id};hit.scale.set(.72,1.1,.72);hit.position.y=.5;group.add(hit);
  const entrance=buildKamiEntrance(e,group,geom,mat),world=buildKamiWorld(e,geom,mat);
- kamiFx={world,entrance,group,wave,updateLight,particles,dummy,trail,trailSamples,trailClock:0,spirit,spiritMat,echo,echoMat,model,hit,lightMat,mist,hostMat,hostRoot:null,hostOverlays:[],geometries,materials};
+ kamiFx={world,entrance,group,wave,updateLight,particles,dummy,trail,trailSamples,trailClock:0,spirit,echo,model,hit,lightMat,mist,hostMat,hostRoot:null,hostOverlays:[],geometries,materials};
  const actor=kamiHostActor(e),p=e.mode==='direct'?kamiAnchor(e.shrine):actor?(e.mode==='possess'?actor.g.position:actor.root.position):kamiAnchor(e.shrine);group.position.set(p.x,p.y,p.z)
 }
 function animateKami(t){const dt=kamiLast?Math.min(.08,Math.max(0,t-kamiLast)):0;kamiLast=t;if(document.hidden)return;
@@ -10056,7 +10386,7 @@ function animateKami(t){const dt=kamiLast?Math.min(.08,Math.max(0,t-kamiLast)):0
  e.remaining-=dt;e.age+=dt;if(e.remaining<=0){finishKami();return}if(!kamiFx)buildKamiFx();
  const f=kamiFx,p=e.mode==='direct'?kamiAnchor(e.shrine):e.mode==='possess'?actor.g.position:actor.root.position,stage=kamiStage(e),alpha=stage.arrival*stage.departure,energy=Math.max(.16,alpha)*stage.departure;
  f.group.position.set(p.x,p.y+(e.mode==='direct'?.025+.035*Math.sin(t*1.7):0),p.z);f.group.visible=true;if(kamiHerald)heraldStep(p,dt);
- const size=e.mode==='direct'?.40:e.mode==='possess'?.23:actor.kind==='deer'?.24:actor.kind==='bird'?.20:.17,head=e.mode==='direct'?.86*divineForm(e).height:e.mode==='possess'?.43:actor.kind==='deer'?.38:actor.kind==='bird'?.23:.22;
+ const size=e.mode==='direct'?.40:e.mode==='possess'?.23:actor.kind==='deer'?.24:actor.kind==='bird'?.20:.17,head=e.mode==='direct'?.98*divineForm(e).height:e.mode==='possess'?.43:actor.kind==='deer'?.38:actor.kind==='bird'?.23:.22;
  f.lightMat.opacity=(.28+.1*Math.sin(t*2))*energy;f.mist.opacity=(.075+.025*Math.sin(t*2))*energy;
  f.updateLight(e,stage,size,head);
  const wave=(e.age*.40)%1;f.wave.position.y=.032;f.wave.scale.setScalar(size*(.8+wave*1.22));f.wave.visible=kamiRich&&e.age>4.6&&['sea','water'].includes(entranceKey(e));
@@ -10130,7 +10460,7 @@ function stopDivineView(){
  const v=divineView;if(!v)return;
  divineView=null;
  cancelAnimationFrame(v.raf);
- for(const geo of v.model.geometries)geo.dispose();
+ v.model.dispose();
  v.renderer.dispose();v.renderer.forceContextLoss()
 }
 function ensureKamiDialog(){
@@ -10149,21 +10479,27 @@ function divineLights(sc){
  const key=new T.DirectionalLight(0xffefd8,2.16),fill=new T.DirectionalLight(0xd5edff,.87),rim=new T.DirectionalLight(0xffdeaa,2.72);
  key.position.set(-3,4,5);fill.position.set(4,1,2);rim.position.set(2,4,-4);sc.add(sky,key,fill,rim)
 }
+// The figure's own bounds, without the soft planes of light around it.
+function divineBox(root){
+ const box=new T.Box3(),b=new T.Box3();
+ root.traverse(o=>{if(!o.isMesh||o.userData.aura)return;o.geometry.computeBoundingBox();box.union(b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld))});
+ return box
+}
 function divineCamera(root,model){
  // Fit the silhouette through a complete rotation, including outstretched arms.
  poseDivinity(model,.8);root.updateMatrixWorld(true);
  let low=Infinity,high=-Infinity,radius=0;
  const v=new T.Vector3();
  root.traverse(o=>{
-  if(!o.isMesh)return;
+  if(!o.isMesh||o.userData.aura||o.userData.silk)return;
   const pos=o.geometry.attributes.position;
-  for(let i=0;i<pos.count;i++){
+  for(let i=0;i<pos.count;i+=3){
    v.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld);
    radius=Math.max(radius,v.x*v.x+v.z*v.z);
    low=Math.min(low,v.y);high=Math.max(high,v.y)
   }
  });
- const center=(high+low)*.5,a=Math.max((high-low)*.57,Math.sqrt(radius)*1.103);
+ const center=(high+low)*.5,a=Math.max((high-low)*.535,Math.sqrt(radius)*1.02);
  const camera=new T.OrthographicCamera(-a,a,a,-a,.01,20);
  camera.position.set(0,center+.32,3);camera.lookAt(0,center,0);return camera
 }
@@ -10179,8 +10515,8 @@ function startDivineView(cv,e){
  detail.setAttribute('aria-pressed','false');
  detail.onclick=()=>{
   const near=camera.zoom===1;
-  camera.zoom=near?1.7:1;
-  const y=near?.613*root.scale.y:center;
+  camera.zoom=near?2.7:1;
+  const y=near?.965*root.scale.y:center;
   camera.position.y=y+.32;camera.lookAt(0,y,0);camera.updateProjectionMatrix();
   detail.textContent=near?'全身':'近看';detail.setAttribute('aria-pressed',String(near));draw()
  };
@@ -10192,7 +10528,7 @@ function startDivineView(cv,e){
  function frame(ms){
   if(divineView!==v)return;
   if(!cv.isConnected||!kamiArtDialog.open){stopDivineView();return}
-  if(ms-last>=40&&!document.hidden){t+=Math.min(.08,(ms-last)*.001);last=ms;draw()}
+  if(ms-last>=30&&!document.hidden){t+=Math.min(.08,(ms-last)*.001);last=ms;draw()}
   v.raf=requestAnimationFrame(frame)
  }
  cv.onpointerdown=ev=>{if(ev.isPrimary){cv.setPointerCapture(ev.pointerId);drag=[ev.clientX,root.rotation.y]}};
@@ -13459,7 +13795,7 @@ function poseFigure(a,t,swing=0,mode='idle'){
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=296;
+ const MORINIWA_RELEASE=297;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){const b=$('pwaUpdate');b.textContent='版本更新 · v'+MORINIWA_RELEASE+(msg?' · '+msg:'')}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -14696,7 +15032,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  async function cloudReturnHome(){if(cloudBusy)return;try{const out=await cloudRequest('home');cloudSession=null;leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message('已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=296')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=297')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -14704,7 +15040,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=296'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=297'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const [A,U]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')]);const app=A.initializeApp(cfg.firebase),auth=U.getAuth(app),api=String(cfg.api).replace(/\/+$/,'')+'/game';cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{const user=auth.currentUser;if(!user)throw Error('請先使用 Google 帳號登入');const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次');let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action)),token=force=>Promise.race([user.getIdToken(force),new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}))]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}return {data:body}}finally{clearTimeout(timer)}};cloudAuth={logout:()=>U.signOut(auth)};$('cloudGoogle').disabled=false;
 // Two ways in. The pop-up keeps the page, but it cannot report back to an iPhone home-screen app or an in-app Safari view
 // (Firebase's helper page ends on "missing initial state" there), so on iPhone and iPad the whole page goes to Google and comes back.
 const gid=String(cfg.googleClientId||''),ghome=location.origin+location.pathname,pageLogin=!!gid&&(!cfg.googleRedirect||cfg.googleRedirect===ghome),iosLike=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),pageFirst=pageLogin&&iosLike;
@@ -15087,8 +15423,9 @@ async function openNewYearBag(){const r=await cloudRequest('eventBag'),list=r.ba
  book.append(node('p','打開福袋，裡面有：','sub'),box,cloudAction('回到新春祭',async()=>showCloudShop('event')),plainAction('好',()=>shrineDialog.close()))}
 // v237 最新更新: a one-time card for players who were already here, introducing what has been added lately.
 // It waits until no other window is open, and can be opened again from the ⋯ menu.
-const NEWS_ID='2026-12-news-14',NEWS_KEY='moriniwa-news-seen';
+const NEWS_ID='2026-12-news-15',NEWS_KEY='moriniwa-news-seen';
 function newsItems(){const p=cloudPlayer||{},sh=tiles.findIndex(a=>a.o==='shrine'),list=[];
+ list.push(['主神神像重新雕塑','每位主神的 3D 神像都重做了：修長的身形、手繪的五官、金線織紋的多層衣袍，背後有各自的光輪，腳下是祥雲、水浪、花座或岩座。主神降臨、神殿內和神明繪卷的「3D 神像」都看得到，按「近看」可以看清楚臉。','看神明繪卷',()=>showKamiGallery()]);
  list.push(['島民搭列車、搭船、搭飛機','離島的島民會輪流搭船、搭列車，還有新開航的水上飛機：走到棧橋排隊、登機、滑行起飛，繞一圈再降落到神社島旁。主島的車站、港口和空港也有旅客上下車。到離島的「交通方式」按「看他們搭飛機」，鏡頭會一路跟著飛。','看島嶼',()=>openIsles()]);
  list.push(['連島看得到全貌','和好友連島之後，好友的神社島會完整顯示在你的海上：每一塊地、每棟建築，還有神職、動物、島民，以及他們所有的離島。點那座島選「看看那座島」可以靠近看。','看好友',()=>showCloudFriends().catch(cloudError)]);
  list.push(['語言 · Language · ภาษา','整個遊戲可以切換成中文、English 或 ไทย：在 ⋯ 選單的「語言 · Language · ภาษา」，或登入畫面上方直接選。','選擇語言',()=>openLang()]);
