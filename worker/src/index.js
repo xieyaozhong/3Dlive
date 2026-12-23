@@ -19,10 +19,14 @@ const rnd = {
   hex(n) { return [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, '0')).join(''); },
 };
 
+const LIMIT = { req: 100000, rd: 5000000, wr: 100000 }; // Workers Free, per day
+
 export class World extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    this.sql = ctx.storage.sql;
+    // Every query goes through here so the rows it touched can be counted (see use()).
+    const raw = ctx.storage.sql; this.cursors = [];
+    this.sql = { exec: (q, ...a) => { const c = raw.exec(q, ...a); this.cursors.push(c); return c; } };
     this.sql.exec('CREATE TABLE IF NOT EXISTS players (uid TEXT PRIMARY KEY, data TEXT NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS codes (code TEXT PRIMARY KEY, uid TEXT NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, data TEXT NOT NULL)');
@@ -68,6 +72,25 @@ export class World extends DurableObject {
           COALESCE(SUM(COALESCE(json_array_length(data, '$.skyLanterns'), 0) > 0), 0) AS lantern FROM players`, eventId || '', week),
       }),
     };
+  }
+  // v303 用量: a rough count of today's requests and rows against the free plan's daily limits, which start again at 00:00 UTC
+  // (08:00 in Taiwan). Kept in memory and written down now and then, so counting costs next to nothing.
+  use(requests = 0) {
+    const t = Date.now(), d = new Date(t).toISOString().slice(0, 10);
+    if (!this.used || this.used.d !== d) { if (this.used) this.saveUse(); const kept = (this.db.getMeta('usage') || {})[d]; this.used = { d, req: 0, rd: 0, wr: 0, ...kept, fresh: 0, at: 0 }; }
+    const u = this.used; u.req += requests; u.fresh += requests;
+    for (const c of this.cursors.splice(0)) { u.rd += c.rowsRead || 0; u.wr += c.rowsWritten || 0; }
+    if (u.fresh >= 25 || u.fresh && t - u.at > 20000) this.saveUse();
+    return Math.max(u.req / LIMIT.req, u.wr / LIMIT.wr, u.rd / LIMIT.rd);
+  }
+  saveUse() {
+    const u = this.used, all = this.db.getMeta('usage') || {}; all[u.d] = { req: u.req, rd: u.rd, wr: u.wr };
+    const days = Object.keys(all).sort(); while (days.length > 15) delete all[days.shift()];
+    this.db.putMeta('usage', all); u.fresh = 0; u.at = Date.now();
+  }
+  usage() {
+    this.use(); const u = this.used, all = { ...(this.db.getMeta('usage') || {}), [u.d]: { req: u.req, rd: u.rd, wr: u.wr } };
+    return { limit: LIMIT, days: Object.keys(all).sort().map(d => ({ d, ...all[d] })) };
   }
   // v241 push: the VAPID key pair is made once and kept in this object's storage.
   async vapid() {
@@ -128,6 +151,9 @@ export class World extends DurableObject {
     if (data?._testAdmin && auth?.uid && !admins(this.db).includes(auth.uid)) this.db.putMeta('admins', [...admins(this.db), auth.uid]); // emulator tests only
     if (!this.alarmChecked) { this.alarmChecked = true; this.later(this.ensureAlarm()); }
     const out = this.runSync(auth, data, now, extra);
+    const part = data?._testUse > 0 ? data._testUse : this.use(1);
+    if (out.ok && part > .7) out.data.busy = part > .9 ? 2 : 1; // the page asks less often until the count starts again
+    if (out.ok && out.data?.admin?.stats) out.data.admin.stats.usage = this.usage();
     if (out.ok && out.data?._push) { const list = out.data._push; delete out.data._push; this.later(this.deliver(list)); }
     if (out.ok && out.data?._pushQueued) { delete out.data._pushQueued; this.later(this.ctx.storage.setAlarm(Date.now() + 1000)); }
     if (out.ok && data?._testPushTick) { if (data._testPushTick === 'reset') this.db.putMeta('pushSent', []); out.data.pushTick = await this.pushTick(now, false); } // emulator tests only
@@ -182,14 +208,14 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome, x-test-comm, x-test-admin, x-test-pushtick' : ''),
+      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome, x-test-comm, x-test-admin, x-test-pushtick, x-test-use' : ''),
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
     };
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 302, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 303, configured: !!env.FIREBASE_PROJECT_ID });
     const inv = /^\/i\/([A-Fa-f0-9]{12})\/?$/.exec(url.pathname);
     if (inv && (request.method === 'GET' || request.method === 'HEAD')) return invitePage(inv[1].toUpperCase(), await env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' }).invite(inv[1].toUpperCase()));
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
@@ -218,6 +244,7 @@ export default {
     if (emulator) data._testLocalPush = true; // lets tests subscribe a local endpoint
     if (emulator && request.headers.get('x-test-admin')) data._testAdmin = true;
     if (emulator && request.headers.get('x-test-pushtick')) data._testPushTick = String(request.headers.get('x-test-pushtick')).slice(0, 8);
+    if (emulator && request.headers.get('x-test-use')) data._testUse = Number(request.headers.get('x-test-use'));
     if (emulator && request.headers.get('x-test-comm')) data._testComm = String(request.headers.get('x-test-comm')).slice(0, 80);
     if (emulator && request.headers.get('x-test-clock')) data._testClock = Number(request.headers.get('x-test-clock')); // game time only; sign-in keeps real time
     const testNow = emulator ? Number(request.headers.get('x-test-now')) : NaN;
