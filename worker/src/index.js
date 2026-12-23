@@ -215,7 +215,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 307, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 308, configured: !!env.FIREBASE_PROJECT_ID });
     const inv = /^\/i\/([A-Fa-f0-9]{12})\/?$/.exec(url.pathname);
     if (inv && (request.method === 'GET' || request.method === 'HEAD')) return invitePage(inv[1].toUpperCase(), await env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' }).invite(inv[1].toUpperCase()));
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
@@ -238,7 +238,7 @@ export default {
     if (emulator && request.headers.get('x-test-family')) data._testFamily = String(request.headers.get('x-test-family')).slice(0, 12);
     if (emulator && request.headers.get('x-test-isle2')) data._testIsle2 = Number(request.headers.get('x-test-isle2'));
     if (emulator && request.headers.get('x-test-incident')) data._testIncident = String(request.headers.get('x-test-incident')).slice(0, 12);
-    if (emulator && request.headers.get('x-test-life')) data._testLife = String(request.headers.get('x-test-life')).slice(0, 12);
+    if (emulator && request.headers.get('x-test-life')) data._testLife = String(request.headers.get('x-test-life')).slice(0, 40);
     if (emulator && request.headers.get('x-test-outcome')) data._testOutcome = String(request.headers.get('x-test-outcome')).slice(0, 12);
     if (emulator && request.headers.get('x-test-omen')) data._testOmenChance = Number(request.headers.get('x-test-omen'));
     if (emulator) data._testLocalPush = true; // lets tests subscribe a local endpoint
