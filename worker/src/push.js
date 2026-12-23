@@ -75,11 +75,18 @@ export const EVENT_PUSH = [
   { key: 'xmas-eve-2026', at: TW(2026, 12, 24, 18), title: '聖誕夜', body: '今晚聖誕老人的雪橇會飛過森庭上空，點它收下禮物。' },
   { key: 'hatsumode-2027', at: TW(2026, 12, 31, 18), title: '跨年夜', body: '初詣開始了：參拜信仰值加倍，午夜還有煙火。' },
   { key: 'newyear-2027', at: TW(2027, 1, 1, 9), title: '新春祭', body: '新年快樂！新春限定抽取和福袋上架了。' },
+  { key: 'seijin-2027', at: TW(2027, 1, 11, 9), title: '成人之日', body: '穿著振袖和羽織的年輕人來神社參拜，去跟他們說聲恭喜。' },
+  { key: 'songshen-2027', at: TW(2027, 1, 31, 9), title: '送神', body: '主神今天騎著雲馬上天，去報告這一年的事。來送祂一程吧。' },
   { key: 'setsubun-2027', at: TW(2027, 2, 3, 9), title: '節分', body: '島上來了鬼！點牠撒豆，把鬼趕出去、把福氣請進來。' },
   { key: 'lunar-fair-2027', at: TW(2027, 2, 4, 9), title: '春節廟會', body: '春節廟會開張了：大紅燈籠、春聯和醒獅上架。' },
   { key: 'chuxi-2027', at: TW(2027, 2, 5, 18), title: '除夕', body: '除夕快樂！今天的紅包已經準備好了，也可以發紅包給朋友。' },
   { key: 'chuyi-2027', at: TW(2027, 2, 6, 9), title: '新年快樂', body: '羊年行大運！舞獅隊來島上拜年，參拜信仰值多一半。' },
+  { key: 'jieshen-2027', at: TW(2027, 2, 9, 9), title: '接神', body: '主神從天上回來了，還帶了一封信給你。' },
+  { key: 'valentine-2027', at: TW(2027, 2, 14, 9), title: '情人節與天公生', body: '島上飄著心形的繪馬，主神社旁也擺好了拜天公的燈座。' },
   { key: 'yuanxiao-2027', at: TW(2027, 2, 20, 18), title: '元宵節', body: '放一盞天燈，猜幾道燈謎。朋友的天燈也會飄過你的天空。' },
+  { key: 'hina-2027', at: TW(2027, 3, 3, 9), title: '雛祭', body: '雛人形擺出來了，神社裡也有一座。' },
+  { key: 'hanami-2027', at: TW(2027, 3, 20, 10), title: '櫻花開了', body: '花瓣飄滿整座島，島民在樹下鋪好了席子。' },
+  { key: 'songkran-2027', at: TW(2027, 4, 13, 9), title: '潑水節', body: 'สวัสดีปีใหม่！小象帶著水來了，快去潑潑水。' },
 ];
 export const SIGN_HOUR = 20, SIGN_MIN = 30, EVENT_WINDOW = 6 * 3600000;
 const signAt = day => { const [y, m, d] = day.split('-').map(Number); return TW(y, m, d, SIGN_HOUR, SIGN_MIN); };

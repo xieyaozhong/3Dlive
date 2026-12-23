@@ -11,7 +11,7 @@ export const RECYCLE_RATES = Object.freeze({
   tulipBed: 1, azalea: 1, morningGlory: 1, mossStone: 1, stepStones: 1, bambooFence: 1, pampas: 1, mushroomRing: 1, appleTree: 1, orangeTree: 1, palmTree: 1, cactus: 1, pumpkinPatch: 1, teaBush: 1, yukimi: 3, hokora: 3, sakeBarrels: 3, shishiodoshi: 3, sweetsShop: 3, lighthouse: 3, gazebo: 3, fountain: 3, swing: 3, cafe: 3, flowerShop: 3, bookshop: 3, beehive: 3, clockTower: 5, greenhouse: 5, carousel: 5, ferrisWheel: 5, hotAirBalloon: 5, treehouse: 5, goldenPavilion: 15, dragonGate: 15, moonGate: 15, cloudTorii: 15, sakuraGiant: 15, crystalShrine: 15, dragonPillar: 15, armillary: 15,
   shimekazari: 2, hagoita: 3, takoage: 3, etoGoat: 5,
   sausageCart: 5, marbleBoard: 3, balloonBunch: 2, fairBear: 3,
-  goshuinDesk: 3, vowLanterns: 5, pilgrimStone: 6, mermaidPearl: 4, kite: 2, zongzi: 1, dragonBoat: 4, magpieLamp: 3, waterLantern: 2, mooncake: 1, pomelo: 1, jadeRabbit: 3,
+  goshuinDesk: 3, vowLanterns: 5, pilgrimStone: 6, seijinArch: 4, cloudHorse: 5, risshunFuda: 3, umeTree: 4, heartEma: 3, skyAltar: 5, hinaStand: 6, hanamiMat: 4, songkranBowl: 5, sandPagoda: 4, mermaidPearl: 4, kite: 2, zongzi: 1, dragonBoat: 4, magpieLamp: 3, waterLantern: 2, mooncake: 1, pomelo: 1, jadeRabbit: 3,
   redLantern: 2, springCouplet: 2, firecracker: 2, tangerine: 2, rabbitLantern: 3, skyLantern: 3, lionStatue: 5, oniMask: 3, fukumame: 2,
   raise: 1, path: 1, grass: 1, water: 1, rice: 1, tree: 1, bamboo: 1, flower: 1, lamp: 2, rock: 1, stonewall: 1, torii: 2,
   basin: 2, jizo: 2, fox: 2, firefly: 2, pier: 2, city: 3, cybercity: 5, shop: 3, cybershop: 5, saisen: 3,

@@ -21,6 +21,7 @@ Object.assign(items,{shimekazari:'注連飾',hagoita:'羽子板',takoage:'正月
 // v240 農曆新年 and 節分: found only in the 春節廟會 draw, the lion dance, 春節籤, sky lanterns and the oni of 節分.
 // v245 廟口: prizes from the stalls' games, the sausage stand's dice and the procession.
 Object.assign(items,{mermaidPearl:'人魚之珠'});
+Object.assign(items,{seijinArch:'成人之日花門',cloudHorse:'雲馬',risshunFuda:'立春大吉門札',umeTree:'梅樹',heartEma:'心形繪馬架',skyAltar:'天公燈座',hinaStand:'雛人形段飾',hanamiMat:'花見席',songkranBowl:'潑水銀缽',sandPagoda:'沙塔'});
 Object.assign(items,{goshuinDesk:'朱印帖台',vowLanterns:'百燈架',pilgrimStone:'百日參拜石'});
 Object.assign(items,{kite:'風箏',zongzi:'粽子',dragonBoat:'龍舟',magpieLamp:'鵲橋燈',waterLantern:'水燈',mooncake:'月餅',pomelo:'柚子',jadeRabbit:'玉兔'});
 Object.assign(items,{sausageCart:'香腸攤車',marbleBoard:'彈珠台',balloonBunch:'氣球串',fairBear:'大熊娃娃'});

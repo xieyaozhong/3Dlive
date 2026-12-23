@@ -1,5 +1,7 @@
 // v248 歲時: the 24 solar terms and the year's festivals after the new year — 清明, 端午, 七夕, 中元, 中秋.
 // Times are Taiwan time (UTC+8). Solar terms: 中央氣象署 / 臺北市立天文館 2026 and 2027 曆象表.
+// v305 fills January to April: 成人の日 (1/11, the second Monday), 送神 (臘月廿四, 1/31) and 接神 (正月初四, 2/9), 立春 (2/4), the plum
+// season, 情人節 and 天公生 (正月初九), which fall on the same 2/14, 雛祭 (3/3), the cherry season and Songkran (4/13–15).
 // Festival days: 香港天文台 2027 公曆與農曆對照表 (端午 6/9, 七夕 8/8, 中元 8/16, 中秋 9/15) and 清明 4/5.
 import * as C from './core.js';
 
@@ -22,15 +24,30 @@ export function termAt(now) {
 }
 // Festival windows: a day or two either side of the day itself.
 export const FESTS = {
+  seijin: { name: '成人之日', from: TW(2027, 1, 9), to: TW(2027, 1, 12) },
+  songshen: { name: '送神', from: TW(2027, 1, 31), to: TW(2027, 2, 1) },
+  plum: { name: '梅花季', from: TW(2027, 2, 1), to: TW(2027, 3, 11) },
+  risshun: { name: '立春', from: TW(2027, 2, 4), to: TW(2027, 2, 5) },
+  jieshen: { name: '接神', from: TW(2027, 2, 9), to: TW(2027, 2, 10) },
+  valentine: { name: '情人節', from: TW(2027, 2, 13), to: TW(2027, 2, 15) },
+  tiangong: { name: '天公生', from: TW(2027, 2, 14), to: TW(2027, 2, 15) },
+  hina: { name: '雛祭', from: TW(2027, 2, 27), to: TW(2027, 3, 4) },
+  hanami: { name: '賞櫻', from: TW(2027, 3, 20), to: TW(2027, 4, 3) },
   qingming: { name: '清明', from: TW(2027, 4, 3), to: TW(2027, 4, 7) },
+  songkran: { name: '潑水節', from: TW(2027, 4, 13), to: TW(2027, 4, 16) },
   duanwu: { name: '端午', from: TW(2027, 6, 7), to: TW(2027, 6, 10), egg: [TW(2027, 6, 9, 11), TW(2027, 6, 9, 13)] },
   qixi: { name: '七夕', from: TW(2027, 8, 7), to: TW(2027, 8, 9) },
   zhongyuan: { name: '中元', from: TW(2027, 8, 14), to: TW(2027, 8, 18) },
   zhongqiu: { name: '中秋', from: TW(2027, 9, 13), to: TW(2027, 9, 17) },
 };
 export const festOn = (k, now) => now >= FESTS[k].from && now < FESTS[k].to;
-// What can be done: [festival, daily count, faith, block (first of the day)]
+// What can be done: [festival, daily count, faith, block (first of the day), true when the block comes once a festival]
 export const ACTS = {
+  bow: ['seijin', 1, 20, 'seijinArch', true], sendoff: ['songshen', 1, 30, 'cloudHorse'], welcome: ['jieshen', 1, 50, null],
+  fuda: ['risshun', 1, 20, 'risshunFuda'], plum: ['plum', 1, 8, 'umeTree', true],
+  heart: ['valentine', 3, 10, 'heartEma', true], sky: ['tiangong', 1, 40, 'skyAltar'],
+  doll: ['hina', 1, 15, 'hinaStand', true], petal: ['hanami', 3, 6, 'hanamiMat', true],
+  splash: ['songkran', 3, 10, 'songkranBowl', true], sand: ['songkran', 1, 20, 'sandPagoda', true], bathe: ['songkran', 1, 20, null],
   kite: ['qingming', 3, 10, 'kite'], sweep: ['qingming', 1, 20, null],
   boat: ['duanwu', 3, 12, 'dragonBoat'], zongzi: ['duanwu', 1, 15, 'zongzi'], egg: ['duanwu', 1, 50, null],
   bridge: ['qixi', 1, 30, 'magpieLamp'],
@@ -38,22 +55,31 @@ export const ACTS = {
   bbq: ['zhongqiu', 3, 12, 'pomelo'], moon: ['zhongqiu', 1, 30, 'jadeRabbit'],
 };
 export const QIXI_SEND = 10, QIXI_GIFT = 20;
-export const BLOCKS = ['kite', 'zongzi', 'dragonBoat', 'magpieLamp', 'waterLantern', 'mooncake', 'pomelo', 'jadeRabbit'];
+export const BLOCKS = ['kite', 'zongzi', 'dragonBoat', 'magpieLamp', 'waterLantern', 'mooncake', 'pomelo', 'jadeRabbit', 'seijinArch', 'cloudHorse', 'risshunFuda', 'umeTree', 'heartEma', 'skyAltar', 'hinaStand', 'hanamiMat', 'songkranBowl', 'sandPagoda'];
+const DID = { bow: '祝賀', sendoff: '送神', welcome: '接神', fuda: '門札', plum: '賞梅', heart: '心願繪馬', sky: '拜天公', doll: '看雛人形', petal: '接花瓣', splash: '潑水', sand: '堆沙塔', bathe: '淨水' };
 const addFaith = (p, n) => { p.faith = Math.min(1000000, Math.max(0, (p.faith || 0) + n)); };
 const give = (p, k) => { p.inventory = { ...(p.inventory || {}), [k]: (p.inventory?.[k] || 0) + 1 }; };
 const today = (p, now) => { const d = C.day(now); if (p.fest2?.day !== d) p.fest2 = { day: d, n: {} }; return p.fest2; };
 export function act(p, k, now) {
   const a = ACTS[k]; C.ensure(a, '沒有這個節慶活動');
-  const [fest, daily, faith, block] = a;
+  const [fest, daily, faith, block, once] = a;
   C.ensure(festOn(fest, now), FESTS[fest].name + '還沒到，或已經過了');
   if (k === 'egg') { const [s, e] = FESTS.duanwu.egg; C.ensure(now >= s && now < e, '立蛋要在端午正午（11 點到 13 點）'); }
   const t = today(p, now), n = t.n[k] || 0;
-  C.ensure(n < daily, '今天的' + ({ kite: '風箏', sweep: '掃墓', boat: '龍舟加油', zongzi: '粽子', egg: '立蛋', bridge: '鵲橋祈願', lantern: '水燈', pudu: '普渡', bbq: '烤肉', moon: '賞月' }[k]) + '已經做過了');
+  C.ensure(n < daily, '今天的' + (DID[k] || { kite: '風箏', sweep: '掃墓', boat: '龍舟加油', zongzi: '粽子', egg: '立蛋', bridge: '鵲橋祈願', lantern: '水燈', pudu: '普渡', bbq: '烤肉', moon: '賞月' }[k]) + '已經做過了');
   t.n[k] = n + 1; addFaith(p, faith);
   const items = [];
-  if (block && n === 0) { give(p, block); items.push(block); }
+  const year = new Date(FESTS[fest].from + 8 * 3600000).getUTCFullYear();
+  if (block && n === 0 && !(once && p.festGot?.[k] === year)) { give(p, block); items.push(block); if (once) p.festGot = { ...(p.festGot || {}), [k]: year }; }
+  if (k === 'sendoff') p.sentOff = year;
   if (k === 'moon') { give(p, 'mooncake'); items.push('mooncake'); }
   return { k, fest, faith, items, left: daily - n - 1 };
+}
+// 接神: the main deity comes back from its report in heaven with a letter — a warmer one for players who saw it off.
+export function homecoming(p, now) {
+  const year = 2027; if (!p.island || p.godBack === year || now < FESTS.jieshen.from || now >= FESTS.jieshen.from + 5 * 86400000) return null;
+  p.godBack = year; const seen = p.sentOff === year;
+  return { title: '主神從天上回來了', body: seen ? '祂把你這一年的用心一件一件說給天上聽，回程還帶了一點伴手禮。' : '祂報告完這一年的事，平平安安回到神社了。新的一年，也請多多指教。', gift: seen ? { faith: 80, tickets: 1 } : { faith: 40 } };
 }
 // 七夕卡: one a day to a friend, who gets faith with it.
 export function qixiCard(p, other, now) {
