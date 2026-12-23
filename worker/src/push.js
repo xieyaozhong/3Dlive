@@ -86,7 +86,7 @@ const signAt = day => { const [y, m, d] = day.split('-').map(Number); return TW(
 export function dueJobs(now, sent) {
   const out = EVENT_PUSH.filter(e => now >= e.at && now < e.at + EVENT_WINDOW && !sent.includes(e.key)).map(e => ({ key: e.key, kind: 'events', title: e.title, body: e.body, tag: e.key }));
   const day = C.day(now), at = signAt(day);
-  if (now >= at && now < at + 3 * 3600000 && !sent.includes('sign-' + day)) out.push({ key: 'sign-' + day, kind: 'sign', day, title: '今天還沒簽到', body: '回森庭看看吧：簽到領信仰值，連續簽到第 7 天有生成券。', tag: 'sign' });
+  if (now >= at && now < at + 3 * 3600000 && !sent.includes('sign-' + day)) out.push({ key: 'sign-' + day, kind: 'sign', day, title: '今天的島', body: '有空就回來走走：簽到會點亮一盞燈籠，累計每 7 天有一張生成券。', tag: 'sign' });
   return out;
 }
 export function nextJobAt(now, sent) {

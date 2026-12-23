@@ -1,5 +1,5 @@
 // v246 成就與稱號. Counts kept from this release on (p.tally), plus things a player already has (friends, the
-// collection book, clothes, staff, islands, sign-in streak, crowns), so long-time players start with credit.
+// collection book, clothes, staff, islands, days signed in, crowns), so long-time players start with credit.
 // Each achievement pays faith once when claimed, and unlocks a title the player can wear in friends' lists.
 import * as C from './core.js';
 
@@ -30,8 +30,8 @@ const LIST = [
   ['offer10', 'island', '供奉者', '供奉主神 10 次', 'offer', 10, '供奉者', 50],
   ['comm30', 'island', '好幫手', '完成島民委託 30 件', 'comm', 30, '島民的好幫手', 120],
   ['isle1', 'island', '拓荒者', '擁有第二座島嶼', 'isles', 1, '拓荒者', 80],
-  ['sign7', 'island', '每日報到', '連續簽到 7 天', 'sign', 7, '每日報到', 50],
-  ['sign30', 'island', '全勤', '連續簽到 30 天', 'sign', 30, '全勤島主', 200],
+  ['sign7', 'island', '每日報到', '累計簽到 7 天', 'sign', 7, '每日報到', 50],
+  ['sign30', 'island', '全勤', '累計簽到 30 天', 'sign', 30, '全勤島主', 200],
   ['fair20', 'fair', '廟口常客', '玩廟口小遊戲 20 局', 'fair', 20, '廟口常客', 80],
   ['dice10', 'fair', '香腸攤熟客', '在香腸攤擲骰子 10 次', 'dice', 10, '骰子王', 50],
   ['triple1', 'fair', '豹子！', '在香腸攤擲出豹子', 'triple', 1, '豹子', 100],
@@ -57,7 +57,7 @@ function have(p, key) {
     case 'wear': return Object.keys(p.wardrobe || {}).length;
     case 'staff': { let n = 0; if (p.island) for (const i of C.shrineAnchors(p.island)) n += (p.island.tiles[i].residents || []).filter(r => C.STAFF[r.role]).length; return n; }
     case 'isles': return (p.isles || []).length + (p.isle2 ? 1 : 0);
-    case 'sign': return Math.max(t.signBest || 0, p.signStreak || 0);
+    case 'sign': return Math.max(t.signBest || 0, p.signTotal || 0);
     case 'spirits': return (p.spiritSeen || []).length;
     case 'mermaid': return p.mermaidSongs || 0;
     default: return t[key] || 0;
@@ -70,7 +70,6 @@ export function tally(p, action, result, now) {
   if (key && !(action === 'riddleAnswer' && !result?.riddle)) t[key] = (t[key] || 0) + (action === 'eventDraw' || action === 'draw' ? Math.max(1, Number(result?.drawn?.length || result?.draws?.length || 1)) : 1);
   if (result?.together) t.together = (t.together || 0) + 1;
   if (result?.dice?.result === 'triple') t.triple = (t.triple || 0) + 1;
-  if ((p.signStreak || 0) > (t.signBest || 0)) t.signBest = p.signStreak;
   const seen = new Set(p.achSeen || []), fresh = [];
   for (const a of LIST.map(x => ACH[x[0]])) if (!seen.has(a.id) && done(p, a)) { seen.add(a.id); fresh.push(a.id); }
   if (fresh.length) p.achSeen = [...seen];

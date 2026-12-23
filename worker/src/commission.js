@@ -25,6 +25,15 @@ const PLEAS = {
   draw: ['聽說商店進了新貨，幫我看看嘛。'],
   photo: ['想把現在的島留下來做紀念。'],
 };
+const THANKS = {
+  worship: ['心裡踏實多了，謝謝你替我去。', '剛才風鈴響了一聲，一定是傳到了。', '你拜得那麼認真，我都看見了。'],
+  friend: ['原來別的島長那樣啊，下次也帶我去！', '朋友收到你的心意，一定很高興。', '聽你說著，好像我也去了一趟。'],
+  offer: ['主神大人剛剛笑了，你有看到嗎？', '供品的香味，連我這裡都聞得到。', '有你惦記著，祂就不寂寞了。'],
+  bring: ['就是這個！晚上就能派上用場。', '你怎麼知道我想要這個顏色？', '我會好好用的，改天請你喝茶。'],
+  place: ['擺在那裡剛剛好，像本來就在一樣。', '孩子們一看到就圍過去了。', '島上又好看了一點。'],
+  draw: ['讓我也沾沾手氣！', '聽到籤筒的聲音，心情就好起來了。', '不管抽到什麼，都是緣分。'],
+  photo: ['這張我要貼在牆上。', '把今天留下來了，真好。', '原來從那裡看過來，島這麼漂亮。'],
+};
 const pick = (a, rnd) => a[rnd.int(0, a.length)];
 const usable = k => Object.hasOwn(C.items, k) && I2.TAKEABLE.has(k) && !['grass', 'path', 'water', 'rice', 'raise'].includes(k);
 
@@ -91,7 +100,7 @@ function find(p, id) { const c = (p.comm?.list || []).find(x => x.id === id); C.
 export function claim(p, id, now, rnd) {
   const c = find(p, id); C.ensure(c.done, '委託還沒完成'); C.ensure(!c.claimed, '已經道過謝了');
   c.claimed = true; p.comm.total = (p.comm.total || 0) + 1;
-  const out = { id, name: c.by.name, faith: c.faith, items: [], tickets: 0, bonus: 0 };
+  const lines = THANKS[c.kind] || ['謝謝你！'], out = { id, name: c.by.name, thanks: lines[(p.comm.total + lines.length) % lines.length], faith: c.faith, items: [], tickets: 0, bonus: 0 };
   if (rnd.int(0, 100) < 30) { const item = pick(C.pools[1].items.filter(usable), rnd); p.inventory = { ...p.inventory, [item]: (p.inventory?.[item] || 0) + 1 }; out.items.push({ item, quantity: 1 }); }
   const today = C.day(now), mine = p.comm.list.filter(x => x.day === today);
   if (c.day === today && mine.length >= BOARD && mine.every(x => x.claimed) && p.comm.cleared !== today) { p.comm.cleared = today; out.bonus = 50; }
@@ -106,6 +115,7 @@ export function view(p, now) {
   const today = C.day(now);
   return { list: (p.comm?.list || []).filter(c => c.day === today || (c.done && !c.claimed)).map(c => ({ id: c.id, by: { id: c.by.id || c.by.name, name: c.by.name, kind: c.by.kind, kindName: I2.KINDS[c.by.kind]?.name || '', side: c.by.side || null }, kind: c.kind, item: c.item || null, need: c.need, have: c.have, faith: c.faith, text: KINDS[c.kind].text(c.need, c.item), plea: c.plea, done: c.done, claimed: c.claimed, carry: c.kind === 'bring' ? p.inventory?.[c.item] || 0 : undefined })), total: p.comm?.total || 0, next: EVERY - (p.comm?.total || 0) % EVERY, cleared: p.comm?.cleared === today };
 }
+export function count(p, now) { const today = C.day(now), l = (p.comm?.list || []).filter(c => c.day === today); return { done: l.filter(c => c.done).length, thanked: l.filter(c => c.claimed).length, all: BOARD }; }
 export function ready(p, now) { const today = C.day(now); return (p.comm?.list || []).filter(c => (c.day === today || c.done) && c.done && !c.claimed).length; }
 export function openKinds(p, now) { const today = C.day(now); return [...new Set((p.comm?.list || []).filter(c => c.day === today && !c.done).map(c => c.kind))]; }
 // Emulator tests only: today's board of the given kinds, e.g. 'bring:lamp'.

@@ -67,7 +67,7 @@ export class World extends DurableObject {
         joined: one(`SELECT COALESCE(SUM(json_extract(data, '$.eventGift') = ?), 0) AS event, COALESCE(SUM(json_extract(data, '$.santaDay') IS NOT NULL), 0) AS santa,
           COALESCE(SUM(json_extract(data, '$.nyFortuneDay') IS NOT NULL), 0) AS hatsumode, COALESCE(SUM(COALESCE(json_extract(data, '$.comm.total'), 0) > 0), 0) AS comm,
           COALESCE(SUM(COALESCE(json_array_length(data, '$.emas'), 0) > 0), 0) AS ema, COALESCE(SUM(json_extract(data, '$.weekWork.week') = ?), 0) AS stage,
-          COALESCE(SUM(COALESCE(json_extract(data, '$.signStreak'), 0) >= 7), 0) AS streak7, COALESCE(SUM(json_extract(data, '$.oni.n') IS NOT NULL), 0) AS oni,
+          COALESCE(SUM(COALESCE(json_extract(data, '$.signTotal'), 0) >= 7), 0) AS streak7, COALESCE(SUM(json_extract(data, '$.oni.n') IS NOT NULL), 0) AS oni,
           COALESCE(SUM(json_extract(data, '$.redDay') IS NOT NULL), 0) AS red, COALESCE(SUM(json_extract(data, '$.lionDay') IS NOT NULL), 0) AS lion,
           COALESCE(SUM(COALESCE(json_array_length(data, '$.skyLanterns'), 0) > 0), 0) AS lantern FROM players`, eventId || '', week),
       }),
@@ -215,7 +215,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 303, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 304, configured: !!env.FIREBASE_PROJECT_ID });
     const inv = /^\/i\/([A-Fa-f0-9]{12})\/?$/.exec(url.pathname);
     if (inv && (request.method === 'GET' || request.method === 'HEAD')) return invitePage(inv[1].toUpperCase(), await env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' }).invite(inv[1].toUpperCase()));
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
