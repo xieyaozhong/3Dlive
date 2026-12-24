@@ -150,6 +150,8 @@ function guestView(p, now) {
     const emote = A.liveEmote(live.emote, now);
     return { ...e, tile: live.tile ?? e.tile, t: live.t, look: live.look || e.look, title: live.title ?? e.title, kind: live.tile !== e.tile ? 'walk' : e.kind, ...(live.used ? { used: live.used } : {}), ...(emote ? { emote } : {}) };
   });
+  // v319: friends who walked over the bridge are here too, as long as they keep walking about
+  for (const [k, l] of Object.entries(p.guestLive || {})) if (l.walk && now - l.t < 45000 && p.friendIds.includes(k) && !present.some(e => e.uid === k)) present.push({ uid: k, name: l.name || '好友', title: l.title, kind: 'walk', t: l.t, tile: l.revision === p.revision ? l.tile : null, look: l.look, walk: true });
   const seen = p.guestsSeen || 0, unseen = new Set(log.filter(e => e.t > seen && e.kind !== 'leave').map(e => e.uid)).size;
   return { present, log: log.slice(0, 30), unseen, now };
 }
@@ -209,7 +211,7 @@ function syncVisit(db, uid, d, now) {
   const em = A.liveEmote(live[uid]?.emote, now);
   live[uid] = { tile: at, t: now, revision: host.revision, look: W.publicLook(p), title: A.titleOf(p), ...(used ? { used } : {}), ...(em ? { emote: em } : {}) }; host.guestLive = live;
   db.put(p); db.put(host);
-  return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now).present.filter(e => e.uid !== uid), hostTitle: A.titleOf(host), hostEmote: A.liveEmote(host.hostEmote, now) } };
+  return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, from: ss.at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now).present.filter(e => e.uid !== uid), hostTitle: A.titleOf(host), hostEmote: A.liveEmote(host.hostEmote, now) } };
 }
 // Server clock and authoritative island tiles determine fire outcomes. No client can edit a friend's island.
 function settlePlayerFire(p,now){const before=C.fireTag(p.island),burned=C.fireSettle(p.island,now);if(burned.length)L.syncLedger(p);return {burned,changed:before!==C.fireTag(p.island)}}
@@ -279,6 +281,14 @@ export function handle(db, auth, d, now, rnd) {
   if (['fireSync','fireStrike','fireExtinguish'].includes(action)) return fireAction(db,uid,d,now,rnd,pub);
   if (action === 'visitSync') return syncVisit(db, uid, d, now);
   if (action === 'guestSync') { const p = read(uid); return { guests: guestView(p, now) }; }
+  // v319 散步: someone who walked over the bridge is seen on the island they walk about on. No visit begins, nothing is rewarded.
+  if (action === 'stroll') {
+    const p = read(uid), o = read(String(d.uid || '')); C.ensure(o.island && (p.links || []).some(l => l.uid === o.uid) && (o.links || []).some(l => l.uid === uid), '你們的島沒有連在一起');
+    const live = o.guestLive || {};
+    if (d.leave) { if (!live[uid]?.walk) return { stroll: false }; delete live[uid]; }
+    else { const gr = C.graph(o.island.tiles), tile = Number.isInteger(d.at) && gr.nodes.has(d.at) ? d.at : live[uid]?.tile ?? C.spawn(o.island.tiles); live[uid] = { ...(live[uid] || {}), tile, t: now, revision: o.revision, look: W.publicLook(p), title: A.titleOf(p), name: p.name, walk: true }; }
+    o.guestLive = live; db.put(o); return { stroll: true };
+  }
 
   // v290 連島: the linked friends' islands, read-only and light (no player state is sent back).
   if (action === 'linkIslands') { const p = db.get(uid); C.ensure(p, '請先登入'); return { linkIslands: LK.islands(p, db, W.publicLook, o => I2.linkView(o, now)) }; }
@@ -819,13 +829,16 @@ export function handle(db, auth, d, now, rnd) {
     case 'visit': {
       C.ensure(p.friendIds.includes(other.uid) && other.friendIds.includes(uid) && other.island, '好友尚未生成島嶼或未接受邀請');
       settlePlayerFire(other,now);
-      const at = C.spawn(other.island.tiles);
-      C.ensure(at >= 0, '好友島嶼沒有可通行的參道');
+      const from = C.spawn(other.island.tiles);
+      C.ensure(from >= 0, '好友島嶼沒有可通行的參道');
+      // v319: whoever has walked over the bridge between two linked islands comes in where they stand, with that walk behind them.
+      let at = from, walked = 0;
+      if (Number.isInteger(d.at) && (p.links || []).some(l => l.uid === other.uid)) { const far = C.distances(C.graph(other.island.tiles), from).get(d.at); if (Number.isInteger(far) && far > 0) { at = d.at; walked = far * 350 + 400; } }
       if (p.session?.owner && p.session.owner !== other.uid) { const previous = db.get(p.session.owner); if (previous) { guestEvent(previous, p, 'leave', {}, now); write(previous); } }
-      p.session = { id: id(), owner: other.uid, revision: other.revision, at, entered: now, liveAt: at, liveTime: now };
+      p.session = { id: id(), owner: other.uid, revision: other.revision, at: from, entered: now - walked, liveAt: at, liveTime: now };
       p.ritual = null;
       I2.settle(other, now, rnd); X.meetShrines(p, other.island);
-      result.visit = { uid: other.uid, name: other.name, title: A.titleOf(other), island: other.island, works: D.bestWorks(other), lanterns: LN.shown(other, now), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
+      result.visit = { uid: other.uid, name: other.name, title: A.titleOf(other), island: other.island, works: D.bestWorks(other), lanterns: LN.shown(other, now), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, from, ...(walked ? { walked } : {}), session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
       if (P.wants(other, 'visits') && now - (other.lastAction || 0) > 90000) { other.pushVisit = Object.fromEntries(Object.entries(other.pushVisit || {}).filter(([, t]) => now - t < 3 * 3600000)); if (!other.pushVisit[uid]) { other.pushVisit[uid] = now; notify(other, 'visits', p.name + ' 來拜訪你的神社了', '回島上打個招呼，或看看他留下了什麼。', 'visit-' + uid); } }
       guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p), title: A.titleOf(p)}; write(other);
       break;

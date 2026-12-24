@@ -1,6 +1,6 @@
 
 'use strict';
-const RELEASE=318;
+const RELEASE=319;
 const PREFIX='moriniwa-pwa-';
 const CACHE=PREFIX+'v'+RELEASE;
 // v303: portraits and the 3D engine have the version in their address, so they are kept when the game is updated.
@@ -15,7 +15,7 @@ const SIGNIN=['app','auth'].map(k=>'https://www.gstatic.com/firebasejs/10.14.1/f
 const HTML={'content-type':'text/html; charset=utf-8'},JS={'content-type':'text/javascript; charset=utf-8'};
 const SHELL=asset('island.html');
 const OFFLINE_HTML='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森庭離線</title><body style="background:#162a29;color:#eee9d9;font:16px system-ui;padding:32px"><h1>森庭 MORINIWA</h1><p>尚未下載完整遊戲。請連線後重新開啟；原本的島嶼存檔不會被刪除。</p><button onclick="location.reload()">重新連線</button></body></html>';
-const core=['manifest.webmanifest?v=318','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
+const core=['manifest.webmanifest?v=319','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
 const optional=['city-roster','cityGuard','net','royalGuardian','skyTransit','trade'].map(k=>'portraits/kami-'+k+'.webp.b64?v=135').concat(['sea','water','rice','harvest','mountain','forest','plain'].map(k=>'portraits/kami-'+k+'.webp?v=103'),'vendor/halls.js?v=317');
 async function fetchTimed(request,ms=9000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:c.signal})}finally{clearTimeout(timer)}}
 // The time limit covers the whole answer. A page whose download stalled half-way used to be waited for without end.
