@@ -256,7 +256,14 @@ export function handle(db, auth, d, now, rnd) {
       for (const m of I2.folkLetters(existing)) { existing._migrated = true; M.deliver(existing, m, '島民', 'f' + rnd.hex(8), now, { kind: 'admin' }); }
       const godLetter = F2.homecoming(existing, now); if (godLetter) { existing._migrated = true; M.deliver(existing, godLetter, '主神', 'g' + rnd.hex(8), now, { kind: 'admin' }); }
       const sign = X.signIn(existing, now, rnd); if (sign) LN.light(existing, now); if (existing.island) { const had = existing.lan?.circle; if (LN.circle(existing, near, now).circle !== had) existing._migrated = true; }
-      if (sign) { existing._migrated = true; stat(db, now, 'dau'); } if (X.dexUpdate(existing, now)) existing._migrated = true; if (seenLooks(existing)) existing._migrated = true; const gift = existing._gift; delete existing._gift; if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}), ...(weekPrize ? { weekPrize } : {}), ...(popPrize ? { popPrize } : {}) }; }
+      if (sign) { existing._migrated = true; stat(db, now, 'dau'); } if (X.dexUpdate(existing, now)) existing._migrated = true; if (seenLooks(existing)) existing._migrated = true; const gift = existing._gift; delete existing._gift;
+      // v313: opening the game used to take two requests, this one and then 'home'. A page that says so gets both at once.
+      if (d.home) {
+        const host = existing.session?.owner ? db.get(existing.session.owner) : null;
+        if (host) { guestEvent(host, existing, 'leave', {}, now); db.put(host); }
+        invalidateSession(existing); existing.lastAction = now; if (Number.isInteger(d.client) && d.client > 0 && d.client < 100000) existing.client = d.client; existing._migrated = true;
+      }
+      if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(d.home ? { homed: true } : {}), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}), ...(weekPrize ? { weekPrize } : {}), ...(popPrize ? { popPrize } : {}) }; }
     let code = null;
     for (let j = 0; j < 8 && !code; j++) { const c = rnd.hex(6).toUpperCase(); if (!db.getCode(c)) code = c; }
     C.ensure(code, '好友代碼建立失敗');

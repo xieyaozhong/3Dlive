@@ -6,6 +6,7 @@ import * as M from './mail.js';
 import * as C from './core.js';
 import * as Soc from './social.js';
 import * as P from './push.js';
+import * as PF from './perf.js';
 
 const fail = msg => { throw Object.assign(new Error(msg), { code: 'failed-precondition' }); };
 const LOG_KEEP = 60;
@@ -27,7 +28,7 @@ function stats(db, now) {
   const dayStart = Date.parse(C.day(now) + 'T00:00:00+08:00'), ev = C.activeEvent(now), raw = db.stats ? db.stats(dayStart, now - 7 * 86400000, ev?.id, Soc.weekKey(now)) : { base: {}, blocks: [], clients: [], joined: {} };
   const all = db.getMeta('stats') || {}, days = [];
   for (let k = 13; k >= 0; k--) { const d = C.day(now - k * 86400000); days.push({ day: d, ...(all[d] || {}) }); }
-  return { at: now, ...raw.base, days, today: all[C.day(now)] || {}, blocks: raw.blocks.filter(b => !NOT_BLOCKS.has(b.o) && C.items[b.o]).slice(0, 15).map(b => ({ item: b.o, name: C.items[b.o], n: b.n })), clients: raw.clients, joined: raw.joined, event: ev ? { id: ev.id, name: ev.name } : null, queue: (db.getMeta('pushQueue') || []).reduce((n, j) => n + j.uids.length, 0) };
+  return { at: now, ...raw.base, days, today: all[C.day(now)] || {}, blocks: raw.blocks.filter(b => !NOT_BLOCKS.has(b.o) && C.items[b.o]).slice(0, 15).map(b => ({ item: b.o, name: C.items[b.o], n: b.n })), clients: raw.clients, perf: PF.view(db, now), joined: raw.joined, event: ev ? { id: ev.id, name: ev.name } : null, queue: (db.getMeta('pushQueue') || []).reduce((n, j) => n + j.uids.length, 0) };
 }
 export function handleAdmin(db, auth, d, now, rnd, extra = {}) {
   if (!auth || auth.provider !== 'google.com') fail('請使用 Google 帳號登入');

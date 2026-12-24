@@ -5,6 +5,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { handle, GameError, playerView } from './game.js';
 import { handleAdmin, isAdmin, admins } from './admin.js';
 import * as P from './push.js';
+import * as PF from './perf.js';
 import * as A from './achieve.js';
 import * as C from './core.js';
 import { grantPending } from './mail.js';
@@ -167,7 +168,9 @@ export class World extends DurableObject {
     try {
       return { ok: true, data: this.ctx.storage.transactionSync(() => {
         const admin = String(data?.action || '').startsWith('admin');
+        const perf = data?.perf; if (data && typeof data === 'object') delete data.perf;
         const out = admin ? { ...handleAdmin(this.db, auth, data, now, rnd, extra), player: playerView(this.db, auth.uid, now) } : handle(this.db, auth, data, now, rnd);
+        if (perf && !admin) try { PF.note(this.db, perf, data.client, now, this.perfSeen ||= new Map(), auth.uid); } catch (e) { console.warn('perf', e && e.message); } // v313
         if (out.player && out.player.uid === auth.uid && isAdmin(this.db, auth.uid)) out.player.admin = true;
         return out;
       }) };
@@ -215,7 +218,7 @@ export default {
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 312, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 313, configured: !!env.FIREBASE_PROJECT_ID });
     const inv = /^\/i\/([A-Fa-f0-9]{12})\/?$/.exec(url.pathname);
     if (inv && (request.method === 'GET' || request.method === 'HEAD')) return invitePage(inv[1].toUpperCase(), await env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' }).invite(inv[1].toUpperCase()));
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
@@ -249,7 +252,9 @@ export default {
     if (emulator && request.headers.get('x-test-clock')) data._testClock = Number(request.headers.get('x-test-clock')); // game time only; sign-in keeps real time
     const testNow = emulator ? Number(request.headers.get('x-test-now')) : NaN;
     const now = Number.isFinite(testNow) && testNow > 0 ? testNow : Date.now();
-    const bearer = /^Bearer (.+)$/.exec(request.headers.get('authorization') || '')?.[1];
+    // v313: the first request of a visit carries its token in the body, which spares the browser the extra permission request.
+    const inBody = typeof data?.idToken === 'string' ? data.idToken : ''; if (data && typeof data === 'object') delete data.idToken;
+    const bearer = /^Bearer (.+)$/.exec(request.headers.get('authorization') || '')?.[1] || inBody;
     let auth;
     try { auth = bearer ? await verifyIdToken(bearer, env, now) : null; }
     catch (e) { console.error(e.message); return reply({ error: '登入服務暫時無法連線，請稍後重試' }, 503); }
