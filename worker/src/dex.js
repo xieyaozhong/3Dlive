@@ -16,7 +16,7 @@ export const CATS = {
   shrines: { name: '神社', all: p => [...SHRINES, ...OLD_SHRINES.filter(k => p?.dex?.shrines?.includes(k))] },
   items: { name: '物塊', all: () => Object.keys(C.items).filter(k => !GROUND.has(k)) },
   wear: { name: '衣飾', all: () => Object.keys(W.WEAR) },
-  kami: { name: '神明', all: () => [...Object.keys(G.BASES), ...Object.keys(G.EXTRA)] },
+  kami: { name: '神明', all: () => [...Object.keys(G.BASES), ...Object.keys(G.EXTRA), 'raijin'] }, // v320: the thunder god counts too
   visitors: { name: '奇遇', all: () => Object.keys(VISITORS) },
   staff: { name: '神職', all: () => Object.keys(C.STAFF) },
   isle: { name: '島民', all: () => Object.keys(ISLE_KINDS) },
@@ -71,7 +71,7 @@ export function view(p) {
   }
   out.shrines.own = p.shrineOwn || [];
   out.visitors.names = VISITORS; out.isle.names = Object.fromEntries(Object.entries(ISLE_KINDS).map(([k, v]) => [k, v.name])); out.staff.names = Object.fromEntries(Object.entries(C.STAFF).map(([k, v]) => [k, v.name]));
-  out.kami.bases = Object.fromEntries(out.kami.all.map(k => [k, G.BASES[k] ? k : G.EXTRA[k]]));
+  out.kami.bases = Object.fromEntries(out.kami.all.map(k => [k, G.BASES[k] ? k : G.EXTRA[k] || 'mountain']));
   return out;
 }
 export function claim(p, cat, j) {

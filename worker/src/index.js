@@ -211,14 +211,14 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : (allowed[0] || ''),
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome, x-test-comm, x-test-admin, x-test-pushtick, x-test-use' : ''),
+      'Access-Control-Allow-Headers': 'authorization, content-type' + (emulator ? ', x-test-now, x-test-omen, x-test-gift, x-test-invite, x-test-wander, x-test-yokai, x-test-kguest, x-test-parley, x-test-sky, x-test-seabed, x-test-hidden, x-test-family, x-test-isle2, x-test-incident, x-test-life, x-test-outcome, x-test-comm, x-test-admin, x-test-pushtick, x-test-use' : ''),
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
     };
     const reply = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json; charset=utf-8' } });
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 319, configured: !!env.FIREBASE_PROJECT_ID });
+    if (url.pathname === '/' && request.method === 'GET') return reply({ ok: true, service: 'moriniwa', rules: 320, configured: !!env.FIREBASE_PROJECT_ID });
     const inv = /^\/i\/([A-Fa-f0-9]{12})\/?$/.exec(url.pathname);
     if (inv && (request.method === 'GET' || request.method === 'HEAD')) return invitePage(inv[1].toUpperCase(), await env.WORLD.get(env.WORLD.idFromName('world'), { locationHint: 'apac' }).invite(inv[1].toUpperCase()));
     if (url.pathname !== '/game' || request.method !== 'POST') return reply({ error: '找不到' }, 404);
@@ -231,6 +231,7 @@ export default {
 
     if (data && typeof data === 'object') { for (const k of Object.keys(data)) if (k.startsWith('_test')) delete data[k]; } // never trust these from a player
     if (emulator && request.headers.get('x-test-gift')) data._testGift = true;
+    if (emulator && request.headers.get('x-test-invite')) data._testInvite = String(request.headers.get('x-test-invite')).slice(0, 4);
     if (emulator && request.headers.get('x-test-wander')) data._testWanderChance = Number(request.headers.get('x-test-wander'));
     if (emulator && request.headers.get('x-test-yokai')) data._testYokaiChance = Number(request.headers.get('x-test-yokai'));
     if (emulator && request.headers.get('x-test-kguest')) data._testKGuest = String(request.headers.get('x-test-kguest')).slice(0, 24);

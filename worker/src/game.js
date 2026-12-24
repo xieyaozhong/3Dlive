@@ -22,6 +22,7 @@ import * as G from './kguest.js';
 import * as HC from './homecore.js';
 import * as LK from './links.js';
 import * as LN from './lanterns.js';
+import * as V from './invite.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
@@ -329,7 +330,7 @@ export function handle(db, auth, d, now, rnd) {
   else if (['fairPlay', 'fairDice', 'fairSnack', 'procession', 'emote', 'spirit'].includes(action) && p.session?.owner) other = read(p.session.owner);
 
   // Background manifestation checks have their own limits and never block the player's own taps.
-  if (!['omen', 'observe', 'guests', 'wander', 'lanternSky'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
+  if (!['omen', 'observe', 'guests', 'wander', 'lanternSky', 'metKami'].includes(action)) { C.ensure(now - p.lastAction >= 180, '操作過快，請稍候'); p.lastAction = now; }
   Q.refresh(p, now, rnd);
   // Push messages this action sends; the Durable Object delivers them after the action is saved.
   const notify = (to, kind, title, body, tag) => { if (to && P.wants(to, kind)) (pushOut ||= []).push({ uid: to.uid, kind, title, body, tag: tag || kind }); };
@@ -686,9 +687,13 @@ export function handle(db, auth, d, now, rnd) {
     }
     // v200 主神: offer a block to a shrine's deity; island chores (drain, sweep, light) earn a little faith.
     case 'offer': { C.ensure(!p.session, '請回到自己的島上供奉'); result.offering = D.offer(p, d.i, d.items && typeof d.items === 'object' ? d.items : String(d.item || ''), now, rnd, Array.isArray(d.build) ? d.build : null, Array.isArray(d.stage) ? d.stage : null); K.care(p, d.i, result.offering.count || 1); Q.progress(p, 'offer');
-      if (result.offering.work?.theme) { const a = p.island.tiles[d.i], e = p.deities?.[a?.lore?.name || 'shrine']?.gallery?.[0]; if (e) Soc.recordWork(p, { plot: e.plot, score: e.score, grade: e.grade, theme: e.theme, deity: a.lore?.name || '' }, now); }
+      if (result.offering.work?.theme) { const a = p.island.tiles[d.i], e = p.deities?.[D.keyOf(a)]?.gallery?.[0]; if (e) Soc.recordWork(p, { plot: e.plot, score: e.score, grade: e.grade, theme: e.theme, deity: a.lore?.name || '' }, now); }
       break; }
     case 'gallery': { result.gallery = D.gallery(p, Number(d.i)); break; }
+    // v320 請神入座: who could be asked, and asking. A deity met in passing (the thunder god over a strike) is written down.
+    case 'kamiRoster': { C.ensure(!p.session, '請回到自己的島上'); result.kamiRoster = V.roster(p, Number(d.i), String(d.own || '').slice(0, 24), now); break; }
+    case 'kamiInvite': { C.ensure(!p.session, '請回到自己的島上'); result.kamiInvite = V.invite(p, Number(d.i), d.id, d.own, now, rnd, d._testInvite || ''); break; }
+    case 'metKami': { result.metKami = { id: 'raijin', first: d.id === 'raijin' && X.meetOwn(p, 'raijin') }; break; }
     case 'deityClaim': { C.ensure(!p.session, '請回到自己的島上領取'); result.claimed = D.claim(p, d.all ? 'all' : Array.isArray(d.ids) ? d.ids.map(String).slice(0, 60) : []); break; }
     // 第二島嶼 (v205)
     // 第二島嶼 (v205) and island cores (v206). The isle2* names are kept for pages that have not updated yet.
@@ -877,6 +882,7 @@ export function handle(db, auth, d, now, rnd) {
       if (!notice) { LN.light(p, now, host === p ? null : host); result.lantern = LN.view(p, now); }
       result.together = Soc.together(host, p, w.i, reward, now);
       if (result.together) { const mate = result.together.uid === host.uid ? host : (() => { try { return read(result.together.uid); } catch (e) { return null; } })(); if (mate) { M.deliver(mate, { title: '一起參拜', body: p.name + ' 和你在「' + host.island.tiles[w.i].lore.name + '」一起參拜，兩人結下了緣分。', gift: { faith: result.together.faith } }, p.name, 't' + rnd.hex(8), now, { kind: 'friend', fromUid: p.uid }); write(mate); notify(mate, 'gifts', '一起參拜', p.name + ' 和你一起參拜，兩人結緣，各得 ' + result.together.faith + ' 信仰值。', 'together'); } }
+      if (host !== p && V.livesIn(host.island.tiles[w.i], d.kami)) X.meetOwn(p, d.kami); // v320: whoever has worshipped at a friend's shrine has met its deity
       p.visits = [{ owner: host.uid, name: host.name, shrine: host.island.tiles[w.i].lore.name, at: now, faith: reward.visitor }, ...(p.visits || [])].slice(0, 80);
       if (host !== p && !notice) Soc.popAdd(host, p, now); // v275 人氣神社: only worships that earned a reward count
       if (host !== p) { guestEvent(host, p, 'prayed', { tile: w.at ?? null, shrine: w.i, shrineName: host.island.tiles[w.i].lore.name, faith: reward.owner }, now); write(host); }

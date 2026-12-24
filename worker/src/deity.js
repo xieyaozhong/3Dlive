@@ -23,6 +23,10 @@ const OPPOSITE = { nature: 'tech', tech: 'nature', festive: 'solemn', solemn: 'f
 export const PERSONA = { nature: '溫柔的森羅之神', festive: '愛熱鬧的祭典之神', solemn: '莊嚴的古老之神', water: '沉靜的水鏡之神', stone: '固執的磐石之神', playful: '頑皮的童心之神', tech: '好奇的新時代之神' };
 const TYPE_TASTE = { forest: { nature: 3 }, rice: { nature: 2, festive: 1 }, water: { water: 3 }, sea: { water: 2, playful: 1 }, mountain: { stone: 3 }, plain: { solemn: 3 } };
 const FAMILY_TASTE = { kirizaka: { festive: 1, solemn: 1, stone: 1 }, moai: { stone: 2, solemn: 1 }, olympus: { solemn: 2, stone: 1 }, valhalla: { festive: 1, solemn: 1, stone: 1 }, taiwanTemple: { festive: 2, water: 1 }, alien: { tech: 2, playful: 1 }, stellar: { tech: 2, solemn: 1 }, tenmangu: { solemn: 2, nature: 1 }, hachiman: { solemn: 2, stone: 1 }, onbashira: { nature: 2, stone: 1 }, sengen: { stone: 2, nature: 1 }, benten: { water: 2, festive: 1 }, ebisu: { playful: 2, water: 1 }, tanabata: { festive: 2, playful: 1 }, ookami: { stone: 1, nature: 2 }, cyber: { tech: 3 }, urban: { festive: 2, tech: 1 }, royal: { solemn: 2, festive: 1 }, volcano: { stone: 2, festive: 1 }, sky: { playful: 2, solemn: 1 }, jiufen: { festive: 2, stone: 1 }, inari: { playful: 2, nature: 1 }, lanternFair: { festive: 3 }, foxGates: { playful: 2, festive: 1 } };
+// v320: a deity the player invited keeps its own nature wherever it lives; the taste of the shrine it moves into does not matter.
+const KAMI_TASTE = { sea: { water: 2, playful: 1 }, water: { water: 3 }, mountain: { stone: 3 }, forest: { nature: 3 }, rice: { nature: 2, festive: 1 }, harvest: { festive: 2, nature: 1 }, plain: { solemn: 3 }, trade: { festive: 2, playful: 1 }, royalGuardian: { solemn: 2, stone: 1 }, cityGuard: { tech: 2, solemn: 1 }, net: { tech: 3 }, skyTransit: { playful: 2, tech: 1 }, raijin: { festive: 2, tech: 1 }, makemake: { stone: 2, solemn: 1 }, zeus: { solemn: 2, stone: 1 }, odin: { solemn: 2, festive: 1 }, mazu: { water: 2, festive: 1 }, raihoushin: { tech: 2, playful: 1 }, hoshiwatari: { tech: 2, solemn: 1 }, kiritomoshi: { festive: 2, stone: 1 }, tenjin: { solemn: 2, nature: 1 }, hachimanGod: { solemn: 2, stone: 1 }, takeminakata: { nature: 2, stone: 1 }, sakuya: { nature: 2, stone: 1 }, benzaiten: { water: 2, festive: 1 }, ebisuGod: { playful: 2, water: 1 }, tanabataGod: { festive: 2, playful: 1 }, makami: { nature: 2, stone: 1 }, sumiyoshi: { water: 2, solemn: 1 }, munakata: { water: 2, nature: 1 }, shiotsuchi: { water: 2, stone: 1 }, takaokami: { water: 2, solemn: 1 }, seoritsu: { water: 3 }, toyouke: { nature: 2, festive: 1 }, ukemochi: { nature: 2, playful: 1 }, iwanaga: { stone: 3 }, shirayama: { stone: 2, nature: 1 }, kayano: { nature: 3 }, itakeru: { nature: 3 }, ubusuna: { solemn: 2, nature: 1 }, uzume: { festive: 3 }, omoikane: { tech: 2, solemn: 1 }, sarutahiko: { playful: 2, stone: 1 }, sukunahikona: { playful: 2, water: 1 } };
+// Where the player's dealings with a shrine's deity are kept: by shrine for the one it was made with, by deity for a guest of honour.
+export const keyOf = a => a?.lore?.kami ? '@' + a.lore.kami : a?.lore?.name || 'shrine';
 export const OFFER_DAILY = 30, GIFT_CAP = 60;
 export const CHORES = {
   drain: { name: '排水', faith: 1, cooldown: 0, daily: 30 },
@@ -41,13 +45,13 @@ function hash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.cha
 const ALL = Object.keys(TRAIT_OF).filter(k => !k.startsWith('kami'));
 const GRADE_OF = item => BAD.includes(item) ? -1 : tierOf(item);
 function fresh(a) {
-  const taste = Object.fromEntries(Object.keys(TRAITS).map(t => [t, 0])), seed = hash(a.lore?.name || 'shrine');
-  for (const [t, v] of Object.entries(FAMILY_TASTE[a.complex?.family] || TYPE_TASTE[a.lore?.type] || TYPE_TASTE.plain)) taste[t] += v;
+  const taste = Object.fromEntries(Object.keys(TRAITS).map(t => [t, 0])), seed = hash(keyOf(a));
+  for (const [t, v] of Object.entries((a.lore?.kami && KAMI_TASTE[a.lore.kami]) || FAMILY_TASTE[a.complex?.family] || TYPE_TASTE[a.lore?.type] || TYPE_TASTE.plain)) taste[t] += v;
   taste[Object.keys(TRAITS)[seed % 7]] += 1;
   const fav = ALL[(seed >>> 3) % ALL.length]; let taboo = ALL[(seed >>> 11) % ALL.length]; if (taboo === fav) taboo = ALL[(ALL.indexOf(fav) + 7) % ALL.length];
   return { taste, mood: 0, offered: 0, fav, taboo, known: [], last: 0 };
 }
-function deity(p, a) { p.deities ||= {}; const k = a.lore?.name || 'shrine'; return p.deities[k] ||= fresh(a); }
+function deity(p, a) { p.deities ||= {}; const k = keyOf(a); return p.deities[k] ||= fresh(a); }
 function ranked(taste) { return Object.entries(taste).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0])).map(([t]) => t); }
 // It dislikes the opposite of its main taste, unless that is still one of its two favourites; then whatever it has had least of.
 function dislikeOf(r) { const o = OPPOSITE[r[0]]; return r.slice(0, 2).includes(o) ? r[r.length - 1] : o; }
@@ -58,11 +62,13 @@ function describe(g, faith, i) {
   return { i, trait: r[0], persona: PERSONA[r[0]], likes: r.slice(0, 2), dislike, mood: g.mood, offered: g.offered,
     fav: g.known.includes('fav') ? g.fav : null, taboo: g.known.includes('taboo') ? g.taboo : null, level: lv, best: g.best || 0, works: g.works || 0, gift: { count: lv, rare: rr, epic: e, common: c } };
 }
+// v320: what a deity would be like in this shrine.
+export function nature(p, a, id) { const q = { ...a, lore: { ...a.lore, kami: id } }, g = p.deities?.[keyOf(q)] || fresh(q), r = ranked(g.taste); return { trait: r[0], persona: PERSONA[r[0]], likes: r.slice(0, 2), dislike: dislikeOf(r), offered: g.offered || 0 }; }
 // v206: what a shrine's deity is like, for raising unknown island cores.
-export function profile(p, i) { const a = p.island?.tiles?.[i], g = a ? p.deities?.[a.lore?.name || 'shrine'] || fresh(a) : null, r = g ? ranked(g.taste) : ['solemn']; return { taste: g ? { ...g.taste } : {}, trait: r[0], persona: PERSONA[r[0]], level: level(p.faith || 0), mood: g?.mood || 0 }; }
+export function profile(p, i) { const a = p.island?.tiles?.[i], g = a ? p.deities?.[keyOf(a)] || fresh(a) : null, r = g ? ranked(g.taste) : ['solemn']; return { taste: g ? { ...g.taste } : {}, trait: r[0], persona: PERSONA[r[0]], level: level(p.faith || 0), mood: g?.mood || 0 }; }
 export function view(p, now) {
   const out = {}; reset(p, now);
-  for (const i of (p.island ? C.shrineAnchors(p.island) : [])) { const a = p.island.tiles[i], g = p.deities?.[a.lore?.name || 'shrine']; out[i] = describe(g || fresh(a), p.faith || 0, i); }
+  for (const i of (p.island ? C.shrineAnchors(p.island) : [])) { const a = p.island.tiles[i], g = p.deities?.[keyOf(a)]; out[i] = describe(g || fresh(a), p.faith || 0, i); }
   return { deities: out, offers: { today: p.offerCount || 0, limit: OFFER_DAILY, traits: TRAIT_SETS, bad: BAD, theme: weekTheme(now) }, chores: choreView(p, now), deityGifts: (p.deityGifts || []).map(({ id, item, grade, i }) => ({ id, item, grade, i })) };
 }
 // A pleased deity generates blocks: as many as its 神威 level, graded by that level; they wait at the shrine until tapped.
@@ -158,8 +164,8 @@ export function themeMet(plot, theme, traitOf) {
 }
 const GALLERY = 12;
 // The deity keeps its last twelve stand pieces; its best one is shown to friends who visit.
-export function gallery(p, i) { const a = p.island?.tiles?.[i]; C.ensure(a?.o === 'shrine', '找不到這座神社'); const g = p.deities?.[a.lore?.name || 'shrine']; return (g?.gallery || []).map(w => ({ ...w, plot: w.plot.map(x => x.slice()) })); }
-export function bestWorks(p) { const out = {}; for (const i of p.island ? C.shrineAnchors(p.island) : []) { const g = p.deities?.[p.island.tiles[i].lore?.name || 'shrine']; if (g?.bestWork) out[i] = g.bestWork; } return out; }
+export function gallery(p, i) { const a = p.island?.tiles?.[i]; C.ensure(a?.o === 'shrine', '找不到這座神社'); const g = p.deities?.[keyOf(a)]; return (g?.gallery || []).map(w => ({ ...w, plot: w.plot.map(x => x.slice()) })); }
+export function bestWorks(p) { const out = {}; for (const i of p.island ? C.shrineAnchors(p.island) : []) { const g = p.deities?.[keyOf(p.island.tiles[i])]; if (g?.bestWork) out[i] = g.bestWork; } return out; }
 function readStage(stage) {
   C.ensure(Array.isArray(stage) && stage.length === STAGE_SIDE * STAGE_SIDE, '供台資料不符');
   const plot = stage.map(a => {
@@ -295,7 +301,7 @@ export const STORY = [{ off: 0, lv: 1 }, { off: 3, lv: 1 }, { off: 10, lv: 2 }, 
 export const STORY_FAITH = 20;
 function storyOf(p, i) {
   const a = p.island?.tiles?.[i]; C.ensure(a?.o === 'shrine', '找不到這座神社');
-  const name = a.lore?.name || 'shrine', g = p.deities?.[name] || fresh(a), lv = level(p.faith || 0), read = p.storyRead?.[name] || [];
+  const name = keyOf(a), g = p.deities?.[name] || fresh(a), lv = level(p.faith || 0), read = p.storyRead?.[name] || [];
   return { name, chapters: STORY.map((c, k) => ({ ch: k + 1, open: (g.offered || 0) >= c.off && lv >= c.lv && (g.works || 0) >= (c.works || 0), read: read.includes(k + 1), need: c })), offered: g.offered || 0, works: g.works || 0, level: lv, trait: ranked(g.taste)[0] };
 }
 export function storyView(p) { const out = {}; for (const i of (p.island ? C.shrineAnchors(p.island) : [])) out[i] = storyOf(p, i); return out; }
