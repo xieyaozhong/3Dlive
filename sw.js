@@ -1,6 +1,6 @@
 
 'use strict';
-const RELEASE=316;
+const RELEASE=317;
 const PREFIX='moriniwa-pwa-';
 const CACHE=PREFIX+'v'+RELEASE;
 // v303: portraits and the 3D engine have the version in their address, so they are kept when the game is updated.
@@ -15,8 +15,8 @@ const SIGNIN=['app','auth'].map(k=>'https://www.gstatic.com/firebasejs/10.14.1/f
 const HTML={'content-type':'text/html; charset=utf-8'},JS={'content-type':'text/javascript; charset=utf-8'};
 const SHELL=asset('island.html');
 const OFFLINE_HTML='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森庭離線</title><body style="background:#162a29;color:#eee9d9;font:16px system-ui;padding:32px"><h1>森庭 MORINIWA</h1><p>尚未下載完整遊戲。請連線後重新開啟；原本的島嶼存檔不會被刪除。</p><button onclick="location.reload()">重新連線</button></body></html>';
-const core=['manifest.webmanifest?v=316','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
-const optional=['city-roster','cityGuard','net','royalGuardian','skyTransit','trade'].map(k=>'portraits/kami-'+k+'.webp.b64?v=135').concat(['sea','water','rice','harvest','mountain','forest','plain'].map(k=>'portraits/kami-'+k+'.webp?v=103'));
+const core=['manifest.webmanifest?v=317','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
+const optional=['city-roster','cityGuard','net','royalGuardian','skyTransit','trade'].map(k=>'portraits/kami-'+k+'.webp.b64?v=135').concat(['sea','water','rice','harvest','mountain','forest','plain'].map(k=>'portraits/kami-'+k+'.webp?v=103'),'vendor/halls.js?v=317');
 async function fetchTimed(request,ms=9000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:c.signal})}finally{clearTimeout(timer)}}
 // The time limit covers the whole answer. A page whose download stalled half-way used to be waited for without end.
 async function textTimed(url,ms){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(timer)}}
@@ -27,7 +27,8 @@ function split(html){const m=/name="moriniwa-release" content="(\d+)"/.exec(html
 const gameUrl=v=>asset('game.js?v='+v),pageUrl=v=>asset('island.html?v='+v);
 async function keepPage(cache,at,p){await Promise.all([cache.put(at,new Response(p.page,{headers:HTML})),cache.put(gameUrl(p.release),new Response(p.code,{headers:JS}))])}
 const remote=h=>h===ENGINE||SIGNIN.includes(h);
-function lasting(u){return remote(u.href)||u.origin===ROOT.origin&&u.pathname.startsWith(ROOT.pathname+'portraits/')&&u.searchParams.has('v')}
+// v317: the insides of the shrines (vendor/halls.js) have a version of their own as well, and stay through updates that do not touch them.
+function lasting(u){return remote(u.href)||u.origin===ROOT.origin&&(u.pathname.startsWith(ROOT.pathname+'portraits/')||u.pathname===ROOT.pathname+'vendor/halls.js')&&u.searchParams.has('v')}
 async function keepArt(url,r){const art=await caches.open(ART);await art.put(url,r);if(remote(url))return;const u=new URL(url);for(const k of await art.keys()){const o=new URL(k.url);if(o.pathname===u.pathname&&o.href!==u.href)await art.delete(k)}}
 async function warm(cache,path){try{const url=path.startsWith('https:')?path:asset(path);if(lasting(new URL(url))){if(await (await caches.open(ART)).match(url))return true;const a=await fetchTimed(new Request(url,{mode:'cors',credentials:remote(url)?'omit':'same-origin'}),12000);if(a.ok)await keepArt(url,a);return a.ok}const r=await fetchTimed(new Request(url,{mode:'cors',credentials:'same-origin'}),12000);if(r.ok)await cache.put(url,r);return r.ok}catch(e){return false}}
 // v313: newer Chromes fetch the page themselves while this worker is waking up, and hand that same download to the worker.
