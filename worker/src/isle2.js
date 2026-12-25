@@ -104,6 +104,18 @@ function land(I) { let n = 0; for (const a of I.cells) if (a) n++; return n; }
 function alive(I) { return I.people.filter(x => x.st !== 'gone'); }
 function shore(I, i) { const u = i % M, v = Math.floor(i / M); return NB.some(([du, dv]) => !inside(u + du, v + dv) || !I.cells[at(u + du, v + dv)]); }
 function free(I, i) { const a = I.cells[i]; return !!a && !a.o && (a.t === 'grass' || a.t === 'path'); }
+// v323: houses stand on open ground. A cell is a pit when the land is higher on two sides or more, or on every side where there
+// is land; a house that ends up in one, or already stands in one, is given higher ground.
+const HOMES = new Set(['hut', 'folk', 'teahouse', 'pagoda', 'castle', 'kagura', 'shop', 'stall', 'ramen', 'cybercity', 'cybershop', 'windmill', 'tent', 'shroomHouse', 'yuya']);
+function higher(I, i) { const u = i % M, v = Math.floor(i / M), h = I.cells[i].h; return NB.map(([du, dv]) => { const b = inside(u + du, v + dv) && I.cells[at(u + du, v + dv)]; return b ? (b.h > h ? 1 : 0) : -1; }); }
+function pit(I, i) { const n = higher(I, i), up = n.filter(x => x > 0).length; return up > 1 || up > 0 && !n.includes(0); }
+// The ground beside it comes up too where the step would be too high to walk.
+function lift(I, i) {
+  const a = I.cells[i], h = a.h, u = i % M, v = Math.floor(i / M); while (a.h < 3 && pit(I, i)) a.h++;
+  if (a.h !== h) for (const [du, dv] of NB) { const b = inside(u + du, v + dv) && I.cells[at(u + du, v + dv)]; if (b && b.h < a.h - 1) b.h = a.h - 1; }
+  return a.h !== h;
+}
+function liftHomes(I) { let n = 0; for (let k = 0, m = 1; m && k < 4; k++) { m = 0; for (let i = 0; i < I.cells.length; i++) if (HOMES.has(I.cells[i]?.o) && lift(I, i)) m++; n += m; } return n; }
 function log(I, t, k, text) { if (I._said) I._said.push(text); I.log.push({ t, k, text }); while (I.log.length > LOG) { const v = I.log.filter(e => e.k === 'visit').length > LOG / 3 ? I.log.findIndex(e => e.k === 'visit') : 0; I.log.splice(v, 1); } } // everyday visits make way first, so the bigger events stay readable
 export function cap(I) { return Math.min(POP_CAP, 1 + Math.floor(land(I) / 7)); }
 export function addFaith(p, n) { p.faith = Math.min(C.MAX_FAITH ?? 1000000, p.faith + n); }
@@ -244,7 +256,8 @@ function growOne(I, rnd, t, why = 'core') {
   const lo = Math.max(...hs) - 1, hi = Math.min(...hs) + 1, want = Math.round(2.4 - dist(best) * .22 + (R(rnd) - .5) * 1.4);
   const h = Math.max(1, Math.min(3, Math.max(lo, Math.min(hi, want))));
   I.cells[best] = { h, t: dist(best) <= 1.01 ? 'path' : 'grass', b: I.type };
-  if (why === 'core') seed(I, best, rnd); I.born = (I.born || 0) + 1;
+  for (const [du, dv] of NB) { const j = inside(u + du, v + dv) ? at(u + du, v + dv) : -1; if (j >= 0 && HOMES.has(I.cells[j]?.o)) lift(I, j); }
+  if (why === 'core') seed(I, best, rnd); I.born = (I.born || 0) + 1; if (HOMES.has(I.cells[best].o)) lift(I, best);
   return best;
 }
 function seed(I, i, rnd) {
@@ -274,9 +287,9 @@ function placeBlock(I, item, near, rnd, t) {
   const d = i => near >= 0 ? Math.hypot(i % M - near % M, Math.floor(i / M) - Math.floor(near / M)) : dist(i);
   const order = cells.sort((a, b) => d(a) - d(b) + (R(rnd) - .5) * 1.5);
   if (TERRAIN.has(item)) { const i = order.find(i => !I.cells[i].o && I.cells[i].t !== item && dist(i) > 1.01); if (i === undefined) return false; I.cells[i].t = item; return true; }
-  const fits = i => free(I, i) && dist(i) > 1.01 && (item !== 'pier' || shore(I, i)), i = order.find(i => fits(i) && !byAltar(I, i)) ?? order.find(fits);
+  const fits = i => free(I, i) && dist(i) > 1.01 && (item !== 'pier' || shore(I, i)), home = HOMES.has(item), i = order.find(i => fits(i) && !byAltar(I, i) && !(home && pit(I, i))) ?? order.find(i => fits(i) && !byAltar(I, i)) ?? order.find(fits);
   if (i === undefined) return false;
-  I.cells[i].o = item; return true;
+  I.cells[i].o = item; if (home) lift(I, i); return true;
 }
 
 function score(I, kind) {
@@ -285,7 +298,9 @@ function score(I, kind) {
   return s;
 }
 function hutSpot(I, rnd) {
-  const list = I.cells.map((a, i) => i).filter(i => free(I, i) && dist(i) > 1.01).sort((a, b) => dist(a) - dist(b) + (R(rnd) - .5) * 2.2);
+  // near the core, and rather on level ground than at the foot of a slope
+  const list = I.cells.map((a, i) => i).filter(i => free(I, i) && dist(i) > 1.01), low = new Map(list.map(i => [i, pit(I, i) ? 9 : higher(I, i).filter(x => x > 0).length * .9]));
+  list.sort((a, b) => dist(a) + low.get(a) - dist(b) - low.get(b) + (R(rnd) - .5) * 2.2);
   return list.find(i => !byAltar(I, i)) ?? list[0] ?? -1;
 }
 function nameFor(p, kind, rnd) {
@@ -298,7 +313,7 @@ function arrive(p, I, kind, t, rnd, why) { // why === false: no arrival line (a 
   if (home < 0) return null;
   const x = { id: nextId(I, 'n'), kind, name: nameFor(p, kind, rnd), st: 'ok', home, since: t, next: t + (2 + rnd.int(0, 5)) * HOUR, visits: 0, faith: 0, mood: 60 };
   life(x, t, rnd);
-  I.cells[home].o = 'hut'; I.cells[home].home = x.id;
+  I.cells[home].o = 'hut'; I.cells[home].home = x.id; lift(I, home);
   I.people.push(x); I.lastArrive = t;
   if (why !== false) log(I, t, 'arrive', x.name + '（' + KINDS[kind].name + '）搬到了' + islandName(I) + (why ? '，因為島上有' + why : '') + '。');
   return x;
@@ -642,7 +657,7 @@ function step(p, I, t, rnd) {
   if (I.stock.length) { const keep = []; for (const s of I.stock) if (!placeBlock(I, s, -1, rnd, t)) keep.push(s); I.stock = keep; }
   for (const x of people) {
     if (x.st === 'hurt' && x.until && x.until <= t && !I.incidents.some(n => n.who === x.id)) { x.st = 'ok'; delete x.until; }
-    if (x.home < 0) { const empty = I.cells.findIndex(a => a && a.o === 'hut' && !a.home), j = empty >= 0 ? empty : hutSpot(I, rnd); if (j >= 0) { x.home = j; I.cells[j].o = 'hut'; I.cells[j].home = x.id; log(I, t, 'place', x.name + ' 有了新的小屋。'); } }
+    if (x.home < 0) { const empty = I.cells.findIndex(a => a && a.o === 'hut' && !a.home), j = empty >= 0 ? empty : hutSpot(I, rnd); if (j >= 0) { x.home = j; I.cells[j].o = 'hut'; I.cells[j].home = x.id; lift(I, j); log(I, t, 'place', x.name + ' 有了新的小屋。'); } }
     if (x.carry && x.back <= t) {
       const item = x.carry; delete x.carry; delete x.back;
       if (placeBlock(I, item, x.home, rnd, t)) log(I, t, 'place', x.name + ' 用帶回的「' + C.items[item] + '」' + (item === 'raise' ? '把島嶼擴大了一格。' : '建設了' + islandName(I) + '。'));
@@ -693,6 +708,7 @@ export function settle(p, now, rnd, seen = false) {
     if (now - I.at > CATCH_UP) I.at = now - CATCH_UP;
     const before = I.at; reRow(p, I); syncLink(p, I);
     while (I.at + HOUR <= now) { I.at += HOUR; step(p, I, I.at, rnd); }
+    if (liftHomes(I)) { I.rev = (I.rev || 0) + 1; changed = true; } // houses from before v323, or walled in since
     if (seen) I.seen = now;
     // Islands that were lived on before v308 have had their stories all along.
     if (seen && !I.folk?.k && alive(I).length >= FK.FOLK_MIN && now - (I.made || now) >= 2 * DAY) { folkBegin(p, I, now, rnd, Math.min(170, Math.floor((now - I.made) / DAY) * 7)); I.rev = (I.rev || 0) + 1; changed = true; }

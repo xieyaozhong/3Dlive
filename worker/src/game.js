@@ -23,6 +23,7 @@ import * as HC from './homecore.js';
 import * as LK from './links.js';
 import * as LN from './lanterns.js';
 import * as V from './invite.js';
+import * as R from './roam.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
@@ -141,7 +142,7 @@ function guestEvent(host, guest, kind, extra, now) {
   if (kind === 'leave' && host.guestLive) delete host.guestLive[guest.uid];
   host.guests = [{ uid: guest.uid, name: guest.name, title: A.titleOf(guest), kind, t: now, look: W.publicLook(guest), ...extra }, ...(host.guests || [])].slice(0, GUEST_LOG);
 }
-function guestView(p, now) {
+function guestView(p, now, db) {
   const log = (p.guests || []).filter(e => p.friendIds.includes(e.uid)), latest = new Map();
   for (const e of log) if (!latest.has(e.uid)) latest.set(e.uid, e);
   const present = [...latest.values()].filter(e => { const live = p.guestLive?.[e.uid]; return e.kind !== 'leave' && (live && live.t >= e.t ? now - live.t < 45000 : now - e.t < GUEST_PRESENT_MS); }).map(e => {
@@ -153,6 +154,8 @@ function guestView(p, now) {
   });
   // v319: friends who walked over the bridge are here too, as long as they keep walking about
   for (const [k, l] of Object.entries(p.guestLive || {})) if (l.walk && now - l.t < 45000 && p.friendIds.includes(k) && !present.some(e => e.uid === k)) present.push({ uid: k, name: l.name || '好友', title: l.title, kind: 'walk', t: l.t, tile: l.revision === p.revision ? l.tile : null, look: l.look, walk: true });
+  // v323: the same for everybody who came over by themselves, wherever on the islands they are (see roam.js)
+  if (db) for (const e of R.guests(db, p, now)) if (!present.some(x => x.uid === e.uid)) present.push({ uid: e.uid, name: e.name || '好友', title: e.title, kind: 'walk', t: e.t, tile: e.k[0] === 'm' ? Number(e.k.slice(1)) : null, look: e.look, walk: true });
   const seen = p.guestsSeen || 0, unseen = new Set(log.filter(e => e.t > seen && e.kind !== 'leave').map(e => e.uid)).size;
   return { present, log: log.slice(0, 30), unseen, now };
 }
@@ -212,7 +215,8 @@ function syncVisit(db, uid, d, now) {
   const em = A.liveEmote(live[uid]?.emote, now);
   live[uid] = { tile: at, t: now, revision: host.revision, look: W.publicLook(p), title: A.titleOf(p), ...(used ? { used } : {}), ...(em ? { emote: em } : {}) }; host.guestLive = live;
   db.put(p); db.put(host);
-  return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, from: ss.at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now).present.filter(e => e.uid !== uid), hostTitle: A.titleOf(host), hostEmote: A.liveEmote(host.hostEmote, now) } };
+  R.say(db, p, d.roam, now, host.uid);
+  return { visitSync: { uid: host.uid, session: ss.id, revision: host.revision, tag, at, from: ss.at, reset, island: d.tag === tag && !changed ? null : host.island, guests: guestView(host, now, db).present.filter(e => e.uid !== uid), roam: R.about(db, host, uid, now), hostTitle: A.titleOf(host), hostEmote: A.liveEmote(host.hostEmote, now) } };
 }
 // Server clock and authoritative island tiles determine fire outcomes. No client can edit a friend's island.
 function settlePlayerFire(p,now){const before=C.fireTag(p.island),burned=C.fireSettle(p.island,now);if(burned.length)L.syncLedger(p);return {burned,changed:before!==C.fireTag(p.island)}}
@@ -264,7 +268,7 @@ export function handle(db, auth, d, now, rnd) {
       if (d.home) {
         const host = existing.session?.owner ? db.get(existing.session.owner) : null;
         if (host) { guestEvent(host, existing, 'leave', {}, now); db.put(host); }
-        invalidateSession(existing); existing.lastAction = now; if (Number.isInteger(d.client) && d.client > 0 && d.client < 100000) existing.client = d.client; existing._migrated = true;
+        invalidateSession(existing); R.gone(db, uid); existing.lastAction = now; if (Number.isInteger(d.client) && d.client > 0 && d.client < 100000) existing.client = d.client; existing._migrated = true;
       }
       if (existing._migrated || gift) { delete existing._migrated; db.put(existing); } return { ...state(existing), ...(d.home ? { homed: true } : {}), ...(gift ? { gift } : {}), ...(sign ? { sign } : {}), ...(weekPrize ? { weekPrize } : {}), ...(popPrize ? { popPrize } : {}) }; }
     let code = null;
@@ -281,7 +285,7 @@ export function handle(db, auth, d, now, rnd) {
 
   if (['fireSync','fireStrike','fireExtinguish'].includes(action)) return fireAction(db,uid,d,now,rnd,pub);
   if (action === 'visitSync') return syncVisit(db, uid, d, now);
-  if (action === 'guestSync') { const p = read(uid); return { guests: guestView(p, now) }; }
+  if (action === 'guestSync') { const p = read(uid); R.say(db, p, d.roam, now); return { guests: { ...guestView(p, now, db), roam: R.around(db, p, now), eyes: R.eyes(db, p, now) } }; }
   // v319 散步: someone who walked over the bridge is seen on the island they walk about on. No visit begins, nothing is rewarded.
   if (action === 'stroll') {
     const p = read(uid), o = read(String(d.uid || '')); C.ensure(o.island && (p.links || []).some(l => l.uid === o.uid) && (o.links || []).some(l => l.uid === uid), '你們的島沒有連在一起');
@@ -806,7 +810,7 @@ export function handle(db, auth, d, now, rnd) {
     }
     case 'guests': {
       if (d.seen) p.guestsSeen = now;
-      result.guests = guestView(p, now);
+      result.guests = { ...guestView(p, now, db), roam: R.around(db, p, now), eyes: R.eyes(db, p, now) };
       break;
     }
     case 'setFortunes': {
@@ -837,20 +841,22 @@ export function handle(db, auth, d, now, rnd) {
       const from = C.spawn(other.island.tiles);
       C.ensure(from >= 0, '好友島嶼沒有可通行的參道');
       // v319: whoever has walked over the bridge between two linked islands comes in where they stand, with that walk behind them.
-      let at = from, walked = 0;
-      if (Number.isInteger(d.at) && (p.links || []).some(l => l.uid === other.uid)) { const far = C.distances(C.graph(other.island.tiles), from).get(d.at); if (Number.isInteger(far) && far > 0) { at = d.at; walked = far * 350 + 400; } }
+      // v323: wherever that is. A side of the shrine that no path from the usual entrance reaches will do, and so will the entrance itself.
+      let at = from, start = from, walked = 0, foot = false;
+      if (Number.isInteger(d.at) && (p.links || []).some(l => l.uid === other.uid)) { const gr = C.graph(other.island.tiles), far = C.distances(gr, from).get(d.at); if (gr.nodes.has(d.at)) { foot = true; at = d.at; if (far > 0) walked = far * 350 + 400; else start = at; } }
       if (p.session?.owner && p.session.owner !== other.uid) { const previous = db.get(p.session.owner); if (previous) { guestEvent(previous, p, 'leave', {}, now); write(previous); } }
-      p.session = { id: id(), owner: other.uid, revision: other.revision, at: from, entered: now - walked, liveAt: at, liveTime: now };
+      p.session = { id: id(), owner: other.uid, revision: other.revision, at: start, entered: now - walked, liveAt: at, liveTime: now, ...(foot ? { foot } : {}) };
       p.ritual = null;
       I2.settle(other, now, rnd); X.meetShrines(p, other.island);
-      result.visit = { uid: other.uid, name: other.name, title: A.titleOf(other), island: other.island, works: D.bestWorks(other), lanterns: LN.shown(other, now), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, from, ...(walked ? { walked } : {}), session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
+      result.visit = { uid: other.uid, name: other.name, title: A.titleOf(other), island: other.island, works: D.bestWorks(other), lanterns: LN.shown(other, now), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, from: start, ...(walked ? { walked } : {}), ...(foot ? { foot } : {}), session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
       if (P.wants(other, 'visits') && now - (other.lastAction || 0) > 90000) { other.pushVisit = Object.fromEntries(Object.entries(other.pushVisit || {}).filter(([, t]) => now - t < 3 * 3600000)); if (!other.pushVisit[uid]) { other.pushVisit[uid] = now; notify(other, 'visits', p.name + ' 來拜訪你的神社了', '回島上打個招呼，或看看他留下了什麼。', 'visit-' + uid); } }
       guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p), title: A.titleOf(p)}; write(other);
+      R.say(db, p, { o: other.uid, k: 'm' + at }, now, other.uid);
       break;
     }
     case 'home':
       if (other && p.session?.owner === other.uid) { guestEvent(other, p, 'leave', {}, now); write(other); }
-      invalidateSession(p);
+      invalidateSession(p); R.gone(db, uid);
       break;
     case 'begin': {
       const guest = !!p.session, host = guest ? other : p;
@@ -862,8 +868,8 @@ export function handle(db, auth, d, now, rnd) {
         C.ensure(p.friendIds.includes(host.uid) && p.session.revision === host.revision, '好友島嶼已更新，請重新拜訪');
         C.ensure(d.session === p.session.id && Number.isInteger(d.at), '無效拜訪工作階段');
         const gr = C.graph(host.island.tiles), dist = C.distances(gr, p.session.at).get(d.at);
-        C.ensure(C.entrances(host.island.tiles, gr, i).includes(d.at) && Number.isInteger(dist) && dist > 0, '請先走到神社入口');
-        C.ensure(now - p.session.entered >= dist * 350 / (FX(p, now).speed || 1), '移動時間不足');
+        C.ensure(C.entrances(host.island.tiles, gr, i).includes(d.at) && (p.session.foot || Number.isInteger(dist) && dist > 0), '請先走到神社入口');
+        C.ensure(p.session.foot || now - p.session.entered >= dist * 350 / (FX(p, now).speed || 1), '移動時間不足');
       }
       p.ritual = { id: id(), owner: host.uid, revision: host.revision, i, seed: a.lore.seed, started: now, session: guest ? p.session.id : null, at: guest ? d.at : null };
       if (guest) { guestEvent(host, p, 'pray', { tile: d.at, shrine: i, shrineName: a.lore.name }, now); write(host); }
