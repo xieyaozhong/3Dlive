@@ -70,6 +70,14 @@ export const INCIDENTS = {
   // v228: a visiting deity, angered by a failed parley, strikes an islander down. It never happens by itself.
   wrath: { name: '神怒降災', who: true, cost: 45, hours: 6, help: '主神出面賠罪、獻上供品，', ignore: [['recover', 40], ['weak', 30], ['die', 30]] },
 };
+// v325 親自幫忙: the player's avatar can see to every one of these in person. It costs no faith, pays a little, and is remembered more
+// fondly than help that was paid for. Setting out keeps the matter open while one is on the way.
+export const HAND = {
+  sick: [12, '你採來藥草，一口一口餵了下去，'], hurt: [10, '你包好了傷口，一路扶著回家，'], lost: [12, '你在霧裡找到了人，一起走了回來，'], sea: [14, '你拋出繩子，把人從海裡拉了上來，'],
+  fire: [14, '你提著水桶來回跑，把火撲滅了，'], tengu: [16, '你端著供品上去，向天狗把人要了回來，'], kappa: [12, '你和河童比相撲，把牠推進了水裡，'], quarrel: [8, '你聽兩個人把話說完，讓他們握了手，'],
+  homesick: [10, '你陪著看了好久的海，'], famine: [16, '你一袋一袋把米扛來，煮了一大鍋粥，'], storm: [16, '你頂著風雨，把橋板一塊塊釘牢，'], shark: [14, '你敲響警鐘，把人叫回了岸上，'], wrath: [18, '你求來御札，貼在了床邊，'],
+};
+const HAND_TIME = 15 * 60000, HAND_MIN = 5000;
 export const SHARKS = { goblin: '哥布林鯊', megalodon: '巨齒鯊' }, SHARK_BIG = 35, BLOOD_DAYS = 2;
 
 // v210 島民生活: every islander has a mood, grows from child to adult to elder, makes friends and may marry, gets
@@ -446,10 +454,11 @@ function settleIncident(p, I, n, helped, t, rnd, force) {
   I.incidents = I.incidents.filter(m => m !== n);
   if (helped) {
     if (x && x.st !== 'gone') x.st = 'ok';
-    if (x) { cheer(x, 15); if (n.k === 'homesick') x.mood = Math.max(x.mood, 60); if (n.k === 'quarrel') strain(I, x.id, n.with, 15); } else for (const y of alive(I)) cheer(y, 6);
+    const own = helped === 'hand';
+    if (x) { cheer(x, own ? 25 : 15); if (n.k === 'homesick') x.mood = Math.max(x.mood, 60); if (n.k === 'quarrel') strain(I, x.id, n.with, 15); } else for (const y of alive(I)) cheer(y, own ? 10 : 6);
     FK.note(I, t, 'help', x?.name); if (FOLK_EV[n.k]) FK.note(I, t, FOLK_EV[n.k], x?.name);
-    log(I, t, 'help', def.help + (n.k === 'homesick' && x ? x.name + ' 決定留下來。' : x ? x.name + ' 平安無事。' : n.k === 'famine' ? '島民們撐過去了。' : '橋保住了。'));
-    return { outcome: 'helped', thanks: thank(p, I, x || alive(I)[0], t, rnd) };
+    log(I, t, 'help', (own ? HAND[n.k][1] : def.help) + (n.k === 'homesick' && x ? x.name + ' 決定留下來。' : x ? x.name + ' 平安無事。' : n.k === 'famine' ? '島民們撐過去了。' : '橋保住了。'));
+    return { outcome: 'helped', thanks: thank(p, I, x || alive(I)[0], t, rnd, own ? 50 : 35) };
   }
   const soak = bathed(x, t) && (n.k === 'sick' || n.k === 'hurt'); // a recent soak helps the body mend
   const table = def.ignore.map(([o, w]) => [o, o === 'die' ? Math.max(1, w + n.sev * 15 - (soak ? 8 : 0)) : o === 'recover' && soak ? w + 25 : o === 'gift' && core(I).yokai ? w * 2 : w]), picked = pickW(table, R(rnd)), o = force && def.ignore.some(([k]) => k === force) ? force : picked;
@@ -576,25 +585,25 @@ function target(p, side, id) {
   return [I, x];
 }
 // Grant an islander's wish with a block from the bag.
-export function grant(p, side, id, now, rnd) {
+export function grant(p, side, id, now, rnd, hand) {
   const [I, x] = target(p, side, id); C.ensure(x.wish, x.name + ' 現在沒有心願');
   const item = x.wish.item; I._said = [];
   let placed; try { placed = receive(p, I, x, item, now, rnd); } catch (e) { delete I._said; throw e; }
-  const back = WISH_FAITH + (core(I).wish || 0);
-  delete x.wish; life(x, now, rnd); cheer(x, 25); x.wishes = (x.wishes || 0) + 1; addFaith(p, back);
+  const back = WISH_FAITH + (core(I).wish || 0) + (hand ? 5 : 0);
+  delete x.wish; life(x, now, rnd); cheer(x, hand ? 32 : 25); x.wishes = (x.wishes || 0) + 1; addFaith(p, back);
   log(I, now, 'wish', x.name + ' 的心願實現了！收到「' + C.items[item] + '」' + (placed ? (item === 'raise' ? '，把島嶼擴大了一格' : '，馬上擺到了家附近') : '，先收進倉庫') + '，回贈 ' + back + ' 信仰值。');
   FK.note(I, now, 'gift', x.name);
   const thanks = thank(p, I, x, now, rnd, 50), said = I._said; delete I._said; I.rev++;
   return { side, id, name: x.name, item, wish: true, liked: true, faith: back, thanks, mood: Math.round(x.mood), text: said.join('') };
 }
 // Give an islander any ordinary block, once a day each. A favourite cheers them up far more.
-export function gift(p, side, id, item, now, rnd) {
+export function gift(p, side, id, item, now, rnd, hand) {
   const [I, x] = target(p, side, id); C.ensure(TAKEABLE.has(item) && Object.hasOwn(C.items, item), '這個物塊不能送給島民');
-  if (x.wish?.item === item) return grant(p, side, id, now, rnd);
+  if (x.wish?.item === item) return grant(p, side, id, now, rnd, hand);
   const d = C.day(now); C.ensure(x.gifted !== d, x.name + ' 今天已經收過禮物了，明天再送吧');
   const likes = new Set(KINDS[x.kind].like), liked = likes.has(item) || likes.has(item + '*'); I._said = [];
   try { receive(p, I, x, item, now, rnd); } catch (e) { delete I._said; throw e; }
-  x.gifted = d; life(x, now, rnd); cheer(x, liked ? 18 : 8);
+  x.gifted = d; life(x, now, rnd); cheer(x, (liked ? 18 : 8) + (hand ? 6 : 0));
   log(I, now, 'wish', x.name + (liked ? ' 收到最喜歡的「' + C.items[item] + '」，開心得跳了起來。' : ' 收到「' + C.items[item] + '」，向你道了謝。'));
   if (liked) FK.note(I, now, 'gift', x.name);
   const thanks = liked ? thank(p, I, x, now, rnd, 25) : null, said = I._said; delete I._said; I.rev++;
@@ -781,6 +790,15 @@ export function decide(p, id, help, now, rnd, force) {
   I._said = []; const r = settleIncident(p, I, n, help, now, rnd, force), said = I._said; delete I._said; I.rev++;
   return { ...r, side: I.side, k: n.k, cost: help ? n.cost : 0, text: said.join(''), ...(n.k === 'shark' ? { shark: n.shark || 'goblin' } : {}) };
 }
+// The avatar sets out: the matter stays open for a quarter of an hour more (half an hour past its time at the most).
+function open(p, id) { const I = isles(p).find(J => J.incidents.some(m => m.id === id)); C.ensure(I, '這件事已經過去了'); return [I, I.incidents.find(m => m.id === id)]; }
+export function setOut(p, id, now) { const [I, n] = open(p, id); n.hand ||= now; n.due ||= n.until; n.until = Math.max(n.until, Math.min(now + HAND_TIME, n.due + 2 * HAND_TIME)); return { id, side: I.side, until: n.until }; }
+// … and has seen to it.
+export function byHand(p, id, now, rnd) {
+  const [I, n] = open(p, id); C.ensure(HAND[n.k] && n.hand && now - n.hand >= HAND_MIN, '才剛開始，再等一下');
+  I._said = []; const r = settleIncident(p, I, n, 'hand', now, rnd), said = I._said; delete I._said; I.rev++; const faith = HAND[n.k][0]; addFaith(p, faith);
+  return { ...r, hand: true, side: I.side, k: n.k, id, cost: 0, faith, text: said.join('') };
+}
 export function setTake(p, side, on) { const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); I.take = !!on; I.rev++; return I.take; }
 
 function islandView(p, I, now) {
@@ -798,7 +816,7 @@ function islandView(p, I, now) {
     cats: (I.cats || []).map(c => ({ id: c.id, name: c.name, seed: c.seed, petted: c.pet === C.day(now), pets: c.pets || 0 })), catCap: catCap(I),
     folk: FK.view(I, now, C.day(now)),
     fest: I.fest && I.fest.until > now ? I.fest.until : 0, mood: alive(I).length ? Math.round(alive(I).reduce((n, x) => n + (Number.isFinite(x.mood) ? x.mood : 60), 0) / alive(I).length) : 0,
-    incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until, ...(n.shark ? { shark: n.shark } : {}) })),
+    incidents: I.incidents.map(n => ({ id: n.id, k: n.k, name: INCIDENTS[n.k].name, who: n.who, with: n.with || null, text: describe(I, n), cost: n.cost, until: n.until, hand: HAND[n.k]?.[0] || 0, ...(n.shark ? { shark: n.shark } : {}) })),
     link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I), own: { ...ownOf(I) }, restyle: Object.fromEntries(Object.keys(LINKS).map(k => [k, restylePlan(p, I, k)])) }, log: I.log.slice(-30), memorial: I.memorial, stock: I.stock, take: I.take !== false,
     growth: { perDay, progress: I.grow || 0, next: I.at + Math.ceil(Math.max(0, 1 - (I.grow || 0)) * 24 / perDay) * HOUR },
     bridgeCost: BRIDGE_COST, landCost: LAND_COST, takeChance: TAKE_CHANCE, links: LINKS,

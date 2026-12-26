@@ -29,6 +29,8 @@ const LIST = [
   ['staff3', 'collect', '神社總管', '神社裡有 3 位神職', 'staff', 3, '神社總管', 100],
   ['offer10', 'island', '供奉者', '供奉主神 10 次', 'offer', 10, '供奉者', 50],
   ['comm30', 'island', '好幫手', '完成島民委託 30 件', 'comm', 30, '島民的好幫手', 120],
+  ['hand5', 'island', '熱心腸', '用分身親自幫島民 5 次', 'hand', 5, '熱心腸', 60],
+  ['hand30', 'island', '島民的靠山', '用分身親自幫島民 30 次', 'hand', 30, '島民的靠山', 200],
   ['isle1', 'island', '拓荒者', '擁有第二座島嶼', 'isles', 1, '拓荒者', 80],
   ['sign7', 'island', '每日報到', '累計簽到 7 天', 'sign', 7, '每日報到', 50],
   ['sign30', 'island', '全勤', '累計簽到 30 天', 'sign', 30, '全勤島主', 200],
@@ -47,7 +49,7 @@ const LIST = [
 export const ACH = Object.fromEntries(LIST.map(([id, cat, name, desc, key, need, title, faith]) => [id, { id, cat, name, desc, key, need, title, faith }]));
 
 // Counters kept per action (the same keys as the admin stats).
-const TALLY = { finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'draw', offer: 'offer', commClaim: 'comm', emaPray: 'emaPray', stageVote: 'vote', setsubun: 'oni', lanternRelease: 'lantern', riddleAnswer: 'riddle', fairPlay: 'fair', fairDice: 'dice', procession: 'procession', friendNote: 'note', yokaiGreet: 'yokai', parley: 'parley', redGive: 'redGive' };
+const TALLY = { finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'draw', offer: 'offer', commClaim: 'comm', isleHand: 'hand', commHand: 'hand', emaPray: 'emaPray', stageVote: 'vote', setsubun: 'oni', lanternRelease: 'lantern', riddleAnswer: 'riddle', fairPlay: 'fair', fairDice: 'dice', procession: 'procession', friendNote: 'note', yokaiGreet: 'yokai', parley: 'parley', redGive: 'redGive' };
 function have(p, key) {
   const t = p.tally || {};
   switch (key) {
@@ -68,6 +70,7 @@ const done = (p, a) => have(p, a.key) >= a.need;
 export function tally(p, action, result, now) {
   const t = p.tally ||= {}, key = TALLY[action];
   if (key && !(action === 'riddleAnswer' && !result?.riddle)) t[key] = (t[key] || 0) + (action === 'eventDraw' || action === 'draw' ? Math.max(1, Number(result?.drawn?.length || result?.draws?.length || 1)) : 1);
+  if (action === 'commHand' && result?.commClaim?.id) t.comm = (t.comm || 0) + 1; // v325: a favour done in person counts as both
   if (result?.together) t.together = (t.together || 0) + 1;
   if (result?.dice?.result === 'triple') t.triple = (t.triple || 0) + 1;
   const seen = new Set(p.achSeen || []), fresh = [];

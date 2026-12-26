@@ -167,7 +167,7 @@ export function stat(db, now, key, n = 1) {
   const keys = Object.keys(all).sort(); while (keys.length > 35) delete all[keys.shift()];
   db.putMeta('stats', all);
 }
-const STAT_ACTIONS = { mermaid: 'mermaid', storyRead: 'story', clubGive: 'club', clubCreate: 'clubNew', fest2: 'fest2', term: 'term', qixiCard: 'qixi', spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
+const STAT_ACTIONS = { mermaid: 'mermaid', storyRead: 'story', clubGive: 'club', clubCreate: 'clubNew', fest2: 'fest2', term: 'term', qixiCard: 'qixi', spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', commHand: 'comm', isleHand: 'hand', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
   // v151: every player who existed before silver/gold tickets gets one of each, once.
@@ -480,6 +480,7 @@ export function handle(db, auth, d, now, rnd) {
     case 'pushTest': { C.ensure(p.push?.length, '這個帳號還沒有開啟通知'); notify(p, 'test', '森庭通知已開啟', '好友來訪、收到禮物或節慶開始時，會在這裡通知你。', 'test'); result.push = P.view(p); break; }
     case 'comm': { result.comm = Q.view(p, now); break; }
     case 'commGive': { C.ensure(!p.session, '請回到自己的島上'); result.commGive = Q.give(p, String(d.id || '')); result.comm = Q.view(p, now); break; }
+    case 'commHand': { C.ensure(!p.session, '請回到自己的島上'); result.commClaim = Q.hand(p, String(d.id || ''), now, rnd); result.comm = Q.view(p, now); break; }
     case 'commClaim': { result.commClaim = Q.claim(p, String(d.id || ''), now, rnd); result.comm = Q.view(p, now); break; }
     case 'commPhoto': { result.commMoved = Q.progress(p, 'photo').length; result.comm = Q.view(p, now); break; }
     case 'emaWall': case 'emaWrite': case 'emaPray': {
@@ -732,8 +733,10 @@ export function handle(db, auth, d, now, rnd) {
     case 'isle2Decide': case 'isleDecide': { C.ensure(!p.session, '請回到自己的島上'); result.isle2Decided = I2.decide(p, String(d.id || ''), !!d.help, now, rnd, d._testOutcome ? String(d._testOutcome) : undefined); break; }
     case 'isle2Take': case 'isleTake': { result.isle2Take = I2.setTake(p, String(d.side || 'E'), !!d.on); break; }
     // v210 島民生活: grant a wish or give a present from the bag.
-    case 'isleWish': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.grant(p, String(d.side || 'E'), String(d.id || ''), now, rnd); break; }
-    case 'isleGift': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.gift(p, String(d.side || 'E'), String(d.id || ''), String(d.item || ''), now, rnd); break; }
+    case 'isleGo': { C.ensure(!p.session, '請回到自己的島上'); result.isleGo = I2.setOut(p, String(d.id || ''), now); break; } // v325: the avatar sets out to help
+    case 'isleHand': { C.ensure(!p.session, '請回到自己的島上'); result.isle2Decided = I2.byHand(p, String(d.id || ''), now, rnd); break; }
+    case 'isleWish': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.grant(p, String(d.side || 'E'), String(d.id || ''), now, rnd, !!d.hand); break; }
+    case 'isleGift': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.gift(p, String(d.side || 'E'), String(d.id || ''), String(d.item || ''), now, rnd, !!d.hand); break; }
     case 'islePet': { C.ensure(!p.session, '請回到自己的島上'); result.isleCat = I2.pet(p, String(d.side || 'E'), String(d.id || ''), now, rnd); break; } // v212 貓島
     case 'isleFolk': { C.ensure(!p.session, '請回到自己的島上'); result.isleFolk = d.act === 'offer' ? I2.folkOffer(p, String(d.side || 'E'), String(d.item || ''), D.traitOf(String(d.item || '')), now) : I2.folkAnswer(p, String(d.side || 'E'), d.pick, now); break; } // v308 島民的信仰
     case 'isleRestyle': { C.ensure(!p.session, '請回到自己的島上'); result.isleRestyled = I2.restyle(p, String(d.side || 'E'), String(d.kind || '')); break; } // v282 換橋
