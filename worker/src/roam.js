@@ -7,10 +7,11 @@ import * as A from './achieve.js';
 export const TTL = 70000;
 const AWAKE = 75000, KINDS = new Set(['boat', 'train', 'plane']), SIDES = new Set(['', 'E', 'W', 'N', 'S']);
 const SPOT = /^(m\d{1,3}|b\d{1,3}|i[EWNS]:\d{1,3}|s[EWNS]\d{1,2})$/;
+const PLACE = /^(m\d{1,3}|[EWNS]\d{1,3})$/; // v324: a stall, a bench, a hot spring … that the avatar is busy at
 const book = db => db.roam ||= { at: new Map(), awake: new Map() };
 const linked = (p, uid) => (p.links || []).some(l => l.uid === uid);
 
-// One word from a player's page: { o: whose island, k: the spot, ride: { n, kind, a, b, u, d } }. It may be their own island, a
+// One word from a player's page: { o: whose island, k: the spot, ride: { n, kind, a, b, u, d }, act: { k, s } }. It may be their own island, a
 // linked friend's, or the one they are visiting (host). Anything else means: not to be seen.
 export function say(db, p, d, now, host = '') {
   const { at, awake } = book(db); awake.set(p.uid, now);
@@ -23,7 +24,8 @@ export function say(db, p, d, now, host = '') {
     n: String(r.n || '').replace(/[^a-z0-9]/gi, '').slice(0, 10), kind: r.kind, a, b, // which trip, from which island to which
     u: Number.isFinite(r.u) && r.u >= 0 ? Math.min(1, r.u) : -1, d: Math.max(2, Math.min(90, Number(r.d) || 20)), // how far along (-1: still ashore), and how many seconds it takes
   } : null;
-  at.set(p.uid, { uid: p.uid, name: p.name, title: A.titleOf(p), look: W.publicLook(p), o, k, ride, t: now });
+  const does = !ride && d.act && PLACE.test(String(d.act.k)) ? { k: String(d.act.k), s: Math.max(0, Math.min(9, d.act.s | 0)) } : null;
+  at.set(p.uid, { uid: p.uid, name: p.name, title: A.titleOf(p), look: W.publicLook(p), o, k, ride, act: does, t: now });
   if (at.size > 300 || awake.size > 600) { for (const [u, e] of at) if (now - e.t > TTL) at.delete(u); for (const [u, t] of awake) if (now - t > AWAKE) awake.delete(u); }
 }
 export function gone(db, uid) { book(db).at.delete(uid); }
@@ -32,6 +34,7 @@ export function gone(db, uid) { book(db).at.delete(uid); }
 const view = (e, seen, now) => {
   const known = w => seen.has(w) ? w : '?';
   return { uid: e.uid, name: e.name, title: e.title, look: e.look, o: known(e.o), k: seen.has(e.o) ? e.k : '', t: e.t, ago: Math.max(0, now - e.t),
+    ...(e.act && seen.has(e.o) ? { act: e.act } : {}),
     ...(e.ride ? { ride: { ...e.ride, a: [known(e.ride.a[0]), e.ride.a[1]], b: [known(e.ride.b[0]), e.ride.b[1]] } } : {}) };
 };
 const touches = (e, seen) => seen.has(e.o) || !!e.ride && (seen.has(e.ride.a[0]) || seen.has(e.ride.b[0]));

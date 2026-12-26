@@ -848,7 +848,8 @@ export function handle(db, auth, d, now, rnd) {
       p.session = { id: id(), owner: other.uid, revision: other.revision, at: start, entered: now - walked, liveAt: at, liveTime: now, ...(foot ? { foot } : {}) };
       p.ritual = null;
       I2.settle(other, now, rnd); X.meetShrines(p, other.island);
-      result.visit = { uid: other.uid, name: other.name, title: A.titleOf(other), island: other.island, works: D.bestWorks(other), lanterns: LN.shown(other, now), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, from: start, ...(walked ? { walked } : {}), ...(foot ? { foot } : {}), session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
+      // v324: … and which end of the bridge the host chose, so that the visitor goes on seeing the bridge, and their own island beyond it.
+      result.visit = { uid: other.uid, name: other.name, title: A.titleOf(other), island: other.island, works: D.bestWorks(other), lanterns: LN.shown(other, now), ...(v => ({ isle2: v.isle2, isles: v.isles }))(I2.view(other, now)), at, from: start, ...(walked ? { walked } : {}), ...(foot ? { foot } : {}), ...(l => l ? { link: { kind: l.kind, at: l.at || 'main' } } : {})((p.links || []).some(l => l.uid === other.uid) && (other.links || []).find(l => l.uid === uid)), session: p.session.id, revision: other.revision, tag: visitSnapshotTag(other.island) };
       if (P.wants(other, 'visits') && now - (other.lastAction || 0) > 90000) { other.pushVisit = Object.fromEntries(Object.entries(other.pushVisit || {}).filter(([, t]) => now - t < 3 * 3600000)); if (!other.pushVisit[uid]) { other.pushVisit[uid] = now; notify(other, 'visits', p.name + ' 來拜訪你的神社了', '回島上打個招呼，或看看他留下了什麼。', 'visit-' + uid); } }
       guestEvent(other, p, 'arrive', { tile: at }, now); other.guestLive = other.guestLive || {}; other.guestLive[uid] = {tile: at, t: now, revision: other.revision, look: W.publicLook(p), title: A.titleOf(p)}; write(other);
       R.say(db, p, { o: other.uid, k: 'm' + at }, now, other.uid);
@@ -867,8 +868,9 @@ export function handle(db, auth, d, now, rnd) {
       if (guest) {
         C.ensure(p.friendIds.includes(host.uid) && p.session.revision === host.revision, '好友島嶼已更新，請重新拜訪');
         C.ensure(d.session === p.session.id && Number.isInteger(d.at), '無效拜訪工作階段');
-        const gr = C.graph(host.island.tiles), dist = C.distances(gr, p.session.at).get(d.at);
-        C.ensure(C.entrances(host.island.tiles, gr, i).includes(d.at) && (p.session.foot || Number.isInteger(dist) && dist > 0), '請先走到神社入口');
+        // v324: visitors walk about freely, so any side of the shrine will do, also one that no path from the usual entrance leads to.
+        const gr = C.graph(host.island.tiles), o = p.session.at, flat = Math.abs(d.at % 21 - o % 21) + Math.abs(Math.floor(d.at / 21) - Math.floor(o / 21)), dist = Math.min(C.distances(gr, o).get(d.at) ?? flat, flat);
+        C.ensure(C.entrances(host.island.tiles, gr, i).includes(d.at) && (p.session.foot || dist > 0), '請先走到神社入口');
         C.ensure(p.session.foot || now - p.session.entered >= dist * 350 / (FX(p, now).speed || 1), '移動時間不足');
       }
       p.ritual = { id: id(), owner: host.uid, revision: host.revision, i, seed: a.lore.seed, started: now, session: guest ? p.session.id : null, at: guest ? d.at : null };
