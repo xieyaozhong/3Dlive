@@ -9,7 +9,7 @@ const island = makeIsland(8271, 'forest');
 
 function fixture(kind, roll = 0, extra = {}) {
   let p = { uid: auth.uid, faith: 37, tickets: 0, lastAction: 0, friendIds: [], inventory: { tree: 1 },
-    revision: 1, island, terrainGift: 1, premiumGift: 1, grant153: 1,
+    revision: 1, island, terrainGift: 1, premiumGift: 1, grant153: 1, hanaGift: 1,
     yokai: { kind, id: 'visit', until: now + 3000 }, ...extra };
   const db = { get: () => structuredClone(p), put: value => { p = value; } };
   const random = { int: (lo, hi) => hi === 100 ? roll : lo };

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="334"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="335"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -54,7 +54,7 @@
    const r=await fetch(String(cfg.api).replace(/\/+$/,'')+'/game',{method:'POST',signal:c.signal,body:JSON.stringify({action:'bootstrap',home:1,client:rel,idToken:token})});if(!r.ok)return null;const v=await r.json();return v?.player?{uid:me.uid,data:v}:null}
   catch(e){return null}finally{clearTimeout(timer)}})()})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=334"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=335"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #64766b70;background:#233d38d9;border-radius:10px;padding:9px 11px}button:active{transform:scale(.97)}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.4;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -1037,8 +1037,8 @@ body{grid-template-columns:minmax(0,1fr)}#stats{overflow:hidden;text-overflow:el
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=334">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v334</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</script><div id="view"><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=335">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v335</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="mm-pane" role="tabpanel" data-pane="go"><h4>今天</h4><div class="mm-grid"><button id="todayMenu" data-mm-tile="sun">今日</button><button id="commMenu" data-mm-tile="ema">島民委託</button><button id="storyMenu" data-mm-tile="book">主神物語</button><button id="festMenu" data-mm-tile="redLantern" hidden>節慶與節氣</button></div><h4>島與朋友</h4><div class="mm-grid"><button id="isleMenu" data-mm-tile="isle">島嶼群</button><button id="friendsMenu" data-mm-tile="friends">好友神社</button><button id="rankMenu" data-mm-tile="offering">好友供台</button><button id="clubMenu" data-mm-tile="chochin">結社</button><button id="hanaMenu" data-mm-tile="hanaro">牌樓</button></div><h4>圖鑑</h4><div class="mm-grid"><button id="dexMenu" data-mm-tile="stamp">收藏圖鑑</button><button id="achMenu" data-mm-tile="mmMedal">成就與稱號</button><button id="shrineBook" data-mm-tile="torii">神社圖鑑</button><button id="kamiBook" data-mm-tile="mmKami">神明顯現錄</button><button id="animalBook" data-mm-tile="rabbit">島上生靈</button><button id="marineBook" data-mm-tile="mmFish">海洋生靈</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="look" hidden><h4>天氣<span id="weatherStatus"></span></h4><div id="weatherControls"><div class="mm-sky" id="mmSky"></div><select id="weatherSelect" aria-label="島嶼天氣" hidden><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><h4>鏡頭</h4><div class="mm-pills"><button id="fit">重設取景</button><button id="shot">截圖</button><button id="record">錄影</button><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button></div><h4>特效</h4><div class="mm-list two"><button id="skyFx" data-mm-sw="sun" aria-pressed="true">天空特效</button><button id="seaFx" data-mm-sw="water" aria-pressed="true">海面特效</button><button id="fallFx" data-mm-sw="mmFall" aria-pressed="true">瀑布特效</button><button id="kamiQuality" data-mm-sw="mmSpark" aria-pressed="true">神影細節</button></div><h4>島上看得到</h4><div class="mm-list two"><button id="animalToggle" data-mm-sw="rabbit" aria-pressed="true">小動物</button><button id="marineToggle" data-mm-sw="mmFish" aria-pressed="true">海洋生態</button><button id="fireflyToggle" data-mm-sw="firefly" aria-pressed="true">螢火蟲</button><button id="kamiToggle" data-mm-sw="mmKami" aria-pressed="true">神明顯現</button></div><h4>觀看方式</h4><div class="mm-list"><button id="powerSave" data-mm-sw="mmPower" data-note="畫面每秒 30 格，比較不耗電" aria-pressed="false">省電模式</button><button id="immerseToggle" data-mm-sw="view" data-note="一陣子沒動作，選單會自己收起來" aria-pressed="true">沉浸模式</button><button id="caveView" data-mm-sw="cave" data-note="移開洞頂，看得到洞裡" aria-pressed="false">洞窟剖視</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="sound" hidden><div id="musicSettings"><div class="mm-card"><button type="button" id="mmMusic" data-mm-sw="music" aria-pressed="false">配樂</button><span id="musicTitle" role="status">原創島嶼配樂</span><label for="musicVolume">音量<output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"></div><div class="mm-card"><button id="weatherSound" data-mm-sw="sound" aria-pressed="true">環境音效</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span><label for="weatherVolume">音量<output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"></div><button id="musicRetry" type="button">沒有聲音？重新啟用</button></div></div>
@@ -9594,7 +9594,7 @@ const route=(miko||onmyoji||monk||base==='negi')&&idx>=0?residentRoute(graph,idx
  if(f.phase==='retreat'&&(!a.route.length||f.age>7)||['friendly','avoid'].includes(f.phase)&&f.age>=3.6)finishAnimalMeeting(a)}
  function poseAnimalMeeting(a){const f=a.encounter;if(!f)return;const age=f.age,arm=a.arms[a.equipment.hand===0?1:0].rotation;if(['play','friendly'].includes(f.phase)){a.torso.rotation.x=.18;a.headJoint.rotation.x=.20;arm.x=-.64-.16*Math.sin(age*4);arm.z=(a.equipment.hand===0?1:-1)*.22}else if(f.phase==='attack'){const q=Math.max(0,1-age/1.4);a.torso.rotation.x=-.32*q;a.headJoint.rotation.x=-.17*q;for(const [j,h] of a.arms.entries()){h.rotation.x=-.75*q;h.rotation.z=(j?1:-1)*(.19+.38*q)}}else if(f.phase==='avoid')a.headJoint.rotation.x=.12*Math.sin(age*2)}
  function animateMeetingAnimal(b){const f=b.encounter;if(!f)return false;const {a,base,phase,age}=f,dx=a.g.position.x-base.x,dz=a.g.position.z-base.z,d=Math.hypot(dx,dz)||1;let offset=0,lift=0;if(phase==='attack'){const q=Math.max(0,Math.min(1,age/.8));offset=Math.min(.13,d*.35)*Math.sin(q*Math.PI);lift=.04*Math.sin(q*Math.PI)}else if(phase==='friendly'){offset=Math.min(.07,d*.16)*Math.sin(Math.min(1,age/3.6)*Math.PI);lift=.015*Math.abs(Math.sin(age*4))}else if(phase==='avoid'){offset=-.045*Math.sin(Math.min(1,age/3.6)*Math.PI)}
- b.root.position.set(base.x+dx/d*offset,base.y+lift,base.z+dz/d*offset);b.root.rotation.y=Math.atan2(dx,dz);b.body.rotation.x=phase==='attack'?-.24*Math.sin(Math.min(1,age/.8)*Math.PI):0;b.body.rotation.z=0;b.body.scale.y=1;if(b.head){b.head.rotation.x=phase==='friendly'?.15*Math.sin(age*3):0;b.head.rotation.y=0}if(b.tail)b.tail.rotation.y=Math.sin(age*(phase==='friendly'?6:2))*.26;for(const l of b.limbs)l.rotation.x=0;if(b.kind==='cat')b.pose(b,b.sitK||0,age+b.phase,false);b.hit.position.set(b.root.position.x,b.root.position.y+(b.kind==='deer'?.22:b.kind==='rabbit'?.085:.13),b.root.position.z);b.hit.rotation.y=b.root.rotation.y;return true}
+ b.root.position.set(base.x+dx/d*offset,base.y+lift,base.z+dz/d*offset);b.root.rotation.y=Math.atan2(dx,dz);b.body.rotation.x=phase==='attack'?-.24*Math.sin(Math.min(1,age/.8)*Math.PI):0;b.body.rotation.z=0;b.body.scale.y=1;if(b.head){b.head.rotation.x=phase==='friendly'?.15*Math.sin(age*3):0;b.head.rotation.y=0}if(b.tail)b.tail.rotation.y=Math.sin(age*(phase==='friendly'?6:2))*.26;for(const l of b.limbs)l.rotation.x=0;if(b.pose)b.pose(b,b.sitK||0,age+b.phase,false);b.hit.position.set(b.root.position.x,b.root.position.y+(b.kind==='deer'?.22:b.kind==='rabbit'?.085:.13),b.root.position.z);b.hit.rotation.y=b.root.rotation.y;return true}
 
  function updateDaily(t,dt){animalMeetingClock=t;for(const a of residentActors){a.actionCooldown=Math.max(0,a.actionCooldown-dt);a.animalCooldown=Math.max(0,(a.animalCooldown||0)-dt);if(a.encounter){updateAnimalMeeting(a,t,dt);continue}if(kamiPossesses(a)){if(a.action)stopDaily(a);continue}if(a.action){a.actionAge+=dt;if(a.actionAge>=a.actionDuration||a.action==='talk'&&(!a.partner||kamiPossesses(a.partner)||a.partner.action!=='talk')){stopDaily(a);continue}if(a.action==='talk'){const b=a.partner,target=Math.atan2(b.g.position.x-a.g.position.x,b.g.position.z-a.g.position.z),diff=Math.atan2(Math.sin(target-a.g.rotation.y),Math.cos(target-a.g.rotation.y));a.g.rotation.y+=diff*Math.min(1,dt*5);a.speech=(a.talkTurn===0?a.actionAge<3.4:a.actionAge>=3.4)?a.talkLine:''}continue}if(a.ritualAge||a.moving||a.actionCooldown>0||a.walkingRole&&a.wait<.2)continue;const b=residentActors.find(b=>{if(b===a||b.owner!==a.owner||b.action||b.ritualAge||b.moving||b.actionCooldown>0||kamiPossesses(b)||Math.abs(a.baseY-b.baseY)>.12)return false;const d=Math.hypot(a.g.position.x-b.g.position.x,a.g.position.z-b.g.position.z);return d>.20&&d<.92});if(rng(a.seed+Math.floor(t)*41)<.58&&beginAnimalMeeting(a,t))continue;if(b&&rng(a.seed+b.seed+Math.floor(t*.5))<.7){startTalk(a,b,t);continue}startDaily(a,chooseDaily(a,rng(a.seed+Math.floor(t)*23)),t)}}
  function makeDailyFx(g,role){const mat=new T.MeshBasicMaterial({color:role==='monk'?0xe5c088:role==='miko'?0xffd2a0:0xe2f0c5,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}),root=new T.Group(),ring=new T.Mesh(residentGeo.ring,mat),motes=[];g.add(root);root.visible=false;ring.rotation.x=-Math.PI/2;ring.scale.set(.23,.23,.018);ring.position.y=.035;ring.userData.onmyoMaterial=true;root.add(ring);for(let i=0;i<7;i++){const m=new T.Mesh(G.ball,mat);m.scale.setScalar(.013);root.add(m);motes.push(m)}return {g:root,ring,motes,mat}}
@@ -9849,7 +9849,7 @@ const critterPaw=(b,c,x,y,z,w,o={})=>{b.ball(c,x,y,z,w,w*.62,w*1.32,{n:12,b:.86}
 const critterTuft=(b,c,p,d,l,w,o={})=>{d=b.unit(d);const u=o.up||[0,1,0],k=l*(o.droop??.16),q=(t,z)=>[p[0]+d[0]*l*t+u[0]*z,p[1]+d[1]*l*t+u[1]*z,p[2]+d[2]*l*t+u[2]*z];b.tube(c,[q(0,-w*.22),q(.45,w*.06),q(1,-k)],t=>w*.5*Math.pow(1-t,.62)*(1+.35*Math.sin(t*2.6))+.0003,{n:7,s:5,ends:0,b:o.root??.97,t:1.05})};
 const critterQuill=(b,c,p,d,l,w,o={})=>b.leaf(c,p,d,l,w,{two:1,droop:o.droop??.1,root:o.root??.94,tip:o.tip,up:o.up||[0,1,0],mid:.5});
 // How a resting bird holds its wings: turned on edge against its side, the tips towards the tail.
-const CRITTER_FOLD=[.66,.08,1.4,.64]; // last: how much shorter the folded wing is
+const CRITTER_FOLD=[.48,.083,1.39,.53]; // last: how much shorter the folded wing is
 // Shrine cats 331 — oval glass eyes and a matching closed expression, both on the cheek surface.
 function catEyes(a,shut){
  a.openEyes.visible=!shut;
@@ -9959,6 +9959,163 @@ function poseShrineCat(a,s,q,moving){
  a.tailTip.rotation.set(0,.61+.30*s+.21*Math.sin(q*1.8-1.1),0);
  catEyes(a,(q*.9)%4.3<.13||(s>.8&&(q*.33)%6<.8))
 }
+// A small convex eye with a dark upper rim, a coloured iris and two reflected lights.
+// Ring vertices keep the changing colour flush with the cornea, even in profile.
+function woodlandEye(b,x,y,z,ry,r,hue,tall=1,slant=0,pupil=.68){
+ b.on([x,y,z],[0,ry,slant],r,()=>{
+  const n=b.N(22,12),ink=0x251a24;
+  let last;
+  for(const [d,depth,k] of [[1.08,-.30,0],[1.01,.052,0],[.91,.17,0],[.85,.20,1],[pupil+.05,.265,1],[pupil,.30,2],[.32,.36,2],[0,.38,2]]){
+   const row=[];
+   for(let i=0;i<=n;i++){
+    const h=i*b.TAU/n,a=Math.cos(h),v=Math.sin(h),u=critterSoft(-.72,.65,v);
+    const c=k===0?b.paint(ink):k===1?b.mix(b.paint(hue,1.82+.17*Math.sin(h*9)),ink,.77*u):b.mix(0x181521,0x4d3542,.47*u);
+    const nm=b.unit([a*d*.78,v*d*.74,1]);
+    row.push(b.put(a*d,v*d*tall+(k===2?.09:0),depth,...nm,c));
+    if(i&&last)b.quad(last[i-1],last[i],row[i],row[i-1])
+   }
+   last=row
+  }
+  b.ball(0xfffef4,-.31,.34,.336,.247,.26,.106,{n:10,t:1.4,b:1.35});
+  if(!b.lite){
+   b.ball(0xfff2e2,.27,-.26,.364,.108,.106,.06,{n:6,b:1.5,t:1.5});
+   b.tube(b.mix(hue,0xfff0cc,.64),[[.04,-.76*tall,.27],[.27,-.73*tall,.26],[.45,-.61*tall,.26]],t=>.018+.043*Math.sin(Math.PI*t),{s:6,n:4})
+  }
+ })
+}
+function shrineFoxTail(b,V){
+ // The ruff and brush are single surfaces. The tail is swept along its own curved spine.
+ const track=new T.CatmullRomCurve3([[0,0,.01],[0,.009,-.052],[0,.04,-.112],[0,.095,-.151],[0,.153,-.164],[0,.196,-.15],[0,.222,-.123]].map(p=>new T.Vector3(...p)));
+ const tip=V.rare?0xe8b04d:0xfffcf1,base=V.rare?0xf4d69c:0xd7d4d7;
+ const p=new T.Vector3(),d=new T.Vector3();
+ b.sheet(V.coat,(u,t)=>{
+  track.getPoint(t,p);track.getTangent(t,d);
+  const h=u*b.TAU,w=.012*(1-t)+.05*Math.pow(Math.sin(Math.PI*t),.93)+.0002;
+  const r=w*(1+.055*Math.cos(8*h+3.2*t)*Math.sin(t*Math.PI));
+  return [Math.sin(h)*r*.9,p.y-d.z*Math.cos(h)*r,p.z+d.y*Math.cos(h)*r]
+ },b.lite?20:24,b.lite?24:32,{one:1,dye:(u,t)=>{
+  const a=b.TAU*u,w=t+.054*Math.sin(a*7-1.8)+.012*Math.cos(a*13);
+  const c=b.mix(b.mix(V.coat,base,critterSoft(.08,.51,t)),tip,critterSoft(.53,.68,w));
+  return b.paint(c,.965+.052*Math.cos(8*a+3.2*t))
+ }})
+}
+function shrineFoxMask(b,V){
+ const W=0xfffdf6,red=V.rare?0xd07817:0xb52832,coat=V.coat,soft=critterSoft;
+ b.loft(coat,[[-.046,.002,.003,0,.011],[-.042,.026,.025,0,.009],[-.032,.046,.039,0,.008],[-.019,.061,.048,0,.005],[-.009,.065,.051,0,.004],[.005,.062,.051,0,.003],[.018,.0565,.048],[.033,.047,.041],[.044,.032,.03],[.05,.016,.016],[.052,.001,.001]],{
+  n:34,sub:2,dye:(h,t)=>{
+   const f=Math.cos(h),q=Math.sin(h),white=soft(.53,.37,t+.095*f-.12*Math.abs(q));
+   return b.mix(b.mix(coat,W,white),0xff8e8a,.39*soft(.21,0,Math.hypot(Math.abs(q)-.71,(t-.385)*1.95))*soft(0,.48,f))
+  }});
+ for(const s of [-1,1]){
+  // Flared side locks, joined to the cheek from underneath.
+  for(const j of [0,1]){
+   b.tube(W,[[s*.034,-.014-j*.011,.01],[s*(.055-j*.005),-.017-j*.012,.008],[s*(.078-j*.012),-.015-j*.021,-.003]],t=>.019*Math.pow(1-t,.74)*(1+.22*Math.sin(Math.PI*t))+.00025,{n:10,s:8,ends:0})
+  }
+  b.ball(W,s*.014,-.019,.046,.018,.012,.014,{n:13,b:.96});
+  // Vermilion brush strokes under the eyes and at the outer corners.
+  for(let j=0;j<2;j++)b.tube(red,[[s*(.037+j*.002),-.014-j*.006,.0464-j*.0015],[s*(.046+j*.001),-.012-j*.0062,.041-j*.002],[s*(.056-j*.002),-.006-j*.007,.032-j*.0015]],t=>.00015+.0017*Math.sin(t*Math.PI),{n:6,s:8,ends:0});
+  b.tube(red,[[s*.039,.011,.0395],[s*.044,.014,.034],[s*.051,.02,.024]],t=>.0029*(1-t*t)+.00006,{n:6,s:8,ends:0});
+  b.ball(V.rare?0xfecc6b:0xd3ae77,s*.022,.025,.0397,.0066,.0022,.0021,{ry:s*.41,rz:s*-.34,n:10});
+ }
+ critterTrunk(b,W,[[.026,.035,.028],[.046,.025,.020,0,.003],[.06,.021,.0155,0,.005],[.072,.014,.0118,0,.005],[.079,.004,.007,0,.004]],-.006,{n:18,sub:2,skin:(x,y,z,down)=>b.mix(coat,W,soft(-.3,.3,down))});
+ b.loft(0x30212b,[[-.015,.002,.0015],[-.013,.007,.0047],[-.009,.0096,.0055],[-.004,.0071,.0044],[-.003,.002,.001]],{n:14,z:.0777,sub:2});
+ b.ball(0x997882,-.003,-.0057,.0821,.0022,.001,.0008,{n:7});
+ for(const s of [-1,1]){
+  b.tube(0x623534,[[0,-.0175,.079],[s*.008,-.020,.0735],[s*.0155,-.019,.065],[s*.0195,-.015,.061]],t=>.0016-.0008*t*t,{n:6,s:11,ends:0});
+  if(!b.lite)for(let j=0;j<2;j++)b.tube(W,[[s*.015,-.014-j*.004,.065],[s*.038,-.016-j*.007,.068],[s*.060,-.015-j*.014,.057]],t=>.00077-.00057*t,{n:4,s:7,ends:0})
+ }
+ b.tube(0x512d2c,[[0,-.013,.079],[0,-.018,.0795]],.0014,{n:6});
+ // A three-petalled shrine crest, following the curvature of the brow.
+ for(const s of [-1,0,1]){
+  const x=s*.009,y=s?.026:.033,z=s?.044:.041;
+  b.on([x,y,z],[-.59,s*.14,-s*.66],1,()=>b.loft(red,[[-.008,.0002,.0003],[-.003,.004,.0012],[.002,.0034,.0012],[.011,.00025,.00025]],{n:8,sub:2,k:s?.74:1.12}))
+ }
+ b.ball(0xfdbf42,0,.017,.049,.0027,.0027,.0017,{n:10})
+}
+// Sweep the velvet rim round the bend of a rabbit's ear. Rows give height, depth, width and thickness.
+function bunnyEar(b,coat,grey,bent){
+ const curve=bent?[
+  [-.014,.000,.011,.009],[.004,-.001,.014,.010],[.022,-.003,.019,.011],[.04,-.002,.021,.011],
+  [.053,.003,.022,.010],[.061,.012,.021,.009],[.062,.024,.020,.008],[.057,.035,.018,.008],
+  [.048,.043,.015,.007],[.040,.046,.011,.006],[.036,.047,.006,.004],[.035,.047,.0005,.0005]
+ ]:[
+  [-.014,0,.011,.009],[.002,0,.014,.010],[.018,-.001,.018,.011],[.036,-.003,.021,.012],
+  [.052,-.006,.022,.012],[.067,-.009,.0215,.011],[.08,-.011,.0195,.010],[.091,-.012,.016,.009],
+  [.100,-.011,.012,.0075],[.106,-.010,.007,.005],[.108,-.009,.0005,.0005]
+ ];
+ const soft=critterSoft,n=b.N(24,12),steps=b.N(2,1),m=(curve.length-1)*steps;
+ const line=new T.CatmullRomCurve3(curve.map(([y,z])=>new T.Vector3(0,y,z)),false,'catmullrom',.5);
+ const rows=[];
+ for(let j=0;j<=m;j++){
+  const t=j/m,f=Math.min(curve.length-2,Math.floor(j/steps)),k=j/steps-f;
+  const c=line.getPoint(t),axis=line.getTangent(t),width=curve[f][2]*(1-k)+curve[f+1][2]*k,depth=curve[f][3]*(1-k)+curve[f+1][3]*k;
+  const cup=soft(.08,.27,t)*soft(.94,.72,t),base=grey?b.mix(coat,0x686670,soft(.62,.92,t)):b.paint(coat),row=[];
+  for(let i=0;i<n;i++){
+   const h=i*b.TAU/n,u=Math.sin(h),v=Math.cos(h),inside=soft(.69,.93,v)*cup,d=depth*(v-.9*inside);
+   const rosy=b.mix(0xffb8aa,0xdb7d81,inside*(.95-.6*t)),color=b.mix(base,rosy,soft(.54,.8,v)*soft(.1,.22,t)*soft(.91,.76,t));
+   row.push({p:[width*u,c.y-d*axis.z,c.z+d*axis.y],color})
+  }
+  rows.push(row)
+ }
+ const idx=[];
+ for(let j=0;j<=m;j++){
+  const ids=[];
+  for(let i=0;i<n;i++){
+   const {p,color}=rows[j][i],dx=b.sum(rows[j][(i+1)%n].p,rows[j][(i+n-1)%n].p,-1);
+   const dy=b.sum(rows[Math.min(j+1,m)][i].p,rows[Math.max(j-1,0)][i].p,-1);
+   ids.push(b.put(...p,...b.unit(b.cross(dx,dy)),color))
+  }
+  if(j)for(let i=0;i<n;i++){
+   const next=(i+1)%n;
+   b.quad(idx[j-1][i],idx[j-1][next],ids[next],ids[i])
+  }
+  idx.push(ids)
+ }
+ for(let i=1;i<n-1;i++)b.tri(idx[m][0],idx[m][i+1],idx[m][i])
+}
+function bunnyEyes(b,coat,snow){
+ const iris=snow?0xd34d69:coat===0xb8906c?0xbf7130:0x98644b,ink=snow?0x351a2e:0x271c25;
+ for(const s of [-1,1])b.on([s*.031,.002,.0555],[0,s*.435,0],1,()=>{
+  const n=b.N(24,12);let prev;
+  for(const [radius,depth,layer] of [[1.05,-.004,0],[1,.001,0],[.89,.0035,0],[.84,.004,1],[.68,.0053,1],[.63,.0058,2],[.57,.006,2],[.3,.0068,2],[0,.0072,2]]){
+   const row=[];
+   for(let i=0;i<=n;i++){
+    const h=i*b.TAU/n,x=Math.cos(h),y=Math.sin(h),sh=critterSoft(-.68,.64,y);
+    const c=layer===0?b.paint(ink):layer===1?b.mix(b.paint(iris,1.35-.14*Math.sin(12*h)),ink,sh*.89):b.mix(0x17101d,ink,.75*sh);
+    row.push(b.put(.0154*radius*x,.0175*radius*y+(layer===2?.0014:0),depth,...b.unit([x*radius*.55,y*radius*.56,1]),c));
+    if(i&&prev)b.quad(prev[i-1],prev[i],row[i],row[i-1])
+   }
+   prev=row
+  }
+  b.ball(0xfffefb,-.0047,.0061,.0069,.00435,.00435,.00135,{n:10,t:1.5,b:1.5});
+  if(!b.lite){
+   b.ball(0xfffdfa,.0042,-.0044,.0072,.00195,.00195,.0008,{n:7,t:1.6,b:1.5});
+   b.tube(b.mix(iris,0xffe2c9,.56),[[.001,-.0125,.005],[.005,-.0115,.0052],[.007,-.0102,.0051]],u=>.0009*Math.sin(b.PI*u),{s:6,n:4})
+  }
+ })
+}
+function bunnyPose(a,s,q,moving){
+ const blink=q%3.93<.145||(!moving&&q%13.7>13.14),air=moving?Math.min(1,Math.abs(a.limbs[1].rotation.x)*2.5):0;
+ a.bunnyEyes.visible=!blink;a.bunnyLids.visible=blink;
+ const sniff=.5+.5*Math.cos(q*15),busy=Math.max(0,Math.sin(q*2.1));
+ a.bunnyNose.position.y=.0021*sniff*busy;
+ a.head.rotation.z=.068*s*Math.sin(q*1.18);
+ a.head.position.y=.139+.003*air-.002*s*Math.sin(q*2.1);
+ for(let i=0;i<2;i++){
+  const side=i?1:-1,droop=i&&a.variant.name==='灰耳兔',listen=Math.max(0,Math.cos(q*1.32+2.9*i))**16;
+  const ear=a.ears[i];ear.rotation.z=-side*((droop?.59:.215)+.12*listen+.085*air+.026*Math.sin(q*2+i));
+  ear.rotation.y=side*(droop?.49:.31)+side*.14*listen;
+  ear.rotation.x=(droop?0:-.055)-.27*air+.064*Math.sin(2.1*q+i)
+ }
+}
+// A gently arched vane with a curved shaft and a rounded, tapered end.
+function woodlandFeather(b,c,x,y,z,angle,length,width,tip,arch=.003){
+ const sn=Math.sin(angle),cs=Math.cos(angle),shaft=t=>length*t;
+ b.sheet(c,(u,t)=>{
+  const v=2*u-1,q=shaft(t),w=v*width*(.38+.7*Math.sin(1.7*t))*Math.sqrt(1-t**5);
+  return [x+sn*q+cs*w,y+arch*Math.sin(t*2.6)-Math.abs(v)*.0021-.002*t*t,z-cs*q+sn*w]
+ },4,7,{under:.87,dye:(u,t)=>b.paint(b.mix(c,tip,critterSoft(.36,1,t)),.93+.13*(1-Math.abs(2*u-1))+.055*Math.sin(t*4))})
+}
 const CRITTER={
  cat({A,V,joint,cut}){
   const {coat,stripe,point,collar}=V,belly=V.belly??coat,sock=V.sock??coat,soft=critterSoft;
@@ -10043,94 +10200,292 @@ const CRITTER={
   A.pose=poseShrineCat;
   A.pose(A,0,3,false)
  },
- fox({A,V,joint,cut}){const coat=V.coat,W=0xfffaf0,D=V.rare?0xc79a4a:0xb9b0a6,M1=V.rare?0xd9a02c:0xd0443c,L=.133,Y=.113;
+ fox({A,V,joint,cut}){
+  const {coat,rare}=V,W=0xfffaf0,feet=rare?0xd7973d:0x968886,cord=rare?0x9f281e:0xc02024,gold=0xf3b842;
+  const soft=critterSoft;
   cut(A.body,'body',b=>{
-   critterTrunk(b,coat,[[-.1,.006,.008],[-.092,.03,.034,0,0],[-.066,.0485,.051],[-.025,.046,.0485,0,-.003],[.015,.045,.049,0,0],[.048,.047,.053,0,.005],[.076,.037,.044,0,.013],[.092,.018,.022,0,.019],[.099,.002,.003,0,.022]],Y,{n:24,sub:3,skin:(x,y,z,down)=>b.mix(b.paint(coat,1-.06*critterSoft(-.4,-1,down)),W,critterSoft(.15,.6,down))});
-   b.on([0,Y+.012,.045],[.62,0,0],1,()=>b.loft(coat,[[0,.04,.04],[.034,.036,.037],[.064,.031,.032]],{n:18,sub:2,dye:h=>b.mix(coat,W,critterSoft(.1,.6,Math.cos(h)))}));
-   for(let j=0;j<3;j++)for(let i=0;i<4-j;i++){const x=(i-(3-j)/2)*.0195;critterTuft(b,W,[x,Y+.03-j*.0165,.0835-Math.abs(x)*.36+j*.002],[x*7,-1,.3],.04,.0275,{up:[0,.2,1]})}
-   b.on([0,Y+.041,.077],[.62,0,0],1,()=>{b.tube(M1,Array.from({length:12},(_,i)=>[Math.sin(i*b.TAU/12)*.0372,0,Math.cos(i*b.TAU/12)*.0372]),.0036,{loop:true,n:6,s:28,twist:14,c2:0xf6ead0})});b.ball(0xf0c95a,0,Y+.018,.1095,.0078,.0078,.0078,{n:12})
+   critterTrunk(b,coat,[[-.11,.001,.001],[-.105,.022,.026],[-.09,.041,.042],[-.066,.052,.054],[-.036,.05,.053],[.003,.045,.048],[.042,.047,.054],[.069,.047,.054,0,-.003],[.087,.037,.044,0,-.003],[.101,.017,.028,0,-.008],[.105,.001,.001]],.119,{n:22,sub:3,skin:(x,y,z,down)=>b.mix(coat,W,soft(.09,.7,down))});
+   b.on([0,.147,.076],[.53,0,0],1,()=>{
+    b.loft(W,[[-.063,.003,.003,0,.03],[-.046,.035,.034,0,.024],[-.023,.045,.043,0,.011],[-.008,.047,.046,0,.002],[.01,.046,.044],[.03,.039,.039],[.05,.028,.03]],{n:24,sub:2,rib:(h,t)=>.055*Math.cos(9*h)*soft(.53,.21,t),dye:(h,t)=>b.mix(coat,W,soft(-.35,.77,Math.cos(h)))});
+    b.tube(cord,Array.from({length:16},(_,i)=>[.047*Math.sin(b.TAU*i/16),0,.0455*Math.cos(b.TAU*i/16)]),.0054,{n:10,s:46,loop:true,twist:12,strands:2,c2:rare?gold:0xffd6bb});
+   });
+   // Mizuhiki bow with a gold bell tucked into the ruff.
+   b.on([0,.119,.126],[.13,0,0],1,()=>{
+    for(const s of [-1,1]){
+     b.tube(cord,[[0,.002,.001],[s*.018,.012,-.006],[s*.024,.009,-.01],[s*.02,-.001,-.008],[s*.005,.001,.001],[s*.012,-.018,-.003],[s*.021,-.026,-.008]],.0029,{n:6,s:18});
+     b.ball(gold,s*.021,-.026,-.008,.0034,.004,.0034,{n:7})
+    }
+    b.ball(gold,0,.002,0,.006,.005,.005,{n:10});
+    b.ball(0xf4b332,0,-.011,0,.0108,.0106,.0104,{n:15,t:1.32});
+    b.tube(0xffdc71,[[.0106,-.01,0],[.007,-.01,.008],[0,-.01,.0105],[-.007,-.01,.008],[-.0106,-.01,0]],.0014,{n:5,s:12});
+    b.ball(0x573023,0,-.014,.0097,.002,.002,.001,{n:8});b.tube(0x573023,[[0,-.014,.01],[0,-.019,.007],[0,-.021,.003]],.001,{n:5,s:6});
+    b.ball(0xfff2ad,-.004,-.006,.0085,.0019,.0013,.0007,{n:7})
+   })
   });
-  const head=A.head=joint(0,Y+.066,L*.63);
-  cut(head,'head',b=>{
-   b.ball(coat,0,.004,.006,.0495,.0435,.044,{n:26,t:1.05,b:.88,push:(p,k,q)=>.1*critterBump([Math.abs(p),k,q],[.8,-.38,.3],.16)-.06*critterBump([p,k,q],[0,.7,.7],.3),paint:(p,k,q)=>b.mix(coat,W,critterSoft(-.1,-.45,k)*critterSoft(-.2,.4,q))});
-   critterTrunk(b,coat,[[.02,.036,.0305,0,.005],[.038,.0272,.0245,0,.0095],[.055,.0192,.0182,0,.013],[.071,.0138,.0136,0,.0148],[.083,.0098,.0099,0,.0148],[.0885,.0036,.004,0,.0138]],.002,{n:18,sub:3,skin:(x,y,z,down)=>b.mix(coat,W,critterSoft(-.12,.3,down))});
-   b.ball(0x2c2524,0,-.0088,.088,.0084,.0064,.0064,{n:14,t:1.3,b:.9});b.tube(0x5a4844,[[-.0175,-.0205,.058],[-.0095,-.0245,.0755],[0,-.0192,.0888],[.0095,-.0245,.0755],[.0175,-.0205,.058]],.0011,{n:4,s:16});
-   for(const s of [-1,1]){critterEye(b,s*.0258,.0088,.0385,.0112,{iris:V.rare?0xd9992c:0x6b4a2c,ry:s*.5,rz:s*.22,tall:1.02});b.on([s*.0262,.0095,.0375],[0,s*.5,s*.3],1,()=>{b.leaf(M1,[s*.0112,.0035,.001],[s*1,.42,-.25],.0165,.0062,{two:1,up:[0,0,1],droop:-.1})});b.ball(W,s*.0185,.0275,.0405,.0068,.0036,.003,{n:9,rz:s*.35,ry:s*.35,t:1,b:.96});
-    for(let j=0;j<2;j++)critterTuft(b,W,[s*(.0355-j*.005),-.0105-j*.011,.007],[s*.9,-.7-j*.5,-.15],.028,.023,{up:[0,.4,1]});for(let j=0;j<3;j++)b.tube(0xf4eee2,[[s*.0115,-.0155-j*.002,.07],[s*.032,-.011-j*.006,.0755],[s*.053,-.012-j*.011,.068]],t=>.001*(1-.7*t),{n:3,s:6,ends:0})}
-   b.on([0,.033,.0425],[-.42,0,0],1,()=>{b.leaf(M1,[0,-.0075,.0015],[0,1,0],.0185,.0082,{two:1,up:[0,0,1],droop:0})})
+  const head=A.head=joint(0,.19,.092);
+  cut(head,'face',b=>shrineFoxMask(b,V));
+  A.foxEyes=cut(head,'eyes',b=>{
+   for(const s of [-1,1])woodlandEye(b,s*.029,.005,.0459,s*.40,.0159,rare?0xf4aa22:0xaa5932,.98,s*.17,.63)
   });
-  for(const side of [-1,1]){const ear=joint(side*.0335,.036,-.001,head);A.ears.push(ear);ear.rotation.z=-side*.23;cut(ear,'ear',b=>{critterEar(b,coat,0xd8a39a,.05,.074,{cup:.3,back:.006,round:.78,dye:(u,v)=>v>.72?b.paint(D):1});for(const s of [-1,0,1])critterQuill(b,W,[s*.0055,.004,-.005],[s*.42,1,.32],.032-.007*Math.abs(s),.0085,{up:[0,0,1]})})}
-  for(const side of [-1,1])for(const front of [-1,1]){const leg=joint(side*.0375,Y-.035,front*L*.49);A.limbs.push(leg);
-   cut(leg,'leg'+front,b=>{if(front<0)b.ball(coat,0,-.002,.004,.0245,.036,.037,{n:16});const rows=[[-.0705,.0118,.013,0,.003],[-.06,.0105,.0118,0,front<0?-.002:.001],[-.044,.0104,.0122,0,front<0?-.0085:0],[-.028,.0128,.0158,0,front<0?-.006:0],[-.008,.0172,.0225,0,0],[.014,.016,.022],[.026,.005,.008]];b.loft(coat,rows,{n:14,sub:3,dye:(h,u)=>u<.42?b.mix(D,coat,critterSoft(.24,.42,u)):b.paint(coat)});critterPaw(b,D,0,-.0715,.0085,.0142)})}
-  const tail=A.tail=joint(0,Y+.004,-.088),tip=A.tailTip=joint(0,.092,-.152,tail);
-  cut(tail,'t1',b=>{const P0=[[0,0,.014],[0,.008,-.035],[0,.044,-.098],[0,.092,-.152]],r=t=>.013+.041*Math.pow(Math.sin(Math.min(1,t*1.02+.04)*Math.PI*.6),1.3);b.tube(coat,P0,r,{n:20,s:18,ends:0,b:.94,twist:0});});
-  cut(tip,'t2',b=>{const P0=[[0,-.012,.013],[0,.022,-.022],[0,.062,-.036],[0,.104,-.03]],r=t=>.0525*Math.pow(1-t,.62)+.0015,dye=t=>b.mix(coat,V.rare?0xf6dc9a:0xffffff,critterSoft(.05,.4,t));b.tube(coat,P0,r,{n:18,s:16,ends:0,dye});})},
- deer({A,V,joint,cut}){const coat=V.coat,W=0xf6ead6,D=0x7a5638,Y=.202,L=.17;
+  A.foxLids=cut(head,'lids',b=>{
+   for(const s of [-1,1])b.on([s*.029,.003,.048],[0,s*.42,0],1,()=>b.tube(0x402231,[[s*-.014,-.001,-.001],[0,.003,.0009],[s*.008,.002,.0006],[s*.016,.0003,-.0008]],t=>.00045+.0017*Math.sin(Math.PI*t),{n:7,s:12}))
+  });
+  for(const s of [-1,1]){
+   const ear=joint(s*.038,.032,-.005,head);A.ears.push(ear);
+   cut(ear,'ear',b=>{
+    b.loft(coat,[[-.02,.023,.013,0,-.003],[0,.028,.016],[.016,.026,.014],[.037,.018,.011,0,-.002],[.053,.010,.007,0,-.005],[.063,.004,.0035,0,-.006],[.066,.0005,.0005,0,-.006]],{n:24,sub:2,
+     rib:(h,u)=>-.83*soft(.66,.99,Math.cos(h))*soft(.83,.47,u),
+     dye:(h,u)=>b.mix(b.mix(coat,feet,soft(.59,.83,u)),b.mix(0xbb6460,0xffc4ab,soft(.13,.6,u)),soft(.48,.76,Math.cos(h))*soft(.76,.59,u)*soft(.05,.21,u))});
+    if(!b.lite)for(const j of [-1,0,1])critterTuft(b,W,[j*.008,.004,.006],[j*.41,1,.1],j?.019:.029,.012,{up:[0,0,1],droop:.06})
+   })
+  }
+  for(const s of [-1,1])for(const f of [false,true]){
+   const leg=joint(s*.032,.09,f?.063:-.064);A.limbs.push(leg);
+   cut(leg,f?'fore':'hind',b=>{
+    b.loft(coat,[[-.082,.013,.014,0,.002],[-.069,.013,.014],[-.052,.011,.012,0,f?-.001:-.009],[-.037,.012,.014,0,f?-.002:-.011],[-.026,.015,.018,0,f?-.001:-.006],[-.01,f?.018:.024,f?.023:.032],[.012,f?.0195:.027,f?.025:.036],[.028,f?.016:.023,f?.02:.031],[.041,.008,.015],[.047,.001,.001]],{n:16,sub:2,dye:(h,u)=>b.mix(feet,coat,soft(.11,.37,u+.038*Math.cos(h*4)))});
+    critterPaw(b,feet,0,-.080,.010,.0163)
+   })
+  }
+  A.tail=joint(0,.126,-.09);A.tail.scale.set(.97,.88,.93);
+  cut(A.tail,'brush',b=>shrineFoxTail(b,V));
+  A.pose=(a,s,q,moving)=>{
+   const beat=a.stride??q*10,perk=s*Math.max(0,Math.sin(q*1.34))**6;
+   a.foxLids.visible=q%4.1<.15||(!moving&&q%14>13.46);a.foxEyes.visible=!a.foxLids.visible;
+   a.head.rotation.z=.19*perk-.044*s*Math.sin(q*1.63);
+   a.head.position.y=.19+.003*Math.sin(q*1.55)+.003*perk;
+   for(let i=0;i<2;i++){
+    const d=i?1:-1; a.ears[i].rotation.y=d*.31;a.ears[i].rotation.z=-d*(.33+.15*Math.max(0,Math.sin(1.75*q+3*i))**24+.065*perk)
+   }
+   for(let i=0;i<4;i++){
+    const g=i===0||i===3?1:-1;
+    a.limbs[i].position.y=.09+(moving?.012*Math.max(0,-g*Math.cos(beat)):0);
+   }
+   a.tail.rotation.set(-.29+.088*Math.sin(q*1.7),.65+.34*Math.sin(q*1.58)+.11*s,.19+.14*Math.cos(q*1.55),'YXZ')
+  };
+  A.pose(A,0,2,false)
+ },
+ deer({A,V,joint,cut}){
+  const {coat,antlers}=V,W=0xffefd6,D=0x76432d,Y=.202,soft=critterSoft;
   cut(A.body,'body',b=>{
-   critterTrunk(b,coat,[[-.13,.008,.01,0,-.012],[-.12,.036,.042,0,-.008],[-.088,.0565,.0585,0,-.003],[-.035,.0555,.058,0,.004],[.025,.053,.058,0,.004],[.072,.0525,.0605,0,-.002],[.104,.038,.047,0,-.013],[.118,.0185,.023,0,-.02],[.125,.002,.003,0,-.023]],Y,{n:24,sub:3,skin:(x,y,z,down)=>{let c=b.mix(coat,W,critterSoft(.42,.78,down));if(down<-.86)c=b.mix(c,D,.35*critterSoft(-.86,-1,down));return c}});
-   b.on([0,Y+.01,.074],[.29,0,0],1,()=>b.loft(coat,[[0,.0425,.047],[.034,.0345,.0385],[.074,.0275,.0305],[.122,.0245,.0265]],{n:20,sub:3,dye:(h,u)=>b.mix(coat,W,critterSoft(.5,.9,Math.cos(h)))}));
-   if(!V.plain)for(let r=0;r<3;r++)for(let j=0;j<6-r;j++)for(const s of [-1,1]){const z=-.1+j*.034+r*.017,e=.56+r*.42,rx=.0555-Math.abs(z)*.05,ry=.0585-Math.abs(z)*.03;b.button(0xfff4dc,[s*Math.sin(e)*rx,Y+.002+Math.cos(e)*ry,z],[s*Math.sin(e),Math.cos(e),0],r===2?.0052:.0066,7)}
-   for(let i=0;i<3;i++){const x=(i-1)*.0165;critterTuft(b,W,[x,Y+.024-Math.abs(x)*.3,.108-Math.abs(x)*.4],[x*7,-1,.2],.04,.026,{up:[0,.2,1]})}
+   // Taper at the waist, wrap the spots around the shoulder and haunches.
+   const hull=(u,v)=>{
+    const a=(v-.5)*Math.PI,s=Math.sin(a),r=Math.cos(a),h=u*b.TAU,g=Math.sin(4.8*s)**2;
+    return [Math.sin(h)*r*(.057+.003*g+.018*s*s),Y+.011*s*s+.004*s-.004*Math.cos(5*s)-Math.cos(h)*r*(.060+.005*g+.021*s*s),-.004+.127*s]
+   };
+   b.sheet(coat,hull,34,28,{one:1,dye:(u,v)=>{
+    const d=Math.cos(u*b.TAU),rump=soft(.22,.06,v)*soft(-.83,-.34,d);
+    const c=b.mix(coat,D,.41*soft(-.8,-1,d));
+    return b.mix(c,W,Math.max(soft(.27,.78,d),rump))
+   }});
+   // Each rosette lies on the same parametric surface as the coat.
+   for(const s of [-1,1])for(const [t,h,r] of [[.224,.63,.006],[.300,.47,.0065],[.389,.52,.0073],[.47,.44,.005],[.56,.54,.007],[.646,.48,.005],[.268,1.04,.008],[.347,.92,.0055],[.424,1.06,.0075],[.524,.93,.006],[.606,1.03,.008],[.32,1.38,.005],[.482,1.43,.0054],[.571,1.47,.0046]]){
+    if(b.lite&&r<.006)continue;
+    const spot=(x,y)=>{
+     const a=.5+s*(h+x*r/.054)/b.TAU,v=t+y*r/(.395*Math.sin(Math.PI*t)),p=hull(a,v);
+     const du=b.sum(hull(a+.01,v),hull(a-.01,v),-1),dv=b.sum(hull(a,v+.01),hull(a,v-.01),-1),n=b.unit(b.cross(du,dv));
+     return b.put(...b.sum(p,n,.00035),...n,b.paint(0xfff1cc))
+    };
+    const center=spot(0,0),m=b.N(10,6);let last;
+    for(let j=0;j<=m;j++){const k=b.TAU*j/m,i=spot(s*Math.cos(k),Math.sin(k)*1.2);if(j)b.tri(center,last,i);last=i}
+   }
+   b.on([0,.207,.075],[.299,0,0],1,()=>b.loft(coat,[[-.049,.027,.027,0,-.001],[-.021,.043,.046],[.006,.048,.052],[.036,.041,.044],[.071,.033,.036],[.103,.029,.031],[.127,.032,.034],[.14,.022,.024]],{n:22,sub:2,dye:(h,u)=>b.mix(coat,W,soft(.47,.91,Math.cos(h)+.2*u))}));
   });
-  const head=A.head=joint(0,Y+.135,L*.63);
+  const head=A.head=joint(0,.337,.115);
   cut(head,'head',b=>{
-   b.ball(coat,0,.004,.004,.0355,.036,.0385,{n:24,t:1.05,b:.88,push:(p,k,q)=>-.05*critterBump([Math.abs(p),k,q],[.5,.15,.85],.08),paint:(p,k,q)=>k>.35&&Math.abs(p)<.34&&q>.1?b.mix(coat,D,.45):undefined});
-   critterTrunk(b,coat,[[.012,.029,.027,0,.005],[.036,.0215,.0215,0,.0115],[.06,.0165,.0165,0,.0165],[.08,.0152,.0138,0,.0185],[.0925,.0118,.0108,0,.0185],[.098,.004,.005,0,.0175]],.004,{n:18,sub:3,skin:(x,y,z,down)=>b.mix(z>.074?b.mix(coat,W,.75):b.paint(coat),W,critterSoft(.05,.45,down))});
-   b.ball(0x2d221e,0,-.0095,.0945,.0106,.0072,.0062,{n:13,t:1.35,b:.85});b.tube(0x5a4238,[[-.0125,-.0225,.08],[0,-.0215,.0965],[.0125,-.0225,.08]],.0011,{n:4,s:10});
-   for(const s of [-1,1]){b.ball(W,s*.0278,.0115,.0262,.0118,.0128,.0072,{n:12,ry:s*.95,t:1,b:.97});critterEye(b,s*.0296,.0112,.0284,.0092,{iris:0x4a2f1f,ry:s*.95,tall:1.14});for(let j=0;j<3;j++)b.leaf(0x2d1f18,[s*(.0305+j*.0014),.0195,.0262-j*.0042],[s*1,.75,-.25*j],.0092,.0022,{two:1,up:[0,0,1],droop:-.3})
-    if(!V.antlers)b.ball(D,s*.0145,.037,-.002,.0058,.0072,.0058,{n:9})}
-   if(V.antlers)for(const s of [-1,1]){const c=0xc9a67a,t1=t=>.0058*(1-.5*t);b.tube(c,[[s*.014,.034,-.002],[s*.03,.07,-.018],[s*.054,.104,-.014],[s*.056,.142,.004]],t1,{n:8,s:16,tip:1});b.tube(c,[[s*.0215,.052,-.01],[s*.03,.074,.012],[s*.027,.094,.024]],t=>.0046*(1-.5*t),{n:7,s:9});b.tube(c,[[s*.044,.0885,-.017],[s*.066,.104,-.026],[s*.079,.127,-.022]],t=>.0043*(1-.5*t),{n:7,s:9});b.ball(0x8a6a48,s*.014,.0355,-.002,.0085,.005,.0085,{n:9});for(const p of [[.056,.142,.004],[.027,.094,.024],[.079,.127,-.022]])b.ball(0xf0dcb8,s*p[0],p[1],p[2],.0034,.0036,.0034,{n:7})}
+   b.loft(coat,[[-.044,.005,.009,0,.012],[-.041,.021,.025,0,.011],[-.033,.037,.039,0,.009],[-.019,.049,.046,0,.007],[-.005,.053,.048,0,.006],[.008,.052,.048,0,.005],[.023,.049,.045,0,.003],[.035,.043,.039,0,.001],[.044,.033,.03],[.05,.018,.016],[.052,.001,.001]],{n:32,sub:2,dye:(h,u)=>{
+    const f=Math.cos(h),a=Math.abs(Math.sin(h)),mask=soft(.5,.92,f);
+    const brow=soft(.47,.78,u)*soft(.43,.12,a)*mask,orb=soft(1,.4,Math.hypot((a-.75)*3.2,(u-.49)*4))*soft(.14,.58,f);
+    let c=b.mix(coat,D,.65*brow);c=b.mix(c,W,Math.max(orb,.95*soft(.45,.21,u)*soft(-.19,.38,f)));
+    return b.mix(c,0xee9882,.36*soft(.2,0,Math.hypot(u-.34,(a-.87)*.6))*soft(0,.4,f))
+   }});
+   critterTrunk(b,coat,[[.013,.037,.034,0,.006],[.035,.034,.029,0,.012],[.05,.029,.023,0,.016],[.061,.025,.019,0,.017],[.072,.021,.016,0,.017],[.079,.012,.011,0,.017],[.081,.002,.002,0,.016]],0,{n:22,sub:2,skin:(x,y,z,down)=>b.mix(coat,W,Math.max(soft(.051,.072,z),soft(-.28,.32,down)))});
+   b.ball(0x352127,0,-.008,.078,.014,.0092,.008,{n:16,t:1.33,b:.83,push:(x,y)=>.28*y*x*x});
+   b.ball(0xffe0c8,-.004,-.005,.085,.0029,.00135,.0009,{n:8});
+   b.tube(0x5b362c,[[-.016,-.02,.076],[-.009,-.024,.079],[0,-.025,.08],[.009,-.024,.079],[.016,-.02,.076]],u=>.00056+.00105*Math.sin(u*Math.PI),{n:5,s:12});
+   for(const s of [-1,1]){
+    if(!b.lite)b.ball(0x24181a,s*.008,-.009,.084,.0023,.0015,.0013,{n:7});
+    if(!antlers)continue;
+    const bark=0x966039,velvet=0xf2d594;
+    b.ball(bark,s*.019,.044,0,.01,.008,.011,{n:12});
+    const tine=(path,r)=>{
+     b.tube(bark,path,u=>r*(1-.62*u),{n:10,s:path.length*3,dye:u=>b.mix(bark,velvet,soft(.07,.97,u)),ends:0});
+     b.ball(velvet,...path[path.length-1],r*.39,r*.45,r*.39,{n:8})
+    };
+    tine([[s*.018,.04,0],[s*.025,.066,-.01],[s*.037,.087,-.017],[s*.061,.109,-.015],[s*.069,.127,-.008],[s*.07,.153,.002]],.0088);
+    tine([[s*.028,.073,-.013],[s*.043,.084,.005],[s*.052,.087,.027]],.0057);
+    tine([[s*.063,.113,-.014],[s*.047,.13,-.013],[s*.035,.146,-.006]],.0057)
+   }
   });
-  for(const side of [-1,1]){const ear=joint(side*.029,.026,-.004,head);A.ears.push(ear);ear.rotation.z=-side*.95;cut(ear,'ear',b=>{critterEar(b,coat,0xe6b8a4,.036,.07,{leaf:1,cup:.42,back:.004});for(const s of [-1,1])critterQuill(b,W,[s*.003,.008,-.004],[s*.3,1,.25],.03,.007,{up:[0,0,1]})})}
-  for(const side of [-1,1])for(const front of [-1,1]){const leg=joint(side*.0385,Y-.035,front*L*.51);A.limbs.push(leg);
-   cut(leg,'leg'+front,b=>{const f=front<0,rows=[[-.166,.0098,.0132,0,.0035],[-.1525,.009,.0115,0,.002],[-.147,.0072,.0078,0,.0005],[-.12,.0066,.0074,0,f?-.006:-.001],[-.094,.0072,.0084,0,f?-.0115:-.001],[-.08,.0092,.0108,0,f?-.0125:.001],[-.058,.0105,.0138,0,f?-.004:0],[-.026,.0178,.0262,0,0],[.006,.0205,.0335,0,0],[.026,.01,.018]];b.loft(coat,rows,{n:14,sub:2,dye:(h,u)=>{const y=u*9;return y<1.6?b.paint(0x3a2a22):y<5?b.mix(D,coat,critterSoft(1.6,5,y)):b.mix(coat,W,.55*critterSoft(.5,1,-side*Math.sin(h)))}});b.box(0x1f1612,0,-.1595,.0135,.0012,.012,.0075,{r:0})})}
-  const tail=A.tail=joint(0,Y+.018,-.122);
-  cut(tail,'tail',b=>{b.ball(W,0,-.0035,-.0125,.0155,.0205,.0125,{n:14,rx:-.55,t:1,b:.94});for(let i=0;i<5;i++){const x=(i-2)*.0068;critterTuft(b,coat,[x,.0115-Math.abs(x)*.5,-.004],[x*8,-.05,-1],.036-Math.abs(x)*.6,.0185,{up:[0,1,0],droop:.3})}for(const x of [-.007,0,.007])critterTuft(b,W,[x,-.012,-.014],[x*12,-1,-.55],.024,.0145,{up:[0,.3,-1]})})},
- rabbit({A,V,joint,cut,p}){const coat=V.coat,W=V.coat===0xeee5d5?0xffffff:0xf6ecdc,inn=0xeab0a8,Y=.083,flop=V.name==='灰耳兔';
+  // One surface for both glossy eyes and one for their relaxed blink.
+  for(const blink of [false,true]){
+   const eyes=cut(head,blink?'blink':'eyes',b=>{
+    for(const s of [-1,1])b.on([s*.035,.006,.039],[0,s*.68,0],[1,1,.84],()=>{
+     const dark=0x2b1720;
+     if(blink){
+      b.tube(dark,[[-.014,.0005,.0015],[-.007,-.0033,.004],[0,-.004,.0047],[.007,-.0033,.004],[.014,.0005,.0015]],u=>.0006+.0014*Math.sin(Math.PI*u),{n:6,s:12});
+      return
+     }
+     b.ball(dark,0,0,0,.016,.018,.0074,{n:18,t:1,b:1});
+     b.ball(0xb76e32,0,-.0008,.002,.014,.0159,.0063,{n:18,t:1,b:1,paint:(p,k)=>b.mix(0xf5a34a,0x341e25,soft(-.93,.44,k))});
+     b.ball(0x1d1722,0,.0011,.006,.0118,.013,.003,{n:15,t:1.45,b:.85});
+     b.ball(0xfffdf0,-.005,.006,.0087,.004,.0042,.0014,{n:10,b:1.4,t:1.4});
+     b.ball(0xfff7e6,.004,-.005,.009,.00165,.00165,.0008,{n:7,b:1.5,t:1.5});
+     if(!b.lite)b.tube(dark,[[0,.016,.002],[s*.01,.013,.002],[s*.016,.009,0],[s*.021,.012,-.002]],u=>.002*(1-u**4),{n:5,s:9});
+    })
+   });
+   eyes.visible=!blink;if(blink)A.doeBlink=eyes;else A.doeEyes=eyes
+  }
+  for(const s of [-1,1]){
+   const ear=joint(s*.038,.029,-.009,head);A.ears.push(ear);
+   ear.rotation.set(0,s*.27,-s*.94);
+   cut(ear,'ear',b=>{
+    b.loft(coat,[[-.016,.006,.006],[0,.016,.012],[.017,.023,.014,0,.001],[.032,.023,.012],[.046,.018,.009,0,-.002],[.059,.011,.006,0,-.003],[.069,.004,.003,0,-.005],[.071,.001,.001,0,-.005]],{
+     n:20,sub:2,rib:(h,u)=>-.97*soft(.59,.98,Math.cos(h))*soft(.95,.62,u),
+     dye:(h,u)=>{
+      const c=b.mix(coat,D,soft(.54,.92,u)),f=soft(.35,.7,Math.cos(h))*soft(.93,.72,u)*soft(.04,.2,u);
+      return b.mix(c,b.mix(W,0xe8988b,soft(.68,.97,Math.cos(h))*soft(.12,.49,u)),f)
+     }});
+    if(!b.lite)for(const j of [-1,0,1])critterTuft(b,W,[j*.006,.002,.003],[j*.32,1,.06],j?.019:.025,.009,{up:[0,0,1],droop:.07})
+   })
+  }
+  for(const s of [-1,1])for(const front of [false,true]){
+   const leg=joint(s*.035,.167,front?.078:-.079);A.limbs.push(leg);
+   cut(leg,front?'front':'back',b=>{
+    const hind=!front;
+    b.loft(coat,[[-.158,.009,.012,0,.004],[-.147,.009,.010],[-.136,.009,.011,0,-.002],[-.121,.0075,.009,0,hind?-.008:-.002],[-.097,.008,.01,0,hind?-.014:-.002],[-.084,.010,.012,0,hind?-.015:.001],[-.073,.011,.013,0,hind?-.012:.002],[-.045,.013,.018,0,-.002],[-.021,.018,.026],[.005,.023,hind?.036:.03],[.028,.022,hind?.038:.026],[.052,.013,.023],[.059,.001,.001]],{n:14,sub:2,dye:(h,u)=>b.mix(D,coat,soft(.02,.68,u))});
+    for(const i of [-1,1])b.loft(0x463132,[[-.167,.0063,.015,0,.006],[-.164,.0068,.016,0,.006],[-.157,.006,.013,0,.003],[-.151,.004,.008]],{n:10,sub:1,x:i*.005,y:0,dye:(h,u)=>.74+.43*u})
+   })
+  }
+  const tail=A.tail=joint(0,Y+.024,-.119);
+  cut(tail,'tail',b=>b.on([0,0,0],[-1.46,0,0],1,()=>b.loft(coat,[[-.014,.01,.009],[0,.018,.013],[.017,.022,.017],[.03,.018,.014],[.041,.01,.009],[.05,.001,.001]],{n:18,sub:2,dye:(h,u)=>b.mix(W,coat,soft(.04,.8,Math.cos(h))*soft(.94,.55,u))})));
+  A.pose=(a,sit,q,moving)=>{
+   const shut=q%3.7<.14;
+   a.doeEyes.visible=!shut;a.doeBlink.visible=shut;
+   const stride=a.stride??q*7;
+   for(let i=0;i<4;i++){
+    const sign=i===0||i===3?1:-1,step=moving?.016*Math.max(0,-sign*Math.cos(stride)):0;
+    a.limbs[i].position.y=.167+step
+   }
+   for(let j=0;j<2;j++)a.ears[j].rotation.z=(j?1:-1)*(-.94+.08*Math.sin(q*1.6+j)-.18*Math.max(0,Math.cos(q*2+j*3))**26);
+   a.head.rotation.z=.051* Math.sin(q*1.43)*sit
+  }
+ },
+ rabbit({A,V,joint,cut,p}){
+  const coat=V.coat,snow=V.name==='雪白兔',grey=V.name==='灰耳兔',W=snow?0xffffff:0xfff0dd,soft=critterSoft;
   cut(A.body,'body',b=>{
-   critterTrunk(b,coat,[[-.084,.008,.009,0,.004],[-.074,.034,.038,0,.005],[-.045,.0565,.0605,0,.003],[-.008,.0585,.0625,0,.003],[.026,.05,.054,0,.007],[.05,.036,.041,0,.01],[.064,.017,.021,0,.012],[.071,.002,.003,0,.013]],Y,{n:24,sub:3,skin:(x,y,z,down)=>b.mix(b.paint(coat),W,critterSoft(.4,.8,down))});
-   for(const s of [-1,1])b.ball(coat,s*.0385,Y-.017,-.036,.0285,.0425,.0465,{n:20,b:.88});
-   b.ball(W,0,Y-.004,.0452,.0285,.0315,.0225,{n:26,t:1.02,b:.92,push:(p,k,q)=>.035*Math.sin(p*7)*Math.sin(k*8+1)*Math.max(0,q)});
+   critterTrunk(b,coat,[[-.09,.001,.001],[-.084,.026,.032],[-.069,.046,.049],[-.044,.056,.060],[-.018,.056,.059],[.007,.054,.054],[.029,.050,.051],[.048,.043,.046,0,-.005],[.064,.029,.034,0,-.01],[.076,.001,.001,0,-.011]],.075,{n:24,sub:2,skin:(x,y,z,down)=>{
+    const bib=soft(.015,.068,z)*soft(.051,.025,Math.abs(x));
+    return b.mix(coat,W,Math.max(soft(.23,.72,down),bib))
+   }});
+   for(const s of [-1,1])b.ball(coat,s*.041,.056,-.038,.031,.047,.048,{n:19,t:1.03,b:.91,paint:(x,y,z)=>b.mix(coat,W,.39*soft(-.53,-.92,y))});
   });
-  const head=A.head=joint(0,Y+.056,.0555);
+  const head=A.head=joint(0,.139,.051);
   cut(head,'head',b=>{
-   b.ball(coat,0,.001,.014,.0478,.0428,.0452,{n:26,t:1.05,b:.88,push:(p,k,q)=>.085*critterBump([Math.abs(p),k,q],[.72,-.4,.5],.18)-.04*critterBump([Math.abs(p),k,q],[.55,.2,.78],.06),paint:(p,k,q)=>b.mix(coat,W,critterSoft(.55,.95,q-.35*Math.abs(p)-Math.max(0,k)*1.2+.2))});
-   for(const s of [-1,1]){b.ball(W,s*.0102,-.0145,.0525,.0152,.0126,.0128,{n:14,t:1.03,b:.93});for(let j=0;j<3;j++)b.tube(0xfaf6ee,[[s*.018,-.013-j*.0032,.0605],[s*.043,-.0085-j*.0075,.0635],[s*.066,-.0095-j*.0135,.056]],t=>.001*(1-.75*t),{n:3,s:6,ends:0});b.ball(0xf4b8b2,s*.0315,-.0125,.0405,.0088,.0054,.003,{n:9,ry:s*.75,t:1,b:.97});
-    b.ball(W,s*.0322,.0075,.0372,.0128,.0136,.0068,{n:14,ry:s*.72,t:1,b:.97});critterEye(b,s*.0335,.0075,.0392,.0102,{iris:V.name==='雪白兔'?0xb8433f:0x5a3a24,ry:s*.72,tall:1.12})}
-   b.ball(0xe88f98,0,-.0068,.0642,.0062,.0042,.0036,{n:11,push:(p,k)=>k<0?-.4*Math.abs(p):0});b.tube(0x7a564c,[[-.0102,-.0172,.0632],[-.0055,-.0208,.0652],[0,-.0163,.0662],[.0055,-.0208,.0652],[.0102,-.0172,.0632]],.0011,{n:4,s:14});b.tube(0x7a564c,[[0,-.0105,.066],[0,-.0162,.0658]],.0011,{n:4});for(const s of [-1,1])b.box(0xffffff,s*.0022,-.0232,.0605,.004,.0062,.0024,{r:.0008});
-   for(let i=0;i<3;i++)critterTuft(b,coat,[(i-1)*.0075,.0365,.006],[(i-1)*.4,1,.3],.0165,.0125,{up:[0,0,1]})
+   const rows=[[-.054,.001,.001,0,.019],[-.05,.027,.024,0,.020],[-.043,.045,.037,0,.018],[-.032,.058,.047,0,.016],[-.019,.064,.053,0,.014],[-.007,.0645,.054,0,.012],[.005,.062,.054,0,.011],[.020,.058,.050,0,.009],[.034,.05,.043,0,.007],[.046,.036,.031,0,.005],[.052,.021,.019,0,.004],[.055,.001,.001,0,.004]];
+   b.loft(coat,rows,{n:40,sub:2,dye:(h,u)=>{
+    const i=Math.min(rows.length-2,Math.floor(u*(rows.length-1))),k=u*(rows.length-1)-i;
+    const x=Math.abs(Math.sin(h))*(rows[i][1]*(1-k)+rows[i+1][1]*k),y=rows[i][0]*(1-k)+rows[i+1][0]*k,f=Math.cos(h);
+    const blaze=soft(.026,-.018,y)*soft(.031,.012,x+.61*y),chin=soft(-.014,-.044,y);
+    const c=b.mix(coat,W,soft(-.1,.56,f)*Math.max(blaze,chin));
+    const blush=soft(.016,0,Math.hypot(x-.045,(y+.018)*1.29))*soft(.12,.6,f);
+    return b.paint(b.mix(c,0xff8898,.72*blush),.93+.12*u)
+   }});
+   for(const s of [-1,1]){
+    b.ball(W,s*.0105,-.018,.061,.018,.0135,.0125,{n:16,b:.95,t:1.02});
+    if(!b.lite){
+     for(let j=0;j<3;j++)b.tube(0xfff6e9,[[s*.021,-.017-j*.0035,.071],[s*.047,-.015-j*.006,.072-j*.002],[s*(.072-.002*j),-.014-j*.011,.060-.004*j]],u=>.00087*(1-.82*u),{n:4,s:6,ends:0});
+     for(let j=0;j<2;j++)b.ball(0xc99784,s*(.016+j*.004),-.019+j*.003,.073-j*.0012,.00092,.0009,.0006,{n:5});
+    }
+    b.tube(0x734641,[[0,-.0195,.0719],[s*.005,-.023,.073],[s*.010,-.022,.0735],[s*.013,-.019,.0734]],u=>(b.lite?.00165:.00122)*(1-.54*u**4),{n:6,s:8});
+    if(!b.lite)b.loft(0xfffef8,[[-.0275,.001,.0008],[-.026,.0025,.0018],[-.021,.00245,.002],[-.019,.001,.001]],{x:s*.00255,z:.070,n:8,sub:1})
+   }
+   b.tube(0x734641,[[0,-.0132,.072],[0,-.0197,.0719]],b.lite?.00165:.0011,{n:5});
+   for(let j=-1;j<=1;j++)critterTuft(b,coat,[j*.008,.047,.010],[.30+j*.29,1,.33],.017-.003*Math.abs(j),.016,{up:[0,0,1],droop:.23});
   });
-  for(const side of [-1,1]){const ear=joint(side*.0195,.034,.002,head);A.ears.push(ear);ear.rotation.z=-side*(flop&&side>0?.5:.16);cut(ear,'ear'+side,b=>{critterEar(b,coat,inn,.037,.118,{leaf:1,cup:.36,back:.018,nv:14,flop:flop&&side>0?.52:0,dye:(u,v)=>flop&&v>.7?b.paint(0x7f857f):1});critterQuill(b,W,[0,.006,-.004],[0,1,.2],.034,.0105,{up:[0,0,1]})})}
-  for(const side of [-1,1])for(const front of [-1,1]){const leg=joint(side*(front<0?.041:.027),Y-.035,front*.045);A.limbs.push(leg);
-   cut(leg,'leg'+front,b=>{if(front<0){critterTrunk(b,W,[[-.0365,.002,.002],[-.034,.0072,.0062],[-.028,.0115,.0095],[-.015,.0145,.0125],[.012,.015,.0115,0,.002],[.036,.0128,.0095,0,.003],[.046,.004,.004,0,.003]],-.037,{n:14,sub:2});for(const s of [-1,0,1])b.ball(W,s*.0075,-.0395,.0415-Math.abs(s)*.0025,.0052,.0056,.0062,{n:7})}else{b.loft(coat,[[-.0405,.0098,.0105,0,.004],[-.026,.0098,.0115,0,.003],[-.006,.0135,.016,0,0],[.014,.012,.015]],{n:12,sub:3,dye:(h,u)=>b.mix(W,coat,critterSoft(.15,.4,u))});critterPaw(b,W,0,-.0405,.0085,.0118)}})}
-  const tail=A.tail=joint(0,Y+.006,-.077);
-  cut(tail,'tail',b=>b.ball(W,0,.006,-.012,.0245,.0245,.0225,{n:22,b:.9,push:(p,k,q)=>.085*Math.sin(p*11+k*3)*Math.sin(k*11-q*4)*Math.cos(q*9)+.02}))}
+  A.bunnyNose=cut(head,'nose',b=>{
+   b.loft(0xe9858d,[[-.015,.001,.001],[-.013,.004,.003],[-.009,.0068,.004],[-.007,.0057,.0035],[-.006,.001,.001]],{n:14,sub:2,z:.0713});
+   b.ball(0xffcbc5,-.0016,-.0083,.075,.0017,.0008,.00055,{n:6})
+  });
+  A.bunnyEyes=cut(head,'eyes',b=>bunnyEyes(b,coat,snow));
+  A.bunnyLids=cut(head,'lids',b=>{
+   for(const s of [-1,1])b.on([s*.031,.002,.0587],[0,s*.435,0],1,()=>b.tube(0x39232b,[[-.014,-.002,-.0014],[-.008,.0023,.001],[0,.0037,.0014],[.008,.0023,.001],[.014,-.002,-.0014]],t=>.0005+.00155*Math.sin(t*b.PI),{n:6,s:10}))
+  });
+  for(const s of [-1,1]){
+   const ear=joint(s*.023,.038,.002,head);A.ears.push(ear);
+   cut(ear,grey?'ear'+s:'ear',b=>bunnyEar(b,coat,grey,grey&&s>0))
+  }
+  for(const s of [-1,1])for(const front of [false,true]){
+   const leg=joint(s*(front?.025:.046),.049,front?.044:-.044);A.limbs.push(leg);
+   cut(leg,front?'fore':'hind',b=>{
+    if(front){
+     b.loft(coat,[[-.042,.013,.014,0,.004],[-.031,.014,.016,0,.003],[-.015,.0135,.016],[.005,.018,.020],[.020,.019,.022],[.034,.013,.015],[.041,.001,.001]],{n:14,sub:2,dye:(h,u)=>b.mix(W,coat,soft(.17,.41,u))});
+     b.ball(W,0,-.038,.012,.017,.011,.021,{n:12,b:.92})
+    }else{
+     critterTrunk(b,W,[[-.037,.001,.001],[-.033,.013,.011],[-.020,.018,.015],[.002,.019,.014,0,.001],[.025,.018,.011,0,.002],[.038,.016,.009,0,.003],[.044,.006,.005,0,.003]],-.034,{n:16,sub:2});
+     b.ball(coat,0,-.018,-.008,.017,.019,.022,{n:12,paint:(x,y,z)=>b.mix(coat,W,soft(.27,-.65,y))})
+    }
+    for(let j=-1;j<=1;j++)b.ball(W,.0095*j,-.0405,(front?.026:.041)-.003*Math.abs(j),.0078,.0085,.009,{n:9,b:.94})
+   })
+  }
+  const tail=A.tail=joint(0,.082,-.076);
+  cut(tail,'tail',b=>{
+   b.ball(W,0,.007,-.017,.027,.027,.026,{n:22,b:.95,push:(x,y,z)=>.07*Math.cos(x*9+y*4)*Math.cos(y*7-z*5)*Math.cos(z*8+x*4)});
+   if(!b.lite)for(let j=0;j<7;j++){
+    const h=j*b.TAU/7;b.ball(W,.017*Math.cos(h),.007+.017*Math.sin(h),-.023,.0115,.0115,.0125,{n:9,b:.94})
+   }
+  });
+  A.pose=bunnyPose;A.pose(A,1,3.3,false)
+ },
 };
 Object.assign(CRITTER,{
  koi({A,V,joint,cut,p}){const coat=V.coat,F=V.rare?0xf6dc94:0xfaf0dc,form=p.seed%4,R=[[.012,.016,.052],[-.012,.02,-.004],[.01,.018,-.052],[-.004,.013,.092]].map(([x,r,z],i)=>[x*(form&1?-1:1),r*(1+.18*Math.sin(form*2+i*3)),z+.012*Math.sin(form*3+i*2)]);
   const rows=[[-.106,.0095,.0145],[-.084,.0165,.019],[-.048,.0305,.027],[-.004,.0405,.0335],[.04,.0415,.0345],[.078,.035,.0295],[.108,.0245,.0205],[.124,.0135,.0105,0,.0015],[.131,.003,.003,0,.002]];
   cut(A.body,'body',b=>{
-   critterTrunk(b,coat,rows,.031,{n:26,sub:4,skin:(x,y,z,down)=>{const top=critterSoft(.25,-.15,down),wob=.0035*Math.sin(z*160+x*90)+.003*Math.sin(x*260+form);let c=b.paint(coat,down>.2?1.04:1);for(const [px,r,pz] of R)if(Math.hypot((x-px)*1.05,(z-pz)*.78)+wob<r)c=b.mix(c,V.spot,top);if(V.ink)for(const [px,r,pz] of [[-.016,.0085,.022],[.015,.0095,-.03],[.004,.0075,.068],[-.01,.0065,-.074]])if(Math.hypot(x-px,(z-pz)*.8)+wob*.7<r)c=b.mix(c,0x2c2a2b,top);const net=z<.086?.93+.1*Math.abs(Math.sin(z*150+(x>0?1:-1)*x*70)):1;return [c[0]*net,c[1]*net,c[2]*net]}});
-   for(const s of [-1,1]){critterEye(b,s*.0262,.0345,.1015,.0062,{iris:0xb98a3a,ry:s*1.15,rx:-.2});b.tube(b.paint(coat,.82),[[s*.0185,.0265,.093],[s*.0225,.031,.083],[s*.0245,.0285,.076]],.0011,{n:4,s:8});for(const [x,l] of [[.0085,.016],[.0125,.011]])b.tube(0xe9c99a,[[s*x,.0265,.124],[s*(x+l*.6),.0225,.13],[s*(x+l),.0165,.127]],t=>.0013*(1-.6*t),{n:4,s:7})
-    b.sheet(F,(u,v)=>[s*(.022+v*.026),.0095-v*.0045,-.028-u*.02-v*.016],4,4,{under:.9,dye:(u,v)=>.88+.16*Math.abs(Math.sin(u*9))})}
+   critterTrunk(b,coat,rows,.031,{n:38,sub:6,skin:(x,y,z,down)=>{const top=critterSoft(.25,-.15,down),wob=.0035*Math.sin(z*160+x*90)+.003*Math.sin(x*260+form);let c=b.paint(coat,down>.2?1.04:1);for(const [px,r,pz] of R)c=b.mix(c,V.spot,top*critterSoft(r+.004,r-.0015,Math.hypot((x-px)*1.05,(z-pz)*.78)+wob));if(V.ink)for(const [px,r,pz] of [[-.016,.0085,.022],[.015,.0095,-.03],[.004,.0075,.068],[-.01,.0065,-.074]])c=b.mix(c,0x292531,top*critterSoft(r+.004,r-.002,Math.hypot(x-px,(z-pz)*.8)+wob*.7));const net=z<.086?.94+.10*Math.cos(z*362+1.2*Math.cos(x*325)):1;return [c[0]*net,c[1]*net,c[2]*net]}});
+   for(const s of [-1,1]){woodlandEye(b,s*.0245,.038,.1025,s*.99,.0078,0xd89233,1,0,.64);b.tube(b.paint(coat,.82),[[s*.0185,.0265,.093],[s*.0225,.031,.083],[s*.0245,.0285,.076]],.0011,{n:4,s:8});for(const [x,l] of [[.0085,.016],[.0125,.011]])b.tube(0xe9c99a,[[s*x,.0265,.124],[s*(x+l*.6),.0225,.13],[s*(x+l),.0165,.127]],t=>.0013*(1-.6*t),{n:4,s:7})
+    b.sheet(F,(u,v)=>[s*(.017+v*.029*(.72+.26*Math.sin(u*Math.PI))),.014-v*.0045,-.025-u*.02-v*.024],4,4,{under:.9,dye:(u,v)=>.88+.16*Math.abs(Math.sin(u*9))})}
    b.tube(0xd98a78,[[-.0075,.0265,.1275],[0,.0245,.132],[.0075,.0265,.1275]],.0014,{n:4,s:8});
-   b.sheet(F,(u,v)=>[.0035*Math.sin(u*5)*v,.0585+.0065*Math.sin(u*2.6)-u*.005+v*(.0265-.016*u),.034-u*.086-v*.014],10,4,{under:.95,dye:(u,v)=>{const k=.86+.18*Math.abs(Math.sin(u*24));return v<.35?b.mix(b.paint(F,k),coat,.35):k}})
+   b.sheet(F,(u,v)=>[.004*Math.sin(u*5)*v,.054+.008*Math.cos(u*2.6)+v*(.025-.014*u)*Math.sin(u*Math.PI)**.46,.047-u*.108-v*.019],14,4,{under:.95,dye:(u,v)=>{const k=.86+.18*Math.abs(Math.sin(u*24));return v<.35?b.mix(b.paint(F,k),coat,.35):k}})
   });
-  for(const s of [-1,1]){const fin=joint(s*.033,.021,.05,A.body);A.fins.push(fin);cut(fin,'fin'+s,b=>b.sheet(F,(u,v)=>{const a=-.35-u*1.35,r=v*(.05-.012*Math.abs(u-.35));return [s*Math.cos(a)*r*1.05,-.004*v,Math.sin(a)*r]},9,5,{under:.92,dye:(u,v)=>{const k=.86+.18*Math.abs(Math.sin(u*17));return v<.4?b.mix(b.paint(F,k),V.spot,.3*(1-v*2.5)):k}}))}
+  for(const s of [-1,1]){
+   const fin=joint(s*.032,.026,.051);A.fins.push(fin);
+   cut(fin,'fin'+s,b=>b.sheet(F,(u,v)=>{
+    const h=-.13-1.43*u,l=v*(.041+.018*Math.sin(Math.PI*u)-.002*Math.cos(12*Math.PI*u));
+    return [s*Math.cos(h)*l,-.003*v+.005*Math.sin(3.14*v),Math.sin(h)*l-.015*v*v]
+   },18,5,{under:.9,dye:(u,v)=>b.mix(b.paint(F,.93+.17*Math.cos(u*12*Math.PI)),V.spot,.45*(1-v))}))
+  }
   const tail=A.tail=joint(0,.029,-.099),tip=A.tailTip=joint(0,0,-.028,tail);
   cut(tail,'tail',b=>critterTrunk(b,coat,[[-.034,.0045,.0155],[-.018,.0065,.0135],[.002,.0098,.0148]],.002,{n:14,sub:2}));
-  cut(tip,'tip',b=>{for(const s of [-1,1])b.sheet(F,(u,v)=>{const a=.1+u*.62,r=v*(.076+.018*u*u);return [s*(Math.sin(a)*r+.002),.004+.0075*Math.sin(v*3.1)-(s>0?.002:0)-.009*v*v*u,-Math.cos(a)*r+.004]},8,8,{under:.94,dye:(u,v)=>{const k=.86+.18*Math.abs(Math.sin(u*15));return v<.32?b.mix(b.paint(F,k),coat,.4):k}})})},
+  cut(tip,'tip',b=>{
+   // A continuous fork with a scalloped membrane and rays that meet at the peduncle.
+   b.sheet(F,(u,v)=>{
+    const a=2*u-1,p=Math.abs(a),w=.048*v**1.15*(1+.12*Math.sin(5*p));
+    const len=.056+.039*critterSoft(.03,.74,p)-.02*critterSoft(.74,1,p);
+    return [a*(.0035+w),.002+.006*Math.sin(3.6*v)+.004*v*Math.cos(9*a)-.003*p*p,.01-v*len+.002*v*Math.sin(18*u*Math.PI)]
+   },36,8,{under:.92,dye:(u,v)=>b.mix(b.paint(F,.95+.18*Math.cos(18*u*b.PI)),V.spot,(1-critterSoft(.12,.78,v))*.55)})
+  })
+ },
  frog({A,V,joint,cut}){const coat=V.coat,W=0xe9e8bd,D=b=>b.paint(coat,.62);
   cut(A.body,'body',b=>{
-   const skin=(p,k,q)=>k<-.12?b.mix(coat,W,critterSoft(-.12,-.38,k)):Math.abs(p)<.07&&q<.9?b.mix(coat,0xd4e08a,.4*critterSoft(.07,.02,Math.abs(p))):undefined;
-   b.ball(coat,0,.045,-.008,.0605,.0415,.0585,{n:26,t:1.06,b:.95,paint:skin,push:(p,k,q)=>.05*critterBump([Math.abs(p),k,q],[.75,.1,-.5],.2)});b.ball(coat,0,.054,.028,.0545,.0325,.0425,{n:26,t:1.06,b:.96,paint:skin,push:(p,k,q)=>k>.3?-.06*k:0});
-   b.tube(D(b),[[-.0505,.0545,.036],[-.034,.0465,.0605],[0,.0435,.0725],[.034,.0465,.0605],[.0505,.0545,.036]],.0014,{n:5,s:26});
-   for(const s of [-1,1]){b.ball(coat,s*.0315,.0815,.031,.0195,.0185,.0185,{n:16,b:.92});critterEye(b,s*.0365,.0855,.0405,.0128,{iris:0xe2b23c,ry:s*.7,rx:-.1,tall:1,flat:1});b.ball(D(b),s*.0082,.064,.0685,.0014,.0012,.001,{n:6});b.ball(0xf0a898,s*.0375,.0555,.0565,.0072,.0038,.0026,{n:9,ry:s*.62,t:1,b:.96});
-    b.tube(coat,[[s*.04,.04,.034],[s*.0555,.0255,.043],[s*.0495,.0065,.0535]],t=>.0105-.0038*t,{n:10,s:9,ends:0});b.ball(coat,s*.0495,.0062,.0538,.0078,.0062,.0078,{n:10});for(let j=0;j<4;j++){const a=s*(-.35+j*.42),x=s*.0495+Math.sin(a)*.0125,z=.0545+Math.cos(a)*.0125;b.tube(coat,[[s*.0495,.0048,.0535],[x,.0036,z]],.0026,{n:5});b.ball(b.paint(coat,1.18),x,.0038,z,.0037,.0028,.0037,{n:7})}
-    for(const [x,y,z,r] of [[.029,.0815,-.022,.0085],[.045,.064,-.028,.0062],[.021,.0815,-.043,.0058],[.0475,.0665,.006,.0055]])b.button(D(b),[s*x,y-.0035,z],[s*x*14,1,z*6],r,8)}
+   const soft=critterSoft;
+   const skin=(p,k,q)=>{
+    const a=Math.abs(p),d=Math.min(Math.hypot(a-.47,q+.33),Math.hypot(a-.76,q+.01)*1.32,Math.hypot(a-.34,q+.68)*1.48,Math.hypot(a-.69,q+.47)*1.47);
+    const c=b.mix(coat,0xd0eb84,.5*soft(.22,.06,a));
+    return b.mix(k>.24?b.mix(c,D(b),soft(.19,.09,d)):coat,W,soft(.04,-.28,k))
+   };
+   b.ball(coat,0,.047,-.012,.061,.044,.063,{n:32,t:1.09,b:.96,paint:skin});
+   b.ball(coat,0,.055,.032,.059,.037,.049,{n:32,t:1.06,b:1,paint:(p,k,q)=>b.mix(coat,W,soft(-.1,-.27,k))});
+   b.tube(0x42532c,[[-.044,.054,.065],[-.031,.050,.0737],[0,.0478,.0805],[.031,.050,.0737],[.044,.054,.065]],t=>.0006+.00153*Math.sin(t*Math.PI),{n:6,s:20});
+   for(const s of [-1,1]){
+    b.ball(coat,s*.033,.082,.042,.024,.025,.024,{n:18,b:.93});
+    woodlandEye(b,s*.038,.086,.061,s*.40,.0175,0xe0a82f,.99,0,.68);
+    b.ball(0x47562b,s*.008,.064,.079,.00165,.0014,.0014,{n:7});
+    b.ball(0xffac95,s*.039,.061,.068,.009,.004,.0026,{n:11,ry:s*.69,t:1.1,b:1});
+    b.tube(coat,[[s*.04,.04,.034],[s*.0555,.0255,.043],[s*.0495,.0065,.0535]],t=>.0105-.0038*t,{n:10,s:9,ends:0});b.ball(coat,s*.0495,.0062,.0538,.0078,.0062,.0078,{n:10});for(let j=0;j<4;j++){const a=s*(-.63+j*.51),x=s*.0495+Math.sin(a)*.019,z=.0545+Math.cos(a)*.019;b.tube(coat,[[s*.0495,.0048,.0535],[x,.0036,z]],.0026,{n:5});b.ball(b.mix(coat,0xdce779,.64),x,.0038,z,.0044,.0037,.0044,{n:7})}
+   }
   });
-  for(const s of [-1,1]){const leg=joint(s*.043,.026,-.018);A.limbs.push(leg);cut(leg,'leg'+s,b=>{b.ball(coat,s*.0145,.0075,-.0055,.0215,.0205,.0385,{n:18,ry:s*.5,b:.9});b.tube(coat,[[s*.0305,.004,.0165],[s*.0355,-.0085,-.014],[s*.024,-.0175,-.034]],t=>.0112-.0032*t,{n:10,s:10,ends:0});b.ball(coat,s*.024,-.0175,-.034,.0082,.0078,.0086,{n:10});b.button(D(b),[s*.026,.0235,-.002],[s*.6,1,.1],.0072,8);b.button(D(b),[s*.0175,.0235,-.021],[s*.4,1,-.3],.0056,8);
-   const P0=[s*.0255,-.0195,-.031];for(let j=0;j<4;j++){const a=s*(.02+j*.34),l=.036-.004*Math.abs(j-1.4),x=P0[0]+Math.sin(a)*l,z=P0[2]+Math.cos(a)*l;b.tube(coat,[P0,[x,-.0215,z]],.003,{n:5});b.ball(b.paint(coat,1.18),x,-.0212,z,.0042,.0031,.0042,{n:8})}b.sheet(b.paint(coat,1.12),(u,v)=>{const a=s*(.02+u*1.02),l=v*(.029-.0045*Math.abs(Math.sin(u*9.4)));return [P0[0]+Math.sin(a)*l,-.0222,P0[2]+Math.cos(a)*l]},9,2,{under:.85})})}},
+  for(const s of [-1,1]){const leg=joint(s*.043,.026,-.018);A.limbs.push(leg);cut(leg,'leg'+s,b=>{b.ball(coat,s*.0145,.0075,-.0055,.0215,.0205,.0385,{n:18,ry:s*.5,b:.9,paint:(p,k,q)=>b.mix(coat,D(b),critterSoft(.36,.14,Math.hypot(p*s-.32,Math.abs(q)-.42))*critterSoft(.18,.66,k))});b.tube(coat,[[s*.0305,.004,.0165],[s*.0355,-.0085,-.014],[s*.024,-.0175,-.034]],t=>.0112-.0032*t,{n:10,s:10,ends:0});b.ball(coat,s*.024,-.0175,-.034,.0082,.0078,.0086,{n:10});
+   const P0=[s*.0255,-.0195,-.031];for(let j=0;j<4;j++){const a=s*(.02+j*.34),l=.036-.004*Math.abs(j-1.4),x=P0[0]+Math.sin(a)*l,z=P0[2]+Math.cos(a)*l;b.tube(coat,[P0,[x,-.0215,z]],.003,{n:5});b.ball(b.mix(coat,0xdce779,.64),x,-.0212,z,.0042,.0031,.0042,{n:8})}b.sheet(b.paint(coat,1.12),(u,v)=>{const a=s*(.02+u*1.02),l=v*(.029-.0045*Math.abs(Math.sin(u*9.4)));return [P0[0]+Math.sin(a)*l,-.0222,P0[2]+Math.cos(a)*l]},9,2,{under:.85})})}},
  bird({A,V,joint,cut,p}){const d=V.bird||birdKinds.sparrow,sp=p.birdSpecies||'sparrow',owl=sp==='owl',egret=sp==='egret',swallow=sp==='swallow',crow=sp==='crow',tit=sp==='tit',neck=egret?.105:0,k=owl?1.14:egret?.92:1,white=0xfbf4e6;
   cut(A.body,'body',b=>{
    critterTrunk(b,d.coat,[[-.076,.006,.006,0,-.003],[-.06,.022*k,.022*k,0,-.003],[-.03,.041*k,.041*k,0,0],[.005,.0465*k,.0475*k,0,.003],[.036,.041*k,.0435*k,0,0],[.058,.028*k,.031*k,0,-.009],[.0685,.0135*k,.0165*k,0,-.0135],[.0735,.0018,.002,0,-.0155]],.064,{n:24,sub:3,skin:(x,y,z,down)=>{const c=b.mix(d.coat,d.chest,critterSoft(-.02,.4,down+z*3.2));return crow&&down<-.3?b.mix(c,0x4d5f86,.3*Math.abs(Math.sin(z*70))):c}});
@@ -10139,30 +10494,88 @@ Object.assign(CRITTER,{
    if(egret)for(let i=0;i<5;i++)critterTuft(b,0xffffff,[(i-2)*.0055,.088,.057],[(i-2)*.12,-1,.12],.046-.006*Math.abs(i-2),.0085,{up:[0,.2,1]});
    const fy=egret?.0445:.0285,fc=egret?0x33322e:crow?0x3a3634:owl?0xe2c48a:0xc98f5e;for(const s of [-1,1]){b.tube(fc,[[s*.0175,fy,.012],[s*.0185,fy*.52,.0175],[s*.0185,.0055,.0205]],egret?.0024:.0027,{n:6,s:6});for(let j=0;j<3;j++){const a=(j-1)*.52;b.tube(egret?0xd8b23a:fc,[[s*.0185,.0055,.0205],[s*.0185+Math.sin(a)*.0115,.0062,.0205+Math.cos(a)*.0115],[s*.0185+Math.sin(a)*.0215,.002,.0205+Math.cos(a)*.0215]],t=>.0025-.0009*t,{n:5,s:5})}b.tube(egret?0xd8b23a:fc,[[s*.0185,.0055,.0205],[s*.018,.0025,.0075]],t=>.0023-.0008*t,{n:5});if(owl||!egret)b.ball(d.chest,s*.0175,fy+.0065,.0115,.0092,.0098,.0098,{n:9})}
   });
-  const head=A.head=joint(0,.088+neck,.059),H=egret?.72:owl?1.24:1;
+  const head=A.head=joint(0,.088+neck,.059),H=egret?.81:owl?1.31:swallow?1.045:1.13;
   cut(head,'head',b=>{b.on([0,.006,0],null,H,()=>{
-    b.ball(d.coat,0,0,0,.0375,.0355,.0355,{n:24,t:1.05,b:.9,push:(p,q,z)=>owl?.06*critterBump([Math.abs(p),q,z],[.75,.1,.4],.3):0,paint:(x,y,z)=>{const e=.05*Math.sin(Math.atan2(x,z)*7);if(owl)return y>.42+e||z<-.2?d.head:d.coat;if(egret)return d.head;if(crow)return y>.1+e?b.mix(d.head,0x3f5078,.35*Math.max(0,y)):d.head;if(swallow)return y<-.12&&z>.25?0xb85a3c:y>-.05+e?b.mix(d.head,0x3d5490,.35):d.head;if(y>.12+e)return d.head;if(z>.05&&y>-.62)return white;return y<-.3?d.chest:d.coat}});
+    b.ball(d.coat,0,0,0,.0375,.0355,.0355,{n:24,t:1.05,b:.9,push:(p,q,z)=>owl?.06*critterBump([Math.abs(p),q,z],[.75,.1,.4],.3):0,paint:(x,y,z)=>{const e=.05*Math.sin(Math.atan2(x,z)*7);if(owl)return y>.42+e||z<-.2?d.head:d.coat;if(egret)return d.head;if(crow)return y>.1+e?b.mix(d.head,0x3f5078,.35*Math.max(0,y)):d.head;if(swallow)return y<-.12&&z>.25?0xb85a3c:y>-.05+e?b.mix(d.head,0x3d5490,.35):d.head;const cheek=critterSoft(.035,.19,z)*critterSoft(.32,.10,y+e)*critterSoft(-.71,-.41,y);return b.mix(b.mix(y<-.3?d.chest:d.coat,d.head,critterSoft(.01,.23,y+e)),white,cheek)}});
     if(sp==='sparrow')for(const s of [-1,1]){b.ball(0x3a2c26,s*.0302,-.0105,.0152,.0068,.0076,.0056,{n:9,ry:s*1.05,t:1,b:.95})}if(sp==='sparrow'||tit)b.ball(tit?0x2c3836:0x3a2c26,0,-.0205,.0265,tit?.0085:.0105,.0095,.0066,{n:10,t:1,b:.95});
-    if(owl){for(const s of [-1,1]){b.on([s*.0158,.002,.0285],[-.05,s*.36,0],1,()=>{b.lathe(d.chest,[[0,.0225],[.0024,.0205,1.06],[.0038,.0125,1.1]],{rx:Math.PI/2,n:20,rib:h=>.05*Math.cos(h*11)});b.tube(d.tip,Array.from({length:14},(_,i)=>[Math.sin(i*b.TAU/14)*.0218,Math.cos(i*b.TAU/14)*.0218,.0016]),.0011,{loop:true,n:4,s:28})});for(let j=0;j<3;j++)critterTuft(b,j%2?d.head:d.tip,[s*(.0195+j*.0042),.0265-j*.0022,.004],[s*(.42+j*.22),1,.1],.0265-j*.005,.0098,{up:[0,0,1]})}}
+    if(owl)for(const s of [-1,1]){
+     b.on([s*.0163,.002,.026],[-.05,s*.39,0],1,()=>{
+      b.ball(d.tip,0,0,-.003,.022,.025,.009,{n:17});
+      b.ball(0xf7e4be,0,-.001,-.0005,.020,.022,.0095,{n:20,paint:(x,y)=>b.mix(0xffebc9,d.chest,critterSoft(.53,1,Math.hypot(x,y)))});
+      b.tube(d.head,[[s*-.017,.014,.004],[s*-.003,.021,.001],[s*.011,.023,-.002],[s*.022,.027,-.007]],t=>.004*(1-t)+.0001,{n:6,s:9})
+     });
+     for(let j=0;j<2;j++)critterTuft(b,j?d.tip:d.head,[s*(.019+j*.006),.019-j*.003,0],[s*(.62+j*.35),1,.04],.028-j*.005,.016,{up:[0,0,1]})
+    }
     if(egret)for(const s of [-1,1])critterTuft(b,0xffffff,[s*.005,.0235,-.025],[s*.12,-.25,-1],.062,.0058,{droop:.35});if(tit||sp==='sparrow')for(let i=0;i<3;i++)critterTuft(b,d.head,[(i-1)*.0065,.0285,-.006],[(i-1)*.18,.28,-1],.0185,.0115);
-    const ex=owl?.0165:.0232,ey=owl?.0035:.0062,ez=owl?.0325:.0232;for(const s of [-1,1])critterEye(b,s*ex,ey,ez,owl?.0118:egret?.0066:.0072,{iris:owl?0xf0b838:egret?0xf0d060:crow?0x5a4634:0x3a2820,ry:s*(owl?.3:.86),tall:1.04});
-    const bl=egret?.078:crow?.036:owl?.0095:swallow?.0165:.0225,bw=egret?.0072:crow?.0105:owl?.0072:.0086,by=owl?-.0075:-.0035,bz=owl?.035:.0305,bent=owl?.0125:crow?.0055:.0012;b.tube(d.beak,[[0,by,bz],[0,by+.0004-bent*.25,bz+bl*.55],[0,by-bent,bz+bl]],t=>bw*(1-.88*Math.pow(t,1.15)),{n:10,s:9,t:1.12,b:1});if(!owl)b.tube(b.paint(d.beak,.72),[[0,by-.0045,bz-.001],[0,by-.0042-bent*.4,bz+bl*.72]],t=>bw*.72*(1-.8*t),{n:8,s:4})})});
+    for(const s of [-1,1]){
+     woodlandEye(b,s*(owl?.0195:.0218),owl?.003:.005,owl?.034:.027,s*(owl?.37:.68),owl?.0121:egret?.0088:.0099,owl?0xf7b126:egret?0xe4ad33:crow?0x7685a3:0x945033,1,0,owl?.61:.73);
+     if(sp==='sparrow'||tit)b.ball(0xe89e84,s*.0245,-.008,.025,.0052,.0026,.0015,{n:10,ry:s*.73})
+    }
+    const bl=egret?.078:crow?.036:owl?.012:swallow?.015:.019,bw=egret?.0072:crow?.0105:owl?.0072:.0096,by=owl?-.0075:-.0035,bz=owl?.035:.0305,bent=owl?.0125:crow?.0055:.0012;b.tube(d.beak,[[0,by,bz],[0,by+.0004-bent*.25,bz+bl*.55],[0,by-bent,bz+bl]],t=>bw*(1-.88*Math.pow(t,1.15)),{n:10,s:9,t:1.12,b:1});if(!owl)b.tube(b.paint(d.beak,.72),[[0,by-.0045,bz-.001],[0,by-.0042-bent*.4,bz+bl*.72]],t=>bw*.72*(1-.8*t),{n:8,s:4})})});
   const spread=egret?1.3:swallow?1.24:owl?1.12:1;
-  for(const s of [-1,1]){const wing=joint(s*.034,.083,.021);A.limbs.push(wing);wing.rotation.set(CRITTER_FOLD[0],s*CRITTER_FOLD[1],-s*CRITTER_FOLD[2]);wing.scale.x=CRITTER_FOLD[3];cut(wing,'wing'+s,b=>b.on([0,.0135*k,0],null,1,()=>{
-   b.tube(d.wing,[[s*-.004,-.003,.006],[s*.022*spread,.003,.0125],[s*.052*spread,.002,.007],[s*.076*spread,0,-.008]],t=>.0098-.0066*t,{n:9,s:12});
-   for(let j=0;j<8;j++){const u=j/7,x=s*(.006+u*.07)*spread,a=s*(.05+u*u*(swallow?1.05:.95)),l=(.043+.027*u+(egret?.014:0)+(swallow?.02*u:0))*(owl?1.06:1);b.leaf(j%2?b.paint(d.tip,1.1):d.tip,[x,-.0018-j*.0005,.001-u*.01],[Math.sin(a),-.02,-Math.cos(a)],l,.0205,{two:1,up:[0,1,0],droop:.04,mid:.62,tip:egret?0x5a5f63:b.paint(d.tip,.86)})}
-   for(let j=0;j<7;j++){const u=j/6,x=s*(.004+u*.058)*spread,a=s*(.05+u*u*.8);b.leaf(d.wing,[x,.0022,.008-u*.009],[Math.sin(a),-.01,-Math.cos(a)],.034,.0185,{two:1,up:[0,1,0],droop:.05,mid:.6,tip:sp==='sparrow'?0xe2c9a4:b.paint(d.wing,1.2)})}
-   for(let j=0;j<6;j++){const u=j/5,x=s*(.003+u*.047)*spread;b.leaf(b.paint(d.coat,1.06),[x,.0052,.0125-u*.005],[s*u*.45,-.01,-1],.0215,.0168,{two:1,up:[0,1,0],droop:.06,mid:.6,tip:tit?0xf0ead0:b.paint(d.coat,1.22)})}}))}
-  const tail=A.tail=joint(0,.060,-.065);cut(tail,'tail',b=>{for(let j=-3;j<=3;j++){const a=j*(swallow?.09:.115),l=swallow?.04+Math.pow(Math.abs(j)/3,2.2)*.066:egret?.05:.062-Math.abs(j)*.0025;b.leaf(j%2?d.wing:d.tip,[j*.0042,.002-Math.abs(j)*.0008,.012],[Math.sin(a),0,-Math.cos(a)],l,swallow&&Math.abs(j)===3?.0085:.0165,{two:1,up:[0,1,0],droop:.03,mid:.66,tip:b.paint(d.tip,swallow?.9:1.15)})}for(let i=0;i<3;i++)critterTuft(b,d.coat,[(i-1)*.0095,.008,.018],[(i-1)*.18,-.05,-1],.034,.0165)})},
- butterfly({A,V,joint,cut}){const c=V.coat,E=V.night?0x3f6f78:0x4a3a30,S1=V.night?0xe8fff6:0xfff2d2;
+  for(const s of [-1,1]){const wing=joint(s*.034,.081,.021);A.limbs.push(wing);wing.rotation.set(CRITTER_FOLD[0],s*CRITTER_FOLD[1],-s*CRITTER_FOLD[2]);wing.scale.x=CRITTER_FOLD[3];cut(wing,'wing'+s,b=>b.on([0,.0135*k,0],null,1,()=>{
+   const tip=egret?0x909a9c:swallow?0x303854:d.tip;
+   b.tube(d.wing,[[s*-.005,-.004,.006],[s*.031*spread,.002,.009],[s*.058*spread,.003,.002],[s*.078*spread,0,-.011]],t=>.012-.009*t,{n:10,s:12});
+   for(let j=0;j<8;j++){
+    const u=j/7,x=s*(.003+u*.069)*spread,angle=s*(.08+.44*u+.32*u*u+(swallow?.21*u:0));
+    woodlandFeather(b,j%2?b.paint(tip,1.11):tip,x,-.002-.001*j,.009-u*.014,angle,(.058+.025*u+(egret?.009:0)+(swallow?.014*u:0))*(owl?1.07:1),.0145,b.paint(tip,.8))
+   }
+   for(let j=0;j<7;j++){
+    const u=j/6,x=s*(.003+.062*u)*spread;
+    woodlandFeather(b,d.wing,x,.0025+.003*Math.sin(u*3)-.00085*j,.012-u*.012,s*(.09+.71*u),.040+.005*u,.0125,sp==='sparrow'?0xe0c29c:tit?0xe6e0c7:b.paint(d.wing,1.28))
+   }
+   if(!b.lite)for(let j=0;j<5;j++){
+    const u=j/4;
+    woodlandFeather(b,b.paint(d.wing,1.17),s*(.003+u*.049)*spread,.007+.002*Math.sin(u*3),.014-u*.006,s*(.02+.6*u),.025,.012,owl?d.chest:b.paint(d.coat,1.14))
+   }
+  }))}
+  const tail=A.tail=joint(0,.060,-.059);
+  cut(tail,'tail',b=>{
+   for(let j=-3;j<=3;j++){
+    const f=Math.abs(j)/3,length=swallow?.045+f**2*.067:egret?.068:.073-f*.009;
+    woodlandFeather(b,j%2?d.wing:d.tip,j*.003,.0025-.0015*Math.abs(j),.012,j*(swallow?.122:.108),length,swallow&&f===1?.006:.011,b.paint(d.tip,swallow?1.36:1.18),.006)
+   }
+  })
+ },
+ butterfly({A,V,joint,cut}){const c=V.coat,E=V.night?0x3f6f78:0x4a3a30;
   cut(A.body,'body',b=>{critterTrunk(b,0x4a3d33,[[-.056,.0025,.0025],[-.044,.0068,.0068],[-.02,.0082,.0082],[-.004,.0058,.0058]],0,{n:12,sub:3,skin:(x,y,z)=>Math.sin(z*620)>.55?b.paint(0xb79a6a):b.paint(0x4a3d33)});b.ball(0x5d4c3c,0,.001,.0115,.0108,.0105,.0155,{n:14});for(let i=0;i<9;i++){const a=i*.7;critterTuft(b,0xa58c66,[Math.sin(a)*.006,.0062,.0115+Math.cos(a)*.0085],[Math.sin(a)*.6,.7,Math.cos(a)*.6],.0095,.0058)}
-   b.ball(0x4a3d33,0,.002,.0325,.0082,.0078,.0075,{n:12});for(const s of [-1,1]){b.ball(0x1f1a18,s*.0062,.0032,.0355,.0042,.0046,.0042,{n:9,t:1.4,b:1});b.tube(0x3a2f28,[[s*.003,.0078,.0365],[s*.0135,.0175,.055],[s*.026,.0165,.0735]],t=>.0011-.0003*t,{n:4,s:10});b.ball(0xe0c27a,s*.0268,.0163,.0745,.0024,.0024,.0032,{n:7})}});
-  for(const s of [-1,1]){const g=joint(s*.009,0,0);A.limbs.push(g);cut(g,'wing'+s,b=>{const G1=b.mix(c,0xffffff,.42),edge=(u,v,e,vein,spots)=>{const k=Math.abs(Math.sin(u*Math.PI*vein));if(v>e-.05*Math.cos(u*26))return spots&&v>.885&&v<.955&&Math.sin(u*Math.PI*vein*2)>.35?b.paint(S1):b.paint(E);return k<.12&&v>.16?b.mix(c,E,.55):b.mix(G1,c,critterSoft(.1,.75,v))};
-    const lit=V.night?f=>b.lit(.55,f):f=>f();
-    const wingOf=(P,y,lift)=>{const C1=new T.CatmullRomCurve3(P.map(([x,z])=>new T.Vector3(x,0,z))),q=new T.Vector3();return (u,v)=>{C1.getPoint(u,q);return [s*q.x*v,y+lift*Math.sin(v*2.6),q.z*v]}};
-    lit(()=>{b.sheet(c,wingOf([[.022,.036],[.05,.066],[.082,.088],[.106,.087],[.113,.068],[.103,.044],[.09,.024],[.066,.008],[.032,-.002]],.0035,.0035),26,13,{under:.9,dye:(u,v)=>edge(u,v,.8,5,1)});
-     b.sheet(c,wingOf([[.034,.002],[.066,.001],[.087,-.014],[.088,-.036],[.074,-.052],[.062,-.062],[.058,-.092],[.048,-.066],[.031,-.058],[.013,-.042],[.004,-.02]],.0005,.0025),28,12,{under:.9,dye:(u,v)=>v>.6&&v<.78&&Math.abs(u-.72)<.045?b.paint(V.night?0xffffff:0xe8785a):edge(u,v,.76,5,1)});
-     b.lathe(E,[[.0052,.0098],[.0058,.0088]],{x:s*.06,z:.046,n:14,cap:-1});b.lathe(S1,[[.0062,.0052],[.0068,.0045]],{x:s*.06,z:.046,n:12,cap:-1})})})}}
+   b.ball(0x4a3d33,0,.002,.0325,.0082,.0078,.0075,{n:12});for(const s of [-1,1]){b.ball(0x1f1a18,s*.0062,.0032,.0355,.0042,.0046,.0042,{n:9,t:1.4,b:1});b.tube(0x3a2f28,[[s*.003,.0078,.0365],[s*.0135,.0175,.055],[s*.026,.0165,.0735]],t=>(b.lite?.00165:.0011)-.0003*t,{n:4,s:10});b.ball(0xe0c27a,s*.0268,.0163,.0745,.0024,.0024,.0032,{n:7})}});
+  for(const s of [-1,1]){
+   const g=joint(s*.007,0,0);A.limbs.push(g);
+   cut(g,'wing'+s,b=>{
+    const velvet=V.night?0x254255:0x3b2b40,pearl=V.night?0xbdfff3:0xffedb3;
+    const wash=b.mix(c,0xffffff,.32),jewel=V.night?0x76dedf:0xe38750;
+    function fan(P,upper){
+     const curve=new T.CatmullRomCurve3(P.map(([x,z])=>new T.Vector3(x,0,z)));
+     const edge=(u,v)=>{
+      const p=curve.getPoint(u),r=v*(1-.046*Math.sin(Math.PI*u*7)**2);
+      return [s*(p.x*r-.003),.001+(upper?.005:0)+.006*Math.sin(v*3.1)+.0025*v*Math.sin(u*7),p.z*r+(upper?.008:-.007)*(1-r)]
+     };
+     b.sheet(c,edge,b.lite?28:42,b.lite?9:12,{under:.89,dye:(u,v)=>{
+      const margin=critterSoft(.73,.86,v+.046*Math.cos(u*14*b.PI)),vein=critterSoft(.46,.04,Math.abs(Math.sin(7*b.PI*u)))*critterSoft(.05,.31,v);
+      const fill=b.mix(wash,c,critterSoft(.24,.71,v)),glow=b.mix(fill,pearl,.28*critterSoft(.27,0,Math.abs(v-.56)));
+      return b.mix(glow,velvet,Math.max(margin,vein*.64,.72*critterSoft(.31,.02,v)))
+     }});
+     for(let j=0;j<7;j++){
+      const u=(j+.5)/7;
+      b.ball(pearl,...edge(u,.9),.0034,.0012,.0033,{n:7,t:1.12,b:1});
+      if(j===0||j===6||b.lite)continue;
+      const p=edge(u,.685);
+      b.ball(b.mix(pearl,c,.46),...p,.0021,.001,.0021,{n:6})
+     }
+     if(!upper){
+      const p=edge(.49,.56);
+      for(const [r,h,tone] of [[.011,.0016,velvet],[.0084,.002,jewel],[.0057,.0024,E],[.0026,.0028,pearl]])b.ball(tone,...p,r,h,r,{n:10})
+     }
+    }
+    const wings=()=>{
+     fan([[.005,.015],[.023,.049],[.058,.079],[.091,.093],[.111,.087],[.114,.068],[.103,.041],[.079,.019],[.043,.003],[.005,-.004]],true);
+     fan([[.006,.014],[.045,.021],[.076,.009],[.091,-.017],[.078,-.045],[.053,-.060],[.044,-.084],[.037,-.065],[.02,-.055],[.004,-.019]],false)
+    };
+    if(V.night)b.lit(.26,wings);else wings()
+   })
+  }
+ }
 });
 function faunaModel(p){const k=p.kind,V=faunaVariant(p);return critterBuild(p,V,k+'|'+(k==='bird'?p.birdSpecies||'sparrow':k==='koi'?V.name+p.seed%4:V.name+(V.collar||'')))}
 function critterBuild(p,variant,id){const root=new T.Group(),body=new T.Group(),k=p.kind,A={root,body,head:null,tail:null,tailTip:null,tailMid:null,lids:[],pose:null,limbs:[],ears:[],fins:[],variant};root.add(body);
@@ -17564,7 +17977,7 @@ function trainSound(k){try{if(!musicCtx||musicCtx.state!=='running'||!musicPref.
 // The card game of the 牌樓. The server deals, watches the rules and plays the regulars of the house (worker/src/hana.js); what it
 // sends is the table as one may see it and the events since the last time, which are played out here one after the other. Every card
 // is one element that glides from place to place; hanaLay() says where each belongs.
-const HANA_KIND='LRKKTRKKLRKKTRKKTRKKTRKKTRKKLTKKTRKKTRKKLTRKLKKK',HANA_PLANT=['松','梅','櫻','藤','菖蒲','牡丹','萩','芒','菊','楓','柳','桐'],HANA_WORD={L:'光牌',T:'種牌',R:'短冊',K:'素牌'},HANA_ART='./portraits/hana/deck.webp?v=334',HANA_BACK='./portraits/hana/back.webp?v=334',HANA_STAKES=[0,1,2,5,10],HANA_CAP=12;
+const HANA_KIND='LRKKTRKKLRKKTRKKTRKKTRKKTRKKLTKKTRKKTRKKLTRKLKKK',HANA_PLANT=['松','梅','櫻','藤','菖蒲','牡丹','萩','芒','菊','楓','柳','桐'],HANA_WORD={L:'光牌',T:'種牌',R:'短冊',K:'素牌'},HANA_ART='./portraits/hana/deck.webp?v=335',HANA_BACK='./portraits/hana/back.webp?v=335',HANA_STAKES=[0,1,2,5,10],HANA_CAP=12;
 const HANA_YAKU={five:['五光',[0,8,28,40,44],'10 文'],four:['四光',[0,8,28,44],'8 文'],rain:['雨四光',[0,8,40,44],'7 文'],three:['三光',[0,8,28],'5 文'],band:['祭囃子',[20,24,36],'5 文'],red:['赤短',[1,5,9],'5 文'],blue:['青短',[21,33,37],'5 文'],flower:['花見酒',[8,32],'3 文'],moon:['月見酒',[28,32],'3 文'],tane:['種牌',[4,12,16,24,41],'5 張 1 文'],tan:['短冊',[1,13,17,25,42],'5 張 1 文'],kasu:['素牌',[2,6,10,14,18],'10 張 1 文']};
 const HANA_NPC=[['tea','茶師','初級','isle/teamaster',1.5],['shop','商人','中級','isle/merchant',1.55],['fox','狐巫女','高級','kitsune-2-ink',1.6],['tengu','天狗','達人','tengu',1.25]];
 var hana={open:false,V:null,M:null,els:new Map(),stake:1,home:null,since:0,busy:false,sel:-1,timer:0,ask:null,no:'',skew:0};
@@ -18837,7 +19250,7 @@ function roamCard(uid){const g=guestAvatars.get(uid);if(!g||visitor)return [];re
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=334;
+ const MORINIWA_RELEASE=335;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){moreRow('pwaUpdate','版本更新','v'+MORINIWA_RELEASE+(msg?' · '+msg:''))}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -20084,7 +20497,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  let cloudLeaving=false;async function cloudReturnHome(){if(cloudLeaving)return;cloudLeaving=true;const over=walkOver(),foot=over||!!visitor?.onFoot,own=over||visitor?.back==='gate';try{for(let k=0;k<80&&cloudBusy;k++)await new Promise(r=>setTimeout(r,120));const out=await cloudRequest('home');cloudSession=null;if(foot){walkHomeSpot();walkResume=true}leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message(own?'回到自己的島上了。':foot?'回到相連的島上，可以繼續走。':'已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}finally{cloudLeaving=false}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=334')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=335')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -20092,7 +20505,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=334'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=335'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
 cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{if(payload.action==='bootstrap'&&early){const b=await early;early=null;if(b)return {data:b.data}}const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次'),gone=new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}));gone.catch(()=>{});let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action));const pulseGo=payload.action.startsWith('admin')?null:pulseOut;let user=null;try{user=await Promise.race([signIn.then(async a=>{await a.authStateReady?.();return a.currentUser}),gone]);if(!user)throw Error('請先使用 Google 帳號登入')}catch(e){clearTimeout(timer);throw e}const token=force=>Promise.race([user.getIdToken(force),gone]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE,...(pulseGo?{perf:pulseGo}:{})})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}srvBusy=body?.busy|0;if(pulseGo&&pulseOut===pulseGo)pulseOut=null;return {data:body}}finally{clearTimeout(timer)}};let signedNow=false; // the player had to sign in during this visit
 const enter=async()=>{cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap',{home:1});try{localStorage.setItem('moriniwa-login-seen','1')}catch(e){}let me=out.player;if(!out.homed){await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;me=home.player}if(me?.dressLeft)out.island=await finishGoldDress(out.island,me.dressLeft);if(!out.island)cloudGate('',false);if(out.island){applyCloudIsland(out.island);firstLook();cloudGate('',false);if(!signedNow)pulseOpen();setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}};
 if(early)early.then(b=>{if(b&&!inAs){inAs=b.uid;enter()}});
@@ -21455,7 +21868,7 @@ Object.assign(SPIRIT_DEFS.alien,{build(){const g=new T.Group(),hull=new T.Group(
 // --- 星座精靈: a constellation come to life — a doe and her fawn drawn in stars and gold lines, galloping over the sea of night
 const mqStarMat={body:null,light:null};
 function mqStarDeer(antler){if(!mqStarMat.body){mqStarMat.body=new T.MeshStandardMaterial({color:0x2a2f6e,emissive:0x141b52,emissiveIntensity:.7,roughness:.62});mqStarMat.light=new T.MeshBasicMaterial({vertexColors:true})}
- const g=new T.Group(),m=critterWhole(()=>faunaModel({kind:'deer',seed:antler?3:8,id:'star',i:0,origin:-1})),light=figureStudio(true),gold=0xffdf8a,geos=[],spots=[],meshes=[];m.root.scale.setScalar(2.35);m.root.position.y=-.55;g.add(m.root);m.root.traverse(o=>{if(o.isMesh)meshes.push(o)});
+ const g=new T.Group(),m=critterWhole(()=>faunaModel({kind:'deer',seed:3,id:'star',i:0,origin:-1})),light=figureStudio(true),gold=0xffdf8a,geos=[],spots=[],meshes=[];m.root.scale.setScalar(2.35);m.root.position.y=-.55;g.add(m.root);m.root.traverse(o=>{if(o.isMesh)meshes.push(o)});
  // every part of the sculpted deer is a piece of night sky, dotted with stars; the bigger ones are joined into constellations
  for(const o of meshes){o.material=mqStarMat.body;geos.push(o.geometry);const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,box=new T.Box3().setFromBufferAttribute(p),size=box.getSize(new T.Vector3()).length(),pick=[],want=Math.min(34,Math.max(3,Math.round(size*150)));let k=17;
   for(let q=0;q<want*14&&pick.length<want;q++){k=(k*1103515245+12345)%2147483648;const i=k%p.count,v=new T.Vector3().fromBufferAttribute(p,i);if(pick.some(w=>w.distanceTo(v)<size*.1))continue;v.addScaledVector(ifxV.fromBufferAttribute(n,i),.0012);pick.push(v)}
