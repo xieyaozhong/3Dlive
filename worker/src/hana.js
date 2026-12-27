@@ -8,7 +8,7 @@
 import * as C from './core.js';
 import { publicLook } from './wardrobe.js';
 
-export const STAKES = [0, 1, 2, 5, 10], CAP = 12, DAILY = 300, TURN_MS = 45000, OPEN_MS = 10 * 60000, STALE_MS = 6 * 3600000, WIN_AT = 7;
+export const STAKES = [0, 1, 2, 5, 10], CAP = 12, DAILY = 300, TURN_MS = 45000, OPEN_MS = 10 * 60000, STALE_MS = 6 * 3600000, WIN_AT = 7, LEARN = 20;
 // L 光 · T 種 · R 短 · K 花. The month is c >> 2.
 export const KIND = ['LRKK', 'TRKK', 'LRKK', 'TRKK', 'TRKK', 'TRKK', 'TRKK', 'LTKK', 'TRKK', 'TRKK', 'LTRK', 'LKKK'].join('');
 export const month = c => c >> 2, kind = c => KIND[c];
@@ -152,6 +152,7 @@ export function act(db, p, d, now, rnd, notify) {
     case 'npc': { free(); C.ensure(Object.hasOwn(NPCS, d.npc), '找不到這位對手'); t = { id: p.uid, host: p.uid, guest: null, npc: d.npc, names: [p.name, ''], looks: [publicLook(p), null], stake, game: rnd.int(1, 1e9) }; deal(t, now, rnd, rnd.int(0, 2)); npcs(t, now, rnd); h.table = t.id; break; }
     case 'open': { free(); t = { id: p.uid, host: p.uid, guest: null, npc: null, names: [p.name, ''], looks: [publicLook(p), null], stake, st: 'open', at: now, pub: !!d.pub, to: friend(d.uid) ? d.uid : '', game: rnd.int(1, 1e9) }; h.table = t.id; if (t.pub) lobby(db, t.id, true); if (t.to) { const q = db.get(t.to); if (q) { day(q, now); q.hana.ask = { uid: p.uid, name: p.name, stake, at: now }; db.put(q); } } if (t.to) notify(db.get(t.to), 'gifts', p.name + ' 在牌樓等你', stake ? '一起打一局花牌，底注 ' + stake + ' 信仰值。' : '一起打一局花牌，這局不下注。', 'hana'); break; }
     case 'no': break;
+    case 'learn': { if (!h.learnt) { h.learnt = 1; p.faith = Math.min(C.MAX_FAITH ?? 1000000, p.faith + LEARN); out.learn = LEARN; } break; } // v336 the lesson, once
     case 'close': { if (t?.st === 'open') { t.st = 'gone'; drop(db, t, p); t = null; } break; }
     case 'join': {
       const u = String(d.uid || ''), T = load(db, u); C.ensure(!t || t.st === 'over' || t.st === 'gone', '你還有一局沒打完'); tick(db, T, now, rnd, p); C.ensure(T && T.st === 'open' && T.host !== p.uid && (T.pub || friend(T.host)), '這張牌桌已經散了');
@@ -175,7 +176,7 @@ export function act(db, p, d, now, rnd, notify) {
     out.open = ids.map(u => load(db, u)).filter(T => T && T.st === 'open' && now - T.at < OPEN_MS && (friend(T.host) || T.pub)).map(T => ({ uid: T.host, name: who(T.host), friend: friend(T.host), stake: T.stake, me: T.to === p.uid, can: canStake(p, T.stake, now) }));
   }
   if (d.do === 'home') out.friends = p.friendIds.slice(0, 80).map(u => db.get(u)).filter(q => q?.island).sort((a, b) => (b.lastAction || 0) - (a.lastAction || 0)).slice(0, 30).map(q => ({ uid: q.uid, name: q.name, seen: q.lastAction || 0 }));
-  const R = room(p, now); out.my = { faith: p.faith, now, net: h.net, lose: R.lose, win: R.win, games: h.games || 0, wins: h.wins || 0, best: h.best || 0, beat: h.beat || {}, y: h.y || {} };
+  const R = room(p, now); out.my = { faith: p.faith, now, net: h.net, lose: R.lose, win: R.win, games: h.games || 0, wins: h.wins || 0, best: h.best || 0, beat: h.beat || {}, y: h.y || {}, learnt: !!h.learnt };
   return out;
 }
 export const rules = { STAKES, CAP, DAILY, NPCS, YAKU };

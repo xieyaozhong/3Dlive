@@ -178,7 +178,7 @@ const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = {
   // v153: new island generator; every existing player gets one generation, silver and gold ticket, once.
   const ev = C.activeEvent(now); if (ev && p.island && p.eventGift !== ev.id) { p.eventGift = ev.id; p.inventory = { ...(p.inventory || {}) }; for (const [k, n] of Object.entries(ev.gift)) p.inventory[k] = (p.inventory[k] || 0) + n; p._gift = { ...(p._gift || {}), items: { ...ev.gift }, event: ev.name }; changed = true; }
   // v334: the 牌樓, one for everybody who has an island.
-  if (p.island && !p.hanaGift) { p.hanaGift = now; p.inventory = { ...(p.inventory || {}) }; p.inventory.hanaro = (p.inventory.hanaro || 0) + 1; p._gift = { ...(p._gift || {}), hana: 1 }; changed = true; }
+  if (p.island && !p.hanaGift) { p.hanaGift = now; keepHouse(p); p._gift = { ...(p._gift || {}), hana: 1 }; changed = true; } // (a new island has been given its one already)
   if (keepHouse(p)) changed = true;
   if (p.grant153 === undefined) { p.tickets = (p.tickets || 0) + 1; p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.grant153 = now; const g = p._gift || {}; p._gift = { ...g, tickets: (g.tickets || 0) + 1, silver: (g.silver || 0) + 1, gold: (g.gold || 0) + 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; if (C.futureLegacy(p.island)) changed = true; if (C.seabedMetroLegacy(p.island)) changed = true; p._migrated = changed; return p; };
 // Snapshot tag also catches changes that intentionally do not advance the topology revision
