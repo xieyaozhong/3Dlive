@@ -24,6 +24,7 @@ import * as LK from './links.js';
 import * as LN from './lanterns.js';
 import * as V from './invite.js';
 import * as R from './roam.js';
+import * as HA from './hana.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
@@ -95,7 +96,7 @@ function publicPlayer(p, now) {
     popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, shrineSwap: p.island ? C.replaceInfo(p.island, new Set(Object.keys(L.ledger(p).shrines).map(Number))) : null, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
-    season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), mermaidToday: p.mermaidDay === C.day(now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), commList: Q.view(p, now).list, crowns: p.crowns || 0, signDays: p.signTotal || 0, signStep: p.sign7 ?? (p.signStreak || 0) % 7, signTo30: 30 - (p.sign30 ?? (p.signStreak || 0) % 30), lantern: LN.view(p, now),
+    hana: { table: p.hana?.table || null }, season: S.view(p, now), dexReady: X.ready(p), push: P.view(p), fair: F.view(p, now), title: A.titleOf(p), titleId: p.title || '', achReady: A.ready(p), spirit: Sp.view(p, now), mermaidToday: p.mermaidDay === C.day(now), fest2: F2.view(p, now), storyReady: D.storyReady(p), clubInvites: (p.clubInvites || []).length, inClub: !!p.club, commReady: Q.ready(p, now), commOpen: Q.openKinds(p, now), commList: Q.view(p, now).list, crowns: p.crowns || 0, signDays: p.signTotal || 0, signStep: p.sign7 ?? (p.signStreak || 0) % 7, signTo30: 30 - (p.sign30 ?? (p.signStreak || 0) % 30), lantern: LN.view(p, now),
     today: { signed: p.signDay === C.day(now), self: p.rewardDay === C.day(now) && !!p.selfPrayed, visited: p.rewardDay === C.day(now) ? (p.visitedToday || []).length : 0, comm: Q.count(p, now) },
   };
 }
@@ -174,6 +175,8 @@ const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = {
   if (p.premiumGift === undefined) { p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.premiumGift = now; p._gift = { ...(p._gift || {}), silver: 1, gold: 1 }; changed = true; }
   // v153: new island generator; every existing player gets one generation, silver and gold ticket, once.
   const ev = C.activeEvent(now); if (ev && p.island && p.eventGift !== ev.id) { p.eventGift = ev.id; p.inventory = { ...(p.inventory || {}) }; for (const [k, n] of Object.entries(ev.gift)) p.inventory[k] = (p.inventory[k] || 0) + n; p._gift = { ...(p._gift || {}), items: { ...ev.gift }, event: ev.name }; changed = true; }
+  // v334: the 牌樓, one for everybody who has an island.
+  if (p.island && !p.hanaGift) { p.hanaGift = now; p.inventory = { ...(p.inventory || {}) }; p.inventory.hanaro = (p.inventory.hanaro || 0) + 1; p._gift = { ...(p._gift || {}), hana: 1 }; changed = true; }
   if (p.grant153 === undefined) { p.tickets = (p.tickets || 0) + 1; p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.grant153 = now; const g = p._gift || {}; p._gift = { ...g, tickets: (g.tickets || 0) + 1, silver: (g.silver || 0) + 1, gold: (g.gold || 0) + 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; if (C.futureLegacy(p.island)) changed = true; if (C.seabedMetroLegacy(p.island)) changed = true; p._migrated = changed; return p; };
 // Snapshot tag also catches changes that intentionally do not advance the topology revision
 // (staff, pets, fortune text). This is a cache validator, never an authorization token.
@@ -285,7 +288,7 @@ export function handle(db, auth, d, now, rnd) {
 
   if (['fireSync','fireStrike','fireExtinguish'].includes(action)) return fireAction(db,uid,d,now,rnd,pub);
   if (action === 'visitSync') return syncVisit(db, uid, d, now);
-  if (action === 'guestSync') { const p = read(uid); R.say(db, p, d.roam, now); return { guests: { ...guestView(p, now, db), roam: R.around(db, p, now), eyes: R.eyes(db, p, now) } }; }
+  if (action === 'guestSync') { const p = read(uid); R.say(db, p, d.roam, now); return { guests: { ...(p.hana?.ask && now - p.hana.ask.at < HA.OPEN_MS ? { hana: p.hana.ask } : {}), ...guestView(p, now, db), roam: R.around(db, p, now), eyes: R.eyes(db, p, now) } }; }
   // v319 散步: someone who walked over the bridge is seen on the island they walk about on. No visit begins, nothing is rewarded.
   if (action === 'stroll') {
     const p = read(uid), o = read(String(d.uid || '')); C.ensure(o.island && (p.links || []).some(l => l.uid === o.uid) && (o.links || []).some(l => l.uid === uid), '你們的島沒有連在一起');
@@ -293,6 +296,15 @@ export function handle(db, auth, d, now, rnd) {
     if (d.leave) { if (!live[uid]?.walk) return { stroll: false }; delete live[uid]; }
     else { const gr = C.graph(o.island.tiles), tile = Number.isInteger(d.at) && gr.nodes.has(d.at) ? d.at : live[uid]?.tile ?? C.spawn(o.island.tiles); live[uid] = { ...(live[uid] || {}), tile, t: now, revision: o.revision, look: W.publicLook(p), title: A.titleOf(p), name: p.name, walk: true }; }
     o.guestLive = live; db.put(o); return { stroll: true };
+  }
+
+  // v334 花牌: only the table comes back, not the whole player; a page waiting for the other one's card asks every few seconds, so
+  // nothing is written unless something has changed.
+  if (action === 'hana') {
+    const p = migrate(read(uid), now); delete p._migrated; delete p._gift; const was = JSON.stringify([p.hana, p.faith, p.hanaGift]), push = [];
+    const out = HA.act(db, p, d, now, rnd, (to, k, title, body, tag) => { if (to && P.wants(to, k)) push.push({ uid: to.uid, kind: k, title, body, tag }); });
+    if (JSON.stringify([p.hana, p.faith, p.hanaGift]) !== was) { p.lastAction = now; db.put(p); }
+    return { hana: out, ...(push.length ? { _push: push } : {}) };
   }
 
   // v290 連島: the linked friends' islands, read-only and light (no player state is sent back).
