@@ -144,7 +144,7 @@ function guestEvent(host, guest, kind, extra, now) {
 }
 function guestView(p, now, db) {
   const log = (p.guests || []).filter(e => p.friendIds.includes(e.uid)), latest = new Map();
-  for (const e of log) if (!latest.has(e.uid)) latest.set(e.uid, e);
+  for (const e of log) if (e.kind !== 'pet' && !latest.has(e.uid)) latest.set(e.uid, e);
   const present = [...latest.values()].filter(e => { const live = p.guestLive?.[e.uid]; return e.kind !== 'leave' && (live && live.t >= e.t ? now - live.t < 45000 : now - e.t < GUEST_PRESENT_MS); }).map(e => {
     const live = p.guestLive?.[e.uid];
     if (!live || live.t < e.t || now - live.t > 45000) return e;
@@ -331,6 +331,7 @@ export function handle(db, auth, d, now, rnd) {
   else if (action === 'stageVote') other = read(String(d.uid || ''));
   else if (['linkInvite', 'linkAccept', 'linkCut', 'linkStyle'].includes(action)) other = db.get(String(d.uid || '')) ? read(String(d.uid || '')) : null;
   else if (action === 'redGive' || action === 'lanternBless' || action === 'qixiCard' || action === 'clubInvite') other = read(String(d.uid || ''));
+  else if (action === 'catPet') { const at = String(d.uid || p.session?.owner || ''); other = p.friendIds.includes(at) && db.get(at) ? read(at) : null; } // v333
   else if (['fairPlay', 'fairDice', 'fairSnack', 'procession', 'emote', 'spirit'].includes(action) && p.session?.owner) other = read(p.session.owner);
 
   // Background manifestation checks have their own limits and never block the player's own taps.
@@ -738,6 +739,7 @@ export function handle(db, auth, d, now, rnd) {
     case 'isleWish': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.grant(p, String(d.side || 'E'), String(d.id || ''), now, rnd, !!d.hand); break; }
     case 'isleGift': { C.ensure(!p.session, '請回到自己的島上'); result.isleGift = I2.gift(p, String(d.side || 'E'), String(d.id || ''), String(d.item || ''), now, rnd, !!d.hand); break; }
     case 'islePet': { C.ensure(!p.session, '請回到自己的島上'); result.isleCat = I2.pet(p, String(d.side || 'E'), String(d.id || ''), now, rnd); break; } // v212 貓島
+    case 'catPet': { C.ensure(other && other.friendIds.includes(uid), '找不到這座島的島主'); const r = result.catPet = I2.petGuest(p, other, String(d.side || ''), String(d.id || ''), now); if (r.first) guestEvent(other, p, 'pet', {}, now); write(other); break; } // v333 嚕別人的貓
     case 'isleFolk': { C.ensure(!p.session, '請回到自己的島上'); result.isleFolk = d.act === 'offer' ? I2.folkOffer(p, String(d.side || 'E'), String(d.item || ''), D.traitOf(String(d.item || '')), now) : I2.folkAnswer(p, String(d.side || 'E'), d.pick, now); break; } // v308 島民的信仰
     case 'isleRestyle': { C.ensure(!p.session, '請回到自己的島上'); result.isleRestyled = I2.restyle(p, String(d.side || 'E'), String(d.kind || '')); break; } // v282 換橋
     case 'isleTravel': { C.ensure(!p.session, '請回到自己的島上'); result.isleTravel = I2.setTravel(p, String(d.side || 'E'), String(d.mode || 'walk')); break; }

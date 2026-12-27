@@ -159,6 +159,17 @@ export function pet(p, side, id, now, rnd) {
   I.rev++;
   return { side, id, name: c.name, faith, gift, pets: c.pets, today: p.catFaith.n, limit: PET_FAITH_DAILY, text };
 }
+// v333: somebody else's cats can be stroked as well. The first time with each cat on a day gives a point of faith to whoever strokes
+// it (up to PET_GUEST_DAILY a day); its owner gets one for every guest who came to the cats that day.
+export const PET_GUEST_DAILY = 10, PET_HOST_DAILY = 5;
+export function petGuest(p, host, side, id, now) {
+  let name = ''; if (side) { const I = bySide(host, side), c = (I?.cats || []).find(x => x.id === id); C.ensure(c, '這隻貓咪已經不在島上了'); name = c.name; } else C.ensure(/^[\w:.~-]{1,48}$/.test(id), '找不到這隻貓咪');
+  const d = C.day(now), k = host.uid + '|' + side + '|' + id; if (!p.catOut || p.catOut.day !== d) p.catOut = { day: d, n: 0, keys: [] };
+  const again = p.catOut.keys.includes(k), faith = !again && p.catOut.n < PET_GUEST_DAILY ? 1 : 0; if (!again && p.catOut.keys.length < 60) p.catOut.keys.push(k); p.catOut.n += faith; addFaith(p, faith);
+  if (!host.catFans || host.catFans.day !== d) host.catFans = { day: d, who: [] };
+  const first = !host.catFans.who.includes(p.uid) && host.catFans.who.length < 40; if (first) { host.catFans.who.push(p.uid); if (host.catFans.who.length <= PET_HOST_DAILY) addFaith(host, 1); }
+  return { side, id, name, faith, again, first, today: p.catOut.n, limit: PET_GUEST_DAILY };
+}
 export function islandName(I) { return core(I).isle + '（' + SIDE_NAMES[I.side] + '）'; }
 
 // The list of islands; v205 kept a single one in p.isle2.
