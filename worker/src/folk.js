@@ -11,21 +11,29 @@
 const HOUR = 3600000, DAY = 24 * HOUR, TZ = 8 * HOUR;
 export const STAGES = ['傳聞', '民間信仰', '講社', '祭祀', '傳承'], NEED = [0, 15, 60, 150, 320];
 // How many rites and customs an island of each stage has settled on.
-const RITES_AT = [0, 1, 2, 3, 3], CUSTOMS_AT = [0, 0, 1, 2, 3], ASK_REST = 8 * HOUR;
+const RITES_AT = [0, 1, 2, 4, 5], EVERY = [1, 3, 7, 2, 4], CUSTOMS_AT = [0, 0, 1, 2, 3], ASK_REST = 8 * HOUR;
 export const FOLK_MIN = 3, ASK_HOURS = 24, MYTHS = 8, RETELL = 1.5 * DAY, RITE_HOURS = 2;
 
+// v337: every rite has several ways of being held. v: [name, what is written in the diary]; which one it is changes from time to time.
 export const RITES = {
-  ring: { name: '圓圈舞', desc: '手牽手圍著祭壇轉圈，轉到月亮出來為止。', at: 18, said: '大家手牽手，圍著祭壇跳起了圓圈舞。' },
-  lantern: { name: '放水燈', desc: '把寫了名字的燈放到海上，看它漂遠。', at: 19, said: '大家走到海邊，把寫了名字的燈一盞一盞放到水上。' },
-  stack: { name: '疊石', desc: '每個人放一顆石頭，疊得越高，來年越平安。', at: 9, said: '大家輪流在祭壇前放上一顆石頭，疊得高高的。' },
-  feast: { name: '共食', desc: '大家坐成一圈，第一口飯留給神明。', at: 12, said: '大家坐成一圈吃飯，第一口留給了神明。' },
-  march: { name: '繞島', desc: '扛著神像繞島一圈，讓神明看看自己的家。', at: 15, said: '大家扛起神像，熱熱鬧鬧地繞了島一圈。' },
-  hush: { name: '靜默', desc: '什麼話都不說，只聽風和海的聲音。', at: 6, said: '大家一句話都不說，靜靜地坐在祭壇前。' },
-  mask: { name: '假面舞', desc: '戴上面具，今晚誰都可以是神明。', at: 20, said: '大家戴上面具跳舞，誰也認不出誰。' },
-  leap: { name: '跳火', desc: '一個一個跳過火堆，把壞運氣留在另一邊。', at: 21, said: '大家一個一個跳過火堆，把壞運氣留在了另一邊。' },
-  chant: { name: '海歌', desc: '對著遠方唱一首沒有歌詞的歌。', at: 17, said: '大家對著遠方，唱起了沒有歌詞的歌。' },
-  drum: { name: '迎神鼓', desc: '敲到神明醒來，或是鄰居來抗議。', at: 10, said: '大家敲起了鼓，要請神明起床。' },
+  ring: { name: '圓圈舞', desc: '手牽手圍著祭壇轉圈，轉到月亮出來為止。', at: 18, v: [['圓圈舞', '大家手牽手，圍著祭壇跳起了圓圈舞。'], ['雙圈舞', '大家分成內圈和外圈，反方向轉著跳，轉到都笑出來。'], ['扇子舞', '大家打開扇子，圍著祭壇跳舞，遠看像一朵會開合的花。'], ['花環舞', '大家戴著花、撒著花瓣，圍著祭壇跳舞。']] },
+  lantern: { name: '放燈', desc: '把寫了名字的燈放出去，看它漂遠。', at: 19, v: [['放水燈', '大家走到海邊，把寫了名字的燈一盞一盞放到水上。'], ['放天燈', '大家在海邊一起放手，寫了願望的天燈慢慢升上天空。'], ['放花船', '大家折了小船，裝滿花瓣，從海邊送了出去。']] },
+  stack: { name: '疊石', desc: '每個人放一顆石頭，疊得越高，來年越平安。', at: 9, v: [['疊石', '大家輪流在祭壇前放上一顆石頭，疊得高高的。'], ['疊貝殼', '大家把撿來的貝殼一片一片疊在祭壇前。'], ['疊米糕', '大家把圓圓的米糕疊在祭壇前，最上面放了一顆橘子。']] },
+  feast: { name: '共食', desc: '大家坐成一圈，第一口留給神明。', at: 12, v: [['共食', '大家坐成一圈吃飯，第一口留給了神明。'], ['茶會', '大家坐成一圈喝茶，第一杯倒給了神明。'], ['湯鍋會', '大家圍著一鍋熱湯坐下，第一碗先端給神明。'], ['月見團子', '大家把團子疊成小山，一起看月亮。']] },
+  march: { name: '繞島', desc: '扛著神像繞島一圈，讓神明看看自己的家。', at: 15, v: [['繞島', '大家扛起神像，熱熱鬧鬧地繞了島一圈。'], ['火把行', '大家舉著火把，護著神像繞了島一圈。'], ['花轎行', '大家把神轎插滿了花，一路灑著花瓣繞了島一圈。'], ['紙傘行', '大家撐著紙傘，陪神像繞了島一圈。']] },
+  hush: { name: '靜默', desc: '什麼話都不說，只聽風和海的聲音。', at: 6, v: [['靜默', '大家一句話都不說，靜靜地坐在祭壇前。'], ['守燭', '每個人面前點了一根蠟燭，大家靜靜地守著。'], ['觀星', '大家躺在祭壇旁邊，誰也不說話，只看著天空。']] },
+  mask: { name: '假面舞', desc: '戴上面具，今晚誰都可以是神明。', at: 20, v: [['假面舞', '大家戴上面具跳舞，誰也認不出誰。'], ['百獸舞', '大家戴上動物的耳朵和臉，學牠們跳舞。'], ['鬼面舞', '大家戴上紅鬼和青鬼的面具，把壞東西嚇跑。']] },
+  leap: { name: '跳火', desc: '一個一個跳過去，把壞運氣留在另一邊。', at: 21, v: [['跳火', '大家一個一個跳過火堆，把壞運氣留在了另一邊。'], ['跳青焰', '大家在火裡撒了鹽，跳過青色的火焰。'], ['跳花圈', '大家一個一個跳過花圈，跳過去的人要說一件好事。']] },
+  chant: { name: '海歌', desc: '對著遠方唱一首沒有歌詞的歌。', at: 17, v: [['海歌', '大家對著遠方，唱起了沒有歌詞的歌。'], ['吹海螺', '大家對著遠方吹響了海螺，隔了好一會兒才有回音。'], ['搖鈴唱', '大家搖著小鈴，對著遠方唱歌。']] },
+  drum: { name: '迎神鼓', desc: '敲到神明醒來，或是鄰居來抗議。', at: 10, v: [['迎神鼓', '大家敲起了鼓，要請神明起床。'], ['對鼓', '兩面鼓一問一答，大家在旁邊打著拍子。'], ['竹筒鼓', '大家敲著長長短短的竹筒，敲出了一首曲子。']] },
+  mochi: { name: '搗米糕', desc: '一個人搗、一個人翻，搗好先請神明吃。', at: 11, v: [['搗米糕', '大家輪流搗米糕，第一塊放到了祭壇上。'], ['搗草糕', '大家搗了綠色的草糕，整座島都是青草香。'], ['搗紅豆糕', '大家搗了紅豆糕，慶祝最近的好事。']] },
+  rope: { name: '拔河', desc: '分成兩邊拔河，贏的那邊今年收成好。', at: 16, v: [['拔草繩', '大家分成兩邊拔草繩，喊得比海浪還大聲。'], ['拔彩繩', '大家拔一條五色的繩子，拔完一人剪一段帶回家。'], ['拔藤', '大家上山砍了一條長藤，分成兩邊拔到太陽下山。']] },
+  pole: { name: '繞彩竿', desc: '拉著彩帶繞著竿子走，編出來的花紋就是今年的運勢。', at: 13, v: [['五色竿', '大家拉著五色彩帶繞竿子，編出了一條長長的辮子。'], ['花藤竿', '大家拉著花藤繞竿子，竿子上開滿了花。'], ['銀鈴竿', '大家拉著繫了銀鈴的帶子繞竿子，叮叮噹噹響了一下午。']] },
+  kite: { name: '放風箏', desc: '把願望寫在風箏上，讓風帶去給神明看。', at: 14, v: [['菱形風箏', '大家把願望寫在風箏上，一起放上了天。'], ['鯉魚風箏', '大家放起了鯉魚風箏，天空像一片海。'], ['燕子風箏', '大家放起了燕子風箏，連真的鳥都飛過來看。']] },
+  tale: { name: '說故事', desc: '長老說一段島上的傳說，大家圍著聽。', at: 20, v: [['說故事', '長老說起了島上的傳說，孩子們聽得忘了回家。'], ['皮影戲', '大家在布幕後面點了燈，用影子演出島上的傳說。'], ['布偶戲', '長老搬出布偶，演了一段島上的傳說。']] },
+  wash: { name: '灑淨', desc: '把祭壇洗乾淨，也把自己洗乾淨。', at: 7, v: [['灑清水', '大家舀起清水，把祭壇洗得亮晶晶的。'], ['灑花瓣', '大家繞著祭壇灑花瓣，走過的地方都是香的。'], ['薰香', '大家拿著香爐繞祭壇走，煙慢慢飄到了天上。']] },
 };
+const said = (r, v) => (RITES[r].v[v] || RITES[r].v[0])[1];
 // core: island kinds that lean this way; ev: things that happen; likes: what they are glad to find on the altar.
 export const BELIEFS = {
   tree: { names: ['千葉爺爺', '綠蔭婆婆', '最老的那棵樹'], origin: '島上最老的樹從來沒有倒過，島民說，是有人住在裡面。', custom: '砍樹之前要先問三聲「可以嗎」。', rites: ['ring', 'hush', 'march', 'feast'], core: ['meadow', 'sakura', 'bamboo', 'forest', 'rainforest', 'nordic'], ev: {}, likes: ['nature'] },
@@ -47,6 +55,8 @@ export const BELIEFS = {
   snow: { names: ['睡在雪裡的人', '白眉公公', '腳印的主人'], origin: '每年第一場雪的早上，都有一排腳印，只有來，沒有回去。', custom: '第一場雪要留一塊地不去踩。', rites: ['leap', 'hush', 'lantern', 'stack'], core: ['snow'], ev: { sick: 1.5 }, likes: ['festive', 'nature'] },
   spring: { names: ['泉眼娘娘', '井底的月亮', '水的奶奶'], origin: '水從來不乾，丟進去的願望也從沒有浮上來過。', custom: '喝第一口水之前，先灑三滴在地上。', rites: ['lantern', 'chant', 'stack', 'feast'], core: ['oasis', 'onsen'], ev: { sick: 2, bath: .5 }, likes: ['water', 'nature'] },
 };
+const MORE = { tree: ['pole', 'tale', 'wash'], stone: ['rope', 'tale', 'mochi'], tide: ['kite', 'wash', 'rope'], shark: ['rope', 'tale', 'chant'], star: ['kite', 'tale', 'pole'], cat: ['tale', 'kite', 'mochi'], flame: ['mochi', 'rope', 'tale'], wind: ['kite', 'pole', 'wash'], grain: ['mochi', 'rope', 'pole'], elder: ['tale', 'wash', 'mochi'], cradle: ['kite', 'tale', 'pole'], heart: ['wash', 'pole', 'rope'], hand: ['rope', 'mochi', 'wash'], box: ['kite', 'tale', 'wash'], spore: ['pole', 'tale', 'mochi'], sweet: ['mochi', 'pole', 'kite'], snow: ['mochi', 'rope', 'tale'], spring: ['wash', 'mochi', 'kite'] };
+for (const [k, L] of Object.entries(MORE)) BELIEFS[k].rites.push(...L.filter(r => !BELIEFS[k].rites.includes(r)));
 export const CUSTOMS = ['吃飯前先敲三下碗。', '出門要先踩左腳。', '不能對著海吹口哨。', '撿到的第一個貝殼要放回去。', '下雨天不吵架。', '月圓的晚上要把門打開一條縫。', '新蓋的屋子要先讓小孩進去跑一圈。', '說完悄悄話要摸一下木頭。', '借了鹽要還糖。', '睡前要跟島說晚安。'];
 // Each legend is told three ways: what happened, what people remember, and what it has become. w: who, g: the god.
 export const LEGENDS = {
@@ -114,7 +124,7 @@ export function begin(I, t, rnd, log, taken = [], head = 0, force) {
 }
 function optionsOf(I, kind) {
   const F = I.folk, B = BELIEFS[F.k];
-  if (kind === 'rite') return F.order.filter(r => !F.rites.includes(r)).slice(0, 3);
+  if (kind === 'rite') return [...new Set([...F.order, ...B.rites])].filter(r => !F.rites.includes(r) && has(RITES, r)).slice(0, 3); // (order: written down before there were more kinds)
   const own = F.customs.includes(B.custom) ? [] : [B.custom], rest = CUSTOMS.filter(c => !F.customs.includes(c)), s = hash(F.name + F.customs.length + I.side) % rest.length;
   return [...own, ...rest.slice(s), ...rest.slice(0, s)].slice(0, 3);
 }
@@ -138,12 +148,12 @@ export function hour(I, t, env) {
   if (m && env.rnd.int(0, 100) < 12) { m.v++; m.told = t; F.dev += 1; env.log('folk', TELL[m.v] + mythText(m, F.name)); }
   const h = hourOf(t), d = dayOf(t);
   if (!F.now && env.people >= 2 && F.rites?.length) {
-    // The first rite is held every day, the second every third day, the great one once a week.
-    const which = F.rites.map((r, i) => [r, i]).reverse().find(([r, i]) => RITES[r].at === h && F.last?.[r] !== d && (i === 0 || i === 1 && d % 3 === hash(F.name) % 3 || i === 2 && d % 7 === hash(F.name) % 7));
+    // The first rite is held every day, the second every third day, the great one once a week, the fourth every other day, the fifth every fourth.
+    const which = F.rites.map((r, i) => [r, i]).reverse().find(([r, i]) => RITES[r].at === h && F.last?.[r] !== d && d % (EVERY[i] || 7) === hash(F.name) % (EVERY[i] || 7));
     if (which) {
-      const [r, i] = which, big = i === 2; (F.last ||= {})[r] = d; F.now = { k: r, at: t, until: t + RITE_HOURS * HOUR, big }; F.held = (F.held || 0) + 1; F.dev += big ? 6 : 2; env.cheer(big ? 6 : 2);
+      const [r, i] = which, big = i === 2, n = RITES[r].v.length, v = (hash(F.name + r) + Math.floor(d / (EVERY[i] || 7))) % n; (F.last ||= {})[r] = d; F.now = { k: r, v, at: t, until: t + RITE_HOURS * HOUR, big }; F.held = (F.held || 0) + 1; F.dev += big ? 6 : 2; env.cheer(big ? 6 : 2);
       const g = before >= 2 ? env.faith(big ? Math.min(12, env.people * 2) : Math.min(4, env.people)) : 0;
-      env.log('folk', (big ? '今天是「' + F.name + '」的大祭。' : '') + RITES[r].said + (g ? '獻上 ' + g + ' 信仰值。' : ''));
+      env.log('folk', (big ? '今天是「' + F.name + '」的大祭。' : '') + said(r, v) + (g ? '獻上 ' + g + ' 信仰值。' : ''));
     }
   }
   const after = stageOf(F);
@@ -164,11 +174,13 @@ export function offer(I, day, trait, itemName, log, ensure) {
 export function view(I, now, day) {
   const F = I.folk; if (!F?.k) return null; const s = Math.min(F.stage || 0, stageOf(F)), B = BELIEFS[F.k];
   return { k: F.k, name: F.name, origin: B.origin, stage: F.stage || 0, stageName: STAGES[F.stage || 0], dev: Math.floor(F.dev || 0), from: NEED[s], next: NEED[s + 1] || 0, born: F.born, held: F.held || 0, offers: F.offers || 0, offered: F.offered === day, likes: B.likes,
-    rites: (F.rites || []).map((r, i) => ({ k: r, name: RITES[r].name, desc: RITES[r].desc, at: RITES[r].at, every: [1, 3, 7][i] || 7 })), customs: F.customs || [],
+    rites: (F.rites || []).map((r, i) => ({ k: r, name: RITES[r].name, desc: RITES[r].desc, at: RITES[r].at, every: EVERY[i] || 7, v: RITES[r].v.map(x => x[0]) })), customs: F.customs || [],
     myths: (F.myths || []).slice().reverse().map(m => ({ title: LEGENDS[m.ev][0], text: mythText(m, F.name), v: m.v, at: m.at })),
-    now: F.now && F.now.until > now ? { k: F.now.k, until: F.now.until, big: !!F.now.big } : null,
+    now: F.now && F.now.until > now ? { k: F.now.k, v: F.now.v || 0, until: F.now.until, big: !!F.now.big } : null,
     ask: F.ask ? { kind: F.ask.kind, until: F.ask.until, opts: F.ask.opts.map(o => F.ask.kind === 'rite' ? { k: o, name: RITES[o].name, desc: RITES[o].desc } : { name: o }) } : null };
 }
 export const small = I => I.folk?.k ? { k: I.folk.k, name: I.folk.name, stage: I.folk.stage || 0 } : null;
 export function letter(I, isle) { const F = I.folk; return { title: '島上有了新的信仰', body: '島主好：\n\n' + BELIEFS[F.k].origin + '\n大家把那位叫做「' + F.name + '」，最近常常有人偷偷去拜。\n\n有空的話，來' + isle + '看看我們。\n\n島上的長老 敬上' }; }
 export function rewind(I, ms) { const F = I.folk; if (!F) return; for (const q of F.tales || []) q.t -= ms; for (const m of F.myths || []) { m.at -= ms; m.told -= ms; } if (F.born) F.born -= ms; if (F.now) { F.now.at -= ms; F.now.until -= ms; } if (F.ask) { F.ask.at -= ms; F.ask.until -= ms; } if (F.asked) F.asked -= ms; delete F.offered; delete F.last; }
+// v337 聯合儀式: taking part in one (joint.js) deepens the faith of an island that has one.
+export function together(I) { const F = I.folk; if (!F?.k) return; F.dev = (F.dev || 0) + 6; F.shared = (F.shared || 0) + 1; }

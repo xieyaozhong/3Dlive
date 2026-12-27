@@ -666,6 +666,8 @@ export function folkOffer(p, side, item, trait, now) {
   const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); C.ensure(TAKEABLE.has(item) && Object.hasOwn(C.items, item), '這個物塊不能拿來供奉'); const inv = p.inventory || {}; C.ensure((inv[item] || 0) > 0, '背包裡沒有「' + C.items[item] + '」');
   const r = FK.offer(I, C.day(now), trait, C.items[item], folkLog(I, now), C.ensure); p.inventory = { ...inv, [item]: inv[item] - 1 }; for (const x of alive(I)) cheer(x, r.liked ? 3 : 1); I.rev++; return { side, item, ...r };
 }
+// v337 聯合儀式 (joint.js): what this island has from taking part.
+export function together(I, now, text) { log(I, now, 'folk', text); FK.together(I); for (const x of alive(I)) cheer(x, 5); I.rev++; }
 export function folkLetters(p) { const L = p.folkMail || []; delete p.folkMail; return L; }
 
 function faithRoom(p, t) { const d = C.day(t); if (!p.isleFaith || p.isleFaith.day !== d) p.isleFaith = { day: d, n: 0 }; return dailyLimit(p) - p.isleFaith.n; }
