@@ -6,7 +6,7 @@ import * as A from './achieve.js';
 
 export const TTL = 70000;
 const AWAKE = 75000, KINDS = new Set(['boat', 'train', 'plane']), SIDES = new Set(['', 'E', 'W', 'N', 'S']);
-const SPOT = /^(m\d{1,3}|b\d{1,3}|i[EWNS]:\d{1,3}|s[EWNS]\d{1,2}|sea[0-2])$/; // sea0-2: v327, the stop of the sea train
+const SPOT = /^(m\d{1,3}|b\d{1,3}|i[EWNS]:\d{1,3}|s[EWNS]\d{1,2}|sea[0-8])$/; // sea0-8: v327, the stops of the sea train out at sea
 const PLACE = /^(m\d{1,3}|[EWNS]\d{1,3})$/; // v324: a stall, a bench, a hot spring … that the avatar is busy at
 const book = db => db.roam ||= { at: new Map(), awake: new Map() };
 const linked = (p, uid) => (p.links || []).some(l => l.uid === uid);

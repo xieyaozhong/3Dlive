@@ -31,6 +31,8 @@ const tileAt = (tiles, x, z) => C.valid(x, z) ? tiles[C.key(x, z)] : null;
 const seaWork = a => a && !a.h && (a.o || a.u || a.ur || a.r || a.b || a.c || a.l || a.f);
 const plainSea = a => a && !a.h && !a.o && !a.r && !a.ur && !a.u && !a.b && !a.c && !a.l && !a.f;
 const land = a => a && a.h > 0 && !a.u;
+// v338: land may grow over the rails of the sea train (they run on through a tunnel), only not by its station.
+const overRail = (tiles, i) => { const a = tiles[i]; return a?.r === 1 && !a.h && !a.o && !a.u && !a.ur && !C.railStop(tiles, i); };
 
 export function blocked(island) { return !island ? '請先生成島嶼' : NO_CORE.has(island.terrain) ? '這座島四周不是海面，本島核心沒有地方可以長出陸地。' : ''; }
 
@@ -55,8 +57,8 @@ function floatH(tiles, i) {
 }
 function growable(p, i, lane, fl = floating(p)) {
   const tiles = p.island.tiles, a = tiles[i], [x, z] = xy(i);
-  if (!plainSea(a) || x < MARGIN || z < MARGIN || x > N - 1 - MARGIN || z > N - 1 - MARGIN || lane.has(i)) return false;
-  if (NB8.some(([dx, dz]) => seaWork(tileAt(tiles, x + dx, z + dz)))) return false;
+  if (!plainSea(a) && !(overRail(tiles, i) && !fl) || x < MARGIN || z < MARGIN || x > N - 1 - MARGIN || z > N - 1 - MARGIN || lane.has(i)) return false;
+  if (NB8.some(([dx, dz]) => { const b = tileAt(tiles, x + dx, z + dz); return seaWork(b) && (fl || !overRail(tiles, C.key(x + dx, z + dz))); })) return false;
   if (fl) return floatH(tiles, i) > 0;
   return NB.some(([dx, dz]) => land(tileAt(tiles, x + dx, z + dz)));
 }
@@ -84,7 +86,9 @@ function growOne(p, rnd) {
     if (s < score) { score = s; best = i; }
   }
   if (best < 0) return -1;
+  const rail = tiles[best].r;
   tiles[best] = fl ? { h: floatH(tiles, best), t: 'grass', o: '', f: 1 } : { h: 1, t: 'grass', o: '' };
+  if (rail) tiles[best].r = rail;
   seed(spec(hc.type) || CORES.meadow, tiles, best, rnd);
   hc.grown = (hc.grown || 0) + 1;
   return best;
