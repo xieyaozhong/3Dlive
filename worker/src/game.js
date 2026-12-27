@@ -169,6 +169,8 @@ export function stat(db, now, key, n = 1) {
   db.putMeta('stats', all);
 }
 const STAT_ACTIONS = { mermaid: 'mermaid', storyRead: 'story', clubGive: 'club', clubCreate: 'clubNew', fest2: 'fest2', term: 'term', qixiCard: 'qixi', spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', commHand: 'comm', isleHand: 'hand', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
+// v334: whoever has an island has a 牌樓, on it or in the bag; after a new generation another one is put in the bag.
+const keepHouse = p => { if (!p.island || (p.inventory?.hanaro || 0) > 0 || p.island.tiles.some(a => a && a.o === 'hanaro')) return false; p.inventory = { ...(p.inventory || {}), hanaro: 1 }; return true; };
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
   // v151: every player who existed before silver/gold tickets gets one of each, once.
@@ -177,6 +179,7 @@ const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = {
   const ev = C.activeEvent(now); if (ev && p.island && p.eventGift !== ev.id) { p.eventGift = ev.id; p.inventory = { ...(p.inventory || {}) }; for (const [k, n] of Object.entries(ev.gift)) p.inventory[k] = (p.inventory[k] || 0) + n; p._gift = { ...(p._gift || {}), items: { ...ev.gift }, event: ev.name }; changed = true; }
   // v334: the 牌樓, one for everybody who has an island.
   if (p.island && !p.hanaGift) { p.hanaGift = now; p.inventory = { ...(p.inventory || {}) }; p.inventory.hanaro = (p.inventory.hanaro || 0) + 1; p._gift = { ...(p._gift || {}), hana: 1 }; changed = true; }
+  if (keepHouse(p)) changed = true;
   if (p.grant153 === undefined) { p.tickets = (p.tickets || 0) + 1; p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.grant153 = now; const g = p._gift || {}; p._gift = { ...g, tickets: (g.tickets || 0) + 1, silver: (g.silver || 0) + 1, gold: (g.gold || 0) + 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; if (C.futureLegacy(p.island)) changed = true; if (C.seabedMetroLegacy(p.island)) changed = true; p._migrated = changed; return p; };
 // Snapshot tag also catches changes that intentionally do not advance the topology revision
 // (staff, pets, fortune text). This is a cache validator, never an authorization token.
@@ -961,7 +964,7 @@ export function handle(db, auth, d, now, rnd) {
     default:
       throw new GameError('invalid-argument', '未知操作');
   }
-  L.syncLedger(p);
+  keepHouse(p); L.syncLedger(p);
   X.dexUpdate(p, now); seenLooks(p);
   { const fresh = A.tally(p, action, result, now); if (fresh) result.achNew = fresh; }
   write(p);
