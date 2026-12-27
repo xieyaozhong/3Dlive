@@ -60,7 +60,8 @@ function requesters(p) {
   for (const I of I2.isles(p)) for (const x of I.people || []) if (x.st !== 'gone') out.push({ name: x.name, kind: x.kind, side: I.side, id: x.id, ...(x.home >= 0 && I.cells[x.home]?.o === 'hut' ? { hut: 1 } : {}) });
   if (out.length) return out;
   for (const i of p.island ? C.shrineAnchors(p.island) : []) for (const r of p.island.tiles[i].residents || []) if (r.name) out.push({ name: r.name, kind: r.role === 'miko' ? 'apprentice' : 'monk', staff: r.role });
-  return out.length ? out : VILLAGERS.map(([name, kind]) => ({ name, kind }));
+  // v332: people from the village join in, so that it is not always the same one who asks.
+  return out.length > 2 ? out : [...out, ...VILLAGERS.map(([name, kind]) => ({ name, kind }))];
 }
 function likes(kind, rnd) {
   const list = (I2.KINDS[kind]?.like || []).filter(k => !k.endsWith('*') && usable(k));
