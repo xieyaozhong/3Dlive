@@ -24,7 +24,7 @@ Object.assign(items,{mermaidPearl:'人魚之珠'});
 // v334 牌樓: everybody with an island is given one; the card game is played there (hana.js).
 Object.assign(items,{hanaro:'牌樓'});
 // v353: the 釣具店 and the 魚屋, one of each for everybody with an island, and six things only the 魚屋 makes, for fish.
-Object.assign(items,{tackleShop:'釣具店',fishShop:'魚屋',octoPots:'章魚壺',netRack:'漁網架',gyotaku:'魚拓掛軸',fishTank:'玻璃魚缸',livePond:'活魚池',tairyo:'大漁旗'});
+Object.assign(items,{postOffice:'郵局',tackleShop:'釣具店',fishShop:'魚屋',octoPots:'章魚壺',netRack:'漁網架',gyotaku:'魚拓掛軸',fishTank:'玻璃魚缸',livePond:'活魚池',tairyo:'大漁旗'});
 Object.assign(items,{seijinArch:'成人之日花門',cloudHorse:'雲馬',risshunFuda:'立春大吉門札',umeTree:'梅樹',heartEma:'心形繪馬架',skyAltar:'天公燈座',hinaStand:'雛人形段飾',hanamiMat:'花見席',songkranBowl:'潑水銀缽',sandPagoda:'沙塔'});
 Object.assign(items,{goshuinDesk:'朱印帖台',vowLanterns:'百燈架',pilgrimStone:'百日參拜石'});
 Object.assign(items,{kite:'風箏',zongzi:'粽子',dragonBoat:'龍舟',magpieLamp:'鵲橋燈',waterLantern:'水燈',mooncake:'月餅',pomelo:'柚子',jadeRabbit:'玉兔'});

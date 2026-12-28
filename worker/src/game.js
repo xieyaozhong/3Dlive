@@ -30,6 +30,7 @@ import * as SV from './rites.js';
 import * as HT from './hearts.js';
 import * as BD from './bonds.js';
 import * as FI from './fish.js';
+import * as PO from './post.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
@@ -177,7 +178,7 @@ export function stat(db, now, key, n = 1) {
 const STAT_ACTIONS = { mermaid: 'mermaid', storyRead: 'story', clubGive: 'club', clubCreate: 'clubNew', fest2: 'fest2', term: 'term', qixiCard: 'qixi', spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', commHand: 'comm', isleHand: 'hand', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
 // v334: whoever has an island has a 牌樓, on it or in the bag; after a new generation another one is put in the bag.
 // v353: the same for the 釣具店 and the 魚屋.
-const HOUSES = ['hanaro', 'tackleShop', 'fishShop'];
+const HOUSES = ['hanaro', 'tackleShop', 'fishShop', 'postOffice'];
 const keepHouse = p => { if (!p.island) return false; let gave = false; for (const k of HOUSES) if (!((p.inventory?.[k] || 0) > 0 || p.island.tiles.some(a => a && a.o === k))) { p.inventory = { ...(p.inventory || {}), [k]: 1 }; gave = true; } return gave; };
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
@@ -188,6 +189,7 @@ const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = {
   // v334: the 牌樓, one for everybody who has an island.
   if (p.island && !p.hanaGift) { p.hanaGift = now; keepHouse(p); p._gift = { ...(p._gift || {}), hana: 1 }; changed = true; } // (a new island has been given its one already)
   if (keepHouse(p)) changed = true;
+  if (PO.arrive(p, now)) changed = true; // v354: a pigeon has come
   if (p.grant153 === undefined) { p.tickets = (p.tickets || 0) + 1; p.silver = (p.silver || 0) + 1; p.gold = (p.gold || 0) + 1; p.grant153 = now; const g = p._gift || {}; p._gift = { ...g, tickets: (g.tickets || 0) + 1, silver: (g.silver || 0) + 1, gold: (g.gold || 0) + 1 }; changed = true; } if (C.normalizeStaff(p.island, now)) changed = true; if (C.futureLegacy(p.island)) changed = true; if (C.seabedMetroLegacy(p.island)) changed = true; p._migrated = changed; return p; };
 // Snapshot tag also catches changes that intentionally do not advance the topology revision
 // (staff, pets, fortune text). This is a cache validator, never an authorization token.
@@ -302,7 +304,7 @@ export function handle(db, auth, d, now, rnd) {
 
   if (['fireSync','fireStrike','fireExtinguish'].includes(action)) return fireAction(db,uid,d,now,rnd,pub);
   if (action === 'visitSync') return syncVisit(db, uid, d, now);
-  if (action === 'guestSync') { const p = read(uid); R.say(db, p, d.roam, now); return { guests: { ...(p.hana?.ask && now - p.hana.ask.at < HA.OPEN_MS ? { hana: p.hana.ask } : {}), ...guestView(p, now, db), roam: R.around(db, p, now), eyes: R.eyes(db, p, now) } }; }
+  if (action === 'guestSync') { const p = read(uid); R.say(db, p, d.roam, now); return { guests: { ...PO.hint(p, now), ...(p.hana?.ask && now - p.hana.ask.at < HA.OPEN_MS ? { hana: p.hana.ask } : {}), ...guestView(p, now, db), roam: R.around(db, p, now), eyes: R.eyes(db, p, now) } }; }
   // v319 散步: someone who walked over the bridge is seen on the island they walk about on. No visit begins, nothing is rewarded.
   if (action === 'stroll') {
     const p = read(uid), o = read(String(d.uid || '')); C.ensure(o.island && (p.links || []).some(l => l.uid === o.uid) && (o.links || []).some(l => l.uid === uid), '你們的島沒有連在一起');
@@ -319,6 +321,14 @@ export function handle(db, auth, d, now, rnd) {
     const out = HA.act(db, p, d, now, rnd, (to, k, title, body, tag) => { if (to && P.wants(to, k)) push.push({ uid: to.uid, kind: k, title, body, tag }); });
     if (JSON.stringify([p.hana, p.faith, p.hanaGift]) !== was) { p.lastAction = now; db.put(p); }
     return { hana: out, ...(push.length ? { _push: push } : {}) };
+  }
+
+  // v354 郵局: letters to friends and to the admins; only the writer's own post comes back.
+  if (action === 'post') {
+    const p = migrate(read(uid), now); delete p._migrated; delete p._gift; const push = [];
+    const out = PO.act(db, p, d, now, rnd, read, (to, title, body, tag) => { if (to && P.wants(to, 'gifts')) push.push({ uid: to.uid, kind: 'gifts', title, body, tag }); });
+    if (d.do && d.do !== 'home') { p.lastAction = now; db.put(p); }
+    return { post: out, ...(push.length ? { _push: push } : {}) };
   }
 
   // v353 釣魚: only the angler's own things come back, not the whole player.

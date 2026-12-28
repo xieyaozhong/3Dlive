@@ -40,7 +40,7 @@ export function letters(p, db) {
 }
 const hasGift = m => Object.keys(m.gift || {}).length > 0;
 export const unread = (p, db) => letters(p, db).filter(m => !m.read || (hasGift(m) && !m.claimed)).length;
-export const view = m => ({ id: m.id, t: m.t, from: m.from, kind: m.kind || 'admin', fromUid: m.fromUid || null, title: m.title, body: m.body, gift: m.gift || {}, read: !!m.read, claimed: !!m.claimed, granted: !!m.granted, all: !!m.all });
+export const view = m => ({ id: m.id, t: m.t, from: m.from, kind: m.kind || 'admin', fromUid: m.fromUid || null, title: m.title, body: m.body, gift: m.gift || {}, read: !!m.read, claimed: !!m.claimed, granted: !!m.granted, all: !!m.all, ...(m.pigeon ? { pigeon: 1, paper: m.paper || 'washi' } : {}) });
 function addGift(p, g) {
   p.faith = Math.min(1000000, (p.faith || 0) + (g.faith || 0));
   p.tickets = (p.tickets || 0) + (g.tickets || 0);

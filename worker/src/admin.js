@@ -7,6 +7,7 @@ import * as C from './core.js';
 import * as Soc from './social.js';
 import * as P from './push.js';
 import * as PF from './perf.js';
+import * as PO from './post.js';
 
 const fail = msg => { throw Object.assign(new Error(msg), { code: 'failed-precondition' }); };
 const LOG_KEEP = 60;
@@ -15,7 +16,7 @@ export const isAdmin = (db, uid) => admins(db).includes(uid);
 
 const who = (db, uid) => { const p = db.get(uid); return { uid, name: p?.name || '（已刪除）', code: p?.code || '' }; };
 function overview(db, q) {
-  return { admins: admins(db).map(u => who(db, u)), log: db.getMeta('mailLog') || [], ...players(db, q) };
+  return { post: PO.unread(db), admins: admins(db).map(u => who(db, u)), log: db.getMeta('mailLog') || [], ...players(db, q) };
 }
 function players(db, q) {
   const { rows, total } = db.roster(String(q || '').trim().slice(0, 40), 100);
@@ -47,6 +48,8 @@ export function handleAdmin(db, auth, d, now, rnd, extra = {}) {
   const from = '森庭管理員';
   switch (action) {
     case 'adminOverview': return { admin: overview(db, d.q) };
+    // v354: what the players have written to the admins, and the answers.
+    case 'adminPost': { const r = PO.admin(db, d, now, rnd); return { admin: { box: r.box, ...(r.to ? { sent: true } : {}) }, ...(r.to && P.wants(r.to, 'gifts') ? { _push: [{ uid: r.to.uid, kind: 'gifts', title: '森庭管理員回信了', body: '打開信箱看看。', tag: 'admin' }] } : {}) }; }
     case 'adminStats': return { admin: { stats: stats(db, now) } };
     case 'adminPlayers': return { admin: players(db, d.q) };
     // One player's account and their newest letters, to check that a letter arrived.
