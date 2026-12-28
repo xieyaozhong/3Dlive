@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="346"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="347"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -54,7 +54,7 @@
    const r=await fetch(String(cfg.api).replace(/\/+$/,'')+'/game',{method:'POST',signal:c.signal,body:JSON.stringify({action:'bootstrap',home:1,client:rel,idToken:token})});if(!r.ok)return null;const v=await r.json();return v?.player?{uid:me.uid,data:v}:null}
   catch(e){return null}finally{clearTimeout(timer)}})()})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=346"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=347"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #95bfa052;background:linear-gradient(165deg,#33594f,#203d37);border-radius:11px;padding:9px 11px;box-shadow:inset 0 1px #fff2,0 2px 3px #06161138;color:#f6f2df;transition:filter .14s,border-color .14s,box-shadow .14s; -webkit-tap-highlight-color:transparent}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.6;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -1568,8 +1568,8 @@ body{grid-template-columns:minmax(0,1fr)}#stats{overflow:hidden;text-overflow:el
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=346">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v346</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=347">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v347</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="mm-pane" role="tabpanel" data-pane="go"><h4>今天</h4><div class="mm-grid"><button id="todayMenu" data-mm-tile="sun">今日</button><button id="commMenu" data-mm-tile="ema">島民委託</button><button id="svcMenu" data-mm-tile="mmRite">神務</button><button id="storyMenu" data-mm-tile="book">主神物語</button><button id="festMenu" data-mm-tile="redLantern" hidden>節慶與節氣</button></div><h4>島與朋友</h4><div class="mm-grid"><button id="isleMenu" data-mm-tile="isle">島嶼群</button><button id="friendsMenu" data-mm-tile="friends">好友神社</button><button id="rankMenu" data-mm-tile="offering">好友供台</button><button id="clubMenu" data-mm-tile="chochin">結社</button><button id="hanaMenu" data-mm-tile="hanaro">牌樓</button><button id="heartMenu" data-mm-tile="mmHeart">島民的心事</button></div><h4>圖鑑</h4><div class="mm-grid"><button id="dexMenu" data-mm-tile="stamp">收藏圖鑑</button><button id="achMenu" data-mm-tile="mmMedal">成就與稱號</button><button id="shrineBook" data-mm-tile="torii">神社圖鑑</button><button id="kamiBook" data-mm-tile="mmKami">神明顯現錄</button><button id="animalBook" data-mm-tile="rabbit">島上生靈</button><button id="marineBook" data-mm-tile="mmFish">海洋生靈</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="look" hidden><h4>天氣<span id="weatherStatus"></span></h4><div id="weatherControls"><div class="mm-sky" id="mmSky"></div><select id="weatherSelect" aria-label="島嶼天氣" hidden><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><h4>鏡頭</h4><div class="mm-pills"><button id="fit">重設取景</button><button id="shot">截圖</button><button id="record">錄影</button><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button></div><h4>特效</h4><div class="mm-list two"><button id="skyFx" data-mm-sw="sun" aria-pressed="true">天空特效</button><button id="seaFx" data-mm-sw="water" aria-pressed="true">海面特效</button><button id="fallFx" data-mm-sw="mmFall" aria-pressed="true">瀑布特效</button><button id="kamiQuality" data-mm-sw="mmSpark" aria-pressed="true">神影細節</button></div><h4>島上看得到</h4><div class="mm-list two"><button id="animalToggle" data-mm-sw="rabbit" aria-pressed="true">小動物</button><button id="marineToggle" data-mm-sw="mmFish" aria-pressed="true">海洋生態</button><button id="fireflyToggle" data-mm-sw="firefly" aria-pressed="true">螢火蟲</button><button id="kamiToggle" data-mm-sw="mmKami" aria-pressed="true">神明顯現</button></div><h4>觀看方式</h4><div class="mm-list"><button id="powerSave" data-mm-sw="mmPower" data-note="畫面每秒 30 格，比較不耗電" aria-pressed="false">省電模式</button><button id="immerseToggle" data-mm-sw="view" data-note="一陣子沒動作，選單會自己收起來" aria-pressed="true">沉浸模式</button><button id="caveView" data-mm-sw="cave" data-note="移開洞頂，看得到洞裡" aria-pressed="false">洞窟剖視</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="sound" hidden><div id="musicSettings"><div class="mm-card"><button type="button" id="mmMusic" data-mm-sw="music" aria-pressed="false">配樂</button><span id="musicTitle" role="status">原創島嶼配樂</span><label for="musicVolume">音量<output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"></div><div class="mm-card"><button id="weatherSound" data-mm-sw="sound" aria-pressed="true">環境音效</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span><label for="weatherVolume">音量<output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"></div><button id="musicRetry" type="button">沒有聲音？重新啟用</button></div></div>
@@ -20952,7 +20952,7 @@ function roamCard(uid){const g=guestAvatars.get(uid);if(!g||visitor)return [];re
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=346;
+ const MORINIWA_RELEASE=347;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){moreRow('pwaUpdate','版本更新','v'+MORINIWA_RELEASE+(msg?' · '+msg:''))}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -21071,6 +21071,177 @@ function garaBell(){try{const c=drawSound();if(!c)return;const t0=c.currentTime;
 function garaRumble(){try{const c=drawSound();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(110,t+.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.12);g.gain.exponentialRampToValueAtTime(.0005,t+.45);o.connect(g).connect(weatherAudio.master);o.start(t);o.stop(t+.46)}catch(e){}}
 const GARA_BALL=[['#ffffff','#ece8de','#a8a296'],['#cfe6ff','#3a7ad8','#163572'],['#fff7cc','#f2c84a','#9a6c14'],['#ffffff','#ff9af0','#8a3aa8']],GARA_RAINBOW=['#ff5a6a','#ffb04a','#fff06a','#6aff9a','#6ad0ff','#8a6aff','#ff6ae0'];
 // 夜祭福引。時間以秒計，只有伺服器回傳結果後才決定球色與出球順序。
+// 夜祭福引機。使用圖鑑的透明縮圖畫布，跟物塊縮圖共用 WebGL 環境。
+let festivalDrumKit;
+function makeFestivalDrum(){
+ const clear=new T.Color(),scene=new T.Scene(),camera=new T.OrthographicCamera(-1.46,1.46,1.32,-1.60,.1,20);
+ camera.position.z=7;
+ const frame=new T.Group(),wheel=new T.Group();scene.add(frame);frame.add(wheel);
+ const tau=Math.PI*2;
+ const colorTex=(size,paint)=>{
+  const cv=document.createElement('canvas');cv.width=cv.height=size;
+  const c=cv.getContext('2d');c.translate(size/2,size/2);c.scale(size/2,size/2);
+  paint(c);const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;return tex
+ };
+ // 鎚金包角與鉚釘使用同一張反射貼圖。下半部映出褐紅色桌面，左上是燈籠與冷色天光。
+ const goldMap=colorTex(128,c=>{
+  const g=c.createLinearGradient(-.35,-1,.18,1);
+  for(const [p,v] of [[0,'#ffbd4e'],[.23,'#fff5b3'],[.34,'#ffcb61'],[.46,'#bd5c1b'],[.52,'#6e2b0c'],[.58,'#ec9134'],[.74,'#ffdb6c'],[1,'#8c410f']])g.addColorStop(p,v);
+  c.fillStyle=g;c.fillRect(-1,-1,2,2);
+  const r=c.createRadialGradient(-.45,-.37,.03,-.45,-.37,.48);
+  r.addColorStop(0,'#ffffed');r.addColorStop(.28,'#fff7c4');r.addColorStop(1,'#ffec9a00');
+  c.fillStyle=r;c.fillRect(-1,-1,2,2);
+  c.fillStyle='#ffedac91';c.rotate(.38);c.fillRect(.48,-2,.105,4)
+ });
+ const brass=new T.MeshMatcapMaterial({matcap:goldMap,toneMapped:false});
+ const paint=(color,shine=18,spec=0x573126)=>new T.MeshPhongMaterial({color,shininess:shine,specular:spec,toneMapped:false});
+ const wood=paint(0x522323,22),ebony=paint(0x191326,34,0x5a4854),lacquer=paint(0xb42126,36,0xad6151);
+ const petal=paint(0xffdeb2,12,0x493f39),iron=paint(0x301627,42,0x765d76);
+ const swatches=[['#ed6436','#aa2023','#430d20','#ffce73','#fff5cc',0xbc2122],['#f45242','#af102a','#480b1d','#ffda75','#fff7ce',0xce1425],['#3cb699','#10615f','#072c3d','#f7d795','#fffbe2',0x177566]];
+ function faceArt(kind){
+  return colorTex(384,c=>{
+   const [light,red,shade,gold,cream]=swatches[kind];
+   function ring(r,w,col){c.beginPath();c.arc(0,0,r,0,tau);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+   const g=c.createRadialGradient(-.26,-.5,.05,0,-.03,1.1);
+   g.addColorStop(0,light);g.addColorStop(.58,red);g.addColorStop(1,shade);c.fillStyle=g;c.fillRect(-1,-1,2,2);
+   for(let i=0;i<64;i++){
+    const y=-1+i/32;c.beginPath();c.moveTo(-1,y);c.bezierCurveTo(-.15,y+.048*Math.cos(i),.18,y-.038,1,y+.016);
+    c.strokeStyle=i%3?'#ffaf670f':'#3c071b1e';c.lineWidth=.004;c.stroke()
+   }
+   ring(.958,.045,shade);ring(.925,.018,gold);ring(.856,.009,cream);ring(.272,.028,gold);
+   for(let i=0;i<32;i++){
+    c.rotate(tau/32);c.fillStyle=cream;c.fillRect(-.011,.878,.022,.024)
+   }
+   if(kind===2){
+    c.lineCap='round';c.strokeStyle=cream;c.lineWidth=.054;
+    for(let i=0;i<6;i++){
+     c.rotate(tau/6);c.beginPath();c.moveTo(0,.21);c.lineTo(0,.783);
+     for(const s of [-1,1]){c.moveTo(0,.55);c.lineTo(.156*s,.66);c.moveTo(0,.36);c.lineTo(.172*s,.46)}
+     c.stroke()
+    }
+   }else{
+    // 五瓣櫻紋、花蕊和嵌金葉片
+    for(let i=0;i<5;i++){
+     c.rotate(tau/5);c.beginPath();c.moveTo(0,.18);
+     c.bezierCurveTo(.15,.31,.43,.59,.088,.78);c.lineTo(0,kind===1?.80:.686);c.lineTo(-.088,.78);c.bezierCurveTo(-.43,.59,-.15,.31,0,.18);
+     c.fillStyle=cream;c.fill();c.lineWidth=.021;c.strokeStyle=gold;c.stroke();
+     for(let j=-1;j<=1;j++){
+      c.beginPath();c.moveTo(0,.265);c.lineTo(j*.082,.539-Math.abs(j)*.05);c.strokeStyle=red;c.lineWidth=.015;c.stroke();
+      c.beginPath();c.arc(j*.082,.539-Math.abs(j)*.05,.023,0,tau);c.fillStyle=red;c.fill()
+     }
+     c.save();c.rotate(Math.PI/5);c.fillStyle=gold;c.beginPath();c.moveTo(0,.43);c.quadraticCurveTo(.153,.6,0,.704);c.quadraticCurveTo(-.153,.6,0,.43);c.fill();c.restore()
+    }
+   }
+  })
+ }
+ const faces=[],face=new T.MeshPhongMaterial({map:faces[0]=faceArt(0),shininess:26,specular:0x774139,toneMapped:false});
+ const medallion=colorTex(128,c=>{
+  c.fillStyle='#621b23';c.fillRect(-1,-1,2,2);c.fillStyle='#ffebaa';c.font='900 1.44px "Noto Serif TC",serif';c.textAlign='center';c.textBaseline='middle';c.fillText('福',0,.065)
+ });
+ const crest=new T.MeshBasicMaterial({map:medallion,toneMapped:false});
+ // 先按轉軸和材質合併幾何，木板、花釘、鑲邊不必各自繪製。
+ const batches=new Map();
+ function add(parent,g,m,x,y,z,rx=0,ry=0,rz=0,flat=false){
+  if(g.index)g=g.toNonIndexed();
+  if(flat)g.computeVertexNormals();
+  const matrix=new T.Matrix4().makeRotationFromEuler(new T.Euler(rx,ry,rz,'ZYX'));matrix.setPosition(x,y,z);g.applyMatrix4(matrix);
+  if(!batches.has(parent))batches.set(parent,new Map());
+  const group=batches.get(parent);
+  if(!group.has(m))group.set(m,{position:[],normal:[],uv:[]});
+  const target=group.get(m);
+  for(const k of ['position','normal','uv'])target[k].push(...g.attributes[k].array)
+ }
+ const box=(p,m,x,y,z,a,b,d,rz=0)=>add(p,new T.BoxGeometry(a,b,d),m,x,y,z,0,0,rz);
+ const drum=(p,m,z,r1,r2,d,n=8)=>add(p,new T.CylinderGeometry(r2,r1,d,n,1,false,n===8?Math.PI/8:0),m,0,0,z,Math.PI/2,0,0,n===8);
+ const pin=(p,m,x,y,z,r)=>add(p,new T.SphereGeometry(r,8,5),m,x,y,z);
+ const hoop=(p,m,z,r,t)=>add(p,new T.TorusGeometry(r,t,6,48),m,0,0,z);
+ const disc=(p,m,z,r)=>add(p,new T.CircleGeometry(r,48),m,0,0,z);
+ // 雙層黑檀木座、兩側銅腳和榫接後架
+ for(const x of [-.72,.72]){
+  box(frame,ebony,x,-1.222,-.13,.37,.11,.95);
+  box(frame,brass,x,-1.17,-.13,.385,.035,.966);
+  box(frame,wood,x,-1.11,-.13,.36,.11,.932);
+  box(frame,wood,x*.53,-.51,-.505,.19,1.41,.22,x*.815);
+  box(frame,brass,x*.53,-.51,-.384,.033,1.41,.015,x*.815);
+  box(frame,brass,x,-1.067,-.48,.29,.125,.21);
+  pin(frame,brass,x,-1.117,.348,.044)
+ }
+ box(frame,ebony,0,-1.093,-.11,1.96,.139,.65);
+ box(frame,wood,0,-1.034,-.11,1.97,.055,.68);
+ box(frame,brass,0,-1.126,.222,1.96,.028,.027);
+ drum(frame,iron,-.46,.155,.155,.49,24);
+ // 八面木筒。每片側板都有獨立邊角，前後包銅，近側有一道朱漆凸緣。
+ drum(wheel,wood,-.032,.966,.966,.746);
+ for(let i=0;i<8;i++){
+  const a=i*tau/8,c=Math.cos(a),s=Math.sin(a);
+  const side=(m,r,w,h,d,z)=>box(wheel,m,c*r,s*r,z,h,w,d,a);
+  side(lacquer,.895,.692,.025,.56,-.015);
+  side(wood,.909,.61,.006,.389,-.02);
+  for(const z of [-.16,-.02,.12])side(lacquer,.913,.61,.009,.023,z);
+  for(const z of [-.25,.215])side(brass,.912,.64,.013,.034,z);
+  side(brass,.919,.078,.018,.4,-.018);
+  const t=a+Math.PI/8;
+  box(wheel,ebony,.952*Math.cos(t),.952*Math.sin(t),-.014,.051,.064,.588,t);
+  pin(wheel,brass,.902*Math.cos(t),.902*Math.sin(t),.433,.052);
+  for(const u of [-.235,.235])pin(wheel,brass,c*.808-s*u,s*.808+c*u,.443,.023)
+ }
+ for(const z of [-.372,.315]){
+  drum(wheel,brass,z-.048,.965,1.012,.048);
+  drum(wheel,ebony,z+.002,1.012,1.012,.051);
+  drum(wheel,brass,z+.047,1.012,.992,.042)
+ }
+ drum(wheel,lacquer,.396,.97,.937,.064);
+ drum(wheel,brass,.43,.85,.825,.03);
+ drum(wheel,ebony,.451,.807,.795,.023);
+ disc(wheel,face,.466,.727);hoop(wheel,brass,.465,.734,.026);
+ hoop(wheel,brass,.478,.253,.035);drum(wheel,ebony,.503,.23,.218,.079,24);
+ // 曲柄、旋轉軸承和握把。福字銘牌固定於軸帽上。
+ box(wheel,ebony,.435,0,.569,.91,.117,.085);box(wheel,brass,.444,0,.602,.904,.08,.057);
+ box(wheel,wood,.466,0,.633,.492,.025,.01);
+ for(const [z,r1,r2,d,m] of [[.625,.115,.091,.12,brass],[.73,.09,.081,.1,iron],[.811,.096,.137,.084,lacquer],[.931,.136,.116,.16,lacquer],[1.019,.116,.108,.04,brass]]){
+  add(wheel,new T.CylinderGeometry(r2,r1,d,18),m,.828,0,z,Math.PI/2)
+ }
+ pin(wheel,ebony,.828,0,1.037,.084);
+ drum(frame,brass,.648,.199,.18,.13,32);disc(frame,crest,.718,.157);
+ // 固定出球口位在旋轉筒下方，和福球起點共用同一組投影座標。
+ const nozzle=new T.Group(),shutter=new T.Group();
+ scene.add(nozzle);nozzle.position.set(.116,-.93,.91);
+ nozzle.add(shutter);shutter.position.set(0,.036,.05);
+ box(shutter,lacquer,0,-.065,0,.327,.132,.029);
+ box(shutter,brass,0,-.119,.019,.322,.026,.015);
+ box(shutter,brass,0,-.051,.023,.056,.056,.012,Math.PI/4);
+ add(nozzle,new T.CylinderGeometry(.033,.033,.43,12),brass,0,.052,.053,0,0,Math.PI/2);
+ box(nozzle,ebony,0,0,-.1,.412,.19,.19);
+ box(nozzle,brass,0,.067,.015,.432,.061,.068);
+ box(nozzle,iron,0,-.027,.009,.344,.127,.033);
+ for(const x of [-.195,.195]){
+  box(nozzle,brass,x,-.031,.012,.038,.151,.074);
+  pin(nozzle,petal,x,.064,.051,.018)
+ }
+ for(const [parent,materials] of batches)for(const [mat,attrs] of materials){
+  const geom=new T.BufferGeometry();
+  for(const k of Object.keys(attrs))geom.setAttribute(k,new T.Float32BufferAttribute(attrs[k],k==='uv'?2:3));
+  parent.add(new T.Mesh(geom,mat))
+ }
+ batches.clear();
+ const light=(col,x,y,z,power)=>{const d=new T.DirectionalLight(col,power);d.position.set(x,y,z);scene.add(d)};
+ scene.add(new T.HemisphereLight(0xfff7e7,0xb67986,1.51));
+ light(0xffead5,-3,6,4,2.12);light(0xffab62,2,1,-4,2.1);light(0xc2dfff,4,2,3,.74);
+ return function draw(r,S,kind,opening){
+  const map=faces[kind]||(faces[kind]=faceArt(kind));
+  if(map!==face.map){face.map=map;lacquer.color.setHex(swatches[kind][5])}
+  frame.rotation.set(.22+.018*Math.sin(S.t*1.14),.55+.052*Math.sin(S.t*1.8),0);
+  wheel.rotation.z=-S.theta;
+  wheel.position.y=S.shake*Math.sin(S.t*67)*.009;
+  shutter.rotation.x=-1.48*opening;
+  const tone=r.toneMapping,alpha=r.getClearAlpha();r.getClearColor(clear);
+  try{
+   r.toneMapping=T.NoToneMapping;r.setClearColor(0,0);
+   r.render(scene,camera);
+   return r.domElement
+  }finally{r.toneMapping=tone;r.setClearColor(clear,alpha)}
+ }
+}
 function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
  const winter=ev&&ev.theme!=='lunar'&&ev.theme!=='newyear',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const cv=document.createElement('canvas');let ctx=cv.getContext('2d');
@@ -21083,8 +21254,8 @@ function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
  let W=0,H=0,bgc=null,request=0,previous=-1,roll=null,lastTick=-1,lastBeat=-1,timeout=0;
  const visible=()=>shrineDialog.open&&stage.isConnected&&book.contains(stage);
  const Lay=()=>{
-  const R=Math.min(W*.212,H*(idle?.256:.225),105),cx=Math.round(W*.315),cy=Math.round(H*(idle?.425:.445));
-  const tableY=Math.round(cy+R+(idle?29:51)),tray={x0:ten?W*.085:cx-R*.43,x1:ten?W*.915:cx+R*1.7};
+  const R=Math.min(W*.225,H*(idle?.26:.239),107),cx=Math.round(W*.316),cy=Math.round(H*(idle?.425:.45));
+  const tableY=Math.round(cy+R*1.42+5),tray={x0:ten?W*.085:cx-R*.43,x1:ten?W*.915:cx+R*1.7};
   const br=ten?Math.min(14,(tray.x1-tray.x0-14-9*2.2)/20):Math.min(17,R*.235);
   return {R,cx,cy,tableY,br,tray}
  };
@@ -21158,12 +21329,6 @@ function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
    ctx.fillStyle=table;ctx.fillRect(0,tableY-18,W,H-tableY+18);
    for(let i=0;i<18;i++)line(0,tableY+3+i*5,W,tableY+3+i*5,'#ffce7833',.5);
    ctx.lineCap='round';
-   for(const d of [-1,1]){
-    const x=cx+d*R*.8-9;
-    line(cx-9,cy,x,tableY-9,'#301521',15);line(cx-9,cy,x,tableY-9,'#9a4a29',8);line(cx-12,cy,x-3,tableY-9,'#f8c077',2)
-   }
-   rr(cx-R*1.11,tableY-13,2.13*R,13,4);ctx.fillStyle='#351419';ctx.fill();
-   line(cx-R*1.08,tableY-12,cx+R,tableY-12,'#f5b257',3);
    board(l)
   }finally{ctx=orig}
  }
@@ -21192,7 +21357,7 @@ function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
  }
  function oct(cx,cy,R,th){const p=[];for(let k=0;k<8;k++){const a=th+k*Math.PI/4+Math.PI/8;p.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R])}return p}
  function poly(p){ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
- function drawMachine(l){const {cx,cy,R}=l,sk=S.shake>0?(Math.random()-.5)*S.shake*4:0,X=cx+sk,Y=cy+sk*.5,th=S.theta;
+ function drawFlatDrum(l){const {cx,cy,R}=l,sk=S.shake>0?(Math.random()-.5)*S.shake*4:0,X=cx+sk,Y=cy+sk*.5,th=S.theta;
   // the octagonal prism: back face, sides, front face
   const fr=oct(X,Y,R,th),bk=oct(X-13,Y-10,R,th);ctx.fillStyle='#2a0e08';poly(bk);ctx.fill();
   for(let k=0;k<8;k++){const a=fr[k],b=fr[(k+1)%8],c=bk[(k+1)%8],d=bk[k],mid=th+k*Math.PI/4+Math.PI/4,lit=.5+.5*Math.cos(mid+Math.PI*.75);ctx.fillStyle=`rgb(${Math.round(70+lit*90)},${Math.round(22+lit*30)},${Math.round(14+lit*18)})`;if(ev)ctx.fillStyle=`rgb(${Math.round(18+lit*30)},${Math.round(60+lit*70)},${Math.round(34+lit*40)})`;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.lineTo(...d);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(232,196,106,.55)';ctx.lineWidth=1;ctx.stroke()}
@@ -21220,8 +21385,62 @@ function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
   ctx.beginPath();ctx.arc(X,Y,3,0,Math.PI*2);ctx.fillStyle='#3a2a1a';ctx.fill();
   // the outlet at the bottom
   const a=Math.PI/2+.35;ctx.fillStyle='#120604';ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*R*.9,cy+Math.sin(a)*R*.9,9,4,a-Math.PI/2,0,Math.PI*2);ctx.fill()}
- function drawTray(l,front){const {x0,x1}=l.tray,y=l.tableY-18;if(!front){ctx.fillStyle='#5a3a20';rr(x0,y,x1-x0,18,4);ctx.fill();ctx.fillStyle=winter?'#e8e0d0':'#1d3a2c';rr(x0+3,y+3,x1-x0-6,10,3);ctx.fill();return}
-  const g=ctx.createLinearGradient(0,l.tableY-8,0,l.tableY+2);g.addColorStop(0,'#8a5a30');g.addColorStop(1,'#4a2c16');ctx.fillStyle=g;rr(x0-2,l.tableY-8,x1-x0+4,10,3);ctx.fill();ctx.fillStyle='rgba(255,230,180,.25)';ctx.fillRect(x0,l.tableY-8,x1-x0,1.5)}
+ // 渲染器只在繪製這一幀時借用，避免與衣物、物塊和島嶼縮圖互相佔用。
+ let flat=false,restImage=null;
+ function drawMachine(l){
+  const {cx,cy,R,tableY}=l;
+  ctx.save();ctx.scale(1,.15);halo(cx,(tableY-7)/.15,R*1.45,'#120812',.98);ctx.restore();
+  if(!flat){
+   try{
+    let source=restImage;
+    if(!source){
+     const r=thumbRenderer();
+     if(glGone(r))throw Error('WebGL context lost');
+     festivalDrumKit??=makeFestivalDrum();
+     const elapsed=roll?S.t-roll.start:0;
+     let opening=0;
+     if(roll)for(const b of roll.balls){
+      const dt=elapsed-b.at;
+      if(dt>-.077&&dt<.163)opening=Math.max(opening,ease(clamp((dt+.077)/.066))*ease(clamp((.163-dt)/.117)))
+     }
+     source=festivalDrumKit(r,S,winter?2:ev?1:0,opening);
+     // 轉筒停穩後，只需合成一次模型，福球升空與光效沿用此幀。
+     if(roll&&elapsed>=roll.brake+.18){
+      restImage=document.createElement('canvas');
+      restImage.width=source.width;restImage.height=source.height;
+      restImage.getContext('2d').drawImage(source,0,0)
+     }
+    }
+    ctx.drawImage(source,cx-1.46*R,cy-1.32*R,2.92*R,2.92*R);
+    return
+   }catch(e){flat=true;console.warn('福引機已切換成簡易繪製',e)}
+  }
+  line(cx-12,cy,cx-R*.83,tableY-8,'#351720',11);
+  line(cx-12,cy,cx+R*.58,tableY-8,'#351720',11);
+  line(cx-R,tableY-9,cx+R*.82,tableY-9,'#713016',9);
+  drawFlatDrum(l)
+ }
+ function drawTray(l,front){
+  const {x0,x1}=l.tray,y=l.tableY,w=x1-x0;
+  function plate(x,y,w,h,r,colors){
+   const g=ctx.createLinearGradient(x,y,x,y+h);
+   colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));
+   ctx.fillStyle=g;rr(x,y,w,h,r);ctx.fill()
+  }
+  const gold=['#fff2a7','#ffc76b','#a74d1b','#ffd97c','#6c2c17'];
+  if(!front){
+   ctx.fillStyle='#1e081a99';ctx.beginPath();ctx.ellipse((x0+x1)*.5,y+3,w*.59,8,0,0,TAU);ctx.fill();
+   plate(x0-3,y-19,w+6,22,5,['#ffcc71','#77301c','#2c1720']);
+   plate(x0,y-17,w,13,3,['#151324',winter?'#2a625d':'#802638','#e55a36']);
+   line(x0+2,y-10,x1-2,y-10,'#ffdd9b99');return
+  }
+  plate(x0-4,y-8,w+8,13,3,['#ffe09b','#8d3724','#4a181f','#240e15']);
+  line(x0-2,y+2,x1+2,y+2,'#df8b4b',1);
+  for(const x of [x0,x1-6]){
+   plate(x-2,y-9,10,15,2,gold);disc(x+3,y-2,1.35,'#4e1e16')
+  }
+  for(let i=-1;i<=1;i++)bloom((x0+x1)/2+i*10,y-1,i?2:3.6,'#ffde85')
+ }
  function drawBall(b,x,y,r){const c=GARA_BALL[b.lv];if(b.lv){ctx.save();if(ten)ctx.globalAlpha*=.42;ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(x,y,r*.6,x,y,r*(b.lv===3?4.2:b.lv===2?3.4:2.4));const pulse=.5+.5*Math.sin(S.t*6);gl.addColorStop(0,b.lv===3?`hsla(${Math.round(S.t*90)%360},100%,72%,${.55+.25*pulse})`:b.lv===2?`rgba(255,214,100,${.45+.25*pulse})`:`rgba(120,180,255,${.35+.2*pulse})`);gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(x-r*4,y-r*4,r*8,r*8);ctx.restore()}
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x+1,Math.min(b.floor+r,y+r)+1,r*.9,r*.3,0,0,Math.PI*2);ctx.fill();
   if(b.lv===3&&ctx.createConicGradient){const cg=ctx.createConicGradient(S.t*1.5+(b.rot||0),x,y);[...GARA_RAINBOW,GARA_RAINBOW[0]].forEach((cc,i,a)=>cg.addColorStop(i/(a.length-1),cc));ctx.fillStyle=cg;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();const sh=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r);sh.addColorStop(0,'rgba(255,255,255,.85)');sh.addColorStop(.5,'rgba(255,255,255,.12)');sh.addColorStop(1,'rgba(50,0,70,.45)');ctx.fillStyle=sh;ctx.fill()}else{const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(.55,c[1]);g.addColorStop(1,c[2]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
@@ -21289,11 +21508,11 @@ function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
  }
  function motion(l,b,t){
   const {cx,cy,R,br,tray,tableY}=l;
-  const x0=cx-Math.sin(.35)*R*.9,y0=cy+Math.cos(.35)*R*.9,floor=tableY-7-br;
+  const x0=cx+(flat?-Math.sin(.35)*.9:.116)*R,y0=cy+(flat?Math.cos(.35)*.9:.957)*R,floor=tableY-7-br;
   const rest=ten?tray.x1-7-br-b.k*((tray.x1-tray.x0-14-br*2)/9):(tray.x0+tray.x1)*.5+8;
   const u=clamp(t/(ten?.62:.76)),fall=clamp(t/.22);
   const bounce=(start,duration,height)=>{const k=clamp((t-start)/duration);return height*4*k*(1-k)};
-  const x=x0+(rest-x0)*out(u);
+  const x=x0+(rest-x0)*out(u*u*(2-u));
   const y=y0+(floor-y0)*fall*fall-bounce(.22,.19,br*.83)-bounce(.41,.105,br*.22);
   return {x,y,rest,floor,rot:(x-x0)/br}
  }
@@ -21310,13 +21529,13 @@ function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
     if(b.lv>=2&&b.lv===best&&!roll.rang&&t<.5){roll.rang=true;garaBell()}
    }
    const {x,y,rest,floor}=state;
-   if(t<.67){
+   if(t>.07&&t<.67){
     for(let j=5;j>=1;j--){
      const pt=motion(l,b,Math.max(0,t-j*.022));
      ctx.save();ctx.globalAlpha=(6-j)*.089;disc(pt.x,pt.y,l.br*(1-j*.1),b.lv===3?GARA_RAINBOW[j]:colors[b.lv]);ctx.restore()
     }
    }
-   if(ten||!focus)drawBall(b,x,y,l.br);
+   if(ten||!focus)drawBall(b,x,y,l.br*(.33+.67*out(clamp(t/.13))));
    if(t<.32&&focus===0){
     const w=Math.min(W*.33,154),h=Math.min(H*.45,177);
     ctx.save();ctx.globalAlpha=.31*Math.sin(t/.32*Math.PI);ctx.fillStyle=colors[b.lv];
@@ -21380,14 +21599,23 @@ function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
  function frame(now){
   if(!S.alive)return;
   if(!visible()){stop();return}
-  if(now-previous>=(idle?33:12)||previous<0){previous=now;paint(now)}
+  if(now-previous>=(idle?33:12)||previous<0){
+   previous=now;
+   if(idle){
+    const box=stage.getBoundingClientRect(),panel=shrineDialog.getBoundingClientRect();
+    if(box.bottom<panel.top||box.top>panel.bottom){
+     request=requestAnimationFrame(frame);return
+    }
+   }
+   paint(now)
+  }
   if(roll&&S.t>=roll.start+roll.openAt){stop();return}
   if(S.alive)request=requestAnimationFrame(frame)
  }
  function spin(t){return .37+13*(t-.18*(1-Math.exp(-t/.18)))}
  function stop(){
   if(!S.alive)return;
-  S.alive=false;cancelAnimationFrame(request);clearTimeout(timeout);
+  S.alive=false;restImage=null;cancelAnimationFrame(request);clearTimeout(timeout);
   garaLive.delete(S);shrineDialog.removeEventListener('close',stop);roll?.resolve()
  }
  if(!idle)garaLive.add(S);stage.__gara=S;
@@ -22673,7 +22901,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  let cloudLeaving=false;async function cloudReturnHome(){if(cloudLeaving)return;cloudLeaving=true;const over=walkOver(),foot=over||!!visitor?.onFoot,own=over||visitor?.back==='gate';try{for(let k=0;k<80&&cloudBusy;k++)await new Promise(r=>setTimeout(r,120));const out=await cloudRequest('home');cloudSession=null;if(foot){walkHomeSpot();walkResume=true}leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message(own?'回到自己的島上了。':foot?'回到相連的島上，可以繼續走。':'已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}finally{cloudLeaving=false}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=346')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=347')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -22681,7 +22909,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=346'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=347'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
 cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{if(payload.action==='bootstrap'&&early){const b=await early;early=null;if(b)return {data:b.data}}const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次'),gone=new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}));gone.catch(()=>{});let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action));const pulseGo=payload.action.startsWith('admin')?null:pulseOut;let user=null;try{user=await Promise.race([signIn.then(async a=>{await a.authStateReady?.();return a.currentUser}),gone]);if(!user)throw Error('請先使用 Google 帳號登入')}catch(e){clearTimeout(timer);throw e}const token=force=>Promise.race([user.getIdToken(force),gone]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE,...(pulseGo?{perf:pulseGo}:{})})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}srvBusy=body?.busy|0;if(pulseGo&&pulseOut===pulseGo)pulseOut=null;return {data:body}}finally{clearTimeout(timer)}};let signedNow=false; // the player had to sign in during this visit
 const enter=async()=>{cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap',{home:1});try{localStorage.setItem('moriniwa-login-seen','1')}catch(e){}let me=out.player;if(!out.homed){await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;me=home.player}if(me?.dressLeft)out.island=await finishGoldDress(out.island,me.dressLeft);if(!out.island)cloudGate('',false);if(out.island){applyCloudIsland(out.island);firstLook();cloudGate('',false);if(!signedNow)pulseOpen();setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}};
 if(early)early.then(b=>{if(b&&!inAs){inAs=b.uid;enter()}});
