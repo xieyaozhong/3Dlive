@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="339"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="340"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -54,7 +54,7 @@
    const r=await fetch(String(cfg.api).replace(/\/+$/,'')+'/game',{method:'POST',signal:c.signal,body:JSON.stringify({action:'bootstrap',home:1,client:rel,idToken:token})});if(!r.ok)return null;const v=await r.json();return v?.player?{uid:me.uid,data:v}:null}
   catch(e){return null}finally{clearTimeout(timer)}})()})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=339"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=340"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #95bfa052;background:linear-gradient(165deg,#33594f,#203d37);border-radius:11px;padding:9px 11px;box-shadow:inset 0 1px #fff2,0 2px 3px #06161138;color:#f6f2df;transition:filter .14s,border-color .14s,box-shadow .14s; -webkit-tap-highlight-color:transparent}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.6;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -1255,6 +1255,151 @@ button[aria-busy=true]::before{content:"";display:inline-block;width:.82em;heigh
  #bottom #toolCats{flex-wrap:nowrap;scrollbar-width:thin}
  #bottom #toolBody{scroll-padding-top:4px}
 }
+
+/* 御神籤夜祭，僅使用於抽取視窗 */
+#shrineDialog:has(.omikuji){width:min(516px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(96dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));background:linear-gradient(160deg,#193931,#102923);border-color:#dbbc7f91}
+#shrineDialog:has(.omikuji.ten){width:min(636px,calc(100vw - 16px))}
+#bookContent:has(.omikuji){padding:12px}
+#bookContent .omikuji{
+ height:clamp(338px,49dvh,410px);margin:0 0 12px;background:#1d1b31;isolation:isolate;position:relative;
+ border-radius:16px;border:1px solid #e4c58991;box-shadow:0 4px 14px #06191475;
+ --gc:#ffedc0;--dark:#193e38;--light:#527761
+}
+#bookContent .omikuji.ten{height:clamp(366px,54dvh,446px)}
+#bookContent .omikuji[data-rarity=rare]{--gc:#93daff;--dark:#112748;--light:#2e76a3}
+#bookContent .omikuji[data-rarity=epic]{--gc:#ffd45c;--dark:#471929;--light:#a55528}
+#bookContent .omikuji[data-rarity=legend]{--gc:#ffbbf5;--dark:#26183f;--light:#8d56a7}
+#bookContent .omikuji:before{content:none}
+#bookContent .omikuji .gacha-skip{min-height:40px!important;font:650 13px/1.25 sans-serif!important;background:#142131df;border:1px solid #ffe7b891;color:#ffeccd;border-radius:12px;margin:0;padding:7px 14px!important;z-index:7}
+#bookContent .omikuji .gacha-hint{width:max-content;max-width:96%;left:50%;transform:translateX(-50%);right:auto;bottom:13px;padding:7px 18px;color:#fff1d0;background:#190e21b5;border:1px solid #ffd7ac55;border-radius:50px;font:600 13px/1.35 sans-serif;letter-spacing:.07em;margin:0;z-index:4}
+.omikuji .omi-veil,.omikuji .omi-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:0}
+.omikuji:is([data-phase=reveal],[data-phase=grid],[data-phase=done]) .omi-veil{opacity:1;background:radial-gradient(ellipse at center,var(--light) 0%,var(--dark) 64%,#0b1525 109%);animation:omiCurtain .38s both}
+.omikuji .omi-veil:before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 15deg,transparent 0 7deg,#fff7dc17 7deg 11deg,transparent 11deg 16deg,#f0d08c16 16deg 18deg,transparent 18deg 24deg);animation:omiRevolve 36s linear infinite}
+.omikuji .omi-veil:after,.omikuji .gacha-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ --wave:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 2px,currentColor 2px 3px,transparent 3px 5px, currentColor 5px 6px,transparent 6px 8px,currentColor 8px 9px,transparent 9px 14px);
+ background:var(--wave) 0 0/32px 16px,var(--wave) 16px 8px/32px 16px;color:var(--gc);
+ mask-image:linear-gradient(0deg,#000,transparent 46%);opacity:.2
+}
+.omikuji:is([data-phase=reveal],[data-phase=grid],[data-phase=done]) .omi-fx{opacity:1;z-index:4;mix-blend-mode:screen}
+.omi-fx i{position:absolute;inset:0;color:var(--gc);animation:omiScatter 1.6s ease-out var(--delay) both}
+.omi-fx i:before{content:"";position:absolute;left:50%;top:50%;width:12px;height:16px;background:currentColor;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 61%,0 50%,38% 39%)}
+.omi-fx i:nth-child(3n):before{width:5px;height:10px;clip-path:none;border-radius:75% 0;transform:rotate(var(--tilt))}
+.omikuji:is([data-phase=reveal],[data-phase=grid],[data-phase=done]) .gara-canvas{opacity:0;transition:opacity .35s}
+@keyframes omiScatter{0%{opacity:0;transform:translate(0,0) scale(.12)}13%{opacity:1}56%{opacity:1}100%{opacity:0;transform:translate(var(--ox),var(--oy)) scale(1.12)}}
+@keyframes omiCurtain{0%{opacity:0}100%{opacity:1}}
+@keyframes omiRevolve{to{transform:rotate(360deg)}}
+#bookContent .omikuji .gacha-card{
+ display:flex;position:relative;flex-direction:column;justify-content:center;gap:6px;z-index:3;
+ width:min(244px,76%);height:84%;min-height:278px;padding:15px;
+ color:#fff4dc;border:1.5px solid var(--gc);border-radius:17px;
+ background:radial-gradient(ellipse at 50% 48%,var(--light),var(--dark) 72%,#101829);
+ box-shadow:0 12px 26px #0e0c2699,0 0 35px color-mix(in srgb,var(--gc) 44%,transparent),inset 0 0 0 5px var(--dark),inset 0 0 0 6px color-mix(in srgb,var(--gc) 65%,transparent);
+ transition:none;animation:omiReveal .58s cubic-bezier(.18,.76,.24,1.16) both
+}
+#bookContent .omikuji[data-rarity=legend] .gacha-card{
+ border:2px solid transparent;
+ background:radial-gradient(ellipse at 50% 46%,#ac77be 0%,#4f316a 45%,#211731 75%) padding-box,
+ linear-gradient(135deg,#ffe68b,#ff86aa,#d6a1ff,#8ee7ff,#97ffc1,#fff2aa,#ff9ed6) border-box
+}
+#bookContent .omikuji .gacha-card:before{inset:6px;opacity:.12;border:0;border-radius:11px}
+#bookContent .omikuji .gacha-card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 33%,#fff1ce6e 50%,transparent 62%) 120% 0/280% 100%;border-radius:16px;animation:omiShine 1.12s .28s both;pointer-events:none}
+#bookContent .omikuji .gacha-seal{width:34px;height:34px;line-height:30px;top:14px;left:13px;color:var(--gc);border-color:var(--gc);transform:rotate(-11deg);border-radius:11px;font-weight:900;font-size:17px}
+#bookContent .omikuji .gacha-new{top:-7px;right:-6px;z-index:3;padding:4px 9px;border-radius:9px;font-size:12px;border:1px solid #ffbd92;background:#ad382d}
+#bookContent .omikuji .gacha-pity{top:20px;right:11px}
+#bookContent .omikuji .gacha-rarity{font:800 16px/1.5 "Noto Serif TC",serif;letter-spacing:.14em;color:var(--gc)}
+#bookContent .omikuji .gacha-stars{margin:0;filter:drop-shadow(0 0 4px #edb85880)}
+#bookContent .omikuji .gacha-art{width:100%;min-height:0;flex:1;position:relative;isolation:isolate}
+#bookContent .omikuji .gacha-art:before{content:"";position:absolute;width:min(92%,163px);aspect-ratio:1;border-radius:50%;border:1px solid var(--gc);outline:1px dashed var(--gc);outline-offset:5px;opacity:.38;z-index:-1;background:radial-gradient(var(--gc),transparent 72%);animation:omiRevolve 24s linear infinite}
+#bookContent .omikuji .gacha-art>:is(.gacha-thumb,.gacha-xart){position:absolute;max-height:100%;width:92%;max-width:174px;height:100%;object-fit:contain}
+#bookContent .omikuji .gacha-art .gacha-xart>svg{max-width:140px;max-height:100%}
+#bookContent .omikuji .gacha-name{font:800 21px/1.32 "Noto Serif TC",serif;text-shadow:0 2px 4px #180e29}
+#bookContent .omikuji .gacha-qty{font:600 13px/1.5 sans-serif;letter-spacing:.025em;color:var(--gc);text-align:center}
+@keyframes omiReveal{0%{opacity:0;transform:perspective(780px) scale(.35) translateY(12%) rotateY(-88deg)}60%{opacity:1;transform:perspective(780px) scale(1.025) rotateY(6deg)}100%{opacity:1;transform:none}}
+@keyframes omiShine{to{background-position:-28% 0}}
+/* 十連抽 */
+#bookContent .omi-title{position:absolute;top:16px;left:16px;font:800 17px/1.4 serif;color:#fff2ce;letter-spacing:.08em;z-index:3}
+#bookContent .omikuji .gacha-grid{inset:56px 12px 64px;display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));z-index:3}
+#bookContent .omikuji .gacha-mini{
+ --mc:#d8dfbc;--ink:#243e38;
+ position:relative;aspect-ratio:auto;height:100%;margin:0;width:100%;min-height:0;justify-content:center;
+ transform:none;transition:none;border:1px solid #ffc882ad;border-radius:12px;gap:3px;
+ color:#fff4db;box-shadow:0 4px 8px #1009215c;
+ background:linear-gradient(135deg,#813437,#401438);animation:omiDeal .29s calc(var(--slot)*15ms) both
+}
+#bookContent .omikuji .gacha-mini[data-r=rare]{--mc:#8ad5ff;--ink:#184975}
+#bookContent .omikuji .gacha-mini[data-r=epic]{--mc:#ffd063;--ink:#8a4621}
+#bookContent .omikuji .gacha-mini[data-r=legend]{--mc:#ffb7f3;--ink:#744e93}
+#bookContent .omikuji .gacha-mini:not(.open):before{content:"";position:absolute;inset:4px;border:1px solid #ebc38987;border-radius:8px;background:repeating-linear-gradient(45deg,#f7a77b09 0 5px,transparent 5px 10px)}
+#bookContent .omikuji .gacha-mini:not(.open):after{content:"籤";color:#ffe9a5;position:absolute;top:50%;left:50%;width:30px;height:30px;border-radius:50%;border:1px solid #ecbd72;font:700 16px/28px serif;transform:translate(-50%,-50%)}
+#bookContent .omikuji .gacha-mini.open{background:radial-gradient(circle at 50% 27%,var(--ink) 12%,#17182b 107%);border:1px solid var(--mc);box-shadow:inset 0 0 0 3px #120e2126,0 4px 7px #0004;animation:omiTurn .38s both}
+#bookContent .omikuji .gacha-mini.open[data-r=legend]{border:1.5px solid transparent;background:radial-gradient(circle at 50% 30%,#985cba,#251733 84%) padding-box,linear-gradient(145deg,#ff8696,#ffe684,#94efea,#ffa6ef) border-box}
+#bookContent .omikuji .gacha-mini.open:after{content:"";display:block;position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff5db8a,transparent 64%) 123% 0/280% 100%;transform:none;animation:omiShine .6s .06s both}
+#bookContent .omikuji .gacha-mini.open.best{box-shadow:0 0 12px var(--mc),0 0 0 1px var(--mc)!important}
+#bookContent .omikuji .gacha-mini b{font:700 13px/1.28 sans-serif;white-space:normal;overflow-wrap:anywhere;overflow:visible}
+#bookContent .omikuji .gacha-mini .omi-count{font-size:11px;color:#ffedd1;line-height:1.1}
+#bookContent .omikuji .gacha-mini-stars{color:var(--mc);margin:0;max-width:100%}
+#bookContent .omikuji .gacha-mini>:is(.gacha-thumb,.gacha-xart){display:grid;place-items:center;width:min(100%,74px);height:50%;min-height:0;flex:0 1 auto;animation:none;object-fit:contain}
+#bookContent .omikuji .gacha-mini .gacha-xart>svg{position:absolute;width:96%;height:96%;inset:2%}
+#bookContent .omikuji .gacha-mini .gacha-xart{position:relative}
+#bookContent .omikuji .gacha-mini em{top:2px;right:2px;background:#af392e;color:#fff6d9;font-size:10px;line-height:1.4;padding:0 4px;border-radius:6px;z-index:2}
+#bookContent .omikuji .gacha-mini em.pity{right:auto;left:2px;background:#ffdf86;color:#4d2319}
+#bookContent .omikuji .gacha-tally{gap:4px;inset:auto 5px 10px}
+#bookContent .omikuji .gacha-tally span{font:600 12px/1.33 sans-serif;padding:3px 7px}
+@keyframes omiDeal{0%{opacity:0;transform:scale(.35) rotate(-17deg)}100%{opacity:1;transform:none}}
+#bookContent .omi-note{font:500 13px/1.65 sans-serif;color:#e4e9cf;margin:8px 4px}
+#bookContent .omi-actions{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#bookContent .omi-actions button{width:100%;min-height:46px;font:700 14px/1.4 sans-serif;border-radius:13px;margin:0;padding:8px 4px}
+#bookContent .omi-actions button:nth-of-type(2){background:var(--brass);color:#392316;border-color:#f7d388}
+#bookContent .omi-actions button:last-child{grid-column:1/-1;background:#0f261f;color:#efe3bd}
+@media(max-width:500px){
+ #bookContent:has(.omikuji){padding:9px}
+ #bookContent .omikuji .gacha-grid{inset-inline:6px;gap:5px}
+ #bookContent .omikuji .gacha-mini{border-radius:9px;padding:3px;gap:4px}
+ #bookContent .omikuji .gacha-mini b{font-size:clamp(11px,3.1vw,13px)}
+ #bookContent .omikuji .gacha-tally span{font-size:11px;padding:3px 5px}
+ #bookContent .omi-actions button{font-size:13px}
+}
+@media(max-width:360px){
+ #bookContent .omikuji .gacha-grid{inset-inline:4px;gap:3px}
+ #bookContent .omikuji .gacha-card{width:82%}
+ #bookContent .omikuji .gacha-mini{padding:1px}
+ #bookContent .omikuji .gacha-mini .gacha-xart>.pt-crop{width:36px;height:36px}
+ #bookContent .omikuji .gacha-mini .omi-count{font-size:10px}
+ #bookContent .omikuji .gacha-mini em{font-size:9px}
+ #bookContent .omikuji .gacha-mini b{font-size:10.5px}
+}
+@media(max-height:480px){
+ #shrineDialog:has(.omikuji) .bookHead{position:static;min-height:44px;padding-block:4px}
+ #bookContent .omikuji{height:306px}
+ #bookContent .omikuji.ten{height:328px}
+ #bookContent .omikuji .gacha-grid{inset-block:52px 45px}
+}
+#bookContent .omikuji.instant *,#bookContent .omikuji.instant *:before,#bookContent .omikuji.instant *:after{animation:none!important;transition:none!important}
+#bookContent .omikuji.instant .omi-fx{display:none}
+@media(prefers-reduced-motion:reduce){
+ #bookContent .omikuji *,#bookContent .omikuji *:before,#bookContent .omikuji *:after{animation:none!important;transition:none!important}
+ #bookContent .omikuji .omi-fx{display:none}
+}
+
+/* 翻牌先合起籤背，越過側面後才顯示獎品。 */
+#bookContent .omikuji .gacha-mini.open:before{content:"籤";position:absolute;inset:0;display:grid;place-items:center;font:700 17px serif;color:#ffe6a1;border:3px double #bc834e;border-radius:inherit;background:linear-gradient(135deg,#813437,#401438);z-index:4;animation:omiBack .38s step-end both}
+@keyframes omiBack{0%{opacity:1}30%,100%{opacity:0}}
+@keyframes omiTurn{0%{transform:perspective(510px) rotateY(0deg)}30%{transform:perspective(510px) rotateY(90deg)}30.1%{transform:perspective(510px) rotateY(-90deg)}76%{transform:perspective(510px) rotateY(10deg) scale(1.04)}100%{transform:none}}
+#bookContent .omikuji.instant .gacha-mini.open:before{display:none}
+#bookContent .omikuji .gacha-mini.open:is([data-r=epic],[data-r=legend]):after{background:linear-gradient(120deg,transparent 32%,#fff3b9b8,#ffffffcf,#e3ceff8c,transparent 69%) 123% 0/280% 100%;animation-delay:.12s}
+#bookContent .omikuji .gacha-mini .gacha-xart:has(>svg){aspect-ratio:1;height:auto;max-height:50%;width:min(100%,62px)}
+#bookContent .omikuji .gacha-mini .gacha-xart>svg{height:100%;width:auto;max-width:100%;aspect-ratio:1;inset:0;margin:auto}
+#bookContent .omikuji .gacha-mini>.moriIcon{width:50%;height:50%;max-width:45px;min-height:0}
+#bookContent .omikuji .gacha-mini-stars{flex:none}
+@media(max-height:480px){
+ #bookContent .omikuji.ten{height:clamp(288px,calc(96dvh - 75px),328px)}
+ #bookContent .omikuji .gacha-mini{gap:1px}
+ #bookContent .omikuji .gacha-mini b{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ #bookContent .omikuji .gacha-mini.open:before{display:none}
+}
 </style></head><body class="tools-closed"><script>(function(){var q=new URLSearchParams(location.search);if(/\bLine\//i.test(navigator.userAgent||"")&&q.get("openExternalBrowser")!=="1"){q.set("openExternalBrowser","1");location.replace(location.pathname+"?"+q.toString()+location.hash)}else if(!/\bLine\//i.test(navigator.userAgent||"")){var had=false;["openExternalBrowser","utm_source","utm_medium","utm_campaign","fbclid"].forEach(function(k){if(q.has(k)){q.delete(k);had=true}});if(had)try{var rest=q.toString();history.replaceState(history.state,"",location.pathname+(rest?"?"+rest:"")+location.hash)}catch(e){}}})();if(new URLSearchParams(location.search).get("online")==="1")document.body.classList.add("cloud-world");(function(){try{var m=(location.search+location.hash).match(/[?&#](?:friend|c)=([A-Fa-f0-9]{12})/);if(m)localStorage.setItem("moriniwa-invite",JSON.stringify({c:m[1].toUpperCase(),t:Date.now()}))}catch(e){}})();window.__pwaPrompt=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwaPrompt=e;document.dispatchEvent(new Event("moriniwa-pwa"))});addEventListener("appinstalled",function(){window.__pwaPrompt=null;window.__pwaDone=true;document.dispatchEvent(new Event("moriniwa-pwa"))});</script><div id="pwaIntro" hidden role="dialog" aria-modal="true" aria-labelledby="pwaIntroTitle"></div><style>
 #pwaIntro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 20%,#3e5142,#142b26 72%);color:#efe8d2;overflow:auto;font:15px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
 #pwaIntro[hidden]{display:none}
@@ -1338,8 +1483,8 @@ body{grid-template-columns:minmax(0,1fr)}#stats{overflow:hidden;text-overflow:el
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=339">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v339</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=340">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v340</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="mm-pane" role="tabpanel" data-pane="go"><h4>今天</h4><div class="mm-grid"><button id="todayMenu" data-mm-tile="sun">今日</button><button id="commMenu" data-mm-tile="ema">島民委託</button><button id="storyMenu" data-mm-tile="book">主神物語</button><button id="festMenu" data-mm-tile="redLantern" hidden>節慶與節氣</button></div><h4>島與朋友</h4><div class="mm-grid"><button id="isleMenu" data-mm-tile="isle">島嶼群</button><button id="friendsMenu" data-mm-tile="friends">好友神社</button><button id="rankMenu" data-mm-tile="offering">好友供台</button><button id="clubMenu" data-mm-tile="chochin">結社</button><button id="hanaMenu" data-mm-tile="hanaro">牌樓</button></div><h4>圖鑑</h4><div class="mm-grid"><button id="dexMenu" data-mm-tile="stamp">收藏圖鑑</button><button id="achMenu" data-mm-tile="mmMedal">成就與稱號</button><button id="shrineBook" data-mm-tile="torii">神社圖鑑</button><button id="kamiBook" data-mm-tile="mmKami">神明顯現錄</button><button id="animalBook" data-mm-tile="rabbit">島上生靈</button><button id="marineBook" data-mm-tile="mmFish">海洋生靈</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="look" hidden><h4>天氣<span id="weatherStatus"></span></h4><div id="weatherControls"><div class="mm-sky" id="mmSky"></div><select id="weatherSelect" aria-label="島嶼天氣" hidden><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><h4>鏡頭</h4><div class="mm-pills"><button id="fit">重設取景</button><button id="shot">截圖</button><button id="record">錄影</button><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button></div><h4>特效</h4><div class="mm-list two"><button id="skyFx" data-mm-sw="sun" aria-pressed="true">天空特效</button><button id="seaFx" data-mm-sw="water" aria-pressed="true">海面特效</button><button id="fallFx" data-mm-sw="mmFall" aria-pressed="true">瀑布特效</button><button id="kamiQuality" data-mm-sw="mmSpark" aria-pressed="true">神影細節</button></div><h4>島上看得到</h4><div class="mm-list two"><button id="animalToggle" data-mm-sw="rabbit" aria-pressed="true">小動物</button><button id="marineToggle" data-mm-sw="mmFish" aria-pressed="true">海洋生態</button><button id="fireflyToggle" data-mm-sw="firefly" aria-pressed="true">螢火蟲</button><button id="kamiToggle" data-mm-sw="mmKami" aria-pressed="true">神明顯現</button></div><h4>觀看方式</h4><div class="mm-list"><button id="powerSave" data-mm-sw="mmPower" data-note="畫面每秒 30 格，比較不耗電" aria-pressed="false">省電模式</button><button id="immerseToggle" data-mm-sw="view" data-note="一陣子沒動作，選單會自己收起來" aria-pressed="true">沉浸模式</button><button id="caveView" data-mm-sw="cave" data-note="移開洞頂，看得到洞裡" aria-pressed="false">洞窟剖視</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="sound" hidden><div id="musicSettings"><div class="mm-card"><button type="button" id="mmMusic" data-mm-sw="music" aria-pressed="false">配樂</button><span id="musicTitle" role="status">原創島嶼配樂</span><label for="musicVolume">音量<output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"></div><div class="mm-card"><button id="weatherSound" data-mm-sw="sound" aria-pressed="true">環境音效</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span><label for="weatherVolume">音量<output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"></div><button id="musicRetry" type="button">沒有聲音？重新啟用</button></div></div>
@@ -20120,7 +20265,7 @@ function roamCard(uid){const g=guestAvatars.get(uid);if(!g||visitor)return [];re
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=339;
+ const MORINIWA_RELEASE=340;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){moreRow('pwaUpdate','版本更新','v'+MORINIWA_RELEASE+(msg?' · '+msg:''))}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -20206,7 +20351,7 @@ async function cloudRequest(action,params={}){if(!cloudApi)throw Error('雲端�
  function finishCloudBuild(){const b=cloudBuilding;if(!b)return;buildingRealm='';cloudBuilding=null;auto=null;autoRunning=false;autoUI('待命');$('buildBanner').hidden=true;applyCloudIsland(b.island);b.resolve()}
  // Replays the server-generated island from empty sea using the auto-build engine (terrain → paths → plants → decorations → shrine).
  function playCloudBuild(island){return new Promise(resolve=>{if(kamiActive)finishKami();worship=null;cloudPets=Array.isArray(island.pets)?island.pets:[];restore(JSON.stringify(island));syncShrines();syncResidents();const target=tiles.map(copyTile);tiles=Array.from({length:N*N},()=>({h:0,t:'grass',o:''}));bridges=[];bridgeFirst=-1;const queue=makeQueue(target);if(!queue.length){applyCloudIsland(island);resolve();return}buildingRealm=Object.hasOwn(realmPalette,island.terrain)?island.terrain:'';cloudBuilding={island,resolve};const steps=Math.min(70,Math.max(24,Math.ceil(queue.length/4)));auto={queue,cursor:0,cloud:true,delay:260,batch:Math.max(1,Math.ceil(queue.length/steps))};autoRunning=true;autoLast=0;undo=[];dirty=true;selectTool('view');if(innerWidth<750)setToolOpen(false);resetView();$('buildSkip').onclick=finishCloudBuild;$('buildBanner').hidden=false;cloudBuildUI('海面湧動，島嶼升起')})}
- function gachaChime(rarity){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;gachaAudio??=new Audio();const ctx=gachaAudio;if(ctx.state==='suspended')ctx.resume().catch(()=>{});const t=ctx.currentTime,notes=rarity==='超級稀有'?[523,659,784,1047,1319,1568,2093]:rarity==='極稀有'?[784,988,1175,1568]:rarity==='稀有'?[784,988,1319]:[880,1175];notes.forEach((hz,j)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,t+j*.09);g.gain.linearRampToValueAtTime(.06,t+j*.09+.02);g.gain.exponentialRampToValueAtTime(.0005,t+j*.09+1.1);o.connect(g).connect(ctx.destination);o.start(t+j*.09);o.stop(t+j*.09+1.2)})}catch(e){}}
+ function gachaChime(rarity,draw=false){try{const ctx=draw?drawSound():garaCtx();if(!ctx)return;const t=ctx.currentTime,notes=rarity==='超級稀有'?[523,659,784,1047,1319,1568,2093]:rarity==='極稀有'?[784,988,1175,1568]:rarity==='稀有'?[784,988,1319]:[880,1175];notes.forEach((hz,j)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,t+j*.09);g.gain.linearRampToValueAtTime(.06,t+j*.09+.02);g.gain.exponentialRampToValueAtTime(.0005,t+j*.09+1.1);o.connect(g).connect(draw?weatherAudio.master:ctx.destination);o.start(t+j*.09);o.stop(t+j*.09+1.2)})}catch(e){}}
  let gachaAudio=null;
  // Omikuji draw: the box shakes while the server rolls, a stick in the rarity colour rises, then the item card flips in.
  const GACHA_RANK={普通:0,稀有:1,極稀有:2,超級稀有:3},GACHA_KEY=['common','rare','epic','legend'],GACHA_STARS=[1,2,3,4];
@@ -20227,147 +20372,474 @@ async function cloudRequest(action,params={}){if(!cloudApi)throw Error('雲端�
  function drawQty(d){if(d.kind==='faith')return '+'+d.quantity+' 信仰值';if(d.kind==='ticket')return '× 1 · 已放進券匣';if(d.kind==='ticketShard')return '碎片 '+(d.shards?.[d.item]||0)+'/'+(TSHARD[d.item]?.[2]||6);if(d.kind==='staff')return d.hired?d.hired.name+' 入駐神社':'人手已滿 → 神職碎片 +5';if(d.kind==='pet')return d.adopted?d.adopted.name+' 來到島上':'島上已滿 → 生靈碎片 +3';return d.kind==='link'?'× '+d.quantity+'（共 '+(d.shards?.[d.item]||0)+' 格）':d.kind==='wear'?(d.dup?'已擁有 → +'+d.refund+' 信仰值':'分身衣物'):d.kind==='coreShard'?'碎片 '+(d.shards?.core||0)+'/10':d.kind==='staffShard'?'碎片 '+(d.shards?.staff||0)+'/5':d.kind==='petShard'?'碎片 '+(d.shards?.pet||0)+'/3':'× '+d.quantity}
  function gachaTally(list,isNew){const t=node('div',undefined,'gacha-tally'),n=[0,0,0,0];for(const d of list)n[GACHA_RANK[d.rarity]||0]++;for(const [k,l] of [[3,'超級稀有'],[2,'極稀有'],[1,'稀有'],[0,'普通']])if(n[k]){const c=node('span',l+' ×'+n[k]);c.dataset.r=GACHA_KEY[k];t.append(c)}const fresh=list.filter(isNew).length;if(fresh)t.append(node('span','新 ×'+fresh,'new'));return t}
  function gachaSceneHTML(ev){let h=ev?'<div class="gacha-scene"><div class="gacha-starfield"></div><div class="xmas-garland">'+Array.from({length:12},(_,k)=>'<i style="--k:'+k+'"></i>').join('')+'</div><svg class="gacha-torii xmas" viewBox="0 0 400 220" aria-hidden="true"><g fill="currentColor"><path d="M200 14 152 82h24l-44 60h28l-50 70h180l-50-70h28l-44-60h24Z"/><rect x="186" y="206" width="28" height="14"/></g><path fill="#ffd36b" d="m200 0 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z"/>'+[[180,70,'#ff6a5a'],[222,96,'#ffd36b'],[168,120,'#7fd6ff'],[236,134,'#ff8ad0'],[150,168,'#ffd36b'],[204,160,'#8cf0a0'],[252,182,'#ff6a5a'],[188,192,'#7fd6ff'],[128,198,'#ff8ad0'],[270,200,'#8cf0a0']].map(([x,y,c],k)=>'<circle class="xl" style="animation-delay:-'+(k*.31).toFixed(2)+'s" cx="'+x+'" cy="'+y+'" r="4.5" fill="'+c+'"/>').join('')+'</svg><div class="gacha-mist"></div><div class="gacha-sky">':'<div class="gacha-scene"><div class="gacha-starfield"></div><svg class="gacha-torii" viewBox="0 0 400 220" aria-hidden="true"><g fill="currentColor"><path d="M40 52 Q200 26 360 52 L356 66 Q200 44 44 66Z"/><rect x="62" y="74" width="276" height="11" rx="2"/><rect x="104" y="60" width="17" height="160"/><rect x="279" y="60" width="17" height="160"/><rect x="190" y="72" width="20" height="24"/></g></svg><div class="gacha-lantern l"></div><div class="gacha-lantern r"></div><div class="gacha-mist"></div><div class="gacha-sky">';for(let k=0;k<(ev?26:18);k++)h+='<i style="left:'+Math.round(Math.random()*100)+'%;animation-duration:'+(4+Math.random()*5).toFixed(1)+'s;animation-delay:-'+(Math.random()*8).toFixed(1)+'s;--dx:'+Math.round(Math.random()*80-40)+'px"></i>';return h+'</div></div>'}
- function gachaTick(level){try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;gachaAudio??=new Audio();const ctx=gachaAudio,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=[660,880,1175][level]||660;g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.13)}catch(e){}}
+ function gachaTick(level){try{const ctx=drawSound();if(!ctx)return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=[660,880,1175,1568][level]||660;g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0005,t+.12);o.connect(g).connect(weatherAudio.master);o.start(t);o.stop(t+.13)}catch(e){}}
  function gachaBurst(host,level){const n=[10,18,30,46][level]||30,layer=node('div',undefined,'gacha-burst');for(let k=0;k<n;k++){const a=k/n*Math.PI*2+Math.random()*.4,d=60+Math.random()*(60+level*40),dot=document.createElement('i');dot.style.setProperty('--x',Math.cos(a)*d+'px');dot.style.setProperty('--y',Math.sin(a)*d+'px');dot.style.setProperty('--d',Math.round(Math.random()*90)+'ms');if(k%3===0)dot.className='star';layer.append(dot)}host.append(layer);setTimeout(()=>layer.remove(),1600)}
-// v258 福引ガラポン: the draw is a Japanese lottery drum. Its octagonal lacquered box turns on its stand with balls
-// rattling inside, slows, and drops a ball into the tray — white for 普通, blue for 稀有, gold for 極稀有. A gold ball
-// comes after a rumble, rings the hand bell, throws confetti and lights rays; ten draws drop ten balls one by one into a
-// long tray. A single ball then rises and opens into the item card. Drawn on a canvas in front of a red-and-white
-// festival curtain with paper lanterns (red-and-green with coloured lights for the Christmas draw). While the drum is on
-// screen the island behind it is not re-rendered, so the draw runs smoothly on slower phones.
+// 福引機與翻牌沿用遊戲的音效開關與音量。
 let garaNoiseBuf=null;const garaLive=new Set();
 function garaCtx(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;gachaAudio??=new A();if(gachaAudio.state==='suspended')gachaAudio.resume().catch(()=>{});return gachaAudio}
-function garaClack(v=.035){try{const c=garaCtx();if(!c)return;if(!garaNoiseBuf){garaNoiseBuf=c.createBuffer(1,Math.round(c.sampleRate*.05),c.sampleRate);const d=garaNoiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=garaNoiseBuf;f.type='bandpass';f.frequency.value=1500+Math.random()*1900;f.Q.value=4;g.gain.value=v;s.connect(f).connect(g).connect(c.destination);s.start()}catch(e){}}
-function garaKnock(v=.4,hz=520){try{const c=garaCtx();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*.6,t+.08);g.gain.setValueAtTime(v*.14,t);g.gain.exponentialRampToValueAtTime(.0005,t+.13);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.14);garaClack(v*.06)}catch(e){}}
-function garaBell(){try{const c=garaCtx();if(!c)return;const t0=c.currentTime;for(let k=0;k<7;k++){const t=t0+k*.16;for(const [hz,a] of [[1320+(k%2)*95,.05],[2985+(k%2)*160,.024],[4420,.011]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+.85);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.9)}}}catch(e){}}
-function garaRumble(){try{const c=garaCtx();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(110,t+.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.12);g.gain.exponentialRampToValueAtTime(.0005,t+.45);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.46)}catch(e){}}
+function drawSound(){return musicPref.enabled&&musicPref.weatherEnabled&&!document.hidden&&musicCtx?.state==='running'&&weatherAudio?.master?musicCtx:null}
+function garaClack(v=.035){try{const c=drawSound();if(!c)return;if(!garaNoiseBuf){garaNoiseBuf=c.createBuffer(1,Math.round(c.sampleRate*.05),c.sampleRate);const d=garaNoiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=garaNoiseBuf;f.type='bandpass';f.frequency.value=1500+Math.random()*1900;f.Q.value=4;g.gain.value=v;s.connect(f).connect(g).connect(weatherAudio.master);s.start()}catch(e){}}
+function garaKnock(v=.4,hz=520){try{const c=drawSound();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*.6,t+.08);g.gain.setValueAtTime(v*.14,t);g.gain.exponentialRampToValueAtTime(.0005,t+.13);o.connect(g).connect(weatherAudio.master);o.start(t);o.stop(t+.14);garaClack(v*.06)}catch(e){}}
+function garaBell(){try{const c=drawSound();if(!c)return;const t0=c.currentTime;for(let k=0;k<2;k++){const t=t0+k*.16;for(const [hz,a] of [[1320+(k%2)*95,.05],[2985+(k%2)*160,.024],[4420,.011]]){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+.85);o.connect(g).connect(weatherAudio.master);o.start(t);o.stop(t+.9)}}}catch(e){}}
+function garaRumble(){try{const c=drawSound();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(110,t+.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.12);g.gain.exponentialRampToValueAtTime(.0005,t+.45);o.connect(g).connect(weatherAudio.master);o.start(t);o.stop(t+.46)}catch(e){}}
 const GARA_BALL=[['#ffffff','#ece8de','#a8a296'],['#cfe6ff','#3a7ad8','#163572'],['#fff7cc','#f2c84a','#9a6c14'],['#ffffff','#ff9af0','#8a3aa8']],GARA_RAINBOW=['#ff5a6a','#ffb04a','#fff06a','#6aff9a','#6ad0ff','#8a6aff','#ff6ae0'];
-function garapon(stage,{ten,ev,fast,idle}){
- const staticPreview=idle&&matchMedia('(prefers-reduced-motion: reduce)').matches,cv=document.createElement('canvas');cv.className='gara-canvas';stage.append(cv);stage.classList.add('gara');
- let ctx=cv.getContext('2d');const dpr=Math.min(2,window.devicePixelRatio||1);let W=320,H=340;
- const fit=()=>{const r=stage.getBoundingClientRect();W=Math.max(220,r.width||320);H=Math.max(220,r.height||340);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)};fit();
- const P=ev?{c1:'#b8302a',c2:'#1f6a3c',d1:'#1d5234',d2:'#2f8a4e',rim:'#f4e8c8',felt:'#7a1c20',lamps:['#ff5a5a','#ffd36b','#6ad0ff','#8af07a'],crest:'聖'}:{c1:'#c62a2a',c2:'#f4eee4',d1:'#6e2016',d2:'#b8402a',rim:'#e8c46a',felt:'#a2262a',lamps:['#e8432a'],crest:'福'};
- const F=()=>!!fast?.(),me={};if(!idle)garaLive.add(me);const S={t:0,t0:performance.now(),theta:.4,omega:0,anim:null,balls:[],parts:[],bell:-9,banner:null,rays:0,raysTo:0,sched:[],hit:null,hitAt:-9,raysAt:null,rayCol:'#ffd36b',dim:0,dimTo:0,flash:0,orb:null,shake:0,nextClack:0,alive:true};
- const Lay=()=>{const R=Math.min(72,W*.2,H*.22),cy=Math.round(H*(ten?.4:.42)),cx=Math.round(ten?W*.27:W*.38),tableY=cy+R+44,br=ten?10:13;return {R,cx,cy,tableY,br,tray:ten?{x0:cx-R*.45,x1:W-12}:{x0:cx-R*.35,x1:cx+R+56}}};
- const until=(cond,ms)=>new Promise(res=>{const end=performance.now()+ms,iv=setInterval(()=>{if(!S.alive||cond()||F()||performance.now()>end){clearInterval(iv);res()}},30)});
- const wait=ms=>until(()=>false,F()?0:ms);
- const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,out3=u=>1-Math.pow(1-u,3);
- // --- motion
- function rotateTo(to,dur,fn=out3){return new Promise(res=>{const A={from:S.theta,to,t0:(performance.now()-S.t0)/1000,dur:F()?.001:dur,fn};S.anim=A;S.omega=0;const iv=setInterval(()=>{if(!S.alive||F()||performance.now()-S.t0>=(A.t0+A.dur)*1000){clearInterval(iv);if(S.anim===A){S.theta=A.to;S.anim=null}res()}},20)})}
- function settle(){const want=Math.PI/4+.35,two=Math.PI*2,w=Math.max(S.omega,3);let to=S.theta+Math.max(w*.3,2.4);to+=((want-to)%two+two)%two;return rotateTo(to,Math.min(.8,Math.max(.5,3*(to-S.theta)/w)))}
- function dropBall(lv,k){const l=Lay(),a=Math.PI/2+.35,o={x:l.cx+Math.cos(a)*l.R*.9,y:l.cy+Math.sin(a)*l.R*.9},floor=l.tableY-7-l.br,rest=ten?l.tray.x1-8-l.br-k*(l.br*2+2):(l.tray.x0+l.tray.x1)/2+10;
-  const b={x:o.x,y:o.y,vx:50+Math.random()*25,vy:-30,r:l.br,lv,rest,floor,rot:Math.random()*6,state:'fall',k,born:S.t,hidden:false};if(F()){b.x=rest;b.y=floor;b.state='rest'}S.balls.push(b);garaKnock(.45,560+lv*90);return b}
- function burst(x,y,n,cols,power=1){for(let k=0;k<n;k++){const a=-Math.PI/2+(Math.random()-.5)*2.6,s=(140+Math.random()*260)*power;S.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,rot:Math.random()*6,vr:(Math.random()-.5)*14,w:4+Math.random()*4,h:6+Math.random()*6,col:cols[k%cols.length],life:2.4+Math.random(),age:0,kind:'paper'})}}
- function sparkles(x,y,n,col){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,s=40+Math.random()*120;S.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-40,rot:0,vr:0,w:3,h:3,col,life:.9+Math.random()*.5,age:0,kind:'spark'})}}
- function banner(text,sub,col){S.banner={text,sub,col,t0:S.t}}
- function fanfare(lv,b,inTen){S.fan=Math.max(S.fan||0,lv);S.raysAt={x:b.rest,y:b.floor};S.rayCol=lv===3?'rainbow':'#ffd36b';S.raysTo=1;if(lv===3){banner('特賞！','彩虹球 · 超級稀有','#ffc8f6');S.flash=.75;burst(W*.5,-10,inTen?70:120,GARA_RAINBOW.concat(['#ffffff','#ffd36b']),.45);burst(W*.2,-10,40,GARA_RAINBOW,.3);burst(W*.8,-10,40,GARA_RAINBOW,.3)}else{banner('大當たり！','金色的球','#ffd36b');burst(W*.5,-10,inTen?40:70,['#ffd36b','#ff5a5a','#ffffff','#6ad0ff','#8af07a'],.4)}}
- // --- drawing
+// 夜祭福引。時間以秒計，只有伺服器回傳結果後才決定球色與出球順序。
+function garapon(stage,{ten=false,ev=null,idle=false,onCue}={}){
+ const winter=ev&&ev.theme!=='lunar'&&ev.theme!=='newyear',reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const cv=document.createElement('canvas');let ctx=cv.getContext('2d');
+ if(!ctx)return null;
+ cv.className='gara-canvas';cv.setAttribute('aria-hidden','true');stage.prepend(cv);stage.classList.add('gara');
+ const P={d1:winter?'#0b3237':'#510f20',d2:winter?'#248071':'#db4330',rim:'#ffd27c',lamps:winter?['#f96351','#ffb135','#6be6ce']:['#fb4738','#ff8937'],crest:winter?'雪':'福'};
+ const TAU=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x),out=x=>1-(1-x)**3;
+ const colors=['#fff2ce','#77ceff','#ffcd52','#ff9def'],labels=['普通','稀有','極稀有','超級稀有'];
+ const dpr=Math.min(devicePixelRatio||1,2),S={t:0,t0:performance.now(),theta:.4,shake:0,balls:[],alive:true};
+ let W=0,H=0,bgc=null,request=0,previous=-1,roll=null,lastTick=-1,lastBeat=-1,timeout=0;
+ const visible=()=>shrineDialog.open&&stage.isConnected&&book.contains(stage);
+ const Lay=()=>{
+  const R=Math.min(W*.212,H*(idle?.256:.225),105),cx=Math.round(W*.315),cy=Math.round(H*(idle?.425:.445));
+  const tableY=Math.round(cy+R+(idle?29:51)),tray={x0:ten?W*.085:cx-R*.43,x1:ten?W*.915:cx+R*1.7};
+  const br=ten?Math.min(14,(tray.x1-tray.x0-14-9*2.2)/20):Math.min(17,R*.235);
+  return {R,cx,cy,tableY,br,tray}
+ };
  const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r)};
- let bgc=null,bgKey='';const lampC=new Map();
+ function disc(x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill()}
+ function line(x,y,a,b,col,w=1){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+ function halo(x,y,r,col,alpha=1){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');
+  ctx.save();ctx.globalAlpha*=alpha;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore()
+ }
+ function glint(x,y,r,col){
+  ctx.save();ctx.translate(x,y);ctx.scale(r,r);ctx.beginPath();
+  for(let i=0;i<4;i++){ctx.rotate(Math.PI*.5);ctx.moveTo(0,-1);ctx.quadraticCurveTo(.05,-.08,.75,0);ctx.lineTo(0,0);ctx.closePath();ctx.moveTo(0,-1);ctx.quadraticCurveTo(-.05,-.08,-.75,0);ctx.lineTo(0,0);ctx.closePath()}
+  ctx.fillStyle=col;ctx.fill();ctx.restore()
+ }
+ function bloom(x,y,r,col){
+  ctx.save();ctx.translate(x,y);ctx.fillStyle=col;
+  for(let i=0;i<5;i++){ctx.rotate(TAU/5);ctx.beginPath();ctx.ellipse(0,-r*.56,r*.34,r*.5,0,0,TAU);ctx.fill()}
+  disc(0,0,r*.22,'#ffd979');ctx.restore()
+ }
+ const lampC=new Map();
  function lampSprite(col){if(lampC.has(col))return lampC.get(col);const c=document.createElement('canvas');c.width=c.height=Math.round(72*dpr);const x=c.getContext('2d');x.scale(dpr,dpr);x.translate(36,20);
   x.globalCompositeOperation='lighter';const gl=x.createRadialGradient(0,16,2,0,16,34);gl.addColorStop(0,col+'aa');gl.addColorStop(1,col+'00');x.fillStyle=gl;x.fillRect(-36,-20,72,72);x.globalCompositeOperation='source-over';
   x.fillStyle='#1a1410';x.fillRect(-6,0,12,4);x.fillRect(-6,27,12,4);const body=x.createRadialGradient(-3,12,2,0,15,14);body.addColorStop(0,'#fff1c8');body.addColorStop(.45,col);body.addColorStop(1,'#5a1408');x.fillStyle=body;x.beginPath();x.ellipse(0,15.5,11,12.5,0,0,Math.PI*2);x.fill();
   x.strokeStyle='rgba(60,10,4,.35)';x.lineWidth=.8;for(const yy of [8,12,16,20,24]){x.beginPath();x.ellipse(0,yy,Math.sqrt(Math.max(0,1-((yy-15.5)/12.5)**2))*11,1.5,0,0,Math.PI);x.stroke()}
   if(!ev){x.fillStyle='#1a0e08';x.font='bold 10px serif';x.textAlign='center';x.textBaseline='middle';x.fillText('祭',0,16)}lampC.set(col,c);return c}
- function buildStatic(l){bgc=document.createElement('canvas');bgc.width=cv.width;bgc.height=cv.height;const c=bgc.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);const o=ctx;
-  const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0b1420');sky.addColorStop(1,'#1a1418');c.fillStyle=sky;c.fillRect(0,0,W,H);
-  const bot=l.tableY-18,sw=22;for(let x=-sw,i=0;x<W+sw;x+=sw,i++){c.fillStyle=i%2?P.c2:P.c1;c.fillRect(x,18,sw,bot-18);const g2=c.createLinearGradient(x,0,x+sw,0);g2.addColorStop(0,'rgba(0,0,0,.22)');g2.addColorStop(.45,'rgba(255,255,255,.06)');g2.addColorStop(1,'rgba(0,0,0,.12)');c.fillStyle=g2;c.fillRect(x,18,sw,bot-18)}
-  const sh=c.createLinearGradient(0,18,0,bot);sh.addColorStop(0,'rgba(8,10,20,.25)');sh.addColorStop(1,'rgba(8,10,20,.55)');c.fillStyle=sh;c.fillRect(0,18,W,bot-18);
-  c.fillStyle=P.c1;c.fillRect(0,0,W,22);for(let x=0;x<W+30;x+=30){c.beginPath();c.arc(x+15,22,15,0,Math.PI);c.fill()}c.strokeStyle='#e8c46a';c.lineWidth=2;c.beginPath();c.moveTo(0,20);c.lineTo(W,20);c.stroke();
-  c.strokeStyle='#2a1a12';c.lineWidth=1.5;c.beginPath();c.moveTo(0,40);c.quadraticCurveTo(W/2,58,W,40);c.stroke();
-  const felt=c.createLinearGradient(0,l.tableY,0,H);felt.addColorStop(0,P.felt);felt.addColorStop(1,'#3a0c0e');c.fillStyle=felt;c.fillRect(0,l.tableY,W,H-l.tableY);c.fillStyle='rgba(255,255,255,.12)';c.fillRect(0,l.tableY,W,2);const pool=c.createRadialGradient(l.cx+40,l.tableY,10,l.cx+40,l.tableY,W*.7);pool.addColorStop(0,'rgba(255,220,160,.22)');pool.addColorStop(1,'rgba(255,220,160,0)');c.fillStyle=pool;c.fillRect(0,l.tableY,W,H-l.tableY);c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=1;for(let y=l.tableY+10;y<H;y+=7){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
-  c.lineCap='round';c.strokeStyle='#4a2c18';c.lineWidth=10;for(const sd of [-1,1]){c.beginPath();c.moveTo(l.cx-10,l.cy-6);c.lineTo(l.cx+sd*l.R*.82-10,l.tableY-4);c.stroke()}c.fillStyle='#3a2212';c.beginPath();c.roundRect(l.cx-l.R*1.05-10,l.tableY-10,l.R*2.1,10,3);c.fill();
-  ctx=c;try{drawBoard(l,true)}finally{ctx=o}}
- function drawBack(l){const key=W+'x'+H+'|'+dpr;if(!bgc||bgKey!==key){bgKey=key;buildStatic(l)}ctx.drawImage(bgc,0,0,W,H);
-  const n=Math.max(4,Math.round(W/70));for(let k=0;k<n;k++){const u=(k+.5)/n,x=u*W,y=40+18*4*u*(1-u)*.5+2,sp=lampSprite(P.lamps[k%P.lamps.length]);ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(S.t*1.3+k)*.07);ctx.drawImage(sp,-36,-20,72,72);ctx.restore()}}
+ function backdrop(l){
+  const {cx,cy,R,tableY}=l;
+  bgc=document.createElement('canvas');bgc.width=cv.width;bgc.height=cv.height;
+  const orig=ctx;ctx=bgc.getContext('2d');ctx.scale(dpr,dpr);
+  try{
+   const sky=ctx.createLinearGradient(0,0,0,H*.82);
+   sky.addColorStop(0,winter?'#061926':'#161634');sky.addColorStop(.44,winter?'#245583':'#483963');sky.addColorStop(.77,winter?'#74c8c7':'#ec8365');sky.addColorStop(1,'#542241');
+   ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+   for(let i=0;i<86;i++)disc((i*127+49)%W,((i*17+26)%101)/101*H*.65,i%5?.65:1.15,'#ffebb4a6');
+   const mx=W*.69,my=H*.276,mr=Math.min(W,H)*.119;
+   halo(mx,my,mr*2.7,'#ffcc79',.72);disc(mx,my,mr,'#ffedbe');
+   for(let i=0;i<6;i++)line(mx+(i%2?6:-48),my-13+i*6,mx+(i%2?59:-13),my-13+i*6,'#ffe3aa9e',i%3+1);
+   for(let j=0;j<3;j++){
+    const c=['#67466c','#382d52','#161e3c'][j],base=H*(.53+j*.085);
+    ctx.beginPath();ctx.moveTo(0,H);
+    for(let i=0;i<=36;i++){
+     const x=i*W/36,y=base-H*(.035*Math.sin(i*.85+j)+.056*Math.cos(i*.33+j)+.028*Math.sin(i*5))+Math.sin(i*1.4)*2;
+     ctx.lineTo(x,y)
+    }
+    ctx.lineTo(W,H);ctx.fillStyle=c;ctx.fill();
+   }
+   for(let i=0;i<65;i++){
+    const x=i*83%W,y=H*(.58+((i*7)%24)*.006);
+    disc(x,y,i%4?.92:1.8,'#ffca72');if(i%4===0)halo(x,y,11,'#ff862e',.66)
+   }
+   // 神社剪影與朱漆鳥居
+   ctx.save();ctx.translate(W*.52,H*.61);ctx.scale(R/80,R/80);
+   for(const x of [-1,1]){line(x*22,-15,x*27,65,'#30162c',6);line(x*20,-15,x*25,65,'#e56137',2)}
+   line(-33,-2,33,-2,'#552037',5);line(-33,-4,33,-4,'#ff9a54',1);
+   for(const [y,c,w] of [[-15,'#bb3829',9],[-20,'#251833',5],[-24,'#ffb466',1]]){
+    ctx.beginPath();ctx.moveTo(-41,y-5);ctx.quadraticCurveTo(0,y+5,41,y-5);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()
+   }ctx.restore();
+   // 祭典門簾、金邊與花紋
+   for(const edge of [0,W]){
+    ctx.save();ctx.translate(edge,0);ctx.scale(edge?-1:1,1);
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W*.245,0);ctx.quadraticCurveTo(W*.14,H*.28,W*.036,H*.48);ctx.lineTo(W*.088,H);ctx.lineTo(0,H);
+    ctx.fillStyle=winter?'#105343':'#7e1d32';ctx.fill();ctx.strokeStyle='#e59554';ctx.lineWidth=2;ctx.stroke();
+    for(let i=0;i<6;i++)bloom((.028+(i%3)*.033)*W,(.08+.049*i)*H,3+i%3,'#ffb28485');
+    ctx.restore()
+   }
+   const top=ctx.createLinearGradient(0,0,0,45);top.addColorStop(0,'#0e0e20');top.addColorStop(1,'#170f2300');ctx.fillStyle=top;ctx.fillRect(0,0,W,45);
+   ctx.beginPath();ctx.moveTo(-5,0);ctx.quadraticCurveTo(W/2,52,W+5,0);ctx.strokeStyle='#efb85a';ctx.lineWidth=1.2;ctx.stroke();
+   for(let i=0;i<24;i++){const q=(i+.5)/24;disc(q*W,104*q*(1-q),1.4,'#ffe69d')}
+   const table=ctx.createLinearGradient(0,tableY-18,0,H);table.addColorStop(0,'#883332');table.addColorStop(.06,'#de8550');table.addColorStop(.23,'#572335');table.addColorStop(1,'#160f21');
+   ctx.fillStyle=table;ctx.fillRect(0,tableY-18,W,H-tableY+18);
+   for(let i=0;i<18;i++)line(0,tableY+3+i*5,W,tableY+3+i*5,'#ffce7833',.5);
+   ctx.lineCap='round';
+   for(const d of [-1,1]){
+    const x=cx+d*R*.8-9;
+    line(cx-9,cy,x,tableY-9,'#301521',15);line(cx-9,cy,x,tableY-9,'#9a4a29',8);line(cx-12,cy,x-3,tableY-9,'#f8c077',2)
+   }
+   rr(cx-R*1.11,tableY-13,2.13*R,13,4);ctx.fillStyle='#351419';ctx.fill();
+   line(cx-R*1.08,tableY-12,cx+R,tableY-12,'#f5b257',3);
+   board(l)
+  }finally{ctx=orig}
+ }
+ function board(l){
+  const w=Math.min(W*.33,154),x=W*.8-w/2,h=Math.min(H*.45,177),y=l.cy-h*.5,dy=h*.176;
+  ctx.save();ctx.translate(x,y);
+  rr(-3,-3,w+6,h+6,11);ctx.fillStyle='#321c27';ctx.fill();ctx.strokeStyle='#f0a558';ctx.lineWidth=1;ctx.stroke();
+  rr(0,0,w,h,8);ctx.fillStyle='#182232';ctx.fill();ctx.clip();
+  ctx.fillStyle=winter?'#286556':'#9e302c';ctx.fillRect(0,0,w,h*.24);
+  ctx.fillStyle='#ffe7b0';ctx.font='800 '+Math.min(18,w*.15)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(ev?(winter?'聖誕福引':'新春福引'):'御 神 籤',w/2,h*.125);
+  for(let i=0;i<4;i++){
+   const lv=3-i,by=h*.358+i*dy;
+   drawBall({lv,floor:1e6,rot:.5},w*.185,by,Math.min(10,dy*.32));
+   ctx.fillStyle=colors[lv];ctx.textAlign='left';ctx.font='700 '+Math.min(15,w*.136)+'px sans-serif';ctx.fillText(labels[lv],w*.343,by);
+   if(i!==3)line(w*.1,by+dy*.49,w*.9,by+dy*.49,'#ffdfaa30')
+  }ctx.restore()
+ }
+ function lanterns(){
+  const n=Math.max(5,Math.floor(W/59));
+  for(let i=0;i<n;i++){
+   const u=(i+.5)/n,x=u*W,y=104*u*(1-u),scale=(i%2?.73:1)*(idle?.8:1);
+   const sprite=lampSprite(P.lamps[i%P.lamps.length]);
+   ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(S.t*1.65+i)*.094);ctx.scale(scale,scale);ctx.drawImage(sprite,-36,-20,72,72);ctx.restore()
+  }
+ }
  function oct(cx,cy,R,th){const p=[];for(let k=0;k<8;k++){const a=th+k*Math.PI/4+Math.PI/8;p.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R])}return p}
  function poly(p){ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath()}
  function drawMachine(l){const {cx,cy,R}=l,sk=S.shake>0?(Math.random()-.5)*S.shake*4:0,X=cx+sk,Y=cy+sk*.5,th=S.theta;
-  // stand
-  
   // the octagonal prism: back face, sides, front face
   const fr=oct(X,Y,R,th),bk=oct(X-13,Y-10,R,th);ctx.fillStyle='#2a0e08';poly(bk);ctx.fill();
   for(let k=0;k<8;k++){const a=fr[k],b=fr[(k+1)%8],c=bk[(k+1)%8],d=bk[k],mid=th+k*Math.PI/4+Math.PI/4,lit=.5+.5*Math.cos(mid+Math.PI*.75);ctx.fillStyle=`rgb(${Math.round(70+lit*90)},${Math.round(22+lit*30)},${Math.round(14+lit*18)})`;if(ev)ctx.fillStyle=`rgb(${Math.round(18+lit*30)},${Math.round(60+lit*70)},${Math.round(34+lit*40)})`;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.lineTo(...d);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(232,196,106,.55)';ctx.lineWidth=1;ctx.stroke()}
   const face=ctx.createRadialGradient(X-R*.3,Y-R*.35,R*.1,X,Y,R*1.1);face.addColorStop(0,P.d2);face.addColorStop(1,P.d1);ctx.fillStyle=face;poly(fr);ctx.fill();ctx.strokeStyle=P.rim;ctx.lineWidth=3.5;ctx.stroke();
   poly(oct(X,Y,R*.78,th));ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;ctx.stroke();poly(oct(X,Y,R*.74,th));ctx.strokeStyle='rgba(232,196,106,.7)';ctx.lineWidth=1.2;ctx.stroke();
   for(const [x,y] of oct(X,Y,R*.88,th)){ctx.beginPath();ctx.arc(x,y,2.6,0,Math.PI*2);ctx.fillStyle=P.rim;ctx.fill()}
+  // 金箔桔梗與漆面嵌線隨轉筒旋轉，反光維持在光源方向。
+  ctx.save();ctx.translate(X,Y);ctx.rotate(th+Math.PI*.125);
+  for(let j=0;j<8;j++){
+   ctx.rotate(Math.PI*.25);
+   const c=j%2?'#f79847':'#ffcf72';
+   ctx.fillStyle=c+'2f';ctx.strokeStyle=c+'b9';ctx.lineWidth=1;
+   ctx.beginPath();ctx.moveTo(R*.21,0);ctx.quadraticCurveTo(R*.41,-R*.23,R*.62,0);ctx.quadraticCurveTo(R*.41,R*.23,R*.21,0);ctx.fill();ctx.stroke();
+   if(j%2===0)bloom(.463*R,0,R*.087,'#ffe0a3');else glint(.46*R,0,R*.108,'#ffd385');
+   line(R*.77,0,R*.8,0,'#ffdf8b',2.7)
+  }
+  ctx.restore();
   // shine across the lacquer
   ctx.save();poly(fr);ctx.clip();const sh=ctx.createLinearGradient(X-R,Y-R,X+R,Y+R);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.38,'rgba(255,255,255,.16)');sh.addColorStop(.46,'rgba(255,255,255,0)');ctx.fillStyle=sh;ctx.fillRect(X-R,Y-R,R*2,R*2);ctx.restore();
   // hub with the crest, and the crank
   const hub=ctx.createRadialGradient(X-4,Y-4,2,X,Y,R*.24);hub.addColorStop(0,'#fff3c0');hub.addColorStop(.6,'#e8b84a');hub.addColorStop(1,'#8a5a14');ctx.fillStyle=hub;ctx.beginPath();ctx.arc(X,Y,R*.23,0,Math.PI*2);ctx.fill();
-  ctx.save();ctx.translate(X,Y);ctx.rotate(th);ctx.fillStyle=ev?'#1f6a3c':'#a8201a';ctx.font='bold '+Math.round(R*.26)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(P.crest,0,1);ctx.restore();
+  ctx.save();ctx.translate(X,Y);ctx.rotate(th);ctx.fillStyle=winter?'#1f6a3c':'#a8201a';ctx.font='bold '+Math.round(R*.26)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(P.crest,0,1);ctx.restore();
   const ca=th*1+Math.PI*.15,hx=X+Math.cos(ca)*R*.95,hy=Y+Math.sin(ca)*R*.95;ctx.strokeStyle='#2a1a10';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(hx,hy);ctx.stroke();ctx.strokeStyle='#c8a050';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(hx,hy);ctx.stroke();
   const kn=ctx.createRadialGradient(hx-2,hy-2,1,hx,hy,7);kn.addColorStop(0,'#ff8a6a');kn.addColorStop(1,'#7a1408');ctx.fillStyle=kn;ctx.beginPath();ctx.arc(hx,hy,6.5,0,Math.PI*2);ctx.fill();
   ctx.beginPath();ctx.arc(X,Y,3,0,Math.PI*2);ctx.fillStyle='#3a2a1a';ctx.fill();
   // the outlet at the bottom
   const a=Math.PI/2+.35;ctx.fillStyle='#120604';ctx.beginPath();ctx.ellipse(cx+Math.cos(a)*R*.9,cy+Math.sin(a)*R*.9,9,4,a-Math.PI/2,0,Math.PI*2);ctx.fill()}
- function boardBox(l){const x0=Math.max(l.cx+l.R+26,W*.6),x1=W-14,y0=78,y1=l.tableY-(ten?30:26);return (x1-x0<70||y1-y0<80)?null:{x0,x1,y0,y1,h:(y1-y0-30)/4}}
- function drawBoard(l,still){const b=boardBox(l);if(!b)return;const {x0,x1,y0,y1,h}=b;if(!still){if(S.hit==null||S.t-S.hitAt>2.5||Math.sin((S.t-S.hitAt)*10)<-.3)return;const i=3-S.hit,y=y0+30+h*(i+.5);ctx.fillStyle=S.hit===3?`hsla(${Math.round(S.t*120)%360},90%,70%,.45)`:S.hit===2?'rgba(255,200,80,.42)':S.hit===1?'rgba(110,170,255,.36)':'rgba(200,190,170,.4)';ctx.fillRect(x0+2,y-h/2+2,x1-x0-4,h-4);return}
-  ctx.fillStyle='#4a2c18';rr(x0-4,y0-4,x1-x0+8,y1-y0+8,5);ctx.fill();ctx.fillStyle='#f6efdc';rr(x0,y0,x1-x0,y1-y0,3);ctx.fill();
-  ctx.fillStyle=P.c1;ctx.fillRect(x0,y0,x1-x0,24);ctx.fillStyle='#fff6dc';ctx.font='bold 15px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ev?'聖誕福引':'福引',(x0+x1)/2,y0+12.5);
-  [[3,'超級稀有'],[2,'極稀有'],[1,'稀有'],[0,'普通']].forEach(([lv,t],i)=>{const y=y0+30+h*(i+.5),br=Math.min(8,h*.36);drawBall({lv,r:br,rot:.5,floor:1e9},x0+16,y,br);ctx.fillStyle=lv===3?'#a8329a':'#3a2414';ctx.font='bold '+Math.round(Math.min(13,h*.62))+'px sans-serif';ctx.textAlign='left';ctx.fillText(t,x0+30,y+1);if(i<3){ctx.strokeStyle='rgba(90,60,30,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0+6,y+h/2);ctx.lineTo(x1-6,y+h/2);ctx.stroke()}})}
- function drawTray(l,front){const {x0,x1}=l.tray,y=l.tableY-18;if(!front){ctx.fillStyle='#5a3a20';rr(x0,y,x1-x0,18,4);ctx.fill();ctx.fillStyle=ev?'#e8e0d0':'#1d3a2c';rr(x0+3,y+3,x1-x0-6,10,3);ctx.fill();return}
+ function drawTray(l,front){const {x0,x1}=l.tray,y=l.tableY-18;if(!front){ctx.fillStyle='#5a3a20';rr(x0,y,x1-x0,18,4);ctx.fill();ctx.fillStyle=winter?'#e8e0d0':'#1d3a2c';rr(x0+3,y+3,x1-x0-6,10,3);ctx.fill();return}
   const g=ctx.createLinearGradient(0,l.tableY-8,0,l.tableY+2);g.addColorStop(0,'#8a5a30');g.addColorStop(1,'#4a2c16');ctx.fillStyle=g;rr(x0-2,l.tableY-8,x1-x0+4,10,3);ctx.fill();ctx.fillStyle='rgba(255,230,180,.25)';ctx.fillRect(x0,l.tableY-8,x1-x0,1.5)}
- function drawBall(b,x,y,r){const c=GARA_BALL[b.lv];if(b.lv){ctx.save();ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(x,y,r*.6,x,y,r*(b.lv===3?4.2:b.lv===2?3.4:2.4));const pulse=.5+.5*Math.sin(S.t*6);gl.addColorStop(0,b.lv===3?`hsla(${Math.round(S.t*90)%360},100%,72%,${.55+.25*pulse})`:b.lv===2?`rgba(255,214,100,${.45+.25*pulse})`:`rgba(120,180,255,${.35+.2*pulse})`);gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(x-r*4,y-r*4,r*8,r*8);ctx.restore()}
+ function drawBall(b,x,y,r){const c=GARA_BALL[b.lv];if(b.lv){ctx.save();if(ten)ctx.globalAlpha*=.42;ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(x,y,r*.6,x,y,r*(b.lv===3?4.2:b.lv===2?3.4:2.4));const pulse=.5+.5*Math.sin(S.t*6);gl.addColorStop(0,b.lv===3?`hsla(${Math.round(S.t*90)%360},100%,72%,${.55+.25*pulse})`:b.lv===2?`rgba(255,214,100,${.45+.25*pulse})`:`rgba(120,180,255,${.35+.2*pulse})`);gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(x-r*4,y-r*4,r*8,r*8);ctx.restore()}
   ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(x+1,Math.min(b.floor+r,y+r)+1,r*.9,r*.3,0,0,Math.PI*2);ctx.fill();
   if(b.lv===3&&ctx.createConicGradient){const cg=ctx.createConicGradient(S.t*1.5+(b.rot||0),x,y);[...GARA_RAINBOW,GARA_RAINBOW[0]].forEach((cc,i,a)=>cg.addColorStop(i/(a.length-1),cc));ctx.fillStyle=cg;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();const sh=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r);sh.addColorStop(0,'rgba(255,255,255,.85)');sh.addColorStop(.5,'rgba(255,255,255,.12)');sh.addColorStop(1,'rgba(50,0,70,.45)');ctx.fillStyle=sh;ctx.fill()}else{const g=ctx.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);g.addColorStop(0,c[0]);g.addColorStop(.55,c[1]);g.addColorStop(1,c[2]);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
   ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=r*.16;ctx.beginPath();ctx.ellipse(x,y,r*.98,r*Math.abs(Math.cos(b.rot))*.98,0,0,Math.PI*2);ctx.stroke();ctx.restore();
   ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.ellipse(x-r*.35,y-r*.42,r*.26,r*.16,-.6,0,Math.PI*2);ctx.fill()}
- function drawRays(){if(S.rays<.01||!S.raysAt)return;const {x,y}=S.raysAt;ctx.save();ctx.translate(x,y);ctx.rotate(S.t*.35);ctx.globalCompositeOperation='lighter';for(let k=0;k<16;k++){const a=k/16*Math.PI*2;ctx.rotate(Math.PI*2/16);const g=ctx.createLinearGradient(0,0,0,-Math.max(W,H)),rc=S.rayCol==='rainbow'?GARA_RAINBOW[k%GARA_RAINBOW.length]:S.rayCol;g.addColorStop(0,rc+'66');g.addColorStop(1,rc+'00');ctx.fillStyle=g;ctx.globalAlpha=S.rays*(k%2?.55:1);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-18,-Math.max(W,H));ctx.lineTo(18,-Math.max(W,H));ctx.closePath();ctx.fill()}ctx.restore()}
- function drawBell(){if(idle)return;const l=Lay(),u=S.t-S.bell,ring=u>=0&&u<=1.8,lift=ring?Math.min(1,u/.15)*(u>1.5?Math.max(0,(1.8-u)/.3):1):0,x=W-34,y=l.tableY+(ten?62:44)-lift*34,sw=ring?Math.sin(u*15)*.7*(1-u/1.8):0;ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x,l.tableY+(ten?78:60),18,4,0,0,Math.PI*2);ctx.fill();ctx.save();ctx.translate(x,y);ctx.rotate(sw);ctx.fillStyle='#4a2c18';rr(-4,-34,8,22,3);ctx.fill();const g=ctx.createLinearGradient(-18,0,18,0);g.addColorStop(0,'#9a6c14');g.addColorStop(.4,'#fff0b0');g.addColorStop(1,'#a87a1a');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-9,-14);ctx.quadraticCurveTo(-11,4,-20,14);ctx.lineTo(20,14);ctx.quadraticCurveTo(11,4,9,-14);ctx.closePath();ctx.fill();ctx.strokeStyle='#7a5410';ctx.lineWidth=1.2;ctx.stroke();ctx.beginPath();ctx.arc(Math.sin(u*15+1)*5,16,4,0,Math.PI*2);ctx.fillStyle='#7a5410';ctx.fill();ctx.restore();if(!ring)return;
-  ctx.strokeStyle=`rgba(255,226,140,${.7*(1-u/1.8)})`;ctx.lineWidth=2.5;for(const sd of [-1,1])for(let j=0;j<3;j++){const rad=26+j*8+((u*40)%8);ctx.beginPath();ctx.arc(x,y,rad,sd>0?-.5:Math.PI-.5+.0,sd>0?.5:Math.PI+.5);ctx.stroke()}}
- function drawParts(dt){for(const p of S.parts){p.age+=dt;p.vy+=(p.kind==='paper'?260:90)*dt;p.vx*=1-(p.kind==='paper'?1.6:.8)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;const a=Math.max(0,1-p.age/p.life);if(a<=0)continue;ctx.save();ctx.translate(p.x,p.y);ctx.globalAlpha=a;if(p.kind==='paper'){ctx.rotate(p.rot);ctx.scale(1,Math.cos(p.rot*1.7));ctx.fillStyle=p.col;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}else{ctx.globalCompositeOperation='lighter';ctx.fillStyle=p.col;ctx.beginPath();for(let j=0;j<8;j++){const rr2=j%2?1.2:5;const aa=j*Math.PI/4;ctx.lineTo(Math.cos(aa)*rr2,Math.sin(aa)*rr2)}ctx.closePath();ctx.fill()}ctx.restore()}S.parts=S.parts.filter(p=>p.age<p.life)}
- function drawBanner(){const B=S.banner;if(!B)return;const u=Math.min(1,(S.t-B.t0)/.35),s=.3+.7*out3(u)+.22*Math.sin(u*Math.PI);ctx.save();ctx.translate(W/2,H*(ten?.12:.16));ctx.scale(s,s);
-  if(B.text){ctx.font='900 30px "Noto Serif TC","Hiragino Mincho ProN",serif';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(B.text).width+40;ctx.fillStyle='rgba(20,10,6,.75)';rr(-w/2,-24,w,48,10);ctx.fill();ctx.strokeStyle=B.col;ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=6;ctx.strokeStyle='#5a1408';ctx.strokeText(B.text,0,1);ctx.fillStyle=B.col;ctx.fillText(B.text,0,1)}
-  if(B.sub){ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff6dc';ctx.fillText(B.sub,0,B.text?36:0)}ctx.restore()}
- // --- loop
- let last=performance.now();
- function frame(now){if(!S.alive||!stage.isConnected){S.alive=false;garaLive.delete(me);return}const raw=Math.min(.25,Math.max(0,(now-last)/1000)),dt=Math.min(.1,raw);last=now;S.t=(now-S.t0)/1000;const r=stage.getBoundingClientRect();if(Math.abs(r.width-W)>1||Math.abs(r.height-H)>1)fit();
-  let w=S.omega;if(S.anim){const A=S.anim,u=Math.min(1,(S.t-A.t0)/A.dur),prev=S.theta;S.theta=A.from+(A.to-A.from)*A.fn(u);w=(S.theta-prev)/Math.max(dt,.001);if(u>=1)S.anim=null}else S.theta+=S.omega*dt;
-  if(!idle&&Math.abs(w)>1.5&&S.t>S.nextClack){S.nextClack=S.t+.045+Math.random()*.05;garaClack(.02+Math.min(.03,Math.abs(w)*.003))}
-  const l=Lay(),steps=Math.max(1,Math.ceil(raw/.016)),h=raw/steps;for(let st=0;st<steps;st++)for(const b of S.balls){if(b.state==='rest')continue;const dt=h;b.vy+=1300*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y>b.floor){b.y=b.floor;if(Math.abs(b.vy)>110){b.vy=-b.vy*.42;garaKnock(Math.min(1,Math.abs(b.vy)/500)*.5,720)}else{b.vy=0;b.state='roll'}}
-   if(b.y>=b.floor-.5){const d=b.rest-b.x;b.vx+=(d*42-b.vx*10)*dt;if(b.state==='roll'&&Math.abs(d)<.8&&Math.abs(b.vx)<6){b.x=b.rest;b.vx=0;b.state='rest'}}b.rot+=b.vx*dt/b.r}
-  while(S.sched?.length&&(S.sched[0].at<=S.t||F())){const e=S.sched.shift();if(e.rumble){if(!F()){S.shake=e.lv===3?1.7:1;garaRumble();if(e.lv===3)setTimeout(garaRumble,180)}continue}const b=dropBall(e.lv,e.k);if(e.lv>=(S.hit??-1)){S.hit=e.lv;S.hitAt=S.t}if(e.lv>=2){S.bell=S.t;garaBell();if(e.lv===3)setTimeout(garaBell,420);if(e.first)fanfare(e.lv,b,true);burst(b.rest,b.floor,14,e.lv===3?GARA_RAINBOW:['#ffd36b','#fff6c8'],.8)}else if(e.lv===1)sparkles(b.rest,b.floor-6,8,'#9ad0ff')}
-  S.shake=Math.max(0,S.shake-dt*1.5);S.rays+=(S.raysTo-S.rays)*Math.min(1,dt*4);S.dim+=(S.dimTo-S.dim)*Math.min(1,dt*5);S.flash=Math.max(0,S.flash-dt*2.2);
-  ctx.setTransform(dpr,0,0,dpr,0,0);drawBack(l);drawRays();drawBoard(l,false);drawMachine(l);drawTray(l,false);for(const b of S.balls)if(!b.hidden)drawBall(b,b.x,b.y,b.r);drawTray(l,true);drawBell();drawParts(dt);drawBanner();
-  if(S.dim>.005){ctx.fillStyle=`rgba(6,10,14,${S.dim})`;ctx.fillRect(0,0,W,H)}
-  if(S.orb){const O=S.orb,u=Math.min(1,(S.t-O.t0)/O.dur),e=ease(u),x=O.from.x+(W/2-O.from.x)*e,y=O.from.y+(H*.44-O.from.y)*e-Math.sin(u*Math.PI)*30,r=O.b.r*(1+e*1.6);ctx.save();ctx.globalCompositeOperation='lighter';const gl=ctx.createRadialGradient(x,y,r*.5,x,y,r*(3+e*3));gl.addColorStop(0,'rgba(255,240,200,.7)');gl.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gl;ctx.fillRect(x-r*7,y-r*7,r*14,r*14);ctx.restore();drawBall(O.b,x,y,r)}
-  if(S.flash>0){ctx.fillStyle=`rgba(255,248,220,${S.flash})`;ctx.fillRect(0,0,W,H)}
-  if(!idle||!staticPreview)requestAnimationFrame(frame)}
- stage.__gara=S;if(idle)S.omega=.35;requestAnimationFrame(frame);
- return {
-  spin(){S.omega=9},
-  stop(){S.omega=0;S.alive=false;garaLive.delete(me)},
-  async finish(levels){await settle();const l=Lay();
-   if(ten&&!F()){S.omega=0;let at=S.t+.1,gold=false,legend=false;const sched=[];levels.forEach((lv,k)=>{if(k)at+=.24;const first=(lv===2&&!gold&&!legend)||(lv===3&&!legend);if(first){sched.push({at,rumble:true,lv});at+=lv===3?.45:.26}sched.push({at,k,lv,first});if(lv>=2){at+=first?(lv===3?.7:.38):.15;gold=true}if(lv===3)legend=true});S.sched=sched;S.omega=5;
-   await until(()=>!S.sched.length,9000);S.omega=0;await settle();await until(()=>S.balls.every(b=>b.state==='rest'),1200);for(const b of S.balls){b.x=b.rest;b.y=b.floor;b.state='rest'}S.sched=[];return}
-   let gold=false;for(let k=0;k<levels.length;k++){const lv=levels[k];if(k>0)await rotateTo(S.theta+Math.PI/2,ten?.12:.3,ease);
-    if(lv>=2&&!F()&&(!gold||lv===3)){S.shake=lv===3?1.7:1;garaRumble();if(lv===3){setTimeout(garaRumble,200);await rotateTo(S.theta+.6,.6,t=>Math.sin(t*Math.PI*5)*(1-t)+t)}else await rotateTo(S.theta+.35,ten?.22:.35,t=>Math.sin(t*Math.PI*3)*(1-t)+t)}
-    const b=dropBall(lv,k);if(!ten)await until(()=>b.state==='rest',1600);else await wait(100);if(lv>=S.hit||S.hit==null||!ten){S.hit=lv;S.hitAt=S.t}
-    if(lv>=2){S.bell=S.t;garaBell();if(lv===3)setTimeout(garaBell,420);if(!gold||lv===3)fanfare(lv,b,false);burst(b.rest,b.floor,ten?14:26,lv===3?GARA_RAINBOW:['#ffd36b','#fff6c8'],.8);await wait(ten?(gold?150:380):lv===3?1300:850);gold=true}
-    else if(lv===1){sparkles(b.rest,b.floor-6,ten?8:16,'#9ad0ff');if(!ten){S.raysAt={x:b.rest,y:b.floor};S.rayCol='#8cc8ff';S.raysTo=.6;banner('當たり！','藍色的球','#9ad0ff');await wait(450)}}
-    else if(!ten){banner('','白色的球','#fff');await wait(250)}}
-   await until(()=>S.balls.every(b=>b.state==='rest'),1400);for(const b of S.balls){b.x=b.rest;b.y=b.floor;b.state='rest'}},
-  async toCard(){const b=S.balls[S.balls.length-1];if(!b)return;S.banner=null;b.hidden=true;S.orb={b,t0:S.t,dur:F()?.001:.45,from:{x:b.x,y:b.y}};await until(()=>S.t-S.orb.t0>=S.orb.dur,1200);S.orb=null;S.flash=.9;S.dimTo=.5;S.raysAt={x:W/2,y:H*.44}},
-  dim(v){S.dimTo=v;S.banner=null}}}
+ function floating(){
+  for(let i=0;i<(idle?13:24);i++){
+   const t=S.t*.72+i*17,front=i%3===0;
+   const x=(37+137*i+Math.sin(t)*18)%W,y=(H*i*.19+S.t*(front?51:29))%H;
+   ctx.save();ctx.translate(x,y);ctx.rotate(t);
+   if(winter||!front)disc(0,0,front?2:1.3,front?'#fff9':'#ffda89bb');
+   else{ctx.beginPath();ctx.ellipse(0,0,5,2.4*Math.abs(Math.cos(t*1.4)),0,0,TAU);ctx.fillStyle='#ffb39cda';ctx.fill()}
+   ctx.restore()
+  }
+ }
 
- // Omikuji draw: petals (or snow) drift, the box shakes while the server rolls, a stick in the best rarity's colour
- // rises; a single result flips in with a burst of light, ten results are dealt face down and turned one by one.
- async function cloudDrawAnimated(count=1,mode='normal',free=false){if(cloudBusy||!cloudPlayer)return;const ev=mode==='event'?cloudPlayer.event:null;if(mode==='event'&&!ev){message('限定活動已經結束。');return}const ten=count===10,before={...(cloudPlayer.inventory||{})};
- cloudPanel(ev?ev.name+' · 限定抽取':'御神籤 · 抽取物塊');const stage=node('div',undefined,'gacha-stage'+(ev?' event':'')+(ten?' ten':''));stage.dataset.phase='shake';
- 
- stage.innerHTML=gachaSceneHTML(!!ev)+'<div class="gacha-aura"></div><div class="gacha-pillar"></div><div class="gacha-boxwrap"><div class="gacha-stick"></div><svg class="gacha-box" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="gbx" x1="0" x2="1"><stop offset="0" stop-color="var(--box1)"/><stop offset=".5" stop-color="var(--box2)"/><stop offset="1" stop-color="var(--box1)"/></linearGradient></defs><path d="M22 40 L98 40 L98 132 L88 146 L32 146 L22 132 Z" fill="url(#gbx)" stroke="#e7c98a" stroke-width="2"/><path d="M32 20 L88 20 L98 40 L22 40 Z" fill="var(--box3)" stroke="#e7c98a" stroke-width="2"/><ellipse cx="60" cy="30" rx="7" ry="3.5" fill="#260d09"/><rect x="42" y="56" width="36" height="74" rx="3" fill="#f3e6c6"/><g fill="#7b2418" font-size="18" text-anchor="middle" font-family="serif"><text x="60" y="78">'+(ev?'聖':'御')+'</text><text x="60" y="100">'+(ev?'誕':'神')+'</text><text x="60" y="122">籤</text></g></svg></div><div class="gacha-card"><span class="gacha-new" hidden>新物塊</span><span class="gacha-seal"></span><span class="gacha-rarity"></span><span class="gacha-stars"></span><span class="gacha-art"></span><span class="gacha-name"></span><span class="gacha-qty"></span></div><div class="gacha-grid"></div><div class="gacha-flash"></div><p class="gacha-hint">'+(ten?'搖動籤箱，十支籤枝…':'搖動御神籤箱…')+'</p>';
- const skip=node('button','略過','gacha-skip');stage.append(skip);book.append(stage);let fast=false,wake=null;skip.onclick=()=>{fast=true;wake?.()};const pause=ms=>new Promise(res=>{if(fast)return res();const t=setTimeout(res,ms);wake=()=>{clearTimeout(t);res()}});const started=performance.now();
- const G=matchMedia('(prefers-reduced-motion: reduce)').matches?null:garapon(stage,{ten,ev:!!ev,fast:()=>fast});if(G){G.spin();stage.querySelector('.gacha-hint').textContent=ten?'轉動福引機，一口氣十顆…':'轉動福引機…'}
- let r;try{r=await cloudRequest(ev?'eventDraw':'draw',ten?{count:10}:free&&!ev?{free:true}:{})}catch(e){G?.stop();stage.dataset.phase='idle';book.append(node('p',String(e?.message||'抽取失敗'),'disclaimer'),cloudAction('返回商店',async()=>showCloudShop(ev?'event':'gacha')));return}
- const list=r.draws||[r.draw],best=Math.max(...list.map(d=>GACHA_RANK[d.rarity]||0)),isNew=d=>d.kind==='wear'?!d.dup:d.kind==='item'&&!(before[d.item]>0);
- const thumbs=[];for(const d of list){thumbs.push(drawThumb(d));await new Promise(res=>setTimeout(res,0))}await pause(Math.max(0,(G?(ten?1200:1100):(ten?1700:1500))-(performance.now()-started)));stage.dataset.rarity=GACHA_KEY[best];if(G){stage.dataset.phase='draw';stage.querySelector('.gacha-hint').textContent='喀啦喀啦……';await G.finish(list.map(d=>GACHA_RANK[d.rarity]||0));if(!ten)await G.toCard();else G.dim(.62)}else{stage.dataset.phase='draw';stage.querySelector('.gacha-hint').textContent=best===2?'金色的籤枝……！':best===1?'籤枝泛著藍光…':'籤枝出現了…';gachaTick(best);await pause(best===2?1250:900)}
- if(!ten){const d=list[0],lv=GACHA_RANK[d.rarity]||0;stage.querySelector('.gacha-rarity').textContent=d.rarity;stage.querySelector('.gacha-stars').innerHTML=starsSvg(GACHA_STARS[lv],0,14);stage.querySelector('.gacha-art').replaceChildren(drawArt(thumbs[0],d));stage.querySelector('.gacha-seal').textContent=GACHA_SEAL[lv];stage.querySelector('.gacha-name').textContent=drawLabel(d);stage.querySelector('.gacha-qty').textContent=drawQty(d);stage.querySelector('.gacha-new').hidden=!isNew(d);if(d.pity)stage.querySelector('.gacha-card').append(node('span','保底','gacha-pity'));stage.dataset.phase='reveal';gachaBurst(stage,lv);gachaChime(d.rarity);await pause(650)}
- else{const grid=stage.querySelector('.gacha-grid'),cards=list.map((d,k)=>{const lv=GACHA_RANK[d.rarity]||0,c=node('div',undefined,'gacha-mini');c.dataset.r=GACHA_KEY[lv];const meta=node('span',drawMini(d)),st=node('i',undefined,'gacha-mini-stars');st.innerHTML=starsSvg(GACHA_STARS[lv],0,9);meta.append(st);c.append(drawArt(thumbs[k],d),node('b',drawShort(d)),meta);if(isNew(d))c.append(node('em','新','new'));if(d.pity)c.append(node('em','保底','pity'));grid.append(c);return c});stage.dataset.phase='grid';if(!fast)skip.textContent='全部翻開';await pause(350);
- for(let k=0;k<cards.length;k++){const lv=GACHA_RANK[list[k].rarity]||0;if(lv===2&&!fast&&!G){stage.classList.add('hush');await pause(380);stage.classList.remove('hush')}cards[k].classList.add('open');if(lv)gachaBurst(cards[k],lv-1);if(!fast)gachaTick(lv);await pause(G?(lv>=2?300+(lv-2)*200:lv===1?160:90):(lv>=2?520:lv===1?260:150))}stage.dataset.phase='done';gachaChime(['普通','稀有','極稀有','超級稀有'][best]);const top=list.findIndex(d=>(GACHA_RANK[d.rarity]||0)===best);if(best&&cards[top])cards[top].classList.add('best');stage.append(gachaTally(list,isNew))}
- if(list.some(d=>d.hired||d.adopted)&&r.island){try{applyCloudIsland(r.island)}catch(e){}}
- const got=new Map();for(const d of list){if(d.kind==='faith'){got.set('信仰值',(got.get('信仰值')||0)+d.quantity);continue}const k=drawLabel(d)+(d.kind==='wear'?(d.dup?'（重複）':'（衣物）'):'');got.set(k,(got.get(k)||0)+d.quantity)}const shards=list.filter(d=>d.kind!=='item').length,last=list[list.length-1];
- book.append(node('p',(ten?'獲得：'+[...got].map(([k,n])=>k+' ×'+n).join('、'):drawNote(list[0],last)||(list[0].kind==='staffShard'?'神職碎片 '+last.shards.staff+'/5':list[0].kind==='petShard'?'生靈碎片 '+last.shards.pet+'/3':list[0].kind==='link'?'連島橋段已收好，到「島嶼群」蓋橋時會優先使用':list[0].kind==='coreShard'?'島嶼核心碎片 '+(last.shards.core||0)+'/10，集滿可以兌換未知核心':list[0].kind==='wear'?(list[0].dup?'已經有這件，換成 '+list[0].refund+' 信仰值':'已放進衣櫥，可以到商店的「衣櫥」換上'):'已放入物塊背包'))+(ten&&shards?' · 碎片 神職 '+last.shards.staff+'/5、生靈 '+last.shards.pet+'/3、核心 '+(last.shards.core||0)+'/10'+(last.shards.silverShard?'、白銀 '+last.shards.silverShard+'/6':'')+(last.shards.goldShard?'、黃金 '+last.shards.goldShard+'/8':''):'')+' · 剩餘 '+cloudPlayer.faith+' 信仰值','sub'),...(ev?[]:[pityMeter(cloudPlayer,true)]),cloudAction((ev?'聖誕':'')+'再抽一次 · '+drawCost(1)+' 信仰值',()=>cloudDrawAnimated(1,mode),cloudPlayer.faith<drawCost(1)||!!visitor),cloudAction((ev?'聖誕':'')+'十連抽 · '+drawCost(10)+' 信仰值',()=>cloudDrawAnimated(10,mode),cloudPlayer.faith<drawCost(10)||!!visitor),cloudAction('返回商店',async()=>showCloudShop(ev?'event':'gacha')));if(!ev)guideEvent('draw')}
+
+ // 光環與碎星只在命中後出現，所有軌跡都跟著當前舞台尺寸。
+ function seal(x,y,r,lv,amount){
+  if(amount<=0)return;
+  ctx.save();ctx.translate(x,y);ctx.globalCompositeOperation='lighter';ctx.globalAlpha=amount;
+  halo(0,0,r*1.4,colors[lv],.55);
+  // 藍色水紋、金色花環和彩虹軌跡。
+  if(lv===1){
+   for(let i=0;i<3;i++){
+    const t=(S.t+i/3)%1;ctx.beginPath();ctx.ellipse(0,0,r*(1+t),r*(.93+t),0,0,TAU);
+    ctx.strokeStyle='rgba(135,223,255,'+(1-t)+')';ctx.lineWidth=2;ctx.stroke()
+   }
+  }else if(lv===2){
+   for(let j=0;j<10;j++){const a=j*TAU/10+S.t*.9;bloom(r*1.16*Math.cos(a),r*1.16*Math.sin(a),r*.072,'#ffcd6b')}
+  }else if(lv===3){
+   for(let j=0;j<7;j++){
+    const a=j*TAU/7+S.t*2.5;
+    for(let m=0;m<12;m++){
+     const ang=a-m*.046,d=r*(1.22+.08*Math.sin(4*ang)),px=Math.cos(ang)*d,py=Math.sin(ang)*d;
+     if(!m)glint(px,py,10,GARA_RAINBOW[j]);else disc(px,py,2.3-m*.17,GARA_RAINBOW[j])
+    }
+   }
+  }
+  for(let side=0;side<(lv?2:1);side++){
+   ctx.save();ctx.rotate(S.t*(side?-.55:.32));const rad=r*(side?.79:1);
+   for(let j=0;j<12;j++){
+    ctx.rotate(TAU/12);const tint=lv===3?GARA_RAINBOW[(j+side)%7]:colors[lv];
+    ctx.beginPath();ctx.arc(0,0,rad,0,.45);ctx.strokeStyle=tint+'a1';ctx.lineWidth=side?1:1.6;ctx.stroke();
+    if(side)continue;
+    glint(rad,0,j%3?4:8,tint);
+    ctx.fillStyle=tint+'2d';ctx.beginPath();ctx.moveTo(rad*.28,0);ctx.lineTo(rad*1.86,-rad*.14);ctx.lineTo(rad*1.6,rad*.08);ctx.fill()
+   }
+   ctx.restore()
+  }
+  ctx.restore()
+ }
+ function impact(x,y,lv,t){
+  const life=.66+lv*.15,u=clamp(t/life);
+  if(u>=1||t<0)return;
+  const count=9+lv*5;
+  ctx.save();ctx.globalAlpha=(1-u)*.95;
+  ctx.beginPath();ctx.ellipse(x,y,16+out(u)*66,3+out(u)*15,0,0,TAU);ctx.strokeStyle=colors[lv];ctx.lineWidth=2*(1-u);ctx.stroke();
+  for(let j=0;j<count;j++){
+   const a=-2.86+2.58*j/(count-1),speed=(60+((j*73)%115))*(1+lv*.18),dx=speed*Math.cos(a)*t,dy=speed*Math.sin(a)*t+118*t*t;
+   const tint=lv===3?GARA_RAINBOW[j%7]:j%2?colors[lv]:'#fff4d7';
+   if(j%3)glint(x+dx,y+dy,2+j%5,tint);else{ctx.save();ctx.translate(x+dx,y+dy);ctx.rotate(j*6+t*8);ctx.fillStyle=tint;ctx.fillRect(-2,-3,4,7);ctx.restore()}
+  }
+  ctx.restore()
+ }
+ function motion(l,b,t){
+  const {cx,cy,R,br,tray,tableY}=l;
+  const x0=cx-Math.sin(.35)*R*.9,y0=cy+Math.cos(.35)*R*.9,floor=tableY-7-br;
+  const rest=ten?tray.x1-7-br-b.k*((tray.x1-tray.x0-14-br*2)/9):(tray.x0+tray.x1)*.5+8;
+  const u=clamp(t/(ten?.62:.76)),fall=clamp(t/.22);
+  const bounce=(start,duration,height)=>{const k=clamp((t-start)/duration);return height*4*k*(1-k)};
+  const x=x0+(rest-x0)*out(u);
+  const y=y0+(floor-y0)*fall*fall-bounce(.22,.19,br*.83)-bounce(.41,.105,br*.22);
+  return {x,y,rest,floor,rot:(x-x0)/br}
+ }
+ function drawDrops(l,elapsed){
+  const {best,balls,focusAt,openAt}=roll,focus=clamp((elapsed-focusAt)/(openAt-focusAt));
+  for(const b of balls){
+   const t=elapsed-b.at;
+   if(t<0)continue;
+   const state=motion(l,b,t);Object.assign(b,state);
+   if(!b.born){b.born=true;S.balls.push(b);onCue?.(b.k+1,balls.length)}
+   if(t>=.22&&!b.hit){
+    b.hit=true;
+    if(t<.43&&S.t-lastBeat>.088){garaKnock(.37,515+b.lv*95);lastBeat=S.t}
+    if(b.lv>=2&&b.lv===best&&!roll.rang&&t<.5){roll.rang=true;garaBell()}
+   }
+   const {x,y,rest,floor}=state;
+   if(t<.67){
+    for(let j=5;j>=1;j--){
+     const pt=motion(l,b,Math.max(0,t-j*.022));
+     ctx.save();ctx.globalAlpha=(6-j)*.089;disc(pt.x,pt.y,l.br*(1-j*.1),b.lv===3?GARA_RAINBOW[j]:colors[b.lv]);ctx.restore()
+    }
+   }
+   if(ten||!focus)drawBall(b,x,y,l.br);
+   if(t<.32&&focus===0){
+    const w=Math.min(W*.33,154),h=Math.min(H*.45,177);
+    ctx.save();ctx.globalAlpha=.31*Math.sin(t/.32*Math.PI);ctx.fillStyle=colors[b.lv];
+    rr(W*.8-w*.47,l.cy+h*(-.227+(3-b.lv)*.176),w*.94,h*.164,4);ctx.fill();ctx.restore()
+   }
+   if((!ten||b.lv>0)&&t<1.42)impact(rest,floor,b.lv,t-.29);
+  }
+  drawTray(l,true);
+  if(focus<=0)return;
+  const k=ease(focus),b=balls[0],p=motion(l,b,2),r=l.br;
+  ctx.fillStyle='rgba(10,10,34,'+(k*(ten?.81:.76))+')';ctx.fillRect(0,0,W,H);
+  if(ten){
+   for(const b of balls){
+    const pos=motion(l,b,2),dx=W*(.5+(b.k%5-2)*.19),dy=H*(b.k<5?.34:.658);
+    const x=pos.rest+(dx-pos.rest)*k,y=pos.floor+(dy-pos.floor)*k-Math.sin(focus*Math.PI)*(b.k<5?78:25);
+    halo(x,y,r*2.6,colors[b.lv],.55);drawBall(b,x,y,r*(1+.4*k))
+   }
+  }else{
+   const x=p.rest+(W*.5-p.rest)*k,y=p.floor+(H*.5-p.floor)*k-Math.sin(focus*Math.PI)*28;
+   const radius=r+(Math.min(W,H)*.13-r)*k;
+   seal(x,y,radius*1.95,best,Math.sin(focus*2));
+   drawBall({...b,rot:b.rot+focus*3},x,y,radius);
+   if(focus>.66){
+    const v=(focus-.66)/.34;
+    glint(x,y,radius*1.75*v,'#fff8dc');
+    halo(x,y,radius*(.5+v*3),colors[best],v*.95)
+   }
+  }
+ }
+ function paint(now){
+  if(!visible()){stop();return}
+  S.t=Math.max(0,(now-S.t0)/1000);
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(w&&h&&(w!==W||h!==H)){
+   W=w;H=h;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);bgc=null
+  }
+  if(!W||!H)return;
+  const l=Lay(),elapsed=roll?S.t-roll.start:0,oldTheta=S.theta;
+  if(idle)S.theta=.37+S.t*.28;
+  else if(!roll)S.theta=spin(S.t);
+  else{
+   const u=clamp(elapsed/roll.brake);
+   S.theta=roll.theta+roll.turns*(ten?u*(1.2-.2*u):u*(2-u));
+   const tension=roll.best>=2&&elapsed<roll.first?clamp((elapsed-roll.first+.34)/.34):0;
+   S.shake=Math.sin(tension*Math.PI)*(roll.best===3?1.5:.85);
+   if(tension>0&&!roll.rumbled){roll.rumbled=true;garaRumble()}
+  }
+  if(!idle&&Math.abs(S.theta-oldTheta)>.04&&S.t-lastTick>.065){lastTick=S.t;garaClack(.024)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(!bgc)backdrop(l);
+  ctx.drawImage(bgc,0,0,W,H);lanterns();
+  if(!idle){
+   ctx.save();ctx.translate(l.cx,l.cy);ctx.rotate(S.theta*.62);
+   for(let k=0;k<8;k++){
+    ctx.rotate(TAU/8);ctx.beginPath();ctx.arc(0,0,l.R*(1.06+k%2*.065),0,.48);ctx.strokeStyle=k%2?'#ffe09abc':'#ff935e99';ctx.lineWidth=k%2?1.3:2.5;ctx.stroke();glint(l.R*1.075,0,k%2?4:7,'#ffe4a5')
+   }ctx.restore()
+  }
+  drawMachine(l);drawTray(l,false);floating();
+  if(roll)drawDrops(l,elapsed);else drawTray(l,true)
+ }
+ function frame(now){
+  if(!S.alive)return;
+  if(!visible()){stop();return}
+  if(now-previous>=(idle?33:12)||previous<0){previous=now;paint(now)}
+  if(roll&&S.t>=roll.start+roll.openAt){stop();return}
+  if(S.alive)request=requestAnimationFrame(frame)
+ }
+ function spin(t){return .37+13*(t-.18*(1-Math.exp(-t/.18)))}
+ function stop(){
+  if(!S.alive)return;
+  S.alive=false;cancelAnimationFrame(request);clearTimeout(timeout);
+  garaLive.delete(S);shrineDialog.removeEventListener('close',stop);roll?.resolve()
+ }
+ if(!idle)garaLive.add(S);stage.__gara=S;
+ shrineDialog.addEventListener('close',stop,{once:true});
+ if(idle&&reduced){paint(performance.now());stop()}else request=requestAnimationFrame(frame);
+ return {stop,finish(levels){
+  if(!visible()||!S.alive)return Promise.resolve();
+  return new Promise(resolve=>{
+   const best=Math.max(...levels),start=(performance.now()-S.t0)/1000,theta=spin(start);
+   const first=ten?.18:.45+[0,.07,.19,.33][best],balls=levels.map((lv,k)=>({lv,k,at:first+k*.166}));
+   const last=balls[balls.length-1].at,focusAt=last+(ten?.67:.77+best*.073),openAt=focusAt+(ten?.44:.55+best*.063);
+   const brake=ten?last+.14:first,aim=Math.PI*.25+.35,delta=(aim-theta+TAU*1000)%(TAU/8);
+   const turns=delta+Math.round(brake*(ten?1.58:.97)*8)*TAU/8;
+   roll={start,theta,turns,brake,first,balls,best,focusAt,openAt,resolve};
+   timeout=setTimeout(stop,openAt*1000+470)
+  })
+ }}
+}
+ // 福引機、翻牌、返回商店都隸屬同一個視窗，離開後只保留伺服器已發放的結果。
+ async function cloudDrawAnimated(count=1,mode='normal',free=false){
+  if(cloudBusy||!cloudPlayer||visitor||cloudBulkActive)return;
+  const ev=mode==='event'?cloudPlayer.event:null;
+  if(mode==='event'&&!ev){message('限定活動已經結束。');return}
+  const ten=count===10,before={...(cloudPlayer.inventory||{})},tab=ev?'event':'gacha';
+  const eventLabel=ev?(ev.theme==='newyear'||ev.theme==='lunar'?'新春':'聖誕'):'';
+  cloudPanel(ev?ev.name+' · 限定抽取':ten?'御神籤 · 十連抽':'御神籤 · 抽取');
+  const stage=node('div',undefined,'gacha-stage omikuji'+(ev?' event':'')+(ten?' ten':''));
+  const wording=ten?'轉動福引機 · 十連抽':'轉動福引機',hint=node('p',wording,'gacha-hint'),skip=node('button','略過','gacha-skip');
+  const veil=node('div',undefined,'omi-veil'),spark=node('div',undefined,'omi-fx');
+  stage.dataset.phase='shake';hint.setAttribute('role','status');veil.setAttribute('aria-hidden','true');spark.setAttribute('aria-hidden','true');
+  stage.append(veil,spark,hint,skip);book.append(stage);
+  let machine=null,wake=null,closed=false,fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const active=()=>!closed&&shrineDialog.open&&stage.isConnected&&book.contains(stage);
+  function shortcut(){
+   fast=true;stage.classList.add('instant');skip.disabled=true;skip.hidden=true;
+   hint.textContent='等待抽取結果…';machine?.stop();wake?.()
+  }
+  function close(){closed=true;shortcut()}
+  const wait=ms=>new Promise(res=>{
+   if(fast||!active()||ms<=0){res();return}
+   const done=()=>{clearTimeout(t);wake=null;res()},t=setTimeout(done,ms);wake=done
+  });
+  const back=()=>cloudAction('返回商店',async()=>showCloudShop(tab));
+  skip.onclick=shortcut;
+  shrineDialog.addEventListener('close',close,{once:true});
+  const started=performance.now();
+  try{
+   if(!fast){
+    machine=garapon(stage,{ten,ev,onCue:(n,total)=>{if(active())hint.textContent=ten?'福球落下  ·  '+n+' / '+total:'福球落下，籤運將開'}});
+   }
+   if(!machine){shortcut();garapon(stage,{ten,ev,idle:true})}
+   let r;
+   try{r=await cloudRequest(ev?'eventDraw':'draw',ten?{count:10}:free&&!ev?{free:true}:{})}
+   catch(e){
+    if(active()){
+     stage.remove();const error=node('p',String(e?.message||'抽取失敗'),'disclaimer');
+     error.setAttribute('role','alert');book.append(error,back())
+    }
+    return
+   }
+   const list=r.draws||[r.draw];
+   if(list.some(d=>d.hired||d.adopted)&&r.island&&!visitor){try{applyCloudIsland(r.island)}catch(e){}}
+   if(!active())return;
+   const levels=list.map(d=>GACHA_RANK[d.rarity]||0),best=Math.max(...levels),fresh=new Set();
+   for(const d of list){
+    if(d.kind==='wear'&&!d.dup)fresh.add(d);
+    if(d.kind==='item'&&!(before[d.item]>0)){fresh.add(d);before[d.item]=1}
+   }
+   const isNew=d=>fresh.has(d),thumbs=[];
+   for(const d of list){
+    thumbs.push(drawThumb(d));
+    if(ten&&!fast)await wait(2);
+    if(!active())return
+   }
+   if(!fast)await wait(650-(performance.now()-started));
+   if(!active())return;
+   stage.dataset.rarity=GACHA_KEY[best];stage.dataset.phase='draw';
+   if(!fast)await machine.finish(levels);
+   if(!active())return;
+   if(!fast){
+    const n=[14,21,29,38][best];
+    for(let i=0;i<n;i++){
+     const p=node('i'),angle=i/n*2*Math.PI,dist=30+(i*53)%50;
+     p.style.cssText='--ox:'+Math.round(Math.cos(angle)*dist)+'%;--oy:'+Math.round(Math.sin(angle)*dist)+'%;--delay:'+i%7*37+'ms;--tilt:'+i*113+'deg';
+     if(best===3)p.style.color=GARA_RAINBOW[i%7];
+     spark.append(p)
+    }
+   }
+   if(!ten){
+    const d=list[0],card=node('div',undefined,'gacha-card'),art=node('span',undefined,'gacha-art'),stars=node('span',undefined,'gacha-stars');
+    art.append(drawArt(thumbs[0],d));stars.innerHTML=starsSvg(GACHA_STARS[best],0,16);
+    card.append(node('span',GACHA_SEAL[best],'gacha-seal'),node('span',d.rarity,'gacha-rarity'),stars,art,node('span',drawLabel(d),'gacha-name'),node('span',drawQty(d),'gacha-qty'));
+    if(isNew(d))card.append(node('span',d.kind==='wear'?'新衣物':'新物塊','gacha-new'));
+    if(d.pity)card.append(node('span','保底','gacha-pity'));
+    stage.append(card);stage.dataset.phase='reveal';skip.hidden=true;
+    if(!fast)gachaChime(d.rarity,true);
+    await wait(500);
+   }else{
+    const grid=node('div',undefined,'gacha-grid'),title=node('b','十連抽','omi-title');
+    const cards=list.map((d,k)=>{
+     const lv=levels[k],c=node('div',undefined,'gacha-mini');
+     c.dataset.r=GACHA_KEY[lv];c.style.setProperty('--slot',k);
+     c.setAttribute('aria-label',d.rarity+'，'+drawLabel(d)+'，'+drawMini(d));
+     const meta=node('span',drawMini(d),'omi-count'),st=node('i',undefined,'gacha-mini-stars');
+     st.innerHTML=starsSvg(GACHA_STARS[lv],0,9);
+     c.append(drawArt(thumbs[k],d),node('b',drawShort(d)),meta,st);
+     if(isNew(d))c.append(node('em','新','new'));
+     if(d.pity)c.append(node('em','保底','pity'));
+     grid.append(c);return c
+    });
+    stage.append(title,grid);stage.dataset.phase='grid';skip.textContent='全部翻開';
+    await wait(365);
+    for(const [k,c] of cards.entries()){
+     if(!active())return;
+     const lv=levels[k];c.classList.add('open');title.textContent='揭籤  ·  '+(k+1)+' / '+cards.length;
+     if(!fast)gachaTick(lv);
+     await wait([85,115,205,275][lv])
+    }
+    if(!active())return;
+    skip.hidden=true;stage.dataset.phase='done';title.textContent='十連抽 · 籤運一覽';
+    if(best)cards[levels.indexOf(best)].classList.add('best');
+    stage.append(gachaTally(list,isNew));
+    if(!fast)gachaChime(list[levels.indexOf(best)].rarity,true)
+   }
+   if(!active())return;
+ const got=new Map();for(const d of list){if(d.kind==='faith'){got.set('信仰值',(got.get('信仰值')||0)+d.quantity);continue}const k=drawLabel(d)+(d.kind==='wear'?(d.dup?'（重複）':'（衣物）'):'');got.set(k,(got.get(k)||0)+d.quantity)}const shards=list.filter(d=>d.kind!=='item').length,last=list[list.length-1],sh=last.shards||{};
+ const summary=(ten?'獲得：'+[...got].map(([k,n])=>k+' ×'+n).join('、'):drawNote(list[0],last)||(list[0].kind==='staffShard'?'神職碎片 '+sh.staff+'/5':list[0].kind==='petShard'?'生靈碎片 '+sh.pet+'/3':list[0].kind==='link'?'連島橋段已收好，到「島嶼群」蓋橋時會優先使用':list[0].kind==='coreShard'?'島嶼核心碎片 '+(sh.core||0)+'/10，集滿可以兌換未知核心':list[0].kind==='wear'?(list[0].dup?'已經有這件，換成 '+list[0].refund+' 信仰值':'已放進衣櫥，可以到商店的「衣櫥」換上'):'已放入物塊背包'))+(ten&&shards?' · 碎片 神職 '+sh.staff+'/5、生靈 '+sh.pet+'/3、核心 '+(sh.core||0)+'/10'+(sh.silverShard?'、白銀 '+sh.silverShard+'/6':'')+(sh.goldShard?'、黃金 '+sh.goldShard+'/8':''):'')+' · 剩餘 '+cloudPlayer.faith+' 信仰值';
+   const note=node('p',summary,'omi-note'),actions=node('div',undefined,'omi-actions');
+   note.setAttribute('role','status');
+   actions.append(cloudAction(eventLabel+'再抽一次 · '+drawCost(1)+' 信仰值',()=>cloudDrawAnimated(1,mode),cloudPlayer.faith<drawCost(1)||!!visitor),cloudAction(eventLabel+'十連抽 · '+drawCost(10)+' 信仰值',()=>cloudDrawAnimated(10,mode),cloudPlayer.faith<drawCost(10)||!!visitor),back());
+   const originalY=shrineDialog.getBoundingClientRect().top;
+   book.append(note,...(ev?[]:[pityMeter(cloudPlayer,true)]),actions);
+   const offset=originalY-shrineDialog.getBoundingClientRect().top;
+   if(offset>1&&!fast&&shrineDialog.animate)shrineDialog.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],{duration:310,easing:'cubic-bezier(.22,.78,.31,1)'});
+   if(!ev)guideEvent('draw')
+  }finally{
+   machine?.stop();shrineDialog.removeEventListener('close',close)
+  }
+ }
  const DRAW_PRIZES=[['普通','common',[['普通物塊 ×3',40,()=>iconMarkup('torii')],['連島橋段',7,()=>iconMarkup('bridge')],['島嶼核心碎片',5,()=>iconMarkup('isle')],['信仰錦囊',4,()=>faithPouchArt(30)]]],['稀有','rare',[['稀有物塊 ×2',19,()=>iconMarkup('pagoda')],['生靈碎片',7,()=>petArt('rabbit')],['神職碎片',4,()=>iconMarkup('bell')],['白銀券碎片',4.5,()=>gtShardArt('silver')],['黃金券碎片',2,()=>gtShardArt('gold')],['神社生成券',1.5,()=>gtEmblem('normal')],['完整生靈',.6,()=>petArt('fox')]]],['極稀有以上','epic',[['極稀有物塊',2.5,()=>iconMarkup('castle')],['超級稀有物塊',1,()=>iconMarkup('nbLegend')],['完整神職',.8,()=>staffArt('kitsune')],['白銀生成券',.7,()=>gtEmblem('silver')],['黃金生成券',.4,()=>gtEmblem('gold')]]]];
  function drawPrizeList(){const box=node('div',undefined,'prize-list');for(const [title,key,items] of DRAW_PRIZES){const sum=items.reduce((n,x)=>n+x[1],0),h=node('div',undefined,'prize-head');h.dataset.r=key;h.append(node('b',title),node('span',(Math.round(sum*10)/10)+'%'));const g=node('div',undefined,'prize-grid');for(const [name,pct,art] of items){const c=node('div',undefined,'prize'),a=node('span',undefined,'prize-art');a.innerHTML=art();c.dataset.r=key;c.append(a,node('b',name),node('i',pct+'%'));g.append(c)}box.append(h,g)}return box}
  // v303 機率說明: every chance in one place, in percent. The draw numbers are the server's table; the ticket numbers were counted
@@ -21488,7 +21960,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  let cloudLeaving=false;async function cloudReturnHome(){if(cloudLeaving)return;cloudLeaving=true;const over=walkOver(),foot=over||!!visitor?.onFoot,own=over||visitor?.back==='gate';try{for(let k=0;k<80&&cloudBusy;k++)await new Promise(r=>setTimeout(r,120));const out=await cloudRequest('home');cloudSession=null;if(foot){walkHomeSpot();walkResume=true}leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message(own?'回到自己的島上了。':foot?'回到相連的島上，可以繼續走。':'已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}finally{cloudLeaving=false}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=339')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=340')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -21496,7 +21968,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=339'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=340'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
 cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{if(payload.action==='bootstrap'&&early){const b=await early;early=null;if(b)return {data:b.data}}const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次'),gone=new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}));gone.catch(()=>{});let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action));const pulseGo=payload.action.startsWith('admin')?null:pulseOut;let user=null;try{user=await Promise.race([signIn.then(async a=>{await a.authStateReady?.();return a.currentUser}),gone]);if(!user)throw Error('請先使用 Google 帳號登入')}catch(e){clearTimeout(timer);throw e}const token=force=>Promise.race([user.getIdToken(force),gone]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE,...(pulseGo?{perf:pulseGo}:{})})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}srvBusy=body?.busy|0;if(pulseGo&&pulseOut===pulseGo)pulseOut=null;return {data:body}}finally{clearTimeout(timer)}};let signedNow=false; // the player had to sign in during this visit
 const enter=async()=>{cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap',{home:1});try{localStorage.setItem('moriniwa-login-seen','1')}catch(e){}let me=out.player;if(!out.homed){await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;me=home.player}if(me?.dressLeft)out.island=await finishGoldDress(out.island,me.dressLeft);if(!out.island)cloudGate('',false);if(out.island){applyCloudIsland(out.island);firstLook();cloudGate('',false);if(!signedNow)pulseOpen();setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}};
 if(early)early.then(b=>{if(b&&!inAs){inAs=b.uid;enter()}});
