@@ -8,8 +8,8 @@ const SANTA_FAITH = 25;
 const SANTA_GIFTS = [['giftbox', 8], ['candycane', 8], ['snowman', 5], ['reindeer', 5], ['xglobe', 4], ['xgingerbread', 4], ['xtree_snow', 3], ['xtree_pink', 3], ['xtree_gold', 2], ['xtree_shrine', 2], ['xsleigh', 2], ['xsanta', 1]];
 // [grade, weight, faith, block pool, lines]
 export const NY_FORTUNES = [
-  ['大吉', 14, 30, ['hagoita', 'takoage', 'daruma', 'maneki', 'etoGoat'], ['新的一年萬事順遂，心裡想的事會一一成真。', '福氣滿門，今年是開花結果的一年。']],
-  ['中吉', 20, 20, ['kadomatsu', 'kagamimochi', 'shimekazari', 'omamori'], ['努力會慢慢累積成好運，持之以恆。', '貴人就在身邊，多和朋友往來。']],
+  ['大吉', 14, 30, ['hagoita', 'takoage', 'daruma', 'maneki', 'etoGoat', 'takarabune', 'goldGoat', 'fujiDream', 'iwaiFan', 'kobanChest'], ['新的一年萬事順遂，心裡想的事會一一成真。', '福氣滿門，今年是開花結果的一年。']],
+  ['中吉', 20, 20, ['kadomatsu', 'kagamimochi', 'shimekazari', 'omamori', 'hamaya', 'otoshidama', 'mochiBana', 'nandina', 'fukuBag'], ['努力會慢慢累積成好運，持之以恆。', '貴人就在身邊，多和朋友往來。']],
   ['吉', 26, 15, null, ['平穩踏實的一年，記得照顧好身體。', '小小的好事會一件接一件發生。']],
   ['小吉', 20, 10, null, ['不必心急，春天來時自然有轉機。', '把房間整理乾淨，運氣也會跟著進門。']],
   ['末吉', 15, 5, null, ['先苦後甘，年末會有好消息。', '多一點耐心，願望會晚一點實現。']],
