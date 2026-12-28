@@ -7,7 +7,7 @@ const now = Date.UTC(2026, 9, 1);
 const auth = { uid: 'test-islander', provider: 'google.com' };
 const island = makeIsland(8271, 'forest');
 // Start with the player's 牌樓 so keepHouse does not issue a separate gift during a greeting.
-const startingInventory = { tree: 1, hanaro: 1 };
+const startingInventory = { tree: 1, hanaro: 1, tackleShop: 1, fishShop: 1 };
 
 function fixture(kind, roll = 0, extra = {}) {
   let p = { uid: auth.uid, faith: 37, tickets: 0, lastAction: 0, friendIds: [], inventory: { ...startingInventory },

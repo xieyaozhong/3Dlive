@@ -29,6 +29,7 @@ import * as JT from './joint.js';
 import * as SV from './rites.js';
 import * as HT from './hearts.js';
 import * as BD from './bonds.js';
+import * as FI from './fish.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
@@ -175,7 +176,9 @@ export function stat(db, now, key, n = 1) {
 }
 const STAT_ACTIONS = { mermaid: 'mermaid', storyRead: 'story', clubGive: 'club', clubCreate: 'clubNew', fest2: 'fest2', term: 'term', qixiCard: 'qixi', spirit: 'spirit', emote: 'emote', achClaim: 'ach', fairPlay: 'fair', fairDice: 'dice', fairSnack: 'snack', procession: 'procession', finish: 'worship', visit: 'visit', draw: 'draw', eventDraw: 'eventDraw', eventBag: 'bag', offer: 'offer', commClaim: 'comm', commHand: 'comm', isleHand: 'hand', emaWrite: 'ema', emaPray: 'emaPray', stageVote: 'vote', redOpen: 'red', redGive: 'redGive', setsubun: 'oni', lion: 'lion', lanternRelease: 'lantern', riddleAnswer: 'riddle', generate: 'generate', regen: 'regen', place: 'place', autoPlace: 'place', friendNote: 'note', commPhoto: 'photo', yokaiGreet: 'yokai', parley: 'parley' };
 // v334: whoever has an island has a 牌樓, on it or in the bag; after a new generation another one is put in the bag.
-const keepHouse = p => { if (!p.island || (p.inventory?.hanaro || 0) > 0 || p.island.tiles.some(a => a && a.o === 'hanaro')) return false; p.inventory = { ...(p.inventory || {}), hanaro: 1 }; return true; };
+// v353: the same for the 釣具店 and the 魚屋.
+const HOUSES = ['hanaro', 'tackleShop', 'fishShop'];
+const keepHouse = p => { if (!p.island) return false; let gave = false; for (const k of HOUSES) if (!((p.inventory?.[k] || 0) > 0 || p.island.tiles.some(a => a && a.o === k))) { p.inventory = { ...(p.inventory || {}), [k]: 1 }; gave = true; } return gave; };
 const migrate = (p, now) => { let changed = false; if (!p.shards) { p.shards = { staff: 0, pet: 0 }; changed = true; }
   if (p.island && p.terrainGift === undefined) { p.tickets = (p.tickets || 0) + TERRAIN_GIFT.tickets; p.terrainGift = now; p._gift = TERRAIN_GIFT; changed = true; }
   // v151: every player who existed before silver/gold tickets gets one of each, once.
@@ -316,6 +319,14 @@ export function handle(db, auth, d, now, rnd) {
     const out = HA.act(db, p, d, now, rnd, (to, k, title, body, tag) => { if (to && P.wants(to, k)) push.push({ uid: to.uid, kind: k, title, body, tag }); });
     if (JSON.stringify([p.hana, p.faith, p.hanaGift]) !== was) { p.lastAction = now; db.put(p); }
     return { hana: out, ...(push.length ? { _push: push } : {}) };
+  }
+
+  // v353 釣魚: only the angler's own things come back, not the whole player.
+  if (action === 'fish') {
+    const p = migrate(read(uid), now); delete p._migrated; delete p._gift; const was = JSON.stringify([p.fish, p.faith]);
+    const out = FI.act(p, d, now, rnd); { const fresh = d.do === 'land' ? A.tally(p, 'fish', out, now) : null; if (fresh) out.achNew = fresh; }
+    if (JSON.stringify([p.fish, p.faith]) !== was) { p.lastAction = now; db.put(p); }
+    return { fish: out };
   }
 
   // v290 連島: the linked friends' islands, read-only and light (no player state is sent back).
