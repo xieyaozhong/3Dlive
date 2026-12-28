@@ -12,6 +12,7 @@
 import * as C from './core.js';
 import * as FK from './folk.js';
 import * as BD from './bonds.js';
+import * as NM from './names.js';
 import { CORES, NATURAL, take as takeCore, give as giveCore } from './cores.js';
 
 export const M = 15, MID = 7, GAP = 3, LAND_R = 7.2, MAX_ISLES = 4;
@@ -171,7 +172,27 @@ export function petGuest(p, host, side, id, now) {
   const first = !host.catFans.who.includes(p.uid) && host.catFans.who.length < 40; if (first) { host.catFans.who.push(p.uid); if (host.catFans.who.length <= PET_HOST_DAILY) addFaith(host, 1); }
   return { side, id, name, faith, again, first, today: p.catOut.n, limit: PET_GUEST_DAILY };
 }
-export function islandName(I) { return core(I).isle + '（' + SIDE_NAMES[I.side] + '）'; }
+export function islandName(I) { return NM.shown(I.nm, core(I).isle) + '（' + SIDE_NAMES[I.side] + '）'; }
+// v355 島名 (names.js): what there is to call this island after, and how much each of these says about it.
+function nameCands(p, I, t) {
+  const L = [], people = alive(I), n = people.length, add = (...a) => L.push(NM.cand(...a)), age = Math.floor((t - (I.made || t)) / DAY), F = I.folk, now = I.nm?.k;
+  const first = people.slice().sort((a, b) => a.since - b.since)[0]; if (first) add(first.name + '的島', 'founder', 'founder', age < 6 ? 6 : 3, { a: first.name });
+  const by = {}; for (const x of people) by[x.kind] = (by[x.kind] || 0) + 1; const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0]; if (top && top[1] >= 2 && NM.KIND[top[0]]) add(NM.KIND[top[0]], 'kind:' + top[0], 'kind', 4.5 + top[1] / n * 6, { a: KINDS[top[0]].name });
+  if (F?.k && NM.BELIEF[F.k]) { const s = F.stage || 0, tier = s >= 4 ? 2 : s >= 2 ? 1 : 0; add(NM.BELIEF[F.k][tier], 'belief:' + F.k, 'belief' + tier, 7 + s * 1.8 + (now === 'belief:' + F.k ? 4 : 0), { a: F.name }); }
+  for (const [i, r] of (F?.rites || []).entries()) if ((F.held || 0) >= 8 && NM.RITE[r]) add(NM.RITE[r], 'rite:' + r, 'rite', 8 - i + Math.min(4, F.held / 15), { a: FK.RITES[r].name });
+  for (const e of F?.recent || []) { const E = NM.EVENT[e.ev]; if (E && t - e.t < 3 * DAY) add(E[0], 'ev:' + e.ev, 'ev:' + e.ev, E[2] + 1.5 - (t - e.t) / DAY * 1.6, e.who ? { a: e.who } : {}); }
+  if ((I.cats || []).length >= Math.max(4, n * .7)) add(NM.MISC.cats, 'cats', 'cats', 8.5);
+  const a = people.find(x => x.mate && islander(I, x.mate)); if (a) add(NM.MISC.love, 'love', 'love', 6.5, { a: a.name, b: islander(I, a.mate).name });
+  if (people.filter(x => stage(x, t) === 'elder').length >= 3) add(NM.MISC.elder, 'elder', 'elder', 7.5); if (land(I) >= 75) add(NM.MISC.big, 'big', 'big', 7.5); if (I.cells.some(c => c && BATHS.has(c.o))) add(NM.MISC.bath, 'bath', 'bath', 6);
+  if (age >= 7 && age < 9) add(NM.MISC.week, 'age', 'age', 8, { c: 7 }); if (age >= 30 && age < 34) add(NM.MISC.month, 'age', 'age', 12, { c: 30 }); if (age >= 100 && age < 106) add(NM.MISC.hundred, 'age', 'age', 15, { c: 100 });
+  return L;
+}
+const nameEnv = (p, I, t, o = {}) => ({ base: core(I).isle, side: I.side, since: I.made || t, folk: alive(I).filter(x => x.st === 'ok').length >= 2, cands: () => nameCands(p, I, t), used: NM.usedBy(p, I), log: s => log(I, t, 'name', s), named: n => FK.note(I, t, 'name', n), ...o });
+function nameFirst(p, I, t) { // an island from before v355 has been called other things already
+  const o = nameEnv(p, I, t), L = nameCands(p, I, t), pick = k => L.find(x => x.k.startsWith(k)); I.nm = { hist: [], at0: o.since }; if (!o.folk) return;
+  NM.backfill(I, t, o, [pick('founder'), pick('kind'), pick('belief')].filter(Boolean)); NM.tick(I, t, { ...o, direct: true });
+}
+export function nameIsle(p, side, d, now) { const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); const r = NM.answer(I, d, now, nameEnv(p, I, now)); if (d.do !== 'free') for (const x of alive(I)) cheer(x, d.do === 'ok' ? 3 : 1); I.rev++; return { side, ...r }; }
 
 // The list of islands; v205 kept a single one in p.isle2.
 export function isles(p) {
@@ -685,7 +706,7 @@ export function folkLetters(p) { const L = p.folkMail || []; delete p.folkMail; 
 
 function faithRoom(p, t) { const d = C.day(t); if (!p.isleFaith || p.isleFaith.day !== d) p.isleFaith = { day: d, n: 0 }; return dailyLimit(p) - p.isleFaith.n; }
 function step(p, I, t, rnd) {
-  const people = alive(I);
+  const people = alive(I); if (I.nm) NM.tick(I, t, nameEnv(p, I, t));
   I.grow = (I.grow || 0) + (GROW_PER_DAY + (core(I).grow || 0) + Math.floor(people.length / 3)) / 24;
   while (I.grow >= 1) { I.grow -= 1; if (growOne(I, rnd, t) < 0) { I.grow = 0; break; } }
   reshape(I, rnd);
@@ -747,6 +768,7 @@ export function settle(p, now, rnd, seen = false) {
     if (seen) I.seen = now;
     // Islands that were lived on before v308 have had their stories all along.
     if (seen && !I.folk?.k && alive(I).length >= FK.FOLK_MIN && now - (I.made || now) >= 2 * DAY) { folkBegin(p, I, now, rnd, Math.min(170, Math.floor((now - I.made) / DAY) * 7)); I.rev = (I.rev || 0) + 1; changed = true; }
+    if (!I.nm) { nameFirst(p, I, I.at); I.rev = (I.rev || 0) + 1; changed = true; } // v355
     if (I.at !== before) { I.rev = (I.rev || 0) + 1; changed = true; }
   }
   return changed;
@@ -830,7 +852,7 @@ export function setTake(p, side, on) { const I = bySide(p, side); C.ensure(I, '�
 function islandView(p, I, now) {
   const perDay = GROW_PER_DAY + (core(I).grow || 0) + Math.floor(alive(I).length / 3);
   return {
-    v: 2, side: I.side, sideName: SIDE_NAMES[I.side], type: I.type, name: islandName(I), coreName: core(I).name, rev: I.rev, M, MID, GAP, row: I.row,
+    v: 2, side: I.side, sideName: SIDE_NAMES[I.side], type: I.type, name: islandName(I), nm: NM.view(I, core(I).isle, now), coreName: core(I).name, rev: I.rev, M, MID, GAP, row: I.row,
     cells: I.cells.map(a => a ? a.blood > now ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type, 1] : [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0),
     sharkHit: I.sharkHit && now - I.sharkHit.t < BLOOD_DAYS * DAY ? I.sharkHit : null, land: land(I), cap: cap(I),
     shifting: I.cells.filter(a => a && a.b !== I.type).length, bath: hasBath(p, I), travel: travelOf(I), mode: travelMode(p, I), ways: travelWays(p, I), transports: transports(p, I),
@@ -875,7 +897,7 @@ export function rewind(p, hours) {
   for (const I of isles(p)) {
     for (const k of ['at', 'made', 'lastArrive', 'lastFest', 'mourn', 'lastCat']) if (Number.isFinite(I[k])) I[k] -= d;
     for (const c of I.cats || []) { c.at -= d; delete c.pet; }
-    FK.rewind(I, d);
+    FK.rewind(I, d); NM.rewind(I, d);
     if (I.fest) I.fest.until -= d;
     for (const x of I.people) { for (const k of ['since', 'next', 'back', 'until', 'gone', 'adult']) if (Number.isFinite(x[k])) x[k] -= d; if (x.wish) { x.wish.at -= d; x.wish.until -= d; } delete x.gifted; delete x.craft; }
     for (const n of I.incidents) { n.at -= d; n.until -= d; }

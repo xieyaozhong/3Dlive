@@ -2,6 +2,7 @@
 // (or both invite each other); either can cut it at any time. Up to three links each. The linked islands are sent
 // to the page small enough to draw beside your own, and islanders walk across. v295: in full, with their 離島.
 import * as C from './core.js';
+import * as NM from './names.js';
 
 export const MAX = 3, KINDS = { rope: '吊橋', stone: '石橋', tunnel: '海底隧道' }, INVITE_DAYS = 7;
 const DAY = 86400000;
@@ -93,6 +94,7 @@ export function islands(p, db, look, isleView) {
       residents: C.shrineAnchors(o.island).reduce((n, i) => n + (t[i].residents || []).length, 0),
       // v295: the whole island as their visitors see it, their 離島, and which end of the bridge they chose, so it
       // lands where they asked.
+      nm: NM.homeName(o), // v355
       island: { tiles: t, bridges: o.island.bridges || [], pets: o.island.pets || [], feature: o.island.feature || '', theme: o.island.theme || '', terrain: o.island.terrain || '' },
       isles: isleView ? isleView(o) : [], theirAt: (o.links || []).find(x => x.uid === p.uid)?.at || 'main',
     });
