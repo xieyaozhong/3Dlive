@@ -957,7 +957,7 @@ const staffCapacity=a=>Math.min(5,(a.complex?.size||1)+1);
 // v281 一位一種立繪: every staff member is given one portrait of her role (r.look) when she arrives — different from her
 // colleagues of the same role for as long as the role still has an unused portrait — and keeps it for good.
 // The numbers are how many portraits the client has for each role (STAFF_PORTRAITS in island.html).
-const STAFF_LOOKS={miko:4,kagura:2,kitsune:2,saio:2,negi:1,gagaku:2,yamabushi:2,monk:3,onmyoji:4,guji:3};
+const STAFF_LOOKS={miko:5,kagura:3,kitsune:3,saio:3,negi:2,gagaku:3,yamabushi:3,monk:4,onmyoji:5,guji:4};
 function pickLook(island,role,seed,skip){
   const n=STAFF_LOOKS[role]||1,used=new Array(n).fill(0);
   for(const i of shrineAnchors(island))for(const r of island.tiles[i].residents||[])if(r!==skip&&r.role===role&&Number.isInteger(r.look))used[((r.look%n)+n)%n]++;
