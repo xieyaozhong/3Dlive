@@ -652,7 +652,7 @@ function folkAltar(I) {
   return true;
 }
 // Would something standing on this cell cut a path in two?
-const WALK = new Set(['flower', 'firefly', 'torii', 'pier', 'iris', 'holoflower']), walkable = a => !!a && a.t !== 'water' && a.t !== 'rice' && (!a.o || WALK.has(a.o));
+const WALK = new Set(['flower', 'firefly', 'torii', 'pier', 'iris', 'holoflower', ...C.FLOORS]), walkable = a => !!a && a.t !== 'water' && a.t !== 'rice' && (!a.o || WALK.has(a.o));
 function splits(I, i) {
   const nb = j => NB.map(([du, dv]) => [j % M + du, Math.floor(j / M) + dv]).filter(([u, v]) => inside(u, v)).map(([u, v]) => at(u, v)).filter(k => k !== i && walkable(I.cells[k]) && Math.abs(I.cells[k].h - I.cells[j].h) <= 1);
   if (!walkable(I.cells[i])) return false; const start = nb(i); if (start.length < 2) return false;

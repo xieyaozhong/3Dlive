@@ -4,11 +4,11 @@
 // regulars of the house; a page only ever sees its own cards.
 //
 // A table lives in meta under 'hana:' + the uid of whoever opened it, so there is at most one a player. Stakes are kept small:
-// so many faith a 文, never more than CAP 文 a game, and never more than DAILY won or lost by one player in a day.
+// so many faith a 文 and never more than CAP 文 a game. (Until v349 there was a daily limit too.)
 import * as C from './core.js';
 import { publicLook } from './wardrobe.js';
 
-export const STAKES = [0, 1, 2, 5, 10], CAP = 12, DAILY = 300, TURN_MS = 45000, OPEN_MS = 10 * 60000, STALE_MS = 6 * 3600000, WIN_AT = 7, LEARN = 20;
+export const STAKES = [0, 1, 2, 5, 10], CAP = 12, TURN_MS = 45000, OPEN_MS = 10 * 60000, STALE_MS = 6 * 3600000, WIN_AT = 7, LEARN = 20;
 // L 光 · T 種 · R 短 · K 花. The month is c >> 2.
 export const KIND = ['LRKK', 'TRKK', 'LRKK', 'TRKK', 'TRKK', 'TRKK', 'TRKK', 'LTKK', 'TRKK', 'TRKK', 'LTRK', 'LKKK'].join('');
 export const month = c => c >> 2, kind = c => KIND[c];
@@ -108,15 +108,14 @@ function npcs(t, now, rnd) { for (let k = 0; t.npc && t.st === 'play' && t.turn 
 const keyOf = id => 'hana:' + id, load = (db, id) => id ? db.getMeta(keyOf(id)) : null, save = (db, t) => { const j = JSON.stringify(t); if (j !== JSON.stringify(load(db, t.id))) db.putMeta(keyOf(t.id), t); };
 const seat = (t, uid) => t.host === uid ? 0 : t.guest === uid ? 1 : -1;
 function day(p, now) { const d = C.day(now); if (!p.hana) p.hana = {}; if (p.hana.day !== d) Object.assign(p.hana, { day: d, net: 0 }); return p.hana; }
-const room = (p, now) => { const H = day(p, now); return { lose: Math.max(0, DAILY + H.net), win: Math.max(0, DAILY - H.net) }; };
-export const canStake = (p, s, now) => !s || p.faith >= s * CAP && room(p, now).lose >= s * CAP;
+export const canStake = (p, s) => !s || p.faith >= s * CAP;
 function count(p, k) { p.hana[k] = (p.hana[k] || 0) + 1; }
-// Money changes hands once, when the game ends, and never more than the loser has or either may win or lose today.
+// Money changes hands once, when the game ends, and never more than the loser has.
 function settle(db, t, now, own) {
   if (t.st !== 'over' || t.res.done) return; t.res.done = true; const P = [t.host, t.guest].map(u => u ? own?.uid === u ? own : db.get(u) : null), w = t.res.w;
   for (const p of P) if (p) { day(p, now); if (p.hana.table === t.id) p.hana.table = null; count(p, 'games'); }
   if (w >= 0) {
-    const win = P[w], lose = P[1 - w]; let n = t.stake * t.res.n; if (win) n = Math.min(n, room(win, now).win); if (lose) n = Math.min(n, lose.faith, room(lose, now).lose); t.res.paid = n;
+    const win = P[w], lose = P[1 - w]; let n = t.stake * t.res.n; if (lose) n = Math.min(n, lose.faith); t.res.paid = n;
     if (win) { win.faith = Math.min(C.MAX_FAITH ?? 1000000, win.faith + n); win.hana.net += n; count(win, 'wins'); win.hana.best = Math.max(win.hana.best || 0, t.res.n); if (t.npc) win.hana.beat = { ...(win.hana.beat || {}), [t.npc]: (win.hana.beat?.[t.npc] || 0) + 1 }; for (const [k] of t.res.y) win.hana.y = { ...(win.hana.y || {}), [k]: (win.hana.y?.[k] || 0) + 1 }; }
     if (lose) { lose.faith -= n; lose.hana.net -= n; }
   }
@@ -145,7 +144,7 @@ export function act(db, p, d, now, rnd, notify) {
   C.ensure(p.island, '請先生成島嶼'); const h = day(p, now), out = {}, friend = u => p.friendIds.includes(u);
   const who = (u, n) => u === p.uid ? p.name : friend(u) ? n || db.get(u)?.name || '好友' : '路過的旅人';
   let t = mine(db, p, now, rnd); const since = Number(d.since) || 0, w = () => seat(t, p.uid), stake = Number(d.stake) || 0;
-  const free = () => { C.ensure(!t || t.st === 'over' || t.st === 'gone', '你還有一局沒打完'); C.ensure(STAKES.includes(stake), '沒有這種賭注'); C.ensure(canStake(p, stake, now), p.faith < stake * CAP ? '信仰值不夠：這個底注至少要有 ' + stake * CAP + ' 信仰值' : '今天輸贏的上限快到了，換小一點的底注，或打友誼局'); };
+  const free = () => { C.ensure(!t || t.st === 'over' || t.st === 'gone', '你還有一局沒打完'); C.ensure(STAKES.includes(stake), '沒有這種賭注'); C.ensure(canStake(p, stake), '信仰值不夠：這個底注至少要有 ' + stake * CAP + ' 信仰值'); };
   if (h.ask && (now - h.ask.at > OPEN_MS || d.do === 'join' || d.do === 'no')) h.ask = null;
   switch (d.do) {
     case 'home': case 'sync': break;
@@ -156,14 +155,14 @@ export function act(db, p, d, now, rnd, notify) {
     case 'close': { if (t?.st === 'open') { t.st = 'gone'; drop(db, t, p); t = null; } break; }
     case 'join': {
       const u = String(d.uid || ''), T = load(db, u); C.ensure(!t || t.st === 'over' || t.st === 'gone', '你還有一局沒打完'); tick(db, T, now, rnd, p); C.ensure(T && T.st === 'open' && T.host !== p.uid && (T.pub || friend(T.host)), '這張牌桌已經散了');
-      C.ensure(canStake(p, T.stake, now), '這張牌桌的底注太高了，信仰值不夠或今天的上限快到了'); const q = db.get(T.host); C.ensure(q, '這張牌桌已經散了'); if (!canStake(q, T.stake, now)) T.stake = 0;
+      C.ensure(canStake(p, T.stake), '這張牌桌的底注太高了，信仰值不夠'); const q = db.get(T.host); C.ensure(q, '這張牌桌已經散了'); if (!canStake(q, T.stake)) T.stake = 0;
       T.guest = p.uid; T.names[1] = p.name; T.looks[1] = publicLook(p); if (T.to && T.to !== p.uid) unask(db, T.to, T.host); T.game = rnd.int(1, 1e9); lobby(db, T.id, false); deal(T, now, rnd, rnd.int(0, 2)); h.table = T.id; t = T; if (now - (q.lastAction || 0) > 60000) notify(q, 'gifts', who(p.uid) + ' 坐到你對面了', '牌已經發好，輪到誰先出牌呢？', 'hana'); break; }
     case 'play': { C.ensure(t && t.st === 'play', '這一局已經結束了'); if (d.game && d.game !== t.game) break; t.idle[w()] = 0; step(t, w(), { c: Number.isInteger(d.c) ? d.c : -1, f: Number.isInteger(d.f) ? d.f : -1, koi: !!d.koi }, now, rnd); npcs(t, now, rnd); break; }
     case 'again': {
       const T = t || load(db, String(d.table || '')); C.ensure(T && seat(T, p.uid) >= 0 && T.st === 'over', '這張牌桌已經散了'); t = T; const s = w();
-      C.ensure(canStake(p, T.stake, now), '信仰值不夠，或今天輸贏的上限快到了'); C.ensure(!h.table || h.table === T.id, '你還有一局沒打完');
+      C.ensure(canStake(p, T.stake), '信仰值不夠，換小一點的底注吧'); C.ensure(!h.table || h.table === T.id, '你還有一局沒打完');
       if (T.npc) { T.game = rnd.int(1, 1e9); deal(T, now, rnd, T.res.w < 0 ? 1 - T.dealer : T.res.w); npcs(T, now, rnd); h.table = T.id; }
-      else { C.ensure(now - (T.endAt || 0) < OPEN_MS, '這張牌桌已經散了'); T.again = T.again || [0, 0]; T.again[s] = 1; const o = db.get(s ? T.host : T.guest); C.ensure(o && (!o.hana?.table || o.hana.table === T.id), '對方已經離開了'); if (T.again[1 - s]) { if (!canStake(o, T.stake, now)) T.stake = 0; T.again = [0, 0]; T.game = rnd.int(1, 1e9); deal(T, now, rnd, T.res.w < 0 ? 1 - T.dealer : T.res.w); h.table = T.id; day(o, now); o.hana.table = T.id; db.put(o); } }
+      else { C.ensure(now - (T.endAt || 0) < OPEN_MS, '這張牌桌已經散了'); T.again = T.again || [0, 0]; T.again[s] = 1; const o = db.get(s ? T.host : T.guest); C.ensure(o && (!o.hana?.table || o.hana.table === T.id), '對方已經離開了'); if (T.again[1 - s]) { if (!canStake(o, T.stake)) T.stake = 0; T.again = [0, 0]; T.game = rnd.int(1, 1e9); deal(T, now, rnd, T.res.w < 0 ? 1 - T.dealer : T.res.w); h.table = T.id; day(o, now); o.hana.table = T.id; db.put(o); } }
       break; }
     case 'leave': { if (t?.st === 'play') { finish(t, 1 - w(), now, 'left'); } else if (t?.st === 'open') { t.st = 'gone'; drop(db, t, p); t = null; } else if (!t && d.table) { const T = load(db, String(d.table)); if (T && T.st === 'over' && seat(T, p.uid) >= 0) { T.again = [0, 0]; T.left = p.uid; save(db, T); } } break; }
     default: C.ensure(false, '未知操作');
@@ -173,12 +172,13 @@ export function act(db, p, d, now, rnd, notify) {
   if (t) { tick(db, t, now, rnd, p); if (t.st !== 'gone') save(db, t); out.table = look(t, w(), since, who, now); }
   if (d.do === 'home' || !t) {
     const ids = [...new Set([...p.friendIds, ...(db.getMeta('hana:lobby') || [])])].filter(u => u !== p.uid).slice(0, 60);
-    out.open = ids.map(u => load(db, u)).filter(T => T && T.st === 'open' && now - T.at < OPEN_MS && (friend(T.host) || T.pub)).map(T => ({ uid: T.host, name: who(T.host), friend: friend(T.host), stake: T.stake, me: T.to === p.uid, can: canStake(p, T.stake, now) }));
+    out.open = ids.map(u => load(db, u)).filter(T => T && T.st === 'open' && now - T.at < OPEN_MS && (friend(T.host) || T.pub)).map(T => ({ uid: T.host, name: who(T.host), friend: friend(T.host), stake: T.stake, me: T.to === p.uid, can: canStake(p, T.stake) }));
   }
   if (d.do === 'home') out.friends = p.friendIds.slice(0, 80).map(u => db.get(u)).filter(q => q?.island).sort((a, b) => (b.lastAction || 0) - (a.lastAction || 0)).slice(0, 30).map(q => ({ uid: q.uid, name: q.name, seen: q.lastAction || 0 }));
-  const R = room(p, now); out.my = { faith: p.faith, now, net: h.net, lose: R.lose, win: R.win, games: h.games || 0, wins: h.wins || 0, best: h.best || 0, beat: h.beat || {}, y: h.y || {}, learnt: !!h.learnt };
+  out.my = { faith: p.faith, now, net: h.net, lose: p.faith, // (pages from before v350 still ask how much may be lost)
+    games: h.games || 0, wins: h.wins || 0, best: h.best || 0, beat: h.beat || {}, y: h.y || {}, learnt: !!h.learnt };
   return out;
 }
-export const rules = { STAKES, CAP, DAILY, NPCS, YAKU };
+export const rules = { STAKES, CAP, NPCS, YAKU };
 // Tests only.
 export const _t = { deal, step, auto, npcs, fresh, think, braver, finish, worth, gain };
