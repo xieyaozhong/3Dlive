@@ -5,6 +5,7 @@
 // Children never take part. State: p.hearts { list, album, next, n, you }. Texts are templates: {a} the lover, {b} the beloved, {c} the other one, {d} yet another.
 import * as C from './core.js';
 import * as I2 from './isle2.js';
+import * as BD from './bonds.js';
 
 const HOUR = 3600000, DAY = 24 * HOUR, OPEN = 3, ASK = 2 * DAY, THANKS = 4 * DAY, ALBUM = 24;
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k), hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -211,5 +212,5 @@ export const album = (p, now) => state(p).album.map(S => ({ ...one({ ...S, st: '
 const GAMES = 5, GAME_FAITH = 3;
 export function play(p, side, id, now) {
   const I = I2.bySide(p, side); C.ensure(I, '那裡還沒有島'); const x = I2.cheerUp(I, id, 5); C.ensure(x, '他現在不在這裡'); const d = C.day(now); if (!p.isleGames || p.isleGames.day !== d) p.isleGames = { day: d, n: 0 };
-  const f = p.isleGames.n < GAMES ? GAME_FAITH : 0; p.isleGames.n++; p.faith = Math.min(C.MAX_FAITH ?? 1000000, (p.faith || 0) + f); return { id, name: x.name, faith: f, left: Math.max(0, GAMES - p.isleGames.n) };
+  const f = p.isleGames.n < GAMES ? GAME_FAITH : 0; p.isleGames.n++; p.faith = Math.min(C.MAX_FAITH ?? 1000000, (p.faith || 0) + f); const m = BD.meet(p, side, id, 'rps', now, { int: (a, b) => a + Math.floor(Math.random() * (b - a)) }); return { bond: m.bond, up: m.up, items: m.items, more: m.faith, id, name: x.name, faith: f, left: Math.max(0, GAMES - p.isleGames.n) };
 }

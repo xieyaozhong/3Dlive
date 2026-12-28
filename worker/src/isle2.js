@@ -11,6 +11,7 @@
 // shrine-island grid coordinates. Everything advances in one-hour steps, at most seven days at a time.
 import * as C from './core.js';
 import * as FK from './folk.js';
+import * as BD from './bonds.js';
 import { CORES, NATURAL, take as takeCore, give as giveCore } from './cores.js';
 
 export const M = 15, MID = 7, GAP = 3, LAND_R = 7.2, MAX_ISLES = 4;
@@ -371,7 +372,7 @@ export function install(p, side, type) {
   return { side, from: old, to: type, cells: I.cells.filter(a => a && a.b !== type).length };
 }
 
-function islander(I, id) { return I.people.find(x => x.id === id && x.st !== 'gone'); }
+export function islander(I, id) { return I.people.find(x => x.id === id && x.st !== 'gone'); }
 function farewell(I, x, t, why) {
   const a = I.cells[x.home]; if (a && a.home === x.id) delete a.home;
   x.st = 'gone'; x.gone = t; x.why = why; delete x.wish;
@@ -539,6 +540,7 @@ export function unite(p, I, a, b, t) {
   log(I, t, 'love', a.name + ' 和 ' + b.name + ' 結為連理！島民們獻上 10 信仰值一同慶祝。'); I.rev = (I.rev || 0) + 1; return true;
 }
 export const related = (I, a, b) => kin(a, b), fondness = (I, a, b) => tie(I, a, b);
+export const note = (I, t, k, text) => log(I, t, k, text);
 export function cheerUp(I, id, n) { const x = islander(I, id); if (x && x.st === 'ok') { cheer(x, n); return x; } return null; }
 function growUp(I, x, t, rnd) {
   const par = x.pk || []; let best = par[0] || 'woodcutter', top = 0;
@@ -836,7 +838,7 @@ function islandView(p, I, now) {
       id: x.id, kind: x.kind, kindName: KINDS[x.kind].name, name: x.name, st: x.st, home: x.home, visits: x.visits, faith: x.faith, carry: x.carry || null, why: x.why || null, bathed: bathed(x, now),
       stage: sg, stageName: STAGES[sg], days: Math.max(0, Math.floor((now - x.since) / DAY)), mood, moodName: moodName(mood), rank: rk, rankName: RANKS[rk].name, nextRank: RANKS[rk + 1] && x.kind !== 'child' ? RANKS[rk + 1].n : 0,
       mate: mate ? mate.name : '', of: x.of || '', friends: x.st === 'gone' ? [] : friendsOf(I, x).filter(y => y !== mate).map(y => y.name), likes: KINDS[x.kind].like.map(k => k.replace('*', '')).filter(k => TAKEABLE.has(k) && Object.hasOwn(C.items, k)),
-      wish: x.wish ? { item: x.wish.item, until: x.wish.until, have: (p.inventory?.[x.wish.item] || 0) > 0 } : null, gifted: x.gifted === C.day(now), wishes: x.wishes || 0 }; }),
+      wish: x.wish ? { item: x.wish.item, until: x.wish.until, have: (p.inventory?.[x.wish.item] || 0) > 0 } : null, gifted: x.gifted === C.day(now), wishes: x.wishes || 0, bond: BD.of(x, now) }; }),
     cats: (I.cats || []).map(c => ({ id: c.id, name: c.name, seed: c.seed, petted: c.pet === C.day(now), pets: c.pets || 0 })), catCap: catCap(I),
     folk: FK.view(I, now, C.day(now)),
     fest: I.fest && I.fest.until > now ? I.fest.until : 0, mood: alive(I).length ? Math.round(alive(I).reduce((n, x) => n + (Number.isFinite(x.mood) ? x.mood : 60), 0) / alive(I).length) : 0,

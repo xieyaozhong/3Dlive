@@ -28,6 +28,7 @@ import * as HA from './hana.js';
 import * as JT from './joint.js';
 import * as SV from './rites.js';
 import * as HT from './hearts.js';
+import * as BD from './bonds.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
@@ -771,6 +772,7 @@ export function handle(db, auth, d, now, rnd) {
     case 'love': { C.ensure(!p.session, '請回到自己的島上'); result.love = HT.answer(p, String(d.id || ''), String(d.w || ''), now); break; } // v345 島民的心事
     case 'loveTake': { C.ensure(!p.session, '請回到自己的島上'); result.loveTake = HT.thanks(p, String(d.id || ''), now); break; }
     case 'loveAlbum': { result.loveAlbum = HT.album(p, now); break; }
+    case 'isleMeet': { C.ensure(!p.session, '請回到自己的島上'); result.isleMeet = BD.meet(p, String(d.side || 'E'), String(d.id || ''), String(d.k || ''), now, rnd); break; }
     case 'isleGame': { C.ensure(!p.session, '請回到自己的島上'); result.isleGame = HT.play(p, String(d.side || 'E'), String(d.id || ''), now); break; }
     case 'jointJoin': { result.jointJoin = JT.join(p, String(d.id || ''), now); break; }
     case 'isleRestyle': { C.ensure(!p.session, '請回到自己的島上'); result.isleRestyled = I2.restyle(p, String(d.side || 'E'), String(d.kind || '')); break; } // v282 換橋
