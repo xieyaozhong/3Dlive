@@ -528,12 +528,18 @@ function bond(p, I, a, b, n, t) {
   if (!a || !b || a === b) return 0;
   const before = tie(I, a.id, b.id), now = strain(I, a.id, b.id, n);
   if (before < 40 && now >= 40) log(I, t, 'love', a.name + ' 和 ' + b.name + ' 成了好朋友。');
-  if (now >= 80 && !a.mate && !b.mate && a.kind !== 'child' && b.kind !== 'child' && !kin(a, b)) {
-    a.mate = b.id; b.mate = a.id; cheer(a, 20); cheer(b, 20); for (const x of alive(I)) cheer(x, 4); addFaith(p, 10);
-    log(I, t, 'love', a.name + ' 和 ' + b.name + ' 結為連理！島民們獻上 10 信仰值一同慶祝。');
-  }
+  if (now >= 80 && !inLove(p, a) && !inLove(p, b)) unite(p, I, a, b, t);
   return now;
 }
+// v345 島民的心事 (hearts.js): whoever is in the middle of a story there is not married off meanwhile.
+const inLove = (p, x) => !!p.hearts?.list?.some(S => S.st === 'on' && [S.a, S.b, S.c].some(q => q && q.id === x.id && q.side));
+export function unite(p, I, a, b, t) {
+  if (!a || !b || a === b || a.mate || b.mate || a.kind === 'child' || b.kind === 'child' || kin(a, b)) return false; strain(I, a.id, b.id, Math.max(0, 80 - tie(I, a.id, b.id)));
+  a.mate = b.id; b.mate = a.id; cheer(a, 20); cheer(b, 20); for (const x of alive(I)) cheer(x, 4); addFaith(p, 10);
+  log(I, t, 'love', a.name + ' 和 ' + b.name + ' 結為連理！島民們獻上 10 信仰值一同慶祝。'); I.rev = (I.rev || 0) + 1; return true;
+}
+export const related = (I, a, b) => kin(a, b), fondness = (I, a, b) => tie(I, a, b);
+export function cheerUp(I, id, n) { const x = islander(I, id); if (x && x.st === 'ok') { cheer(x, n); return x; } return null; }
 function growUp(I, x, t, rnd) {
   const par = x.pk || []; let best = par[0] || 'woodcutter', top = 0;
   for (const k of Object.keys(KINDS)) { if (k === 'child') continue; const s = score(I, k) + (par.includes(k) ? 1.5 : 0) + R(rnd) * .5; if (s > top) { top = s; best = k; } }

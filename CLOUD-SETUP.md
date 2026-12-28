@@ -240,3 +240,4 @@ Cloudflare 已透過 Workers Builds 連結這個 GitHub 儲存庫，根目錄設
 - v342 新物塊 47 種（NB_LIST 尾端，模型在 v342 區塊，會動的零件在 NB342）：新春 29 種只在 EVENTS 的 newyear2027 裡（含超級稀有 0.5%×2），一般 18 種加進 pools。EVENTS 可以寫 show／fresh，開始前十天 player.eventNext 會讓限定頁出現預告；到了時間頁面自己 bootstrap 換活動。
 - v343 花牌特效：#hanaDialog 上一張 canvas（HFX，hfx* 函式），沒有粒子就停；hanaPut／hanaFly 讓牌劃弧線、翻面，hanaMoment 是湊役的場面（HANA_SHOW 決定天氣和長度），prefers-reduced-motion 時全部略過。
 - v344 本島儀式（神務）：worker/src/rites.js 有 54 種儀式（RITES），每天依離島事件、信仰、季節選出 1–3 種；HELPS／HINDERS 是餘韻的相生相剋，ex 互斥、after 傳承、pair 合祭、辦 1/3/6 次是初傳／中傳／奧傳。p.svc 存經驗，p.rite 是正在舉行的那場。前端 svc* 函式，準備工作用 af*（親自任務），儀式借用聯合儀式的 jointStart（svcJoint 轉成同樣的格式）。離島的應事祭在 folk.js 的 ANSWERS。測試標頭 x-test-rites 只在模擬器有效。
+- v345 島民的心事：worker/src/hearts.js 是戀愛故事引擎（TYPES 四種戀愛、TEMPER 五種個性、WAYS 25 種主意各有好壞結果、TWIST 情敵／三角／多人／繞圈、ENDS 14 種結局），p.hearts 存 list／album／you；孩子島民（kind child）完全不參與。前端 heart.js（頭上心情、島民自己玩的遊戲）、heart2.js（猜拳、心事頁）的 moodTick／gameTick／love* 函式。isleGame 是和分身猜拳，每天最多 5 次有信仰值。測試標頭 x-test-love 只在模擬器有效。

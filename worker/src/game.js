@@ -27,6 +27,7 @@ import * as R from './roam.js';
 import * as HA from './hana.js';
 import * as JT from './joint.js';
 import * as SV from './rites.js';
+import * as HT from './hearts.js';
 // A blessing won from a visiting deity adds to whatever the wardrobe set gives.
 const FX = (p, now) => G.effects(p, now, W.effects(p));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
@@ -94,7 +95,7 @@ function publicPlayer(p, now) {
     pets: p.island?.pets || [], staffSlots: C.freeShrine(p.island || { tiles: [] }) >= 0,
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
-    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now), ...HC.view(p, now), ...LK.view(p, now), ...JT.view(p, now), ...SV.view(p, now),
+    recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now), ...HC.view(p, now), ...LK.view(p, now), ...JT.view(p, now), ...SV.view(p, now), ...HT.view(p, now),
     popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, shrineSwap: p.island ? C.replaceInfo(p.island, new Set(Object.keys(L.ledger(p).shrines).map(Number))) : null, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
@@ -270,6 +271,7 @@ export function handle(db, auth, d, now, rnd) {
     if (existing) { migrate(existing, now); if(settlePlayerFire(existing,now).changed)existing._migrated=true; if (I2.settle(existing, now, rnd, true)) existing._migrated = true; if (HC.settle(existing, now, rnd)) existing._migrated = true; /* local emulator tests only; index.js strips _testGift otherwise */ if (d._testGift) { existing.silver = (existing.silver || 0) + 1; existing.gold = (existing.gold || 0) + 1; existing.tickets = (existing.tickets || 0) + 1; existing.faith += 3000; existing.coreUnknown = (existing.coreUnknown || 0) + 1; existing.shards = { ...(existing.shards || {}), core: (existing.shards?.core || 0) + 10 }; existing.wardrobe = Object.fromEntries(Object.keys(W.WEAR).map(k => [k, 1])); existing.cores = { ...(existing.cores || {}), ...Object.fromEntries(Object.keys(K.CORES).map(k => [k, 2])) }; existing.inventory = { ...existing.inventory }; for (const k of ['ginkgo', 'willow', 'sunflower', 'lavender', 'reeds', 'cosmos', 'lotus', 'shimenawa', 'omamori', 'ryubasin', 'taiko', 'postbox', 'vending', 'ramen', 'busstop', 'koinobori', 'takeakari', 'kadomatsu', 'kagamimochi', 'senbon', 'shinme', 'windmill', 'kamiDeer', 'kamiToriiLight', 'kamiKoi', 'kamiTree', 'kamiPhoenix', 'kamiCloud', 'kamiSapling', 'kamiLantern', 'kamiGohei', 'kamiOrb', 'kamiIwakura', 'kamiFox', 'kamiHalo', 'kareeda', 'yabureChochin', 'holotree', 'holoflower', 'holosign', 'onsen', 'yuya', 'ashiyu', 'sakura', 'maple', 'hydrangea', 'bench', 'ema', 'well', 'chochin', 'bell', 'stall', 'pagoda', 'teahouse', 'xmastree', 'snowman', 'giftbox', 'candycane', 'reindeer', 'pine', 'iris', 'camellia', 'komainu', 'daruma', 'tanuki', 'maneki', 'bonfire', 'scarecrow', 'wisteria', 'zen', 'windbell', 'castle', 'waterwheel', 'kagura', 'xtree_snow', 'xtree_pink', 'xtree_gold', 'xtree_shrine', 'xtree_giant', 'xwreath', 'xsleigh', 'xgingerbread', 'xarch', 'xglobe', 'xcandle', 'xsanta', 'xpenguin', 'jfhouse', 'jflantern']) existing.inventory[k] = (existing.inventory[k] || 0) + 1; existing._migrated = true; } if (Q.refresh(existing, now, rnd)) existing._migrated = true; const near = existing.island ? (existing.friendIds || []).map(x => db.get(x)).filter(Boolean) : [], weekPrize = existing.island ? Soc.settleWeek(existing, near, now, rnd) : null; if (weekPrize) existing._migrated = true; const popPrize = existing.island ? Soc.popSettle(existing, near, now) : null; if (popPrize) existing._migrated = true;
       const lanBack = LN.settle(existing, now); if (lanBack) { existing._migrated = true; M.deliver(existing, { title: '上週的祭典燈籠', body: '上週大家一起點亮了燈籠，這是還沒收下的謝禮。這週的燈籠已經掛上新的一串了。', gift: lanBack }, '森庭', 'l' + rnd.hex(8), now, { kind: 'admin' }); }
       if (d._testRites) SV.force(existing, d._testRites.split(','), now, rnd); if (SV.refresh(existing, now, rnd) || d._testRites) existing._migrated = true; // v344 本島儀式
+      if (HT.settle(existing, now, d._testLove)) existing._migrated = true; // v345 島民的心事
       { const jt = JT.auto(existing, db, now, rnd, d._testJoint); if (jt) { existing._migrated = true; for (const o of jt.told) db.put(o); } } // v337 聯合儀式
       for (const m of I2.folkLetters(existing)) { existing._migrated = true; M.deliver(existing, m, '島民', 'f' + rnd.hex(8), now, { kind: 'admin' }); }
       const godLetter = F2.homecoming(existing, now); if (godLetter) { existing._migrated = true; M.deliver(existing, godLetter, '主神', 'g' + rnd.hex(8), now, { kind: 'admin' }); }
@@ -766,6 +768,10 @@ export function handle(db, auth, d, now, rnd) {
     case 'svc': { SV.refresh(p, now, rnd); result.svcBook = SV.book(p); break; }
     case 'svcStep': { C.ensure(!p.session, '請回到自己的島上'); SV.refresh(p, now, rnd); result.svcStep = SV.step(p, String(d.id || ''), Number(d.i), now); break; }
     case 'svcHold': { C.ensure(!p.session, '請回到自己的島上'); result.svcHold = SV.hold(p, String(d.id || ''), now, rnd); break; }
+    case 'love': { C.ensure(!p.session, '請回到自己的島上'); result.love = HT.answer(p, String(d.id || ''), String(d.w || ''), now); break; } // v345 島民的心事
+    case 'loveTake': { C.ensure(!p.session, '請回到自己的島上'); result.loveTake = HT.thanks(p, String(d.id || ''), now); break; }
+    case 'loveAlbum': { result.loveAlbum = HT.album(p, now); break; }
+    case 'isleGame': { C.ensure(!p.session, '請回到自己的島上'); result.isleGame = HT.play(p, String(d.side || 'E'), String(d.id || ''), now); break; }
     case 'jointJoin': { result.jointJoin = JT.join(p, String(d.id || ''), now); break; }
     case 'isleRestyle': { C.ensure(!p.session, '請回到自己的島上'); result.isleRestyled = I2.restyle(p, String(d.side || 'E'), String(d.kind || '')); break; } // v282 換橋
     case 'isleTravel': { C.ensure(!p.session, '請回到自己的島上'); result.isleTravel = I2.setTravel(p, String(d.side || 'E'), String(d.mode || 'walk')); break; }
