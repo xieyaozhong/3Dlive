@@ -33,6 +33,16 @@ export const RITES = {
   tale: { name: '說故事', desc: '長老說一段島上的傳說，大家圍著聽。', at: 20, v: [['說故事', '長老說起了島上的傳說，孩子們聽得忘了回家。'], ['皮影戲', '大家在布幕後面點了燈，用影子演出島上的傳說。'], ['布偶戲', '長老搬出布偶，演了一段島上的傳說。']] },
   wash: { name: '灑淨', desc: '把祭壇洗乾淨，也把自己洗乾淨。', at: 7, v: [['灑清水', '大家舀起清水，把祭壇洗得亮晶晶的。'], ['灑花瓣', '大家繞著祭壇灑花瓣，走過的地方都是香的。'], ['薰香', '大家拿著香爐繞祭壇走，煙慢慢飄到了天上。']] },
 };
+// v344 應事祭: what has just happened is answered with a rite of its own, on the evening of the same day. [rite, form, name, diary]
+export const ANSWERS = {
+  sick: ['hush', 1, '守夜燭', '有人生病了，大家輪流守著蠟燭，一直亮到天亮。'], hurt: ['feast', 2, '補湯會', '有人受了傷，大家燉了一鍋補湯，最大塊的肉留給他。'], birth: ['kite', 1, '報喜風箏', '島上多了一個孩子，大家放起鯉魚風箏，告訴全世界。'],
+  death: ['lantern', 1, '送別燈', '大家放了一盞天燈，看著它變成一顆星星。'], gone: ['chant', 1, '喚歸螺', '大家對著海吹了一整晚的海螺，希望走丟的人聽得見。'], storm: ['rope', 0, '補橋繩', '暴風雨過後，大家一起搓了新的繩子，把橋綁得更牢。'],
+  shark: ['mask', 2, '嚇鯊舞', '大家戴上鬼面在岸邊跳舞，想把鯊魚嚇走。'], fire: ['wash', 2, '謝火香', '火熄了以後，大家點了香，請火回去睡覺。'], harvest: ['mochi', 0, '謝田糕', '收成太好了，大家搗了米糕，第一塊埋回田裡。'], quarrel: ['feast', 1, '和解茶', '吵架的兩個人被拉到同一張桌子前，喝完茶就笑了。'],
+  yokai: ['drum', 1, '趕妖鼓', '大家對著山敲了一整晚的鼓，妖怪嫌吵，搬走了。'], famine: ['feast', 0, '分粥會', '米不多了，大家把粥分成一樣多的碗。'], sea: ['lantern', 0, '謝海燈', '落海的人平安回來了，大家放了水燈謝謝大海。'], lost: ['march', 1, '引路火', '大家舉著火把繞島一圈，讓迷路的人看得見家。'], fest: ['ring', 1, '餘興舞', '祭典結束了，可是誰也不想回家，又跳了一輪。'],
+};
+// Two beliefs that cannot stand each other, and two that get along.
+const FEUDS = { flame: ['tide', 'snow', 'spring'], tide: ['flame'], snow: ['flame'], spring: ['flame'], cat: ['shark'], shark: ['cat', 'hand'], wind: ['stone'], stone: ['wind'], box: ['tree', 'spore'], tree: ['box'], spore: ['box'], elder: ['sweet'], sweet: ['elder'], star: ['heart'], heart: ['star'], hand: ['shark'], grain: [], cradle: [] };
+const ALLIES = { tide: ['star', 'spring', 'shark'], star: ['tide', 'box'], tree: ['spring', 'spore', 'wind'], spring: ['tree', 'tide', 'grain'], grain: ['spring', 'flame', 'cradle'], flame: ['grain', 'sweet'], stone: ['heart', 'elder'], heart: ['stone', 'cradle'], elder: ['stone', 'cat'], cat: ['elder', 'sweet'], cradle: ['grain', 'heart', 'hand'], hand: ['cradle', 'wind'], wind: ['tree', 'hand'], spore: ['tree', 'snow'], snow: ['spore'], sweet: ['cat', 'flame'], shark: ['tide'], box: ['star'] };
 const said = (r, v) => (RITES[r].v[v] || RITES[r].v[0])[1];
 // core: island kinds that lean this way; ev: things that happen; likes: what they are glad to find on the altar.
 export const BELIEFS = {
@@ -86,7 +96,7 @@ const hourOf = t => Math.floor((t + TZ) % DAY / HOUR), dayOf = t => Math.floor((
 
 // Something happened on the island: it counts towards what they come to believe in, and it may become a legend.
 export function note(I, t, ev, who = '') {
-  const F = I.folk ||= { ev: {}, tales: [] }; F.ev ||= {}; F.ev[ev] = Math.min(60, (F.ev[ev] || 0) + 1);
+  const F = I.folk ||= { ev: {}, tales: [] }; (F.recent ||= []).push({ ev, who, t }); if (F.recent.length > 10) F.recent.shift(); F.ev ||= {}; F.ev[ev] = Math.min(60, (F.ev[ev] || 0) + 1);
   if (!has(LEGENDS, ev)) return;
   if (!F.k) { (F.tales ||= []).push({ ev, who, t }); if (F.tales.length > 6) F.tales.shift(); return; }
   F.dev = (F.dev || 0) + (ev === 'gift' ? 1 : 3); tell(I, t, ev, who);
@@ -115,7 +125,7 @@ function choose(I, taken, rnd) {
 // Begin: `log` writes to the island's diary, `taken` lists what the player's other islands believe in.
 export function begin(I, t, rnd, log, taken = [], head = 0, force) {
   const old = I.folk || {}, k = force && has(BELIEFS, force) ? force : choose(I, taken, rnd), B = BELIEFS[k], order = [...B.rites];
-  I.folk = { k, name: B.names[rnd.int(0, B.names.length)], dev: head, born: t, ev: old.ev || {}, myths: [], rites: [], customs: [], order, offers: 0 };
+  I.folk = { k, name: B.names[rnd.int(0, B.names.length)], dev: head, born: t, ev: old.ev || {}, recent: old.recent || [], myths: [], rites: [], customs: [], order, offers: 0 };
   for (const q of (old.tales || []).slice(-3)) { const m = tell(I, q.t, q.ev, q.who); if (m) m.told = t; }
   log('folk', '島上開始流傳一個說法：' + B.origin + '大家把那位叫做「' + I.folk.name + '」。');
   // An island that has been lived on for a while has long made up its mind about most things, except for one question.
@@ -156,6 +166,15 @@ export function hour(I, t, env) {
       env.log('folk', (big ? '今天是「' + F.name + '」的大祭。' : '') + said(r, v) + (g ? '獻上 ' + g + ' 信仰值。' : ''));
     }
   }
+  // What happened today is answered the same evening, once.
+  if (!F.now && before >= 1 && env.people >= 2 && h >= 16 && h <= 21) {
+    const e = (F.recent || []).slice().reverse().find(q => !q.done && t - q.t < 30 * HOUR && has(ANSWERS, q.ev) && !(F.recent.some(o => o.ev === q.ev && o.done && t - o.t < 3 * DAY)));
+    if (e && env.rnd.int(0, 100) < 45) { const [k, v, n, text] = ANSWERS[e.ev]; e.done = 1; F.now = { k, v, at: t, until: t + RITE_HOURS * HOUR, big: false, n, why: e.ev }; F.held = (F.held || 0) + 1; F.dev += 3; env.cheer(3); env.log('folk', '「' + n + '」：' + text); }
+    // Or they hold what they have learnt from the shrine island.
+    else if (!e && F.learnt?.length && h === 19 && d % 3 === hash(F.name + 'l') % 3 && F.lastLearnt !== d) { const q = F.learnt[Math.floor(d / 3) % F.learnt.length]; F.lastLearnt = d; F.now = { k: q.kind, v: hash(q.k) % RITES[q.kind].v.length, at: t, until: t + RITE_HOURS * HOUR, big: false, n: q.name }; F.held = (F.held || 0) + 1; F.dev += 3; env.cheer(3); env.log('folk', '大家照著神社島的樣子，辦了一場小小的「' + q.name + '」。'); }
+  }
+  // A great rite is heard across the water: some neighbours bring fruit, others close their windows.
+  if (F.now?.big && F.now.at === t) for (const o of env.others || []) { const G = o.I.folk; if (!G?.k) continue; if (FEUDS[F.k]?.includes(G.k)) { G.dev = Math.max(0, (G.dev || 0) - 2); G.feud = { k: F.k, t }; o.log('folk', '對岸「' + F.name + '」的大祭吵了一整天，' + G.name + '的信徒把窗戶都關上了。'); } else if (ALLIES[F.k]?.includes(G.k)) { G.dev = (G.dev || 0) + 2; F.dev += 2; o.log('folk', '聽說對岸在辦「' + F.name + '」的大祭，' + G.name + '的信徒送了一籃水果過去。'); } }
   const after = stageOf(F);
   if (after > (F.stage || 0)) {
     F.stage = (F.stage || 0) + 1; const s = F.stage;
@@ -176,11 +195,21 @@ export function view(I, now, day) {
   return { k: F.k, name: F.name, origin: B.origin, stage: F.stage || 0, stageName: STAGES[F.stage || 0], dev: Math.floor(F.dev || 0), from: NEED[s], next: NEED[s + 1] || 0, born: F.born, held: F.held || 0, offers: F.offers || 0, offered: F.offered === day, likes: B.likes,
     rites: (F.rites || []).map((r, i) => ({ k: r, name: RITES[r].name, desc: RITES[r].desc, at: RITES[r].at, every: EVERY[i] || 7, v: RITES[r].v.map(x => x[0]) })), customs: F.customs || [],
     myths: (F.myths || []).slice().reverse().map(m => ({ title: LEGENDS[m.ev][0], text: mythText(m, F.name), v: m.v, at: m.at })),
-    now: F.now && F.now.until > now ? { k: F.now.k, v: F.now.v || 0, until: F.now.until, big: !!F.now.big } : null,
+    now: F.now && F.now.until > now ? { k: F.now.k, v: F.now.v || 0, until: F.now.until, big: !!F.now.big, n: F.now.n || '', why: F.now.why || '' } : null, learnt: (F.learnt || []).map(q => q.name), feud: F.feud && now - F.feud.t < 3 * DAY && BELIEFS[F.feud.k] ? F.feud.k : '',
     ask: F.ask ? { kind: F.ask.kind, until: F.ask.until, opts: F.ask.opts.map(o => F.ask.kind === 'rite' ? { k: o, name: RITES[o].name, desc: RITES[o].desc } : { name: o }) } : null };
 }
 export const small = I => I.folk?.k ? { k: I.folk.k, name: I.folk.name, stage: I.folk.stage || 0 } : null;
 export function letter(I, isle) { const F = I.folk; return { title: '島上有了新的信仰', body: '島主好：\n\n' + BELIEFS[F.k].origin + '\n大家把那位叫做「' + F.name + '」，最近常常有人偷偷去拜。\n\n有空的話，來' + isle + '看看我們。\n\n島上的長老 敬上' }; }
-export function rewind(I, ms) { const F = I.folk; if (!F) return; for (const q of F.tales || []) q.t -= ms; for (const m of F.myths || []) { m.at -= ms; m.told -= ms; } if (F.born) F.born -= ms; if (F.now) { F.now.at -= ms; F.now.until -= ms; } if (F.ask) { F.ask.at -= ms; F.ask.until -= ms; } if (F.asked) F.asked -= ms; delete F.offered; delete F.last; }
+export function rewind(I, ms) { const F = I.folk; if (!F) return; for (const q of F.tales || []) q.t -= ms; for (const m of F.myths || []) { m.at -= ms; m.told -= ms; } if (F.born) F.born -= ms; if (F.now) { F.now.at -= ms; F.now.until -= ms; } if (F.ask) { F.ask.at -= ms; F.ask.until -= ms; } if (F.asked) F.asked -= ms; for (const q of F.recent || []) q.t -= ms; delete F.offered; delete F.last; }
 // v337 聯合儀式: taking part in one (joint.js) deepens the faith of an island that has one.
+// v344: a rite of the shrine island is heard of here. o: { k, name, kind, a (aspect), about, echo, teach, ex }.
+const SOLO = { fire: 'leap', dance: 'ring', table: 'feast', sky: 'lantern', gods: 'march', tug: 'rope', drums: 'drum', pole: 'pole' };
+export function heard(I, now, o, name) {
+  const F = I.folk; if (!F?.k) return null; let text = '', learnt = false; const kind = SOLO[o.kind] || o.kind;
+  if (o.k === 'sharkoff' && F.k === 'shark') { F.dev = Math.max(0, F.dev - 5); return { text: F.name + '的信徒聽說神社島在趕鯊魚，整天都不跟人說話。' }; }
+  if (o.k === 'sharkgod' && F.k === 'shark') { F.dev += 10; text = '神社島替' + F.name + '辦了一場祭典，信徒們感動得說不出話。'; }
+  if (o.teach && has(RITES, kind) && !(F.learnt || []).some(q => q.k === o.k)) { (F.learnt ||= []).push({ k: o.k, name: o.name, kind, t: now }); if (F.learnt.length > 6) F.learnt.shift(); F.dev += 6; learnt = true; text = '島民把神社島的「' + o.name + '」學回來了，以後也會照著辦。'; }
+  else if (o.echo) { F.dev += 4; text ||= '神社島辦「' + o.name + '」的時候，這邊也跟著一起，兩座島像是在對唱。'; }
+  return text ? { text, learnt } : null;
+}
 export function together(I) { const F = I.folk; if (!F?.k) return; F.dev = (F.dev || 0) + 6; F.shared = (F.shared || 0) + 1; }

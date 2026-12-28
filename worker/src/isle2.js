@@ -659,7 +659,7 @@ function byAltar(I, i) { const f = I.folk?.k ? I.cells.findIndex(a => a && a.o =
 function folkHour(p, I, t, rnd) {
   const ok = alive(I).filter(x => x.st === 'ok');
   if (!I.folk?.k) { if (alive(I).length >= FK.FOLK_MIN && t - (I.made || t) >= DAY && rnd.int(0, 100) < 7) folkBegin(p, I, t, rnd); return; }
-  FK.hour(I, t, { people: ok.length, rnd, log: folkLog(I, t), cheer: n => { for (const x of alive(I)) cheer(x, n); }, faith: n => { const g = Math.max(0, Math.min(n, faithRoom(p, t))); p.isleFaith.n += g; addFaith(p, g); return g; }, place: () => folkAltar(I) });
+  FK.hour(I, t, { people: ok.length, rnd, log: folkLog(I, t), cheer: n => { for (const x of alive(I)) cheer(x, n); }, faith: n => { const g = Math.max(0, Math.min(n, faithRoom(p, t))); p.isleFaith.n += g; addFaith(p, g); return g; }, place: () => folkAltar(I), others: isles(p).filter(o => o !== I).map(o => ({ I: o, log: folkLog(o, t) })) });
 }
 export function folkAnswer(p, side, pick, now) { const I = bySide(p, side); C.ensure(I, '那裡還沒有島'); const text = FK.answer(I, pick, folkLog(I, now), C.ensure); I.rev++; return { side, text }; }
 export function folkOffer(p, side, item, trait, now) {
@@ -668,6 +668,11 @@ export function folkOffer(p, side, item, trait, now) {
 }
 // v337 聯合儀式 (joint.js): what this island has from taking part.
 export function together(I, now, text) { log(I, now, 'folk', text); FK.together(I); for (const x of alive(I)) cheer(x, 5); I.rev++; }
+// v344 本島儀式 (rites.js): the shrine island has held a rite; those it was held for are glad, and the faithful have something to say.
+export function shrineRite(I, now, o) {
+  const r = FK.heard(I, now, o); if (o.about) { log(I, now, 'good', '神社島為大家辦了「' + o.name + '」，' + islandName(I) + '的人都覺得安心多了。'); for (const x of alive(I)) cheer(x, 8); } else for (const x of alive(I)) cheer(x, 2);
+  if (r?.text) log(I, now, 'folk', r.text); if (o.about || r?.text) I.rev++; return r;
+}
 export function folkLetters(p) { const L = p.folkMail || []; delete p.folkMail; return L; }
 
 function faithRoom(p, t) { const d = C.day(t); if (!p.isleFaith || p.isleFaith.day !== d) p.isleFaith = { day: d, n: 0 }; return dailyLimit(p) - p.isleFaith.n; }
