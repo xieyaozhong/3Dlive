@@ -885,7 +885,7 @@ export function linkView(p, now) {
     v: 2, side: I.side, type: I.type, name: islandName(I), rev: I.rev, M, MID, GAP, row: I.row,
     cells: I.cells.map(a => a ? [a.h, a.t, a.o || '', a.home || a.name || '', a.b || I.type] : 0),
     link: { seg: I.link.seg, ex: I.link.ex, uw: I.link.uw, linked: linked(I) },
-    fest: I.fest && I.fest.until > now ? I.fest.until : 0, folk: FK.small(I),
+    fest: I.fest && I.fest.until > now ? I.fest.until : 0, folk: FK.small(I), ...(travelWays(p, I).includes('boat') ? { boat: 1 } : {}), // (v357: there is a landing)
     people: I.people.filter(x => x.st !== 'gone' && x.st !== 'away').map(x => ({ id: x.id, kind: x.kind, st: x.st, home: x.home, stage: stage(x, now), mood: Math.round(Number.isFinite(x.mood) ? x.mood : 60) })),
     cats: (I.cats || []).map(c => ({ id: c.id, name: c.name, seed: c.seed })),
   }));
