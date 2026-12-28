@@ -6,9 +6,11 @@ import { makeIsland, items, allShrinesReachable } from '../src/core.js';
 const now = Date.UTC(2026, 9, 1);
 const auth = { uid: 'test-islander', provider: 'google.com' };
 const island = makeIsland(8271, 'forest');
+// Start with the player's 牌樓 so keepHouse does not issue a separate gift during a greeting.
+const startingInventory = { tree: 1, hanaro: 1 };
 
 function fixture(kind, roll = 0, extra = {}) {
-  let p = { uid: auth.uid, faith: 37, tickets: 0, lastAction: 0, friendIds: [], inventory: { tree: 1 },
+  let p = { uid: auth.uid, faith: 37, tickets: 0, lastAction: 0, friendIds: [], inventory: { ...startingInventory },
     revision: 1, island, terrainGift: 1, premiumGift: 1, grant153: 1, hanaGift: 1,
     yokai: { kind, id: 'visit', until: now + 3000 }, ...extra };
   const db = { get: () => structuredClone(p), put: value => { p = value; } };
@@ -26,7 +28,7 @@ for (const [kind, special] of [['kappa', 'kappaSpring'], ['tengu', 'tenguFan']])
       assert.equal(player.faith, 37);
       assert.equal(player.yokai, null);
       assert.equal(gift.met, 1);
-      const expected = { tree: 1 };
+      const expected = { ...startingInventory };
       if (roll < 15) assert.equal(gift.item, special);
       else if (roll < 65) assert.ok(items[gift.item] && !['kappaSpring', 'tenguFan'].includes(gift.item));
       else assert.equal(gift.item, null);
