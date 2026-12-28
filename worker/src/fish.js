@@ -26,6 +26,10 @@ export const FISH = {
 };
 // What is not a fish at all.
 export const ODD = { boot: ['舊靴子', 1], geta: ['單隻木屐', 1], drift: ['漂流木', 2], shell: ['貝殼', 3], bottle: ['瓶中信', 0], chest: ['小寶箱', 0] };
+// v356 the giants, once in a long while, only at sea. They are not for the basket: the shark and the whale go back to the water, and the
+// mermaid was never a catch. [name, chance at the shore, out at sea, size from, to in cm, faith, what the first one leaves, how it pulls]
+export const GIANTS = { goblin: ['哥布林鯊', 1.1, 1.8, 280, 520, 45, 'sharkJaw', 3.4], megalodon: ['巨齒鯊', .35, .9, 1200, 1900, 90, 'sharkJaw', 4.2], humpback: ['座頭鯨', .5, 1.1, 1100, 1700, 70, 'whaleFount', 3], blue: ['藍鯨', .2, .6, 2200, 3100, 110, 'whaleFount', 3.4], mermaid: ['美人魚', .9, 1.3, 0, 0, 60, 'mermaidHarp', 1.4] };
+const MAID = ['「哎呀，勾到我的頭髮了。」', '「原來是你在上面呀，我還以為是海草。」', '「今天的飯粒有點鹹，下次放甜一點的好嗎？」', '「我只是想看看，是誰每天坐在這裡。」', '「這顆給你，換你剛剛那首沒唱完的歌。」', '「不要告訴鯊魚你見過我，牠會吃醋。」'];
 // [name, price, how wide the zone is, how much luck, what it says]
 export const RODS = { bamboo: ['竹釣竿', 0, 1, 0, '釣具店送的第一根竿子'], kiri: ['桐木釣竿', 300, 1.14, .06, '輕，握久了也不累'], urushi: ['朱漆釣竿', 900, 1.28, .14, '彈性好，大魚也拉得住'], moon: ['月光釣竿', 2400, 1.42, .26, '夜裡會微微發亮'], dragon: ['龍鬚釣竿', 6000, 1.6, .42, '傳說裡的魚也認得它'] };
 // [name, price for ten, chances added to rare · very rare · legendary, how much sooner they bite, what it says]
@@ -46,20 +50,28 @@ export function pool(at) {
   return L;
 }
 export function chances(f, at) { const b = BAITS[f.bait.on], l = luckOf(f), night = f.bait.on === 'glow' && at.tod !== 'night' ? .4 : 1; return [22 + b[2][0] * night + l * 22, (at.w === 'd' ? 5 : 2.6) + b[2][1] * night + l * 7, .35 + b[2][2] * night + l * 1.1]; }
-const clean = a => ({ w: ['s', 'd', 'p'].includes(a?.w) ? a.w : 's', tod: ['day', 'night', 'dusk'].includes(a?.tod) ? a.tod : 'day', wx: ['wet', 'snow', 'fog'].includes(a?.wx) ? a.wx : '', season: ['spring', 'summer', 'autumn', 'winter'].includes(a?.season) ? a.season : '', isle: /^[a-z]{2,12}$/.test(a?.isle || '') ? a.isle : '' });
+const clean = a => ({ w: ['s', 'd', 'p'].includes(a?.w) ? a.w : 's', tod: ['day', 'night', 'dusk'].includes(a?.tod) ? a.tod : 'day', wx: ['wet', 'snow', 'fog'].includes(a?.wx) ? a.wx : '', season: ['spring', 'summer', 'autumn', 'winter'].includes(a?.season) ? a.season : '', isle: /^[a-z]{2,12}$/.test(a?.isle || '') ? a.isle : '', o: a?.o === 2 ? 2 : a?.o === 1 ? 1 : 0 });
 const pickW = (L, rnd) => { let n = rnd.int(0, 1000) / 1000 * L.reduce((s, x) => s + x[1], 0); for (const [k, w] of L) { n -= w; if (n < 0) return k; } return L[L.length - 1][0]; };
 const eaten = (f, b) => { if (b && b !== 'rice' && f.bait[b] > 0) f.bait[b]--; if (f.bait.on !== 'rice' && !(f.bait[f.bait.on] > 0)) f.bait.on = 'rice'; };
-function bite(p, f, at, now, rnd) {
+// How likely each of the giants is, in percent.
+export function giantChances(f, at) { if (at.w === 'p' || !at.o) return []; // (at.o: how much open water there is: 1 enough for a mermaid, 2 for all of them; a page that does not say gets none)
+  const m = 1 + luckOf(f) + (f.bait.on === 'gold' ? .7 : 0); return Object.entries(GIANTS).filter(([k]) => at.o === 2 || k === 'mermaid').map(([k, G]) => [k, G[at.w === 'd' ? 2 : 1] * m * (k === 'mermaid' && at.tod !== 'day' ? 2 : 1) * (k === 'mermaid' && at.wx === 'fog' ? 1.5 : 1)]); }
+function bite(p, f, at, now, rnd, force) { // (force: emulator tests only)
   if (f.bait.on !== 'rice' && !(f.bait[f.bait.on] > 0)) f.bait.on = 'rice';
   const L = pool(at), [r, e, g] = chances(f, at), n = rnd.int(0, 10000) / 100, odd = rnd.int(0, 1000);
+  let huge = ''; { let x = rnd.int(0, 100000) / 1000; for (const [k, c] of giantChances(f, at)) { x -= c; if (x < 0) { huge = k; break; } } }
+  if (GIANTS[force]) huge = force;
   let tier = n < g ? 3 : n < g + e ? 2 : n < g + e + r ? 1 : 0; while (tier && !L[tier].length) tier--;
-  let k, cm = 0; if (tier < 1 && odd < 95 || !L[tier].length) k = pickW([['boot', 3], ['geta', 2], ['drift', 3], ['shell', 4], ['bottle', 2.4], ['chest', 1.3]], rnd);
+  let k, cm = 0; if (huge) { k = huge; const G = GIANTS[k]; cm = G[4] ? Math.round(G[3] + (G[4] - G[3]) * (rnd.int(0, 1000) + rnd.int(0, 1000)) / 2000) : 0; } else if (tier < 1 && odd < 95 || !L[tier].length) k = pickW([['boot', 3], ['geta', 2], ['drift', 3], ['shell', 4], ['bottle', 2.4], ['chest', 1.3]], rnd);
   else { k = pickW(L[tier], rnd); const F = FISH[k], u = (rnd.int(0, 1000) + rnd.int(0, 1000) + rnd.int(0, 1000)) / 3000, z = Math.min(1, u * 1.02 + luckOf(f) * .12); cm = Math.round((F[6] + (F[7] - F[6]) * z) * 10) / 10; }
+  if (!huge && FISH[force]) { k = force; cm = FISH[k][7]; }
   const id = (now % 1e10).toString(36) + rnd.int(0, 1296).toString(36);
-  f.cast = { id, k, cm, t: now, at, b: f.bait.on };
-  // The page is only told how it feels on the line.
-  return { id, wait: Math.round((2600 + rnd.int(0, 6200)) * BAITS[f.bait.on][3]), pull: ODD[k] ? 0 : FISH[k][1] + 1, big: cm ? Math.round(100 * (cm - FISH[k][6]) / (FISH[k][7] - FISH[k][6])) : 0 };
+  const G = GIANTS[k], wait = Math.round((2600 + rnd.int(0, 6200)) * BAITS[f.bait.on][3]), F = FISH[k];
+  const line = { id, wait, pull: G ? G[7] : F ? F[1] + 1 : 0, big: F && cm ? Math.round(100 * (cm - F[6]) / (F[7] - F[6])) : 0, k, cm }; // (k, cm: its shadow is seen as soon as it bites)
+  f.cast = { id, k, cm, t: now, at, b: f.bait.on, wait }; return line;
 }
+// The same line again for somebody who lets go before it could have bitten: nobody can look through the sea for a better one.
+function again(f, at, now) { const c = f.cast; if (!c || now - c.t >= STAY || !c.wait || now - c.t > c.wait + 300 || JSON.stringify(c.at) !== JSON.stringify(at)) return null; const G = GIANTS[c.k], F = FISH[c.k]; c.t = now; return { id: c.id, wait: c.wait, pull: G ? G[7] : F ? F[1] + 1 : 0, big: F && c.cm ? Math.round(100 * (c.cm - F[6]) / (F[7] - F[6])) : 0, k: c.k, cm: c.cm }; }
 export function worth(k, cm) { if (ODD[k]) return ODD[k][1]; const F = FISH[k]; return Math.max(1, Math.round(F[8] * (.7 + .75 * (cm - F[6]) / (F[7] - F[6])))); }
 const LETTERS = ['「撿到這封信的人，希望你今天吃得很飽。」', '「我住在很小的島上，晚上有很多星星。你那邊呢？」', '「如果你也在釣魚，我們就是同一片海的朋友。」', '「對不起，那天是我把你的風箏弄丟的。」', '「請替我跟海龜說生日快樂。」', '「這瓶子漂了三年。你好，三年前的我說。」'];
 // d.do = home · cast · land · lose · rod · bait · wear · sell · swap · gift
@@ -70,14 +82,19 @@ export function act(p, d, now, rnd) {
     case 'home': break;
     case 'cast': case 'land': {
       if (d.do === 'land') {
-        const c = f.cast; C.ensure(c && c.id === d.id, '魚線斷了，再拋一次吧'); C.ensure(now - c.t >= QUICK, '收得太快了，魚還沒咬穩'); C.ensure(now - c.t < STAY, '等太久，魚已經游走了'); f.cast = null; f.n++; t.fish = (t.fish || 0) + 1; eaten(f, c.b); const k = c.k, v = worth(k, c.cm), r = out.got = { k, cm: c.cm, v };
-        if (k === 'bottle') { r.text = LETTERS[rnd.int(0, LETTERS.length)]; r.faith = 5 + rnd.int(0, 11); faith(r.faith); }
+        const c = f.cast; C.ensure(c && c.id === d.id, '魚線斷了，再拋一次吧'); C.ensure(now - c.t >= QUICK, '收得太快了，魚還沒咬穩'); C.ensure(now - c.t < STAY, '等太久，魚已經游走了'); f.cast = null; f.n++; t.fish = (t.fish || 0) + 1; eaten(f, c.b); const k = c.k, G = GIANTS[k], v = G ? 0 : worth(k, c.cm), r = out.got = { k, cm: c.cm, v };
+        if (G) {
+          const g = f.giant ||= {}, x = g[k], y = g[k] ||= { n: 0, max: 0, t: now }; y.n++; if (x && c.cm > y.max && c.cm) r.best = true; y.max = Math.max(y.max, c.cm || 0); r.giant = true; r.faith = G[5] + rnd.int(0, 21); faith(r.faith); t.giants = Object.keys(g).length;
+          if (!x) { r.new = true; r.bonus = 100; faith(100); } if (!(f.keep ||= []).includes(G[6])) { f.keep.push(G[6]); r.item = G[6]; give(G[6]); } else if (rnd.int(0, 100) < 22) { p.tickets = (p.tickets || 0) + 1; r.ticket = 1; }
+          if (k === 'mermaid') { r.text = MAID[rnd.int(0, MAID.length)]; if (!r.item && rnd.int(0, 100) < 25) { r.item = 'mermaidPearl'; give('mermaidPearl'); } }
+        }
+        else if (k === 'bottle') { r.text = LETTERS[rnd.int(0, LETTERS.length)]; r.faith = 5 + rnd.int(0, 11); faith(r.faith); }
         else if (k === 'chest') { if (rnd.int(0, 100) < 55) { r.faith = 25 + rnd.int(0, 46); faith(r.faith); } else { const L = C.pools[rnd.int(0, 100) < 70 ? 0 : 1].items.filter(q => Object.hasOwn(C.items, q) && !['raise', 'path', 'grass', 'water'].includes(q)); r.item = L[rnd.int(0, L.length)]; give(r.item); } }
         else { if (count(f) >= BAG) { r.full = true; faith(v); r.faith = v; } else { const b = f.bag[k] ||= { n: 0, v: 0 }; b.n++; b.v += v; } if (FISH[k]) { const x = f.dex[k], y = f.dex[k] ||= { n: 0, max: 0, t: now }; y.n++; if (!x) { r.new = true; r.bonus = NEW_BONUS[FISH[k][1]]; faith(r.bonus); if (FISH[k][1] === 3) t.fishKing = (t.fishKing || 0) + 1; t.fishKinds = Object.keys(f.dex).length; } else if (c.cm > y.max && y.n > 2) r.best = true; y.max = Math.max(y.max, c.cm); } }
         if (!d.more) break;
       }
-      if (d.do === 'cast' && d.lost && f.cast) eaten(f, f.cast.b);
-      out.line = bite(p, f, clean(d.at), now, rnd); break;
+      const at = clean(d.at), same = d.do === 'cast' ? again(f, at, now) : null; if (d.do === 'cast' && !same && f.cast && now - f.cast.t < STAY) eaten(f, f.cast.b); // (whatever has had time to bite has eaten the bait)
+      out.line = (d._testFish ? null : same) || bite(p, f, at, now, rnd, d._testFish); break;
     }
     case 'lose': if (f.cast) eaten(f, f.cast.b); f.cast = null; break;
     case 'rod': { const R = RODS[d.k]; C.ensure(R && Object.hasOwn(RODS, d.k), '沒有這根釣竿'); if (!f.rods.includes(d.k)) { C.ensure(p.faith >= R[1], '信仰值不足'); p.faith -= R[1]; f.rods.push(d.k); out.bought = d.k; } f.rod = d.k; f.cast = null; break; }
@@ -99,7 +116,7 @@ export function act(p, d, now, rnd) {
 }
 // The fish the shop is short of today: the same all day, a different one for everybody.
 export function wanted(p, day) { const L = Object.keys(FISH).filter(k => FISH[k][1] < 2 && !FISH[k][9] && !FISH[k][5]); let h = 7; for (const c of p.uid + day) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0; return L[h % L.length]; }
-export function view(p, now) { const f = state(p), day = C.day(now); return { faith: p.faith || 0, rod: f.rod, rods: f.rods, bait: f.bait, bag: f.bag, count: count(f), cap: BAG, dex: f.dex, got: f.got, n: f.n, want: wanted(p, day), sold: f.day?.d === day ? f.day.sold : 0, full: FULL_PRICE }; }
+export function view(p, now) { const f = state(p), day = C.day(now); return { faith: p.faith || 0, rod: f.rod, rods: f.rods, bait: f.bait, bag: f.bag, count: count(f), cap: BAG, dex: f.dex, giant: f.giant || {}, got: f.got, n: f.n, want: wanted(p, day), sold: f.day?.d === day ? f.day.sold : 0, full: FULL_PRICE }; }
 // What somebody on the same island may see: which way the line goes, and the fish that is being held up.
-export const seen = d => d && typeof d === 'object' && Number.isFinite(d.a) ? { a: Math.round(Math.max(-7, Math.min(7, d.a)) * 100) / 100, w: ['s', 'd', 'p'].includes(d.w) ? d.w : 's', r: Object.hasOwn(RODS, String(d.r)) ? String(d.r) : 'bamboo', k: Object.hasOwn(FISH, String(d.k)) || Object.hasOwn(ODD, String(d.k)) ? String(d.k) : '' } : null;
+export const seen = d => d && typeof d === 'object' && Number.isFinite(d.a) ? { a: Math.round(Math.max(-7, Math.min(7, d.a)) * 100) / 100, w: ['s', 'd', 'p'].includes(d.w) ? d.w : 's', r: Object.hasOwn(RODS, String(d.r)) ? String(d.r) : 'bamboo', k: [FISH, ODD, GIANTS].some(T => Object.hasOwn(T, String(d.k))) ? String(d.k) : '' } : null;
 export const rules = { FISH, ODD, RODS, BAITS, SWAPS, DEX_GIFTS, TIERS };
