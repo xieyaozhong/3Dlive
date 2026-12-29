@@ -195,7 +195,7 @@ export const SETS = [
   { id: 'xmas', name: '聖誕套裝', items: ['w_hat_santa', 'w_body_xsweater', 'w_hand_candycane'], effect: { host: 5 }, desc: '好友來你的神社參拜時，你多得 5 信仰值' },
 ];
 // Share of each draw tier that is clothing instead of a block, and the faith a duplicate turns into.
-export const WEAR_CHANCE = [0.2, 0.28, 0.36];
+export const WEAR_CHANCE = [0.3, 0.28, 0.36]; // (v368: a third fewer everyday draws, but as many clothes as before)
 export const DUP_REFUND = [3, 8, 20];
 const POOLS = [0, 1, 2].map(t => Object.keys(WEAR).filter(k => WEAR[k].tier === t && !WEAR[k].event));
 export const isWear = k => Object.hasOwn(WEAR, k);

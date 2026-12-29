@@ -65,7 +65,7 @@ export function parley(p, id, now, rnd, calamity, force = '') {
     if (kind === 'curse') { const who = calamity(); if (who) out = { ok: false, kind, who }; else kind = 'faith'; }
     if (kind === 'block') {
       // Ordinary blocks only: never a deity's gift, and never something that is not a block.
-      const have = Object.entries(p.inventory || {}).filter(([k, n]) => n > 0 && Object.hasOwn(C.items, k) && !k.startsWith('gift') && !k.startsWith('kami'));
+      const have = Object.entries(p.inventory || {}).filter(([k, n]) => n > 0 && Object.hasOwn(C.items, k) && !k.startsWith('gift') && !k.startsWith('kami') && !C.KEPT.has(k));
       if (have.length) {
         const [k, n] = have[rnd.int(0, have.length)], take = Math.min(n, rnd.int(0, 100) < 35 ? 2 : 1);
         p.inventory = { ...p.inventory, [k]: n - take }; out = { ok: false, kind, item: k, count: take };

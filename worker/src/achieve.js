@@ -2,6 +2,7 @@
 // collection book, clothes, staff, islands, days signed in, crowns), so long-time players start with credit.
 // Each achievement pays faith once when claimed, and unlocks a title the player can wear in friends' lists.
 import * as C from './core.js';
+import * as MY from './myth.js';
 
 export const CATS = { worship: '參拜', friends: '交友', collect: '收藏', island: '島嶼', fair: '廟口與節慶' };
 // [id, category, name, what to do, counter, need, title, faith]
@@ -24,6 +25,10 @@ const LIST = [
   ['crown1', 'friends', '週冠', '拿下一次好友供台週冠', 'crowns', 1, '週冠得主', 150],
   ['draw10', 'collect', '試試手氣', '抽取 10 次', 'draw', 10, '試手氣', 30],
   ['draw100', 'collect', '抽獎達人', '抽取 100 次', 'draw', 100, '抽獎達人', 150],
+  ['tale1', 'collect', '從前從前', '收藏一個傳說的老故事', 'tales', 1, '說書人', 120],
+  ['tale8', 'collect', '說不完的故事', '八個老故事全部收集', 'tales', 8, '故事大王', 800],
+  ['myth1', 'collect', '聖獸降臨', '遇見一隻神話聖獸', 'myths', 1, '聖獸之友', 300],
+  ['myth5', 'collect', '五聖獸齊聚', '五聖獸全部收集', 'myths', 5, '五聖獸之主', 2000],
   ['dex100', 'collect', '收藏家', '圖鑑收集 100 項', 'dex', 100, '收藏家', 120],
   ['dex300', 'collect', '博物學者', '圖鑑收集 300 項', 'dex', 300, '博物學者', 300],
   ['wear30', 'collect', '衣櫥滿滿', '擁有 30 件衣飾', 'wear', 30, '時尚島主', 80],
@@ -74,6 +79,8 @@ function have(p, key) {
     case 'sign': return Math.max(t.signBest || 0, p.signTotal || 0);
     case 'spirits': return (p.spiritSeen || []).length;
     case 'mermaid': return p.mermaidSongs || 0;
+    case 'tales': return MY.owned(p, C.pools[4].items).size;
+    case 'myths': return MY.owned(p).size;
     case 'swingKinds': return (p.swing?.k || []).length;
     default: return t[key] || 0;
   }

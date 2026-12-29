@@ -33,11 +33,12 @@ import * as FI from './fish.js';
 import * as PO from './post.js';
 import * as SG from './swing.js';
 import * as NM from './names.js';
+import * as MY from './myth.js';
 import { homeKind, homeNames } from './homecores.js';
 // v355: what the shrine island goes by.
 const CHART = homeNames(), homeName = (p, now) => p.island ? NM.home(p, now, SV.RITES, CHART[homeKind(p.island)]?.isle || '神社島') : false;
-// A blessing won from a visiting deity adds to whatever the wardrobe set gives.
-const FX = (p, now) => G.effects(p, now, W.effects(p));
+// A blessing won from a visiting deity adds to whatever the wardrobe set gives; so do the holy beasts that live on the island.
+const FX = (p, now) => MY.effects(p, G.effects(p, now, W.effects(p)));
 // v281: which portraits of each role the player has ever had on staff; those count as unlocked in the portrait codex.
 function seenLooks(p) {
   if (!p.island) return false; let changed = false; const seen = { ...(p.staffSeen || {}) };
@@ -105,7 +106,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now), ...HC.view(p, now), ...LK.view(p, now), ...JT.view(p, now), ...SV.view(p, now), ...HT.view(p, now),
-    popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, shrineSwap: p.island ? C.replaceInfo(p.island, new Set(Object.keys(L.ledger(p).shrines).map(Number))) : null, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
+    popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, shrineSwap: p.island ? C.replaceInfo(p.island, new Set(Object.keys(L.ledger(p).shrines).map(Number))) : null, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, ...MY.view(p), drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
     eventNext: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme, from: ev.from, show: ev.show, fresh: ev.fresh })(C.nextEvent(now)),
@@ -424,11 +425,12 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(action === 'draw' || ev, '限定活動已經結束');
       C.ensure(p.island && p.faith >= cost, '需要 ' + cost + ' 信仰值');
       if (free) { p.freeDrawDay = C.day(now); result.freeDraw = true; }
-      const random = () => rnd.int(0, 1000000) / 1000000, list = [], extraPity = new Set();
+      const random = () => rnd.int(0, 1000000) / 1000000, list = [], extraPity = new Set(), beasts = MY.owned(p); if (!ev) p.mythPity = MY.count(p);
       for (let k = 0; k < n; k++) {
-        const guard = n === 10 && k === n - 1 && list.every(r => r.rarity === '普通'), pity = !ev && (p.pity || 0) >= C.PITY - 1;
-        const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard, pity);
-        if (!ev) { p.pity = x.rarity === '超級稀有' ? 0 : (p.pity || 0) + 1; if (pity) extraPity.add(k); }
+        const guard = n === 10 && k === n - 1 && list.every(r => C.LOW.has(r.rarity)), sure = !ev && MY.sure(p), pity = !ev && (p.pity || 0) >= C.PITY - 1;
+        const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard, pity, sure, beasts);
+        if (!ev) { p.pity = C.TOP.has(x.rarity) ? 0 : (p.pity || 0) + 1; p.mythPity = x.rarity === '神話' ? 0 : p.mythPity + 1; if (pity || sure) extraPity.add(k); }
+        if (x.rarity === '神話') beasts.add(x.item);
         p.drawTotal = (p.drawTotal || 0) + 1;
         p.inventory = x.inventory; if (x.shards) p.shards = x.shards;
         const got = x.kind === 'wear' ? W.gain(p, x.item) : null; // duplicates of clothes turn into faith
@@ -594,6 +596,7 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(p.island, '請先生成島嶼');
       const before = p.island.tiles, x = C.place(p.island, p.inventory, d.tool, d.i, d.dir);
       p.island = x.island; p.inventory = x.inventory; p.revision++; invalidateSession(p);
+      if (d.tool === 'erase') { const back = MY.keep(p, [before[d.i]]); if (back.length) result.keptBack = back; }
       if (d.tool !== 'erase') { L.recordPlacement(p, before, d.tool, [d.i]); Q.progress(p, 'place', 1, { item: d.tool }); }
       break;
     }
@@ -875,6 +878,7 @@ export function handle(db, auth, d, now, rnd) {
       if (roles.size < 2 && C.freeShrine(isl) >= 0) {
         result.bonusStaff = C.addStaff(isl, rollStaff(staffPool(kind, roles), rnd), seed(), now);
       }
+      { const back = MY.keep(p, old.tiles); if (back.length) result.keptBack = back; }
       p.island = isl; p[field]--; p.revision++; invalidateSession(p); L.resetLedger(p); if (p.homeCore) result.homeCoreBack = HC.remove(p);
       p.dressPlan = kind === 'gold' ? C.goldDressPlan(isl) : null;
       const main = isl.tiles.find(a => a.o === 'shrine');
