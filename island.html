@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="362"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="363"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -54,7 +54,7 @@
    const r=await fetch(String(cfg.api).replace(/\/+$/,'')+'/game',{method:'POST',signal:c.signal,body:JSON.stringify({action:'bootstrap',home:1,client:rel,idToken:token})});if(!r.ok)return null;const v=await r.json();return v?.player?{uid:me.uid,data:v}:null}
   catch(e){return null}finally{clearTimeout(timer)}})()})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=362"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=363"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #95bfa052;background:linear-gradient(165deg,#33594f,#203d37);border-radius:11px;padding:9px 11px;box-shadow:inset 0 1px #fff2,0 2px 3px #06161138;color:#f6f2df;transition:filter .14s,border-color .14s,box-shadow .14s; -webkit-tap-highlight-color:transparent}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.6;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -1010,7 +1010,13 @@ body.rps #visitHUD,body.rps #joy{visibility:hidden}
 .fd-page .fd-hint{color:#ffe6af;line-height:1.6}
 @media(max-width:520px){.fd-book .fd-tabs button{font-size:12.5px;min-height:44px}}
 @media(max-height:490px) and (min-width:570px){.fd-media .fd-square{max-width:min(56dvh,100%)}}
-#fishBar .fd-catch-link{position:relative;width:100%}
+#fishBar .fd-catch-link{position:relative;width:100%;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--fc),0 4px 14px #102b2830}
+#fishBar .fd-catch-link .fd-square{aspect-ratio:1;max-width:104px}
+#fishBar .fd-catch-link .fd-image{border-radius:inherit}
+@media(prefers-reduced-motion:no-preference){
+ #fishBar .fd-catch-link::before{content:'';position:absolute;z-index:1;inset:0;background:linear-gradient(110deg,transparent 32%,#fffdeb69,transparent 68%);transform:translateX(-105%);pointer-events:none;animation:fd-lustre .9s .63s ease-out}
+ @keyframes fd-lustre{to{transform:translateX(105%)}}
+}
 #fishBar .fd-catch-link::after{content:'↗';display:grid;place-items:center;color:#ffefbf;background:#153432e0;border:1px solid #ffe6a68f;border-radius:50%;font-size:14px;width:21px;height:21px;position:absolute;bottom:3px;right:3px}
 .fd-book .fd-result{position:sticky;z-index:2;top:var(--fd-head,51px);background:#112e32;min-height:40px}
 .fd-result .fd-reset{margin-left:auto}
@@ -1809,8 +1815,8 @@ body{grid-template-columns:minmax(0,1fr)}#stats{overflow:hidden;text-overflow:el
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=362">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v362</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=363">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v363</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="mm-pane" role="tabpanel" data-pane="go"><h4>今天</h4><div class="mm-grid"><button id="todayMenu" data-mm-tile="sun">今日</button><button id="commMenu" data-mm-tile="ema">島民委託</button><button id="svcMenu" data-mm-tile="mmRite">神務</button><button id="storyMenu" data-mm-tile="book">主神物語</button><button id="festMenu" data-mm-tile="redLantern" hidden>節慶與節氣</button></div><h4>島與朋友</h4><div class="mm-grid"><button id="isleMenu" data-mm-tile="isle">島嶼群</button><button id="friendsMenu" data-mm-tile="friends">好友神社</button><button id="rankMenu" data-mm-tile="offering">好友供台</button><button id="clubMenu" data-mm-tile="chochin">結社</button><button id="hanaMenu" data-mm-tile="hanaro">牌樓</button><button id="fishMenu" data-mm-tile="fiRod">釣魚</button><button id="postMenu" data-mm-tile="fiPost">郵局</button><button id="heartMenu" data-mm-tile="mmHeart">島民的心事</button></div><h4>圖鑑</h4><div class="mm-grid"><button id="dexMenu" data-mm-tile="stamp">收藏圖鑑</button><button id="achMenu" data-mm-tile="mmMedal">成就與稱號</button><button id="shrineBook" data-mm-tile="torii">神社圖鑑</button><button id="kamiBook" data-mm-tile="mmKami">神明顯現錄</button><button id="animalBook" data-mm-tile="rabbit">島上生靈</button><button id="marineBook" data-mm-tile="mmFish">海洋生靈</button><button id="fishBookMenu" data-mm-tile="fiFish">魚圖鑑</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="look" hidden><h4>天氣<span id="weatherStatus"></span></h4><div id="weatherControls"><div class="mm-sky" id="mmSky"></div><select id="weatherSelect" aria-label="島嶼天氣" hidden><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><h4>鏡頭</h4><div class="mm-pills"><button id="fit">重設取景</button><button id="shot">截圖</button><button id="record">錄影</button><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button></div><h4>特效</h4><div class="mm-list two"><button id="skyFx" data-mm-sw="sun" aria-pressed="true">天空特效</button><button id="seaFx" data-mm-sw="water" aria-pressed="true">海面特效</button><button id="fallFx" data-mm-sw="mmFall" aria-pressed="true">瀑布特效</button><button id="kamiQuality" data-mm-sw="mmSpark" aria-pressed="true">神影細節</button></div><h4>島上看得到</h4><div class="mm-list two"><button id="animalToggle" data-mm-sw="rabbit" aria-pressed="true">小動物</button><button id="marineToggle" data-mm-sw="mmFish" aria-pressed="true">海洋生態</button><button id="fireflyToggle" data-mm-sw="firefly" aria-pressed="true">螢火蟲</button><button id="kamiToggle" data-mm-sw="mmKami" aria-pressed="true">神明顯現</button></div><h4>觀看方式</h4><div class="mm-list"><button id="powerSave" data-mm-sw="mmPower" data-note="畫面每秒 30 格，比較不耗電" aria-pressed="false">省電模式</button><button id="immerseToggle" data-mm-sw="view" data-note="一陣子沒動作，選單會自己收起來" aria-pressed="true">沉浸模式</button><button id="caveView" data-mm-sw="cave" data-note="移開洞頂，看得到洞裡" aria-pressed="false">洞窟剖視</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="sound" hidden><div id="musicSettings"><div class="mm-card"><button type="button" id="mmMusic" data-mm-sw="music" aria-pressed="false">配樂</button><span id="musicTitle" role="status">原創島嶼配樂</span><label for="musicVolume">音量<output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"></div><div class="mm-card"><button id="weatherSound" data-mm-sw="sound" aria-pressed="true">環境音效</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span><label for="weatherVolume">音量<output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"></div><button id="musicRetry" type="button">沒有聲音？重新啟用</button></div></div>
@@ -21865,7 +21871,7 @@ function gameStart(I,k,a,b,o={}){const D=GAME[k];if(!D||linkRendering||a===b||!g
  gameRigs.push(R);return R}
 function gameProp(R,m,at){if(at)m.position.set(...at);world.add(m);R.props.push(m);return m}
 function gameLeave(a){if(!a.game)return;a.sm=null;{const b=meetAv(a)?.body;if(b&&!a.staff)b.position.z=0}if(a.staff){a.game=null;if(a.staff.duo===a)meetFree(a);return}a.game=null;a.at0=null;const f=a.fig,av=f.userData.av||a.W?.av;f.rotation.x=f.rotation.z=0;if(av){av.body.rotation.set(0,0,0);av.eyes&&(av.eyes.scale.y=1);if(av.grip)av.grip.visible=!a.loot}if(a.W){if(a.mode==='game')playDone(a);return}if(a.mode==='scene')return;visitDrop(a);a.mode='return';a.seg=null;a.path=a.back||[isleCellPos(a.I,a.home)];a.back=null}
-function gameEnd(R){if(R.fish){bigEnd(R);shadeOff(R)}for(const m of R.props)m.removeFromParent();R.props=[];const i=gameRigs.indexOf(R);if(i>=0)gameRigs.splice(i,1);for(const a of R.who)if(a.game===R)gameLeave(a)}
+function gameEnd(R){if(R.fish){bigEnd(R);shadeOff(R);catchDispose(R)}for(const m of R.props)m.removeFromParent();R.props=[];const i=gameRigs.indexOf(R);if(i>=0)gameRigs.splice(i,1);for(const a of R.who)if(a.game===R)gameLeave(a)}
 function gameTick(t,dt){for(const R of [...gameRigs]){const live=R.who.every(a=>a.game===R&&(a.W?a.W.play===a&&a.mode==='game':a.staff?a.staff.duo===a&&residentActors.includes(a.staff)&&!kamiPossesses(a.staff):isleActors.includes(a)));if(!live||visitor&&!R.pal){gameEnd(R);if(rpsGame?.R===R)rpsShut();if(meetGame?.R===R)meetShut();continue}
   if(R.phase==='come'){R.wait+=dt;if(R.who.every(a=>a.mode==='game')){R.phase='act';R.t=0;R.fish?fishBegin(R):MEET[R.k]||CROWD[R.k]?(R.meet=true,meetSet(R)):gameSet(R)}else if(R.wait>40)gameEnd(R);continue}
   R.t+=dt;if(R.fish)fishBeat(R,t,dt);else if(R.meet)meetBeat(R,t,dt);else if(!R.you)gameBeat(R,t,dt);if(R.t>R.end)R.meet&&R.you?meetOver(R):gameEnd(R)}
@@ -22439,9 +22445,322 @@ function fishSpots(p){
  return out}
 function fishBest(p,x,z,yaw){let b=null,bd=1e9;for(const q of fishSpots(p)){const a=Math.atan2(q.dx,q.dz)-yaw,c=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));if(c<bd){bd=c;b=q}}return b&&{...b,th:Math.atan2(b.dx,b.dz)}}
 const fishHere=()=>{const W=walkW,p=W?.pad;return p&&!W.play&&!W.ride&&!W.act&&!W.rail&&!afNow()?fishBest(p,0,0,W.yaw-(playLink(p.set)?.L?.rot||0)):null};
-// ---- the figure of a fish: its picture, puffed up on both sides
+// Fish in hand and on the line share the book's watercolor plates.
+// Each entry uses the plate cell's 150 × 100 coordinates: contour | eye x y radius / feelers ...
+const CATCH_PROFILES={
+aji:'9 30 33 43 44 42 60 33 70 22 81 27 70 30 86 28 91 27 86 19 99 23 105 28 119 31 136 39 140 44 134 50 120 57 108 60 95 71 99 64 91 68 97 60 79 61 64 69 67 61 53 56 39 50 33 50 11 69 22 48|128 43 4',
+iwashi:'8 32 29 42 53 38 74 34 74 24 90 31 106 32 127 36 141 42 135 47 128 50 117 52 110 59 111 54 86 56 75 64 76 56 52 54 43 59 41 55 35 51 29 50 9 61 20 47|132 42 3',
+saba:'6 33 26 45 36 44 56 34 55 26 66 32 79 30 89 21 101 30 117 33 141 42 146 45 140 50 123 59 108 61 96 70 96 62 72 62 45 57 30 51 26 51 8 68 16 49|133 44 3',
+kisu:'10 32 32 41 40 41 73 27 80 33 90 33 91 23 105 33 121 36 145 45 144 48 111 53 96 61 99 55 74 56 61 62 39 53 33 51 10 59 11 45|130 42 2',
+sanma:'6 33 17 41 40 38 49 35 49 29 59 33 91 33 117 35 131 38 147 40 125 45 115 47 107 51 108 47 70 50 66 54 65 50 54 50 44 54 45 48 18 44 7 53 11 42|132 40 2',
+kasago:'13 24 23 27 36 37 46 37 35 32 36 22 46 15 52 17 63 23 68 27 62 18 73 22 71 15 80 19 79 11 88 16 85 7 96 16 95 9 101 18 103 15 106 23 118 29 130 31 143 42 138 47 143 48 135 54 124 59 110 61 104 70 106 62 93 71 90 68 71 78 71 68 78 62 61 59 43 68 37 68 37 58 48 54 35 50 13 60 10 45|125 37 4',
+karei:'14 28 26 32 34 39 40 39 36 35 42 27 58 11 72 5 92 9 109 16 125 28 132 33 139 43 121 59 112 68 113 63 94 77 70 79 51 72 37 59 40 50 33 51 19 60 12 62 8 50 9 39|127 44 3',
+bora:'5 25 18 28 31 37 44 36 44 25 62 30 78 29 81 18 96 29 118 31 136 37 145 42 142 47 120 54 103 57 90 66 90 59 63 57 45 62 43 55 39 50 31 50 9 62 15 44|137 42 3',
+sayori:'7 32 22 40 30 39 43 31 49 35 72 32 105 32 117 34 130 37 147 37 128 40 108 45 88 47 70 47 61 53 62 47 50 46 39 53 32 48 21 45 7 54 13 42|117 38 2',
+fugu:'23 26 41 36 49 34 44 29 45 20 54 12 63 20 65 24 78 20 92 19 104 24 116 34 119 40 116 43 119 45 114 59 104 69 89 75 73 74 56 64 49 68 43 61 43 54 50 52 40 49 24 57 19 50 19 36|101 36 5',
+tako:'7 44 13 39 19 38 32 46 49 47 50 43 39 37 36 30 41 22 56 14 66 14 77 18 88 20 95 30 103 36 115 40 130 40 134 32 128 27 116 27 106 30 99 23 103 17 108 21 104 23 111 26 124 22 132 24 137 32 134 42 122 49 107 47 115 54 127 60 137 58 137 53 133 55 132 52 137 49 142 54 139 62 130 65 118 63 97 53 109 63 112 71 107 79 101 80 96 76 101 71 100 76 105 74 106 68 94 58 92 67 83 74 67 74 56 69 48 70 46 81 54 86 60 83 56 79 61 78 63 83 58 88 48 88 41 81 42 70 53 65 70 67 80 65 84 56 81 51 67 59 50 58 42 54 32 58 30 68 37 71 33 75 27 72 25 65 11 66 9 72 15 71 13 76 8 75 7 68 12 62 25 60 40 50 28 51 16 42 10 47 11 52 16 51 13 56 7 52|81 29 3/40 48 26 36 34 15 27 13 21 20/90 31 106 36 103 21',
+ika:'5 35 14 33 28 18 40 12 48 27 74 31 91 34 98 38 114 39 134 30 119 41 103 43 131 42 108 47 134 57 107 53 126 69 101 56 110 72 93 52 84 53 76 50 68 52 48 50 29 63 22 55 14 39|86 45 4/95 41 111 35 129 22 135 22/96 45 127 43 143 36/96 47 134 51 141 58/96 51 122 61 137 78/93 50 111 66 111 82/91 50 101 68 98 77 93 80',
+kani:'47 36 64 28 66 24 69 29 76 28 81 29 84 24 87 30 102 37 115 31 107 25 88 14 104 16 118 21 126 29 125 35 111 43 125 41 133 32 129 42 115 47 137 56 139 69 135 61 121 52 109 52 126 63 124 79 120 65 101 56 111 68 109 82 104 86 105 68 91 61 74 64 59 61 46 66 40 77 42 88 36 78 37 69 47 60 36 58 21 66 17 80 16 68 20 61 35 53 18 56 7 62 6 73 5 60 11 54 28 46 20 38 30 43 48 47 31 39 28 30 32 22 48 14 65 12 52 17 68 16 63 20 46 21 35 28 33 34|67 27 2/44 40 21 38 19 30/110 38 123 27 106 16 95 13',
+ebi:'6 69 21 52 28 43 42 34 59 28 80 30 97 26 120 25 134 28 114 31 104 39 114 42 119 53 111 45 101 45 113 53 108 67 109 54 94 50 101 56 92 68 97 57 81 50 87 57 77 65 82 57 76 50 64 49 51 45 31 52 21 77 17 72 17 62 6 71|119 28 2/128 29 133 23 116 14 85 10 53 14 40 25/130 26 135 23 111 10 91 8 53 7 39 18/115 33 139 36 146 48 141 55/40 44 43 50 40 56/46 44 49 51 46 56/52 45 57 51 53 57/60 47 63 52 59 56/68 48 69 54 65 57/86 48 91 54 85 61/101 47 114 47 120 58/21 57 9 73',
+anago:'143 48 144 52 134 56 119 58 97 58 87 63 84 60 67 61 49 65 34 64 19 60 11 54 8 45 8 32 14 22 22 17 47 13 70 15 66 23 58 27 36 28 19 31 17 36 27 43 45 47 75 41 93 40 118 41 134 45|130 49 2',
+funa:'14 24 25 26 42 37 50 36 45 33 61 9 69 12 82 21 99 25 116 36 133 48 132 53 112 63 89 69 79 79 69 84 69 70 59 67 43 75 43 62 36 57 22 68 12 70 20 48|123 48 3',
+koi:'5 25 16 27 32 37 40 37 49 31 73 16 83 20 93 26 115 32 142 49 144 54 135 60 107 65 90 76 90 65 68 74 66 73 66 64 51 60 35 66 37 57 28 55 10 64 5 63 15 45|129 48 2/141 52 135 56 134 66/143 54 140 58 139 63',
+medaka:'21 32 43 40 53 40 51 29 66 36 77 35 103 36 126 41 127 44 120 49 99 55 89 56 78 63 79 56 67 54 64 59 51 50 42 49 24 59 22 44|116 44 3',
+dojo:'12 50 13 39 21 36 33 35 48 38 65 45 62 39 66 36 75 39 80 49 97 50 117 46 129 48 135 52 126 57 115 59 102 66 102 62 80 62 61 57 48 58 44 51 54 52 39 45 30 45 16 53|128 51 1/132 52 140 56 141 61/130 53 135 59 136 63/128 53 132 60 132 64',
+namazu:'129 52 129 58 109 64 91 65 70 69 48 63 31 68 25 65 30 60 15 55 08 45 08 28 13 21 30 10 37 10 37 20 15 32 24 36 55 35 62 29 70 29 78 34 97 36 117 43|108 51 2/126 49 138 47 145 54/125 54 133 59 143 75/124 54 112 72 97 79/117 54 91 73 71 66',
+zarigani:'14 37 19 30 23 25 27 25 31 36 62 33 76 33 89 23 98 21 97 26 107 29 128 31 108 21 127 25 116 16 104 14 91 21 86 25 76 42 100 58 113 64 126 54 132 53 120 52 110 59 100 60 112 68 125 65 133 58 116 67 100 66 78 51 53 52 31 49 27 61 19 58 15 39|89 41 2/90 42 119 43 140 53 147 70/90 41 118 36 139 29 145 19/60 40 50 22 41 26 36 42/65 37 63 15 61 14/70 36 76 20 82 16/54 50 47 59 37 59/60 50 64 57 63 68 56 79/68 51 74 59 78 68 74 79/75 50 85 59 89 68',
+kingyo:'10 33 17 18 32 14 48 15 58 20 66 32 71 37 80 33 66 31 65 24 75 20 72 06 88 12 97 19 100 29 119 38 126 47 123 52 106 62 97 74 95 63 89 70 81 84 62 88 70 81 62 82 70 66 77 60 73 50 68 51 55 68 41 81 36 83 40 77 18 79 23 74 15 64 25 60 33 54 46 41 35 44 27 41 18 36|116 47 4',
+otama:'11 41 19 45 35 34 53 30 65 31 78 37 88 43 93 43 101 37 112 37 123 42 124 48 120 55 108 60 97 58 89 55 78 57 65 52 50 43 38 42 22 48 16 47|115 47 3',
+tai:'07 25 18 29 35 41 41 41 55 27 66 22 58 20 73 21 70 15 82 19 80 09 92 20 91 11 105 22 120 28 134 40 140 50 135 58 110 64 101 65 81 81 85 66 68 65 52 70 43 62 53 60 39 54 34 54 07 70 19 48|125 40 4',
+suzuki:'07 31 29 41 42 40 40 36 47 22 64 31 72 29 71 25 84 29 78 19 88 26 85 16 100 29 114 30 146 40 137 45 146 45 139 50 116 58 99 60 91 68 81 69 84 61 60 59 44 67 42 55 29 52 07 66 12 50|129 39 2',
+buri:'04 25 14 29 27 41 33 41 68 26 71 24 66 17 90 26 107 29 124 34 147 43 145 49 129 55 114 59 103 60 91 70 93 62 67 61 53 66 56 60 31 48 27 48 16 59 04 67 15 45|131 42 2',
+katsuo:'03 21 12 26 25 43 33 42 57 31 66 29 61 16 77 28 94 28 94 20 106 30 118 33 145 43 141 49 122 58 106 61 94 71 96 62 63 61 50 68 53 60 28 47 23 48 09 68 16 48|132 43 2',
+tachiuo:'146 38 125 45 105 50 80 51 63 48 51 42 39 39 27 39 14 42 09 48 15 53 49 65 58 71 61 78 57 74 38 69 19 65 09 59 07 49 09 34 20 24 35 18 54 17 70 22 88 32 114 33|134 38 2/58 72 60 80 56 86 44 89',
+kurage:'71 26 76 18 90 11 106 08 121 10 131 17 137 26 139 47 133 59 121 58 122 50 114 48 108 44 97 59 98 69 91 70 88 67 79 69 70 76 60 74 53 82 43 79 52 71 58 66 69 65 79 54 68 57 56 65 48 65 43 73 30 77 25 87 17 92 22 82 32 73 46 65 56 59 45 53 34 51 23 55 30 46 42 45 51 50 62 51 76 45 82 38 91 34 72 29|0/81 28 64 46 42 42 24 42 12 53/70 50 48 68 15 64 05 68/89 38 70 56 39 73 17 76 09 88/108 42 84 72 58 87 42 97/118 49 107 70 85 79 73 89/125 53 114 63 107 83 95 88',
+umauo:'112 28 109 30 100 25 91 22 85 22 83 27 91 40 91 50 84 57 68 62 61 71 61 82 73 86 80 80 77 75 73 76 74 80 69 78 69 75 76 72 81 76 81 83 75 90 61 88 55 78 58 66 67 53 61 55 56 52 60 36 70 45 71 32 67 24 73 24 71 16 81 17 78 10 88 12 89 06 94 12 100 08 103 17|99 20 2',
+tobiuo:'10 41 27 44 40 50 50 50 81 48 62 42 40 13 52 16 66 22 58 07 72 12 88 19 115 38 133 38 143 43 138 49 109 56 90 70 63 82 79 60 68 60 61 66 60 59 43 57 12 77 30 55|133 43 2',
+ayu:'08 26 30 39 43 37 53 33 53 25 60 24 60 16 68 17 81 29 100 29 117 31 141 41 139 47 130 50 114 52 100 61 101 55 79 56 62 65 64 55 53 53 40 60 39 50 30 49 11 60 15 43|131 41 2',
+unagi:'144 45 136 49 114 51 106 55 102 52 92 52 80 55 60 68 43 73 25 72 09 66 04 57 10 42 13 34 27 26 54 25 63 23 64 29 58 35 38 37 24 38 17 42 16 49 21 54 36 57 53 54 81 40 96 37 118 37 137 41|135 44 2/52 26 61 25 61 20 40 15',
+nishiki:'03 22 21 25 40 37 50 37 72 18 81 18 97 28 118 31 136 40 143 49 134 54 115 57 94 71 95 60 89 61 70 73 68 68 73 60 59 57 44 62 47 54 38 52 19 63 06 67 19 46|132 45 3',
+yamame:'07 31 32 41 47 37 58 34 65 18 79 24 84 29 106 31 139 42 141 48 131 54 112 57 100 61 100 58 80 59 64 67 63 57 54 56 40 61 40 53 30 51 09 63 11 47|132 44 3',
+suppon:'143 32 142 35 134 40 121 45 128 53 129 59 124 55 115 50 106 49 98 52 99 59 93 68 82 76 72 76 78 71 74 70 85 59 69 58 41 57 23 66 9 68 18 60 9 62 25 52 17 46 29 40 52 24 77 20 97 27 109 35 110 37 123 31|130 34 2',
+maguro:'7 23 16 28 27 42 40 39 63 31 57 21 76 28 91 20 103 28 119 31 142 42 135 45 143 46 132 53 116 59 109 60 92 70 96 61 65 59 52 66 58 58 28 46 18 60 5 68 17 47 16 39|130 42 2',
+kajiki:'7 36 25 52 34 50 31 47 33 44 30 39 33 36 32 30 35 26 34 22 40 20 40 15 46 13 49 8 56 8 61 4 74 10 86 19 89 21 94 17 100 32 112 37 119 37 142 32 118 40 105 49 96 51 88 60 76 68 90 52 59 58 46 69 49 61 44 58 23 58 9 80 17 60 16 49|108 39 2',
+manbo:'116 40 114 45 109 55 98 63 87 68 76 70 66 88 56 97 54 92 56 70 45 66 41 59 40 48 44 35 49 28 60 22 61 2 66 4 80 21 95 25 108 32|106 37 2',
+ryugu:'138 32 131 36 119 33 80 41 44 39 24 43 12 51 19 58 51 69 35 58 38 48 52 45 87 51 104 58 112 70 109 77 99 81 109 73 101 63 81 58 56 54 43 55 52 63 84 76 100 86 108 99 94 97 33 78 17 73 8 61 8 46 16 33 37 25 68 26 96 21 120 21 129 26|132 30 1.5/130 26 103 8 63 14 43 8/130 26 109 6 70 4 42 16/130 26 93 12 65 20/130 26 118 7 104 4/119 34 102 50 88 55/119 33 89 41 60 46',
+iseebi:'8 64 21 48 38 37 65 36 92 29 101 31 110 24 109 33 101 38 92 42 98 45 113 48 124 61 106 51 96 50 85 54 65 52 51 50 30 51 30 69 18 69 9 67|94 32 3/109 28 82 14 48 16 15 29/110 28 81 12 37 4 11 12/105 39 121 31 139 9/101 39 128 31 145 39/101 39 128 37 143 53/105 40 120 40 132 60/94 53 102 53 110 63 111 75/87 54 99 57 111 68/68 53 86 56 92 69 90 84/69 53 74 57 68 81/59 52 49 65 44 74/96 45 115 45 126 56',
+himemasu:'6 26 16 27 31 37 57 32 64 17 73 19 87 26 111 29 135 36 144 41 136 47 122 51 114 52 100 61 102 55 82 55 66 65 68 54 60 54 43 62 40 51 31 49 17 60 7 63 14 44|133 39 2',
+sakuradai:'10 29 26 21 42 23 55 35 69 33 61 30 82 20 74 16 89 19 83 11 97 16 95 10 106 19 109 25 122 30 136 42 139 49 130 57 112 62 102 72 87 79 96 65 80 65 66 71 55 71 61 64 54 63 65 58 54 53 49 56 39 72 31 77 14 77 23 73 20 68 32 57 19 60 9 55 18 51 24 41 35 37 28 28|127 43 3',
+inauo:'21 29 32 30 48 39 59 38 52 35 53 26 62 25 78 33 103 34 128 40 130 42 119 49 95 53 89 58 82 60 87 54 79 53 66 60 52 49 45 47 23 58 21 43|122 42 2',
+takeuo:'8 31 18 32 33 39 59 37 47 31 38 29 57 25 73 32 93 33 114 36 140 42 129 50 113 52 100 59 101 53 84 53 73 60 76 53 69 53 39 66 51 54 33 49 20 57 10 59 21 44|130 42 2',
+hanauo:'8 43 23 34 10 27 29 28 18 10 35 19 29 7 44 18 50 6 54 18 62 7 60 19 76 13 71 26 88 22 81 15 95 21 105 31 124 38 130 45 126 49 115 54 107 68 107 58 93 76 76 80 86 69 80 69 90 60 101 60 82 50 77 58 76 70 71 66 64 78 59 71 43 86 46 75 32 74 44 62 29 69 17 67 25 58 12 56 24 49|124 45 2',
+shiomaneki:'11 65 17 52 28 44 39 45 53 35 61 34 59 24 66 34 75 32 77 22 79 34 89 36 92 21 114 12 128 7 138 9 143 18 135 16 125 17 113 23 111 30 125 30 141 22 136 30 118 39 99 41 94 38 89 49 99 46 107 54 109 71 102 56 100 73 98 57 84 58 74 57 65 61 70 72 59 68 54 60 44 59 36 53 33 56 34 80 29 74 28 63 30 53 20 64 22 79 17 71 20 58 11 71|76 25 2',
+matsurigyo:'6 31 19 29 27 15 39 10 49 13 59 25 63 36 70 38 65 28 73 30 66 24 78 22 73 19 85 17 79 14 90 12 100 19 102 29 114 26 126 29 131 34 129 41 130 51 121 59 115 63 113 74 109 72 108 65 94 73 91 69 79 84 63 89 68 82 61 81 74 70 83 69 72 56 61 76 56 81 41 80 31 70 22 77 21 85 16 76 22 67 34 67 42 60 25 61 14 53 19 51 28 53 43 41 35 38 21 44 29 35 12 40|118 47 3',
+yogan:'12 17 25 20 41 35 52 36 50 30 65 22 58 22 70 17 65 13 82 16 75 8 95 15 90 6 108 18 111 21 127 29 140 42 138 50 120 57 106 62 94 72 81 77 89 64 80 61 62 67 67 63 51 66 43 53 28 58 13 64 26 41|129 38 3',
+wakasagi:'9 31 20 33 33 41 60 39 63 25 72 27 85 34 104 35 141 42 132 48 111 51 99 56 99 53 85 53 70 64 71 53 59 51 45 59 42 51 30 48 10 60 19 46|131 43 2',
+yukiuo:'7 28 26 22 26 15 40 25 35 10 46 16 47 7 57 15 61 30 66 36 81 32 67 29 85 28 74 24 84 22 59 19 74 13 87 12 103 19 109 28 127 32 141 41 139 45 120 53 99 69 90 70 101 56 94 56 80 65 59 77 71 62 83 52 69 49 59 50 50 66 42 64 29 76 31 65 25 65 27 57 10 54 22 41|133 41 2',
+denki:'10 13 35 20 59 39 75 37 67 32 82 32 72 23 92 29 84 22 94 21 76 11 99 16 111 27 128 32 145 42 134 50 119 54 110 70 114 58 86 76 100 61 86 64 90 59 80 55 59 70 71 51 54 49 11 70 26 59 43 45 20 32 40 34|134 41 3',
+nekouo:'6 29 18 22 32 26 44 38 55 40 66 36 61 32 72 28 68 26 83 22 96 30 101 19 113 28 120 28 124 20 129 31 138 41 137 49 124 58 106 63 97 63 82 72 74 72 83 67 62 60 51 64 43 57 36 54 21 66 6 66 16 61 20 51 28 44 21 44 16 30|0/131 46 144 45 148 47/133 48 145 54 149 61/127 51 127 65 117 75 101 80/124 51 116 63 104 69',
+kinoko:'14 41 33 34 43 35 56 41 50 38 51 30 64 24 80 13 94 10 104 17 115 21 122 26 124 31 120 38 114 39 115 47 102 57 95 59 91 66 93 59 81 71 73 74 80 60 73 60 66 66 58 63 59 56 53 54 43 65 27 67 36 56 42 51 28 51|103 43 2',
+ame:'11 29 12 20 19 12 31 14 45 23 56 39 61 39 60 32 63 25 72 22 79 11 94 15 105 29 121 34 131 48 121 56 107 60 92 71 91 68 78 79 83 66 94 61 79 60 69 68 56 68 68 59 64 53 56 50 50 59 42 75 31 76 24 72 27 64 14 60 10 51 13 43 9 39|120 48 3',
+suisho:'10 21 28 22 51 40 71 39 48 20 62 22 76 31 65 15 77 19 70 7 89 16 100 30 133 44 128 51 109 58 99 71 101 60 76 81 83 69 98 60 82 59 55 65 70 55 63 49 50 49 30 65 9 70 16 54 23 46|123 46 3',
+ginga:'4 30 24 21 42 28 57 34 86 31 64 23 73 23 56 11 35 10 46 6 64 4 89 16 101 29 125 34 141 40 135 48 121 52 109 62 96 71 56 87 77 73 102 59 80 58 48 77 35 80 19 76 10 80 21 72 39 72 58 49 38 62 28 65 12 58 3 59 22 52 37 49 56 42 35 43 14 33|133 41 2',
+hitodama:'13 26 25 24 34 31 47 28 69 41 81 38 65 30 82 32 71 23 82 24 77 15 65 10 93 16 99 23 110 30 125 35 135 42 128 48 116 51 104 69 90 74 99 62 79 66 96 57 75 51 64 67 50 73 59 61 63 50 50 52 35 61 24 55 36 56 51 42 29 45 40 39 25 38|128 43 2',
+sabaku:'13 36 17 26 25 25 48 38 55 38 50 33 54 25 64 24 81 33 101 33 135 40 129 46 115 51 96 54 83 62 86 54 80 53 63 64 54 58 58 51 50 47 30 62 21 64 15 56 18 45|127 41 3',
+kumanomi:'31 43 35 33 43 32 52 36 58 36 54 30 59 24 66 23 76 26 81 26 78 22 81 17 91 16 102 26 112 31 118 40 116 47 106 53 100 55 92 64 84 62 82 54 72 56 65 60 57 56 58 49 50 50 41 55 34 53|109 38 2',
+ryuodai:'7 42 11 31 18 29 32 34 46 29 32 22 44 15 63 9 92 12 120 12 127 21 126 30 140 44 142 51 130 52 143 54 141 61 115 69 94 71 68 84 73 78 52 74 25 65 33 59 42 56 20 60 9 57|114 36 2',
+shinshi:'5 51 16 37 30 30 47 31 52 36 67 37 57 29 68 31 62 22 45 17 75 17 61 7 79 11 97 26 111 27 134 39 126 46 113 50 103 59 90 68 93 51 83 49 75 59 55 73 63 60 72 52 56 53 43 66 16 80 11 88 9 80 16 68 35 59 45 46 30 49 19 57 24 47 12 51|126 39 2',
+kinryu:'6 34 14 26 23 26 35 28 24 23 39 21 57 25 84 27 106 31 116 30 138 38 132 46 110 53 83 66 91 57 63 63 49 66 21 58 23 53 11 54 6 47|127 38 2/127 39 122 31 113 24 110 16/123 36 108 23 94 18 87 12/124 35 111 22 101 15 98 8/134 39 141 34 140 30/132 40 143 45 140 57/135 40 126 61 88 76/138 41 124 55 91 66 64 76/138 39 136 50 120 55',
+tsukikoi:'7 65 9 47 12 39 18 34 22 28 31 25 41 24 36 18 27 15 39 13 46 17 50 26 53 37 57 42 62 44 73 43 88 38 73 36 83 32 81 29 73 27 81 25 92 26 101 30 110 38 120 40 131 45 139 50 142 54 141 59 132 61 120 64 114 73 107 78 99 80 107 67 93 66 88 74 82 80 75 82 64 81 74 77 79 73 72 69 89 66 76 62 70 61 62 66 56 69 49 68 37 62 31 63 29 67 31 70 26 68 24 63 29 57 37 56 51 61 56 61 64 58 53 52 43 50 36 51 31 51 22 46 16 50 12 58|134 54 2/56 41 40 12 23 9 8 21/140 55 139 63 132 72/138 54 142 64 137 69/85 30 67 30 59 21 63 17/43 65 36 72 38 79',
+nijihime:'7 33 14 24 25 25 39 31 50 44 63 45 87 37 60 36 77 30 61 25 79 22 63 17 79 13 96 21 104 32 121 35 132 44 141 51 131 59 115 65 104 79 90 85 96 77 92 75 101 68 95 67 81 78 69 81 45 75 77 63 60 57 51 58 40 69 19 77 11 84 15 73 28 66 22 65 32 51 21 42 23 30 15 28|129 47 3/110 35 105 27 101 29 100 24/108 32 113 23 119 29 124 23 121 34',
+hoshikujira:'4 29 19 29 28 32 32 42 49 44 70 34 106 25 130 22 143 24 144 28 133 41 117 55 106 59 100 72 99 61 92 61 63 78 72 64 53 62 37 56 28 39 13 37|111 37 2/30 40 29 32 39 21 41 16',
+ishidai:'13 25 23 29 39 39 47 38 42 34 51 17 62 17 79 13 74 8 86 12 83 5 94 13 95 8 104 19 116 24 129 33 140 51 129 58 108 67 92 83 90 71 81 77 82 69 69 67 52 75 44 55 38 52 13 65 19 47|129 44 3',
+kawahagi:'11 47 16 28 23 26 40 39 50 38 44 31 54 15 67 9 77 9 83 19 103 23 126 39 136 41 135 47 104 71 87 82 89 74 76 80 60 78 44 57 45 51 23 64 16 61|116 35 4/109 27 106 14 98 5',
+konoshiro:'8 24 32 37 71 30 71 16 87 24 90 27 110 28 136 37 144 43 142 47 126 54 98 60 90 69 91 61 67 58 56 63 42 53 31 50 9 62 22 43|134 42 2',
+chouchou:'21 24 31 32 29 21 40 13 58 6 79 7 98 19 114 43 126 51 114 56 91 66 72 79 76 69 50 74 33 67 28 61 33 48 21 58 16 44|110 45 2',
+hotaru:'6 48 17 30 36 21 46 23 50 30 74 30 81 33 90 34 101 38 109 38 124 35 110 41 102 43 122 49 108 49 122 58 101 50 111 68 94 53 80 51 74 54 43 56 35 64 23 65 16 59 15 54|92 45 5/101 43 122 41 135 37 144 43/100 41 128 33 139 33/98 47 128 54 140 71/98 49 121 66 124 79/103 47 135 54 144 62',
+akaei:'7 19 13 27 63 39 77 26 91 17 105 13 120 18 127 26 140 52 137 59 107 72 89 80 64 82 53 78 36 59 40 46 52 45 49 41 21 34 10 28|104 48 3/46 39 13 27 7 19 18 12 48 8',
+shiira:'5 25 17 27 31 45 37 44 42 39 70 29 109 13 120 16 127 25 136 26 142 33 143 42 135 48 144 45 139 52 126 58 115 59 100 72 106 60 97 65 103 59 75 60 58 69 65 60 33 52 9 69 20 49|133 44 2',
+jinbei:'6 20 13 25 25 42 37 41 38 33 45 37 60 31 62 13 68 15 81 27 101 26 129 32 147 37 145 44 125 54 112 57 110 63 103 68 104 58 94 57 73 68 55 72 68 53 40 52 39 56 34 51 23 50 8 70 12 50|132 41 1',
+anko:'12 33 21 34 35 43 46 42 54 35 42 33 56 32 49 26 65 28 59 19 74 26 70 14 80 24 85 17 87 25 93 25 96 20 98 28 110 32 115 39 107 42 98 56 122 50 120 57 108 70 88 77 71 82 74 75 58 79 64 72 53 68 41 70 37 63 49 59 34 55 18 62 10 56 9 41|104 35 3/94 29 103 12 114 6 128 6 134 11 134 22',
+coel:'5 43 13 34 28 35 39 38 51 30 26 30 18 19 29 16 53 28 73 27 65 11 71 8 85 17 91 23 118 25 138 33 143 40 133 49 114 55 110 69 104 73 100 56 87 70 77 75 81 59 63 66 69 57 56 57 45 66 31 74 32 65 39 55 20 64 10 61 14 51|133 37 2',
+tanago:'15 32 36 40 53 37 54 28 64 12 76 15 87 24 104 28 129 43 123 50 108 58 91 62 75 72 81 61 71 62 56 73 49 60 55 54 42 51 20 63 24 46|121 43 3',
+kawamutsu:'11 28 22 30 36 38 63 35 65 19 77 21 92 30 115 31 142 42 140 47 119 54 102 62 103 56 90 56 71 64 75 56 68 55 50 62 51 51 32 50 11 62 17 46|132 43 3',
+nijimasu:'7 29 16 30 31 40 56 33 63 20 71 21 88 28 111 30 135 36 146 41 143 48 124 54 100 60 98 55 82 61 62 73 64 61 52 59 39 67 39 56 29 54 7 65 11 48|134 40 3',
+demekin:'9 19 27 7 45 12 58 21 68 35 76 33 65 28 78 14 89 8 98 12 103 24 115 31 132 33 133 44 124 56 115 59 120 72 109 64 102 64 89 85 73 91 83 73 89 61 78 56 64 73 42 92 34 94 44 84 48 69 30 77 17 73 9 67 28 54 49 47 23 50 8 43 29 26|120 42 8',
+hasugoi:'10 11 24 10 39 15 48 19 51 38 58 42 72 41 96 34 89 23 101 27 111 34 129 38 143 47 137 55 116 59 101 74 79 79 91 69 94 60 77 68 64 67 84 58 66 56 50 60 54 53 47 52 31 67 8 68 14 60 26 49 20 43 31 43 15 39 9 25 20 22 35 31|131 46 2/139 49 132 61 116 67 110 76/140 49 139 61 127 71',
+momiji:'10 36 32 31 24 23 21 13 46 23 45 13 54 29 61 43 72 41 85 29 75 24 89 23 80 17 102 23 111 30 127 36 139 44 133 51 115 60 100 69 85 74 95 61 81 60 64 69 71 61 61 53 46 77 48 59 30 78 37 60 13 69 28 49 8 49 28 45|130 44 3',
+ajisai:'11 44 21 34 17 25 31 24 36 14 49 15 58 22 61 33 69 42 82 44 95 34 73 37 85 30 75 18 91 21 92 16 105 22 112 30 127 34 136 43 131 51 114 56 109 69 109 61 89 73 97 61 83 58 67 67 76 57 63 52 56 69 38 78 35 69 18 69 22 54|128 43 2',
+fubuki:'42 48 62 44 68 48 91 45 67 32 82 32 58 18 72 19 62 10 82 16 104 40 120 41 125 46 114 53 100 59 87 69 92 60 72 74 83 54 63 53 49 68 51 57 39 61 50 52|118 46 2/56 47 25 42 13 28 11 24/49 47 20 53 5 69/60 46 39 28 27 22/52 52 29 61 21 82/62 49 65 71 53 81/104 42 106 26 100 20',
+suzuran:'82 28 89 18 102 11 117 10 125 17 130 31 135 42 130 48 119 51 111 47 101 48 99 40 90 41 84 36 78 35|0/97 38 77 49 56 47 39 45 25 61/92 38 71 52 44 51 33 55/103 45 70 66 51 75 27 66 15 70/111 48 95 69 77 69 54 82/126 43 105 68 85 78/121 42 112 63 88 73/99 32 91 49 87 56/117 48 97 60 66 59 50 64/99 38 74 57 43 51 17 58',
+matsuri:'9 26 19 29 30 37 43 34 57 22 44 33 32 31 37 22 46 19 53 21 50 14 63 18 60 10 73 20 70 9 83 22 95 27 101 37 98 42 101 45 95 55 81 65 68 71 58 75 64 65 50 61 38 68 26 61 32 55 37 51 27 49 13 56 9 52|87 35 3/81 25 89 13 106 4 119 6 123 16 123 24',
+shiranui:'6 66 16 47 26 36 51 32 66 43 79 49 87 45 96 32 83 33 96 27 111 24 105 18 129 22 146 26 142 30 126 33 116 43 106 48 111 39 101 45 94 58 81 62 61 60 44 49 30 45 19 51|137 26 1.5/6 55 19 32 45 29 61 40/17 41 35 28 49 29 34 20/79 32 95 35 123 18/54 58 86 62 100 53',
+seiryu:'6 24 19 15 36 19 51 37 64 41 90 29 74 25 63 13 79 18 93 22 123 20 144 24 135 30 117 33 107 52 91 66 98 47 81 51 65 61 57 62 68 51 45 54 56 48 42 40 27 55 14 59 23 46 9 52 15 43 32 32|131 24 2/122 22 104 12 97 6/127 23 112 11 110 5/131 25 119 18 118 10/144 27 133 48 113 61/141 27 122 47 92 54/69 37 42 12 27 12',
+aurora:'39 46 52 43 61 30 63 12 56 3 78 12 97 32 119 32 131 37 136 34 134 40 100 57 77 78 55 86 68 73 65 60 55 52 27 48|121 41 2/48 47 20 52 7 65 19 82/110 32 120 31 119 22/124 36 136 35 135 28',
+raijin:'13 9 33 12 58 30 81 25 63 19 79 19 65 5 83 8 102 23 115 20 136 27 142 34 138 40 120 44 104 61 105 55 86 61 74 68 85 51 67 56 77 49 58 47 50 57 53 46 37 57 19 68 28 55 11 64 25 43 5 52 25 37 47 32 17 37 41 26 30 16|131 32 2/139 34 131 51 111 61/135 34 123 47 102 51/129 28 114 15 93 8/50 33 31 20 16 18 9 14/71 44 56 50 35 65 22 80'
+};
+const catchCache=new Map(),catchQuiet=matchMedia('(prefers-reduced-motion: reduce)');
+function catchPlate(k){return './portraits/fish/plate-'+String(1+Math.floor(FD_ALL.indexOf(k)/9)).padStart(2,'0')}
+function catchOutline(k){
+ if(!Object.hasOwn(CATCH_PROFILES,k))return fishPicture(k);
+ const canvas=document.createElement('canvas');canvas.width=300;canvas.height=200;
+ const g=canvas.getContext('2d');g.scale(2,2);
+ const [shape,...threads]=CATCH_PROFILES[k].split('/');
+ for(const path of [shape.split('|')[0],...threads]){
+  const points=path.split(' ').map(Number);
+  g.beginPath();for(let i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);
+  if(path===shape.split('|')[0])g.fill();else g.stroke()
+ }
+ return canvas
+}
+function catchInHand(k,cm,kid,model){
+ const size=fishLong(k,cm);
+ if(!Object.hasOwn(CATCH_PROFILES,k))return size*(kid?.82:1);
+ const p=CATCH_PROFILES[k].split('|')[0].split(' ').map(Number),xs=p.filter((_,i)=>!(i%2)),ys=p.filter((_,i)=>i%2);
+ const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+ // Keep the dorsal fin clear of the face without shrinking a long flowing tail.
+ const factor=kid?.82:1,span=Math.max(w,1.27*h),display=Math.min(size,.245*span/h)*factor;
+ const midX=(Math.max(...xs)+Math.min(...xs))/2,midY=(Math.max(...ys)+Math.min(...ys))/2;
+ let crest=0;
+ for(let i=0;i<xs.length;i++)if(Math.abs(xs[i]-midX)*display/span<.09*factor)crest=Math.max(crest,(midY-ys[i])*display/span);
+ model.userData.lower=Math.max(0,crest-.069*factor);
+ return display
+}
+function catchProfile(k){
+ const [spec,...whiskers]=CATCH_PROFILES[k].split('/'),[outline,eye]=spec.split('|'),nums=s=>s.split(' ').map(Number);
+ const edge=[],corners=nums(outline),[ex,ey,er]=nums(eye),way=fishWay(k),flat=way==='flat',shell=way==='crawl';
+ const nx=151,ny=101,n=nx*ny,D=new Float32Array(n),U=new Float32Array(n),V=new Float32Array(n);
+ // Round the broad arcs of the body while retaining sharp spines and forked tails.
+ for(let i=0,l=corners.length;i<l;i+=2){
+  const x=corners[i],y=corners[i+1],a=corners[(i+l-2)%l]-x,b=corners[(i+l-1)%l]-y,c=corners[(i+2)%l]-x,d=corners[(i+3)%l]-y;
+  if(a*c+b*d>0){edge.push(x,y);continue}
+  const s=Math.min(.32,3.6/(Math.hypot(a,b)||1)),u=Math.min(.32,3.6/(Math.hypot(c,d)||1));
+  for(let j=0;j<=3;j++)edge.push(x+a*s*(1-j/3)**2+c*u*(j/3)**2,y+b*s*(1-j/3)**2+d*u*(j/3)**2)
+ }
+ let left=150,right=0,top=100,bottom=0;
+ for(let i=0;i<edge.length;i+=2){left=Math.min(left,edge[i]);right=Math.max(right,edge[i]);top=Math.min(top,edge[i+1]);bottom=Math.max(bottom,edge[i+1])}
+ for(const stroke of whiskers){const a=nums(stroke);for(let i=0;i<a.length;i+=2){
+  left=Math.min(left,a[i]);right=Math.max(right,a[i]);top=Math.min(top,a[i+1]);bottom=Math.max(bottom,a[i+1])
+ }}
+ left=Math.floor(left);top=Math.floor(top);right=Math.ceil(right);bottom=Math.ceil(bottom);
+ if(k==='matsuri')right=135;
+ // Signed distance to the hand-traced border. Keep very thin fin tips at grid crossings.
+ D.fill(-10);
+ for(let y=top-1;y<=bottom+1;y++)for(let x=left-1;x<=right+1;x++){
+  let inside=false,d=1e5;
+  for(let i=0,j=edge.length-2;i<edge.length;j=i,i+=2){
+   const ax=edge[j],ay=edge[j+1],dx=edge[i]-ax,dy=edge[i+1]-ay,X=x-ax,Y=y-ay;
+   if((ay>y)!==(edge[i+1]>y)&&X<dx*Y/dy)inside=!inside;
+   const u=Math.max(0,Math.min(1,(X*dx+Y*dy)/(dx*dx+dy*dy||1)));
+   d=Math.min(d,(X-u*dx)**2+(Y-u*dy)**2)
+  }
+  D[x+y*nx]=(inside?1:-1)*Math.sqrt(d)+.21
+ }
+ // Sweep the maximal inscribed spheres in two passes. The belly is round, the membranes taper.
+ for(let i=0;i<n;i++)if(D[i]>0){
+  const r=D[i],rr=r*r;
+  for(let dx=-Math.floor(r);dx<=r;dx++)U[i+dx]=Math.max(U[i+dx],rr-dx*dx)
+ }
+ for(let i=0;i<n;i++)if(U[i]){
+  const r=Math.sqrt(U[i]);
+  for(let dy=-Math.floor(r);dy<=r;dy++){const j=i+dy*nx;V[j]=Math.max(V[j],U[i]-dy*dy)}
+ }
+ const p=[],uv=[],idx=[],ids=new Int32Array(n).fill(-1),cuts=new Map(),cx=(right+left)/2,cy=(top+bottom)/2,
+ span=Math.max(right-left,(bottom-top)*1.27),depth=flat?.32:shell?.54:way==='puff'?.87:way==='snake'?.86:.63;
+ function add(x,y,z){p.push((x-cx)/span,(cy-y)/span,z/span);uv.push(x/150,1-y/100);return p.length/3-1}
+ function joint(i,j){
+  if(i===j){
+   if(ids[i]>=0)return ids[i];
+   const x=i%nx,y=Math.floor(i/nx),r=Math.sqrt((4*V[i]+V[i+1]+V[i-1]+V[i+nx]+V[i-nx])/8);
+   let h=depth*r*Math.min(1,.26+D[i]*.2);
+   if(er)h+=.45*er*Math.max(0,1-((x-ex)**2+(y-ey)**2)/(er*er));
+   const a=add(x,y,h);add(x,y,-h);return ids[i]=a
+  }
+  const key=i<j?i*n+j:j*n+i;if(cuts.has(key))return cuts.get(key);
+  const u=D[i]/(D[i]-D[j]),x=(i%nx)*(1-u)+(j%nx)*u,y=Math.floor(i/nx)*(1-u)+Math.floor(j/nx)*u;
+  const a=add(x,y,0);cuts.set(key,a);return a
+ }
+ // March triangles on both flanks. A shared seam closes the mesh along its entire perimeter.
+ function fan(a,b,c){
+  if(D[a]<=0&&D[b]<=0&&D[c]<=0)return;
+  const face=[],back=[];
+  for(let i=0,s=[a,b,c];i<3;i++){
+   const j=s[i],l=s[(i+1)%3];
+   if(D[j]>0){const v=joint(j,j);face.push(v);back.push(v+1)}
+   if((D[j]>0)!==(D[l]>0)){const v=joint(j,l);face.push(v);back.push(v)}
+  }
+  for(let i=2;i<face.length;i++)idx.push(face[0],face[i-1],face[i],back[0],back[i],back[i-1])
+ }
+ for(let y=top-1;y<=bottom;y++)for(let x=left-1;x<=right;x++){
+  const a=y*nx+x;fan(a,a+nx,a+1);fan(a+1,a+nx,a+nx+1)
+ }
+ // Long antennae, whiskers and translucent ribbons follow their own curved axes.
+ for(const stroke of whiskers){
+  const line=nums(stroke),path=[];
+  for(let i=0;i<line.length;i+=2)path.push(new T.Vector3(line[i],line[i+1],0));
+  const curve=new T.CatmullRomCurve3(path),steps=path.length*5,ring=6;
+  for(let i=0;i<=steps;i++){
+   const t=i/steps,q=curve.getPoint(t),b=curve.getTangent(t),r=(k==='suzuran'||k==='kurage'?1.5:.78)*(1-.79*t);
+   for(let j=0;j<ring;j++){
+    const a=2*Math.PI*j/ring,l=Math.sin(a)*r,v=add(q.x+b.y*l,q.y-b.x*l,r*Math.cos(a)+Math.sin(t*3.14)*1.8);
+    if(i){const w=j===ring-1?v-j:v+1;idx.push(v-ring,v,w,w,w-ring,v-ring)}
+   }
+  }
+ }
+ if(k==='matsuri'||k==='anko'){
+  const [x,y,r,h]=k==='matsuri'?[123,29,11,12]:[134,22,3.6,4.4];
+  for(let j=0;j<=12;j++)for(let i=0;i<=24;i++){
+   const t=i*Math.PI/12,f=j*Math.PI/12,a=add(x+r*Math.cos(t)*Math.sin(f),y-h*Math.cos(f),r*Math.sin(t)*Math.sin(f));
+   if(i&&j)idx.push(a-26,a-25,a,a,a-1,a-26)
+  }
+ }
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();geo.computeBoundingSphere();geo.boundingSphere.radius+=.22;
+ return geo
+}
+const catchVS=`
+uniform float phase,effort,mode;
+varying vec2 coord;
+varying vec3 eyeDir,norm;
+void main(){
+ coord=uv;
+ vec3 p=position,n=normal;
+ float tail=1.-smoothstep(-.54,.28,p.x);
+ float wave=phase+p.x*(mode==1.?10.:6.);
+ float def=effort*(mode==1.?.18:.14)*tail;
+ float turn=def*(cos(wave)*(mode==1.?10.:6.)-sin(wave)*2.);
+ float fin=smoothstep(.055,.225,abs(p.y));
+ if(mode==2. || mode==3.){
+  float shell=step(2.5,mode);
+  float spread=smoothstep(.14,.47,length(p.xy));
+  float beat=sin(phase+p.x*8.+p.y*6.);
+  p.z+=beat*spread*effort*mix(.082,.044,shell);
+  p.xy*=1.+effort*mix(.048,.013,shell)*sin(phase*.65);
+  turn=spread*beat*effort*.19;
+ }else if(mode==4.){
+  float flap=sin(phase+p.x*3.)*effort;
+  p.z+=p.y*p.y*.78*flap;
+  n.y-=n.z*1.56*p.y*flap;
+  p.z+=def*.36*sin(wave);turn*=.36;
+ }else{
+  float breathe=1.+effort*sin(phase*.52)*(mode==5.?.09:.025);
+  p.yz*=breathe;
+  p.z+=def*sin(wave)+fin*.02*effort*sin(phase*1.55+p.x*7.);
+  p.y+=tail*effort*.023*cos(wave);
+  p.x+=def*.26*tail*(1.+cos(wave*2.));
+ }
+ turn=clamp(turn,-.94,.94);
+ mat2 spin=mat2(cos(turn),sin(turn),-sin(turn),cos(turn));
+ p.xz+=spin*vec2(0.,position.z)-vec2(0.,position.z);
+ n.xz=spin*n.xz;
+ vec4 view=modelViewMatrix*vec4(p,1.);
+ eyeDir=-view.xyz;norm=normalMatrix*n;
+ gl_Position=projectionMatrix*view;
+}`;
+const catchFS=`
+uniform sampler2D plate;
+varying vec2 coord;
+varying vec3 eyeDir,norm;
+void main(){
+ vec3 tex=texture2D(plate,coord).rgb;
+ vec3 N=normalize(norm)*(gl_FrontFacing?1.:-1.),V=normalize(eyeDir),L=normalize(vec3(-.36,.75,.65));
+ float wet=pow(max(0.,dot(N,normalize(L+V))),48.);
+ float rim=pow(1.-abs(dot(N,V)),3.);
+ vec3 light=tex*(.68+.44*max(0.,dot(N,L)))+vec3(.9,.97,1.)*(.17*wet+.06*rim);
+ gl_FragColor=vec4(light,1.);
+ #include <colorspace_fragment>
+}`;
+function catchEvict(){
+ for(const [k,b] of catchCache)if(catchCache.size>7&&!b.users&&!b.loading){
+  catchCache.delete(k);b.geo?.dispose();b.map?.dispose()
+ }
+}
+function catchPrepare(k){
+ if(!Object.hasOwn(CATCH_PROFILES,k))return null;
+ const old=catchCache.get(k);if(old){catchCache.delete(k);catchCache.set(k,old);return old}
+ const b={users:0,loading:true};catchCache.set(k,b);
+ const img=new Image(),path=catchPlate(k);
+ img.onload=()=>{
+  const slot=FD_INDEX.indexOf(k)%9,w=img.naturalWidth/3,h=img.naturalHeight/3;
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=Math.round(h);
+  canvas.getContext('2d').drawImage(img,(slot%3)*w,Math.floor(slot/3)*h,w,h,0,0,canvas.width,canvas.height);
+  b.map=new T.CanvasTexture(canvas);b.map.colorSpace=T.SRGBColorSpace;b.map.anisotropy=4;
+  b.loading=false;catchEvict()
+ };
+ img.onerror=()=>{if(!img.src.includes('-small.'))img.src=path+'-small.webp?v=359';else{b.loading=false;catchCache.delete(k)}};
+ img.src=path+'.webp?v=359';return b
+}
+function fishMesh(k){
+ const b=catchPrepare(k);if(!b)return fishLegacy(k);
+ b.users++;
+ const root=new T.Group(),data=root.userData;
+ data.entry=b;data.k=k;
+ if(!b.map)root.add(fishLegacy(k));
+ catchMove(root,0,0);return root
+}
+function catchMove(root,t,power){
+ const d=root.userData,b=d.entry;if(!b?.map)return;
+ if(!d.mat){
+  root.clear();const way=fishWay(d.k);
+  const mode=({snake:1,jet:2,crawl:3,flat:4,puff:5})[way]||0;
+  const material=d.mat=new T.ShaderMaterial({vertexShader:catchVS,fragmentShader:catchFS,side:T.DoubleSide,toneMapped:false,
+   uniforms:{plate:{value:b.map},phase:{value:0},effort:{value:0},mode:{value:mode}}});
+  b.geo||=catchProfile(d.k);
+  const m=new T.Mesh(b.geo,material);m.renderOrder=2;root.add(m);
+  d.speed=SHADE_WAY[way][2]*.78;
+ }
+ const u=d.mat.uniforms;u.phase.value=t*d.speed;u.effort.value=catchQuiet.matches?power*.15:power;
+
+}
+function catchFree(R,m){
+ if(!m)return;
+ m.removeFromParent();const i=R.props.indexOf(m);if(i!==-1)R.props.splice(i,1);
+ const d=m.userData;
+ if(d.entry){d.entry.users--;d.entry=null;d.mat?.dispose();catchEvict()}
+}
+// Keep the procedural canvas for driftwood, lost boots and offline fallback.
 var fishBodies=new Map();
-function fishMesh(k){let B=fishBodies.get(k);if(!B){const c=fishPicture(k),nx=46,ny=28,w=nx+1,h=ny+1,small=document.createElement('canvas');small.width=w*4;small.height=h*4;const g=small.getContext('2d',{willReadFrequently:true});g.drawImage(c,0,0,small.width,small.height);const px=g.getImageData(0,0,small.width,small.height).data,on=new Uint8Array(w*h),D=new Float32Array(w*h);
+function fishLegacy(k){let B=fishBodies.get(k);if(!B){const c=fishPicture(k),nx=46,ny=28,w=nx+1,h=ny+1,small=document.createElement('canvas');small.width=w*4;small.height=h*4;const g=small.getContext('2d',{willReadFrequently:true});g.drawImage(c,0,0,small.width,small.height);const px=g.getImageData(0,0,small.width,small.height).data,on=new Uint8Array(w*h),D=new Float32Array(w*h);
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){let m=0;for(let b=0;b<4;b++)for(let a=0;a<4;a++)m+=px[((j*4+b)*small.width+i*4+a)*4+3]>150?1:0;on[j*w+i]=m>5?1:0;D[j*w+i]=m>5?99:0}
   const at=(i,j)=>i<0||j<0||i>=w||j>=h?0:D[j*w+i];for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(on[j*w+i])D[j*w+i]=Math.min(99,at(i-1,j)+1,at(i,j-1)+1,at(i-1,j-1)+1.41,at(i+1,j-1)+1.41);for(let j=h-1;j>=0;j--)for(let i=w-1;i>=0;i--)if(on[j*w+i])D[j*w+i]=Math.min(D[j*w+i],at(i+1,j)+1,at(i,j+1)+1,at(i+1,j+1)+1.41,at(i-1,j+1)+1.41);
   const pos=[],uv=[],idx=[],asp=c.height/c.width;for(const s of [1,-1])for(let j=0;j<h;j++)for(let i=0;i<w;i++){pos.push(i/nx-.5,(.5-j/ny)*asp,s*(.004+.0235*Math.sqrt(Math.max(0,D[j*w+i]-.6))));uv.push(i/nx,1-j/ny)}
@@ -22449,7 +22768,7 @@ function fishMesh(k){let B=fishBodies.get(k);if(!B){const c=fishPicture(k),nx=46
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;B={geo,mat:new T.MeshStandardMaterial({map:tex,color:0xf0f0f0,alphaTest:.6,roughness:.88,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.1})};fishBodies.set(k,B);
   if(fishBodies.size>10){const o=fishBodies.keys().next().value,q=fishBodies.get(o);if(o!==k&&!gameRigs.some(R=>R.fk===o)){fishBodies.delete(o);q.geo.dispose();q.mat.map.dispose();q.mat.dispose()}}}
  const m=new T.Mesh(B.geo,B.mat);m.renderOrder=2;return m}
-const fishLong=(k,cm)=>FISH[k]?clamp(.2+cm/100*.3,.23,.74):.27;
+const fishLong=(k,cm)=>FISH[k]?clamp(.31+cm/100*.29,.32,.77):.27;
 // ---- rod, line and float
 const ROD_LOOK={bamboo:[0xc9ae6c,0x7a5a30],kiri:[0xdcbf98,0x8a4a3a],urushi:[0xb42a22,0x2a1a18],moon:[0xd4defc,0x5a6aa8,.35],dragon:[0x2f8f72,0xe8bc48,.12]};
 function fishGear(R){const root=R.root||world,[c,d,e=0]=ROD_LOOK[R.rodK]||ROD_LOOK.bamboo,rod=new T.Group(),segs=[],put=m=>{root.add(m);R.props.push(m);return m};rod.rotation.order='YXZ';rod.add(vMeshAt(visitMesh('cyl',d,.0125,.13,.0125),0,-.01,0));rod.add(vMeshAt(visitMesh('cyl',0xe8d9a8,.0135,.012,.0135),0,.05,0));{const w=visitMesh('cyl',0x9a9ea6,.02,.014,.02);w.rotation.z=Math.PI/2;w.position.set(0,.028,.024);rod.add(w)}
@@ -22457,22 +22776,103 @@ function fishGear(R){const root=R.root||world,[c,d,e=0]=ROD_LOOK[R.rodK]||ROD_LO
  const n=16,line=new T.Line(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(new Float32Array(n*3),3)),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.85}));line.frustumCulled=false;put(line);
  const f=new T.Group();f.add(vMeshAt(visitMesh('ball',0xe2432f,.026,.024,.026),0,.012,0),vMeshAt(visitMesh('ball',0xfffaf0,.0255,.022,.0255),0,-.004,0),vMeshAt(visitMesh('cyl',0xf6c84a,.0045,.05,.0045),0,.05,0));put(f);
  const sh=new T.Mesh(G.ball,new T.MeshBasicMaterial({color:0x0c2a34,transparent:true,opacity:0,depthWrite:false}));sh.scale.set(.05,.003,.12);put(sh);
- const ring=[0,1].map(()=>{const m=new T.Mesh(fishRingGeo(),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;return put(m)});
+ const ring=Array.from({length:6},()=>{const m=new T.Mesh(fishRingGeo(),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;return put(m)});
  for(const o of [rod,f])o.traverse(m=>m.renderOrder=2); // (after the pale shape of an avatar that something hides)
  R.gear={rod,segs,tip,line,n,float:f,shadow:sh,ring,at:0};R.fp=[R.sp.X,R.sp.y,R.sp.Z]}
-var fishRing=null;const fishRingGeo=()=>fishRing||=new T.RingGeometry(.86,1,28),vMeshAt=(m,x,y,z)=>{m.position.set(x,y,z);return m};
-function fishRipple(R,big=1){const g=R.gear,m=g.ring[g.at=1-(g.at||0)];m.userData.t=0;m.userData.b=big;m.position.set(R.fp[0],R.sp.y+.012,R.fp[2])}
-function fishSplash(R,n=7){const [x,,z]=R.fp;sparkle(x,R.sp.y+.03,z,0xd8f2ff,n,.16,.16,.5);fishRipple(R,1.5)}
+var fishRing=null;const fishRingGeo=()=>fishRing||=new T.RingGeometry(.93,1,48),vMeshAt=(m,x,y,z)=>{m.position.set(x,y,z);return m};
+// A small ring pool follows the float, the take and the fish's actual point of re-entry.
+function fishRipple(R,big=1,x=R.fp[0],z=R.fp[2],delay=0){
+ const g=R.gear,m=g.ring[g.at=(g.at+1)%g.ring.length];m.userData.t=-delay;m.userData.b=big;
+ m.position.set(x,R.sp.y+.012+(g.at%3)*.001,z);m.visible=false;
+ m.material.color.setHex(delay?0x99e1e9:0xe6ffff)
+}
+// A scalloped sheet of water breaks into separate jets, then falls back into its ring.
+function catchCrown(R,x,z,strength){
+ let crown=R.crown;
+ if(!crown){
+  const geo=new T.BufferGeometry(),p=[],idx=[];
+  for(let i=0;i<=64;i++){
+   const a=Math.PI*i/32,s=Math.sin(a),c=Math.cos(a),h=.24+.65*Math.sin(a*5)**4+.11*Math.sin(a*3);
+   p.push(c,0,s,c*(1.15+h*.28),h,s*(1.15+h*.28));
+   if(i){const j=i*2;idx.push(j-2,j-1,j,j,j-1,j+1)}
+  }
+  geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setIndex(idx);
+  const mat=new T.MeshBasicMaterial({color:0xcaf7ff,side:T.DoubleSide,transparent:true,depthWrite:false,toneMapped:false});
+  crown=R.crown=new T.Mesh(geo,mat);crown.renderOrder=2;(R.root||world).add(crown);R.props.push(crown)
+ }
+ crown.userData.at=R.t;crown.userData.strength=strength;crown.visible=false;
+ crown.position.set(x,R.sp.y+.009,z);crown.rotation.y=R.t
+}
+function catchWake(R,dt){
+ const crown=R.crown;
+ if(crown){
+  const u=(R.t-crown.userData.at)/.42,s=crown.userData.strength;
+  crown.visible=u>0&&u<1;
+  if(crown.visible){
+   const radius=(.018+.117*Math.sqrt(u))*s;
+   crown.scale.set(radius,.114*s*4*u*(1-u),radius);crown.material.opacity=.8*(1-u)**1.26
+  }
+ }
+ for(const m of R.gear.ring){
+  const data=m.userData,u=(data.t=(data.t??9)+dt)/1.18,k=data.b||1;
+  m.visible=u>=0&&u<1;
+  if(m.visible){m.scale.setScalar(.022+.19*k*(1-(1-u)**2));m.material.opacity=(.57+.16*Math.min(1,k))*(1-u)**1.6}
+ }
+ const flash=R.glints;if(!flash?.visible)return;
+ const q=R.t-flash.userData.at;
+ if(R.st!=='show'||q>1.24||!R.fig){flash.visible=false;return}
+ flash.position.copy(R.fig.position);flash.quaternion.copy(R.fig.quaternion);
+ flash.children.forEach((m,i)=>{
+  const u=clamp((q-i*.038)/.74,0,1),a=i*2.4+u*.44,r=(.3+.38*Math.sqrt(u))*R.fig.scale.x;
+  m.position.set(r*Math.cos(a),r*.62*Math.sin(a)+u*.07,.057);m.rotation.z=a*.22;
+  m.scale.setScalar(.036*Math.sin(Math.PI*u)*(i%3===0?1:.64))
+ })
+}
+function fishSplash(R,n=7,x=R.fp[0],z=R.fp[2]){
+ const strength=clamp(n/10,.65,1.65),low=catchQuiet.matches||!R.you;
+ fishRipple(R,.9+strength,x,z);
+ if(!low)catchCrown(R,x,z,strength);
+ if(!low)fishRipple(R,.52+strength*.56,x,z,.135);
+ fishDrops(R,x,z,low?5:n+6,.38+.32*strength,{r:.047,out:.53,up:1.56,s:.012});
+ if(!low)sparkle(x,R.sp.y+.025,z,0xcdf6ff,4,.085,.11,.31)
+}
+function catchShine(R,tier){
+ if(catchQuiet.matches||!R.you||tier<0)return;
+ let group=R.glints;
+ if(!group){
+  group=R.glints=new T.Group();
+  const shape=new T.Shape();shape.moveTo(0,1);for(const [x,y] of [[.16,.16],[.69,0],[.16,-.16],[0,-1],[-.16,-.16],[-.69,0],[-.16,.16],[0,1]])shape.lineTo(x,y);
+  group.userData.geo=new T.ShapeGeometry(shape);
+  group.userData.mats=[0xffefae,0xedffff,0xffda77].map(color=>new T.MeshBasicMaterial({color,side:T.DoubleSide,toneMapped:false,transparent:true,depthWrite:false}));
+  for(let i=0;i<15;i++){const m=new T.Mesh(group.userData.geo,group.userData.mats[i%3]);m.renderOrder=4;group.add(m)}
+  (R.root||world).add(group);R.props.push(group)
+ }
+ group.userData.at=R.t;group.userData.mats[2].color.setHex(FISH_HEX[tier]);group.visible=true;
+ group.children.forEach((m,i)=>{m.visible=i<5+3*tier;m.scale.setScalar(0)})
+}
+function catchDispose(R){
+ catchFree(R,R.fig);catchFree(R,R.jump?.m);
+ if(R.crown){R.crown.geometry.dispose();R.crown.material.dispose()}
+ if(R.glints){R.glints.userData.geo.dispose();R.glints.userData.mats.forEach(m=>m.dispose())}
+ if(R.drops){R.drops.m.dispose();R.drops.m.material.dispose()}
+ const g=R.gear;if(g){g.line.geometry.dispose();g.line.material.dispose();g.shadow.material.dispose();g.ring.forEach(m=>m.material.dispose())}
+ R.ringA?.traverse(m=>{if(m.geometry===fishRing)m.material.dispose()})
+}
 // A rig: whoever fishes (an islander, the avatar or a friend's), and at which water.
 function fishRig(a,sp,o={}){sp.b||=[sp.X,sp.Z];const R={go0:[a.fig.position.x,a.fig.position.z],far:0,out:0,k:'fish',fish:true,I:a.I||null,X:sp.X,Y:a.fig.position.y,Z:sp.Z,who:[a],props:[],phase:'act',t:0,wait:0,end:1e9,S:null,res:[],did:{},root:a.hold||null,sp,st:'idle',s0:0,rodK:'bamboo',seed:Math.random()*6.28,...o};a.game=R;if(R.phase==='act'){a.mode='game';fishBegin(R)}gameRigs.push(R);return R}
 function fishBegin(R){const a=R.who[0];R.go0=[a.fig.position.x,a.fig.position.z];R.Y=a.fig.position.y;fishGear(R);gameSetYou(R);fishState(R,'idle')}
-function fishState(R,st,o){R.st=st;R.s0=R.t;Object.assign(R,o||{});R.hit=0;if(st==='cast')R.from=null}
+function fishState(R,st,o){
+ if(R.fig){catchFree(R,R.fig);R.fig=null}
+ if(st==='show'){R.cheer=0;R.sprayAt=0;catchPrepare(o?.fk)}
+ if(st==='cast'){R.nib=undefined;R.rippleAt=0;R.jumpAt=null}
+ if(st==='fight'){R.spl=0;R.strain=0;R.dashS=0}
+ R.st=st;R.s0=R.t;Object.assign(R,o||{});R.hit=0;if(st==='cast')R.from=null}
 // What it catches when nobody is playing: only for the eye.
 const fishFly=R=>.42+.13*(1.25+(R.far||0));
 const FISH_EASY=['aji','iwashi','saba','kasago','karei','kisu','tako','kani','tai','fugu','bora','boot'],FISH_POND=['funa','koi','kingyo','zarigani','dojo','namazu','nishiki'];
 function fishSelf(R){const q=R.t-R.s0,pick=L=>L[Math.floor(Math.random()*L.length)];
  if(R.st==='idle'&&q>.9){if(R.reach)R.far=R.reach[0]+(R.reach[1]-R.reach[0])*Math.random()*.9;fishState(R,'cast')}
- else if(R.st==='wait'&&!R.nk){const k=R.nk=pick(R.sp.w==='p'?FISH_POND:FISH_EASY);R.nc=FISH[k]?FISH[k][6]+(FISH[k][7]-FISH[k][6])*Math.random():20}
+ else if(R.st==='wait'&&!R.nk){const k=R.nk=pick(R.sp.w==='p'?FISH_POND:FISH_EASY);catchPrepare(k);R.nc=FISH[k]?FISH[k][6]+(FISH[k][7]-FISH[k][6])*Math.random():20}
  else if(R.st==='wait'&&q>R.long){fishState(R,'bite');moodPop(R.who[0],'bang',1.2)}
  else if(R.st==='bite'&&q>.7)fishState(R,'fight');
  else if(R.st==='fight'&&q>2.6){const ok=Math.random()<.8||R.guest;R.flee=1;fishState(R,ok?'show':'miss',{fk:R.nk,cm:R.nc})}
@@ -22480,7 +22880,7 @@ function fishSelf(R){const q=R.t-R.s0,pick=L=>L[Math.floor(Math.random()*L.lengt
  else if(R.guest&&R.st==='show'&&q>(bigLen(R.fk)||4)+1){R.nk='';fishState(R,'idle')}}
 function fishBeat(R,t,dt){const G=R.gear;if(!G)return;fishDrift(R,dt);fishAim(R,t);if(R.big&&R.st!=='show')bigEnd(R);dropsTick(R,dt);if(R.st==='fight')fishFight(R,t,dt);else R.dash=0;jumpTick(R,t,dt);if(!R.you&&!(R.guest&&R.hold))fishSelf(R);const q=R.t-R.s0;
  if(R.st==='cast'&&q>.6+fishFly(R)){R.long=R.long0||4+Math.random()*7;fishState(R,'wait')}
- for(const m of G.ring){const u=(m.userData.t=(m.userData.t??9)+dt)/1.1,k=m.userData.b||1;m.visible=u<1;if(u<1){m.scale.setScalar(.03+.16*u*k);m.material.opacity=.55*(1-u)}}}
+ catchWake(R,dt)}
 // ---------- v356 水面下的影子 ----------
 // Whatever has bitten is seen under the water before it is out of it: the outline of that very fish, dark and a little blurred,
 // twisting the way its kind does. The big ones are drawn from above, out of the same models that swim round the islands.
@@ -22503,7 +22903,7 @@ function bigShot(k,top){const key=k+(top?'^':'');if(bigArt.has(key))return bigAr
   const w=top?z.z:Math.max(z.x,z.z*.5),h=top?z.x:z.y,W=Math.max(w*1.06,h*1.12*1.6)/2,cam=new T.OrthographicCamera(-W,W,W/1.6,-W/1.6,.01,60);if(top){cam.position.set(o.x,o.y+20,o.z);cam.up.set(-1,0,0);cam.lookAt(o)}else{cam.position.set(o.x,o.y+3.5,o.z+18);cam.lookAt(o)}
   if(top)sc.overrideMaterial=new T.MeshBasicMaterial({color:0x000000,side:T.DoubleSide});const r=thumbRenderer(),old=r.getSize(new T.Vector2());r.setSize(512,320,false);r.setClearColor(0,0);r.clear();r.render(sc,cam);const g=c.getContext('2d');if(top){g.save();g.translate(512,0);g.scale(-1,1)}g.drawImage(r.domElement,0,0,512,320);if(top)g.restore();r.setSize(old.x,old.y,false);c.dataset.w=w/(W*2)}catch(e){console.error('big',k,e)}finally{try{B?.end()}catch(e){}}return c}
 // The shadow itself: a soft sheet lying on the water.
-function shadeMake(k,cm){const big=!!fishBig(k),c=big?bigShot(k,true):fishPicture(k),tex=new T.CanvasTexture(c);tex.colorSpace=T.NoColorSpace;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;shadeGeo||=new T.PlaneGeometry(1,.625,26,8).rotateX(-Math.PI/2);const [amp,wave]=SHADE_WAY[fishWay(k)],long=shadeLong(k,cm)/(big?Number(c.dataset.w)||.9:1);
+function shadeMake(k,cm){const big=!!fishBig(k),c=big?bigShot(k,true):catchOutline(k),tex=new T.CanvasTexture(c);tex.colorSpace=T.NoColorSpace;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;shadeGeo||=new T.PlaneGeometry(1,.625,26,8).rotateX(-Math.PI/2);const [amp,wave]=SHADE_WAY[fishWay(k)],long=shadeLong(k,cm)/(big?Number(c.dataset.w)||.9:1);
  const u={map:{value:tex},uT:{value:0},uAmp:{value:amp},uWave:{value:wave},uOp:{value:0},uTint:{value:new T.Color(big?0x0b2a38:0x0f313c)},uGlow:{value:new T.Color(FISH[k]?.[1]>1||k==='mermaid'?FISH_HEX[k==='mermaid'?3:FISH[k][1]]:0x0f313c)},uSoft:{value:big?.0055:.012}};
  const m=new T.Mesh(shadeGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:u,vertexShader:`uniform float uT,uAmp,uWave;varying vec2 vUv;varying float vX;void main(){vUv=uv;vec3 p=position;float k=1.0-(p.x+.5);vX=p.x;p.z+=uAmp*sin(k*uWave-uT)*(.18+.82*k*k);p.x+=.3*uAmp*k*cos(k*uWave-uT);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}`,fragmentShader:`uniform sampler2D map;uniform float uT,uOp,uSoft;uniform vec3 uTint,uGlow;varying vec2 vUv;varying float vX;
   float at(vec2 o){return texture2D(map,vUv+o).a;}
@@ -22511,7 +22911,7 @@ function shadeMake(k,cm){const big=!!fishBig(k),c=big?bigShot(k,true):fishPictur
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
   }`}));m.scale.setScalar(long);m.renderOrder=1;m.frustumCulled=false;return {m,u,k,long,x:0,z:0,yaw:0,op:0,way:fishWay(k),free:()=>{tex.dispose();m.material.dispose()}}}
-function shadeOff(R){const H=R.shade;if(!H)return;R.shade=null;H.m.removeFromParent();H.free()}
+function shadeOff(R){const H=R.shade;if(!H)return;R.shade=null;H.m.removeFromParent();const i=R.props.indexOf(H.m);if(i!==-1)R.props.splice(i,1);H.free()}
 // Where it is and what it does, frame by frame. (x, z): where the line leads.
 function shadeTick(R,t,dt,x,z){const st=R.st,q=R.t-R.s0,sp=R.sp,k=R.nk;let H=R.shade;const want=k&&(st==='wait'&&R.long&&q>R.long-2.8||['bite','fight'].includes(st)||st==='miss'&&R.flee);if(!want){if(H&&(H.op<.02||st!=='show'&&st!=='miss'))shadeOff(R);else if(H){H.op=Math.max(0,H.op-dt*4);H.u.uOp.value=H.op}return}
  if(!H||H.k!==k){shadeOff(R);H=R.shade=shadeMake(k,R.nc);(R.root||world).add(H.m);R.props.push(H.m);H.first=true}
@@ -22527,13 +22927,13 @@ function shadeTick(R,t,dt,x,z){const st=R.st,q=R.t-R.s0,sp=R.sp,k=R.nk;let H=R.s
  const p=W[4]?1+.13*Math.sin(t*W[4]*(st==='fight'?1.6:1)):1;H.m.scale.set(H.long*(W[4]?p:1),H.long,H.long*(W[4]?2-p:1));H.m.position.set(H.x,sp.y+.009,H.z);H.m.rotation.y=H.yaw}
 // ---- a jump clear of the water in the middle of it all
 function fishJump(R,power=1){if(R.jump||fishBig(R.nk)||!FISH[R.nk])return;const m=fishMesh(R.nk);m.scale.setScalar(fishLong(R.nk,R.nc));(R.root||world).add(m);R.props.push(m);R.jump={m,t:0,h:.26+.3*power*Math.min(1.5,m.scale.x*2),s:Math.random()<.5?-1:1,x:R.shade?.x??R.sp.X,z:R.shade?.z??R.sp.Z};fishDrops(R,R.jump.x,R.jump.z,16,1);if(R.you)afSound('splash')}
-function jumpTick(R,t,dt){const J=R.jump;if(!J)return;J.t+=dt;const u=J.t/.78,sp=R.sp;if(u>=1||!['fight'].includes(R.st)){J.m.removeFromParent();R.jump=null;if(u>=1){fishDrops(R,J.x-sp.dz*J.s*.55,J.z+sp.dx*J.s*.55,14,.9);fishRipple(R,1.6);if(R.you)afSound('splash')}return}
- const a=Math.PI*u;J.m.position.set(J.x-sp.dz*J.s*.55*u,sp.y+J.h*Math.sin(a),J.z+sp.dx*J.s*.55*u);J.m.rotation.order='YXZ';J.m.rotation.set(0,Math.atan2(-sp.dx*J.s,-sp.dz*J.s)+.18*Math.sin(t*26),Math.cos(a)*1.05);R.jumpAt=[J.m.position.x,J.m.position.y,J.m.position.z]}
+function jumpTick(R,t,dt){const J=R.jump;if(!J)return;J.t+=dt;const u=J.t/.78,sp=R.sp;if(u>=1||!['fight'].includes(R.st)){catchFree(R,J.m);R.jump=null;R.jumpAt=null;if(u>=1&&R.st==='fight'){fishSplash(R,14,J.x-sp.dz*J.s*.55,J.z+sp.dx*J.s*.55);if(R.you)afSound('splash')}return}
+ const a=Math.PI*u;catchMove(J.m,t,1);J.m.position.set(J.x-sp.dz*J.s*.55*u,sp.y+4*J.h*u*(1-u),J.z+sp.dx*J.s*.55*u);J.m.rotation.order='YXZ';J.m.rotation.set(0,Math.atan2(-sp.dx*J.s,-sp.dz*J.s)+.18*Math.sin(t*26),Math.atan2(4*J.h*(1-2*u),.55)*.92);if(!catchQuiet.matches&&J.t>=(J.spit||0)){J.spit=J.t+.09;fishDrops(R,J.m.position.x,J.m.position.z,2,.31,{y:J.m.position.y,r:.049,s:.008})}R.jumpAt=[J.m.position.x,J.m.position.y,J.m.position.z]}
 // ---- drops of water that really fall
 function fishDrops(R,x,z,n,v=1,o={}){let D=R.drops;if(!D){const m=new T.InstancedMesh(G.ball,new T.MeshStandardMaterial({color:0xe6f7ff,transparent:true,opacity:.82,roughness:.15,emissive:0x9fd4e8,emissiveIntensity:.25,depthWrite:false}),220);m.frustumCulled=false;m.count=0;m.renderOrder=3;(R.root||world).add(m);R.props.push(m);D=R.drops={m,L:[]}}
  const y=o.y??R.sp.y;for(let i=0;i<n&&D.L.length<220;i++){const a=Math.random()*6.283,r=(o.r??.12)*Math.sqrt(Math.random()),q=(.35+.65*Math.random())*v;D.L.push({x:x+Math.sin(a)*r,y,z:z+Math.cos(a)*r,vx:Math.sin(a)*(o.out??.75)*q+(o.vx||0),vy:(o.up??2.1)*q,vz:Math.cos(a)*(o.out??.75)*q+(o.vz||0),s:(o.s??.016)*(.5+Math.random()),t:0})}}
 const dropDummy=new T.Object3D();
-function dropsTick(R,dt){const D=R.drops;if(!D)return;let n=0;D.L=D.L.filter(p=>{p.t+=dt;p.vy-=5.2*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;return p.t<2.2&&(p.y>R.sp.y-.02||p.vy>0)});for(const p of D.L){dropDummy.position.set(p.x,p.y,p.z);dropDummy.scale.setScalar(p.s*(1-p.t*.25));dropDummy.scale.y*=1+Math.min(1.2,Math.abs(p.vy)*.35);dropDummy.updateMatrix();D.m.setMatrixAt(n++,dropDummy.matrix)}D.m.count=n;D.m.instanceMatrix.needsUpdate=true;D.m.visible=n>0}
+function dropsTick(R,dt){const D=R.drops;if(!D)return;let n=0;D.L=D.L.filter(p=>{p.t+=dt;p.vy-=5.2*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;return p.t<2.2&&(p.y>R.sp.y-.02||p.vy>0)});for(const p of D.L){dropDummy.position.set(p.x,p.y,p.z);dropDummy.scale.setScalar(p.s*(1-p.t*.25));dropDummy.scale.y*=1+Math.min(1.65,Math.abs(p.vy)*.56);dropDummy.rotation.set(Math.atan2(p.vz,p.vy),0,-Math.atan2(p.vx,Math.hypot(p.vy,p.vz)));dropDummy.updateMatrix();D.m.setMatrixAt(n++,dropDummy.matrix)}D.m.count=n;D.m.instanceMatrix.needsUpdate=true;D.m.visible=n>0}
 // ---------- v356 大傢伙 ----------
 // Three visitors from the deep, each with a scene of its own when the line comes in: the shark throws itself ashore and snaps, the
 // whale rises and carries the angler on its spout, the mermaid gives back the float and something of hers. The scene belongs to the
@@ -22633,38 +23033,64 @@ const FISH_LOST={goblin:'鯊魚一口咬斷了魚線，影子沉下去了。',me
 function fishHidden(G){const W=G.a.W,f=W.pad?.set.xf||((x,y,z)=>[x,y,z]),sp=G.sp,P=[[.0,0],[1,0],[1.8,-.7],[1.8,.7]].map(([d,s])=>f(sp.X+sp.dx*d-sp.dz*s,sp.y,sp.Z+sp.dz*d+sp.dx*s)),k=Math.tan(clamp(el,.15,1.4)),L=walkPads.filter(p=>!p.span&&Math.hypot(p.x-P[1][0],p.z-P[1][2])<8);
  return yaw=>{const a=Math.sin(yaw),b=Math.cos(yaw);let n=0;for(const [x,y,z] of P)for(let s=.25;s<7;s+=.3){const X=x+a*s,Z=z+b*s,h=y+s*k;if(L.some(p=>Math.abs(p.x-X)<p.hx&&Math.abs(p.z-Z)<p.hz&&p.y+(p.no?.55:.05)>h)){n++;break}}return n/P.length}}
 // ---- how it is done
-function fishPose(R,a,av,t,dt){const f=a.fig,G=R.gear;if(G&&R.phase!=='come'&&R.st==='show'&&fishBig(R.fk)){shadeTick(R,t,dt,0,0);bigShow(R,a,av,t,dt);return}poseFigure(av,t,0,'idle');if(R.phase==='come'||!G)return;const sp=R.sp,st=R.st,q=R.t-R.s0,arm=(i,x,z,fo)=>VARM(av,i,x,z,fo),big=true,shown=st==='show'&&q>.5;
+function fishPose(R,a,av,t,dt){const f=a.fig,G=R.gear;if(G&&R.phase!=='come'&&R.st==='show'&&fishBig(R.fk)){shadeTick(R,t,dt,0,0);bigShow(R,a,av,t,dt);return}poseFigure(av,t,0,'idle');if(R.phase==='come'||!G)return;const sp=R.sp,st=R.st,q=R.t-R.s0,arm=(i,x,z,fo)=>VARM(av,i,x,z,fo),big=true,shown=st==='show'&&q>.56;
  f.position.y=R.Y;if(R.go){const u=vs(R.t/.5);f.position.x=vmix(R.go[0],R.go[2],u);f.position.z=vmix(R.go[1],R.go[3],u)}let yaw=sp.th;if(shown){const c=viewCamera().position;f.getWorldPosition(playV);yaw=Math.atan2(c.x-playV.x,c.z-playV.z)-(a.rot||0)}
  let pitch=1.0,bend=.12,lean=0,look=.1;const S1=vs;
  if(st==='charge'){const b=vmix(.3,1,S1(R.pw||0))*S1(q/.16),j=(R.pw||0)>=1?Math.sin(t*38)*.02:0;pitch=1-1.75*b+j;bend=-.5*b;arm(1,-1.05-1.5*b+j,.08+.1*b,-.55-.5*b);arm(0,-1-1.35*b+j,-.24,-.8-.3*b);lean=-.12*b;look=.02;av.legs[0].rotation.x=-.2*b;av.legs[1].rotation.x=.24*b}
  else if(st==='cast'){const back=S1(q/.4)*(1-S1((q-.42)/.16))*(R.you?vmix(.3,1,S1(R.pw||0)):1),fwd=S1((q-.42)/.16)*(1-S1((q-.75)/.5));pitch=1-1.75*back+.3*fwd;bend=-.5*back+.5*fwd;arm(1,-1.05-1.5*back+.05*fwd,.08+.1*back,-.55-.5*back);arm(0,-1-1.35*back,-.24,-.8-.3*back);lean=-.12*back+.14*fwd}
- else if(st==='fight'){const F_=fishPull(R),D=R.dashS||0,j=Math.sin(t*23)*(.015+.02*D+.006*F_),w=Math.sin(t*2.3);pitch=.4+.09*w+j+.3*D+.03*F_;bend=.8+.24*F_+.14*Math.sin(t*5+R.seed)+(.55+.1*F_)*D+(R.strain||0)*.22;arm(1,-1.32+j+.16*D,.08,-.9);arm(0,-1.22-j+.16*D,-.26,-1.05);lean=-.14-.045*F_-.12*D-.04*w;yaw=sp.th+clamp((R.lat||0)*-.3,-.35,.35);if(F_>2.4){f.position.x+=sp.dx*(.05*D+.012*Math.sin(t*19));f.position.z+=sp.dz*(.05*D+.012*Math.sin(t*19))}av.legs[0].rotation.x=-.28;av.legs[1].rotation.x=.24}
+ else if(st==='fight'){const F_=fishPull(R),D=R.dashS||0,j=Math.sin(t*23)*(.015+.02*D+.006*F_),w=Math.sin(t*2.3);pitch=.4+.09*w+j+.3*D+.03*F_;bend=.8+.24*F_+.14*Math.sin(t*5+R.seed)+(.55+.1*F_)*D+(R.strain||0)*.22;arm(1,-1.32+j+.16*D,.08,-.9);arm(0,-1.22-j+.16*D+.08*Math.sin(t*12),-.26+.08*Math.cos(t*12),-1.05+.18*Math.sin(t*12));lean=-.14-.045*F_-.12*D-.04*w;yaw=sp.th+clamp((R.lat||0)*-.3,-.35,.35);if(F_>2.4&&R.go){f.position.x+=sp.dx*(.05*D+.012*Math.sin(t*19));f.position.z+=sp.dz*(.05*D+.012*Math.sin(t*19))}av.legs[0].rotation.x=-.28;av.legs[1].rotation.x=.24}
  else if(st==='bite'){pitch=.92+.05*Math.sin(t*18);bend=.75;arm(1,-1.12,.08,-.7);arm(0,-1.05,-.25,-.9);lean=-.08}
- else if(st==='show'&&q<=.5){const u=S1(q/.4);pitch=.5-.75*u;bend=1.1*(1-u)-.3*u;arm(1,-1.3-1.1*u,.1,-.8);arm(0,-1.2,-.2,-.9);lean=-.16}
+ else if(st==='show'&&!shown){const u=S1(q/.32),v=S1((q-.29)/.27);pitch=.5-.85*u+.34*v;bend=1.1*(1-u)-.34*u;arm(1,-1.3-1.1*u+1.02*v,.1+.16*v,-.8+.38*v);arm(0,-1.2-.18*v,-.2+.46*v,-.9+.48*v);lean=-.16*(1-v);look=-.25*Math.sin(u*2)}
  else if(st==='miss'){const u=S1(q/.5);pitch=1.05+.22*u;arm(1,-.92+.3*u,.06,-.4);arm(0,-.3,.12,-.2);look=.34;lean=.1*u;av.neck.rotation.z=.12*Math.sin(t*3)*(1-S1((q-1)/.6))}
  else if(!shown){const n=Math.sin(t*1.1+a.phase);arm(1,-1.02+.02*n,.07,-.55);arm(0,-.96+.02*n,-.25,-.78);look=.16+.05*n}
- paradeTurn(f,yaw,dt,shown?7:9);av.body.rotation.x=lean;av.neck.rotation.x=shown?-.04:look;if(shown){const h=.5+.5*Math.sin(t*5);if(big){arm(1,-1.38,.26,-.42);arm(0,-1.38,.26,-.42)}else{arm(1,-2.62-.05*h,.2,-.25);arm(0,-2.62-.05*h,.2,-.25)}if(q<2.2&&(fishTier(R.fk)>0||R.guest||!R.you))f.position.y=R.Y+.04*Math.abs(Math.sin((q-.5)*6.2))*(1-S1((q-2)/.6));av.eyes&&(av.eyes.scale.y=q%1.7<.14?.12:1)}
+ paradeTurn(f,yaw,dt,shown?7:9);av.body.rotation.x=lean;av.neck.rotation.x=shown?-.04:look;if(shown){const h=.5+.5*Math.sin(t*5);if(big){const s=q-.76,b=.15*Math.sin(Math.max(s,0)*16)*Math.exp(-Math.max(0,s)*5)+.034*h;
+ const gather=vs(s/.22+1),lift=-1.38+.64*gather+b,reach=.26-.21*gather;arm(1,lift,reach,-.42-.31*gather);arm(0,lift,reach,-.42-.31*gather);av.neck.rotation.x+=.09*Math.exp(-Math.max(0,s)*2)}else{arm(1,-2.62-.05*h,.2,-.25);arm(0,-2.62-.05*h,.2,-.25)}if(q<2.2&&(fishTier(R.fk)>0||R.guest||!R.you))f.position.y=R.Y+.04*Math.abs(Math.sin((q-.56)*6.2))*(1-S1((q-2)/.6));av.eyes&&(av.eyes.scale.y=q%1.7<.14?.12:1)}
  f.updateMatrixWorld(true);fishDraw(R,a,av,t,dt,q,pitch,bend,shown,big)}
 const fishLocalV=new T.Vector3();
 function fishDraw(R,a,av,t,dt,q,pitch,bend,shown,big){const G=R.gear,f=a.fig,root=R.root||world,sp=R.sp,h1=meetHand(R,a,1),h0=meetHand(R,a,0),F=G.float,st=R.st;
- G.rod.visible=G.line.visible=F.visible=!shown;G.rod.position.set(h1[0],h1[1],h1[2]);G.rod.rotation.set(pitch,f.rotation.y,0);{const u=st==='wait'&&R.nib!==undefined?(q-R.nib)/.5:9;if(u>0&&u<1)bend+=.42*Math.sin(Math.PI*u);const P_=R.fp,far=st==='fight'||st==='bite'?clamp(fishTurn(Math.atan2(P_[0]-h1[0],P_[2]-h1[2]),f.rotation.y),-.7,.7):0;rodFeel(R,bend,far,dt);G.rod.rotation.y+=R.ry}for(const [i,s] of G.segs.entries())s.rotation.x=R.bend/7*(.4+i*.2);
+ G.rod.visible=!shown;G.line.visible=!shown;F.visible=!shown&&st!=='show';G.rod.position.set(h1[0],h1[1],h1[2]);G.rod.rotation.set(pitch,f.rotation.y,0);{const u=st==='wait'&&R.nib!==undefined?(q-R.nib)/.5:9;if(u>0&&u<1)bend+=.42*Math.sin(Math.PI*u);const P_=R.fp,far=st==='fight'||st==='bite'?clamp(fishTurn(Math.atan2(P_[0]-h1[0],P_[2]-h1[2]),f.rotation.y),-.7,.7):0;rodFeel(R,bend,far,dt);G.rod.rotation.y+=R.ry}for(const [i,s] of G.segs.entries())s.rotation.x=R.bend/7*(.4+i*.2);
  G.rod.updateMatrixWorld(true);G.tip.getWorldPosition(fishLocalV);root.worldToLocal(fishLocalV);const tx=fishLocalV.x,ty=fishLocalV.y,tz=fishLocalV.z;let x=sp.X,y=sp.y,z=sp.Z,sag=.1;const P=R.fp;
  if(st==='idle'||st==='miss'||st==='charge'){const w=Math.sin(t*2.4)*.02;x=tx+w;y=ty-.17;z=tz+w;sag=0}
- else if(st==='cast'){if(q<.5){x=tx;y=ty-.12;z=tz;sag=0}else{R.from||=[tx,ty-.1,tz];const u=clamp((q-.5)/fishFly(R),0,1);x=vmix(R.from[0],sp.X,u);z=vmix(R.from[2],sp.Z,u);y=vmix(R.from[1],sp.y,u)+Math.sin(Math.PI*u)*(.2+.18*(1.25+(R.far||0)));sag=.02;if(u>=1&&!R.hit){R.hit=1;P[0]=x;P[2]=z;fishSplash(R,6+Math.round(3*Math.max(0,R.far||0)));if(R.you)afSound('splash')}}}
- else if(st==='wait'){y+=.008*Math.sin(t*2.2)+.004;x+=.012*Math.sin(t*.7);const n=R.nib;if(n!==undefined&&q>n){const u=(q-n)/.5;if(u<1){y-=.022*Math.sin(Math.PI*u);if(!R.hit){R.hit=1;fishRipple(R,.8)}}else{R.nib=q+.8+Math.random()*2.4;R.hit=0}}else if(n===undefined)R.nib=q+1+Math.random()*2.5;sag=.2}
- else if(st==='bite'){y-=.05+.02*Math.sin(t*17);x+=.03*Math.sin(t*9);if(!R.hit){R.hit=1;fishSplash(R,8)}sag=.03}
- else if(st==='fight'){const F_=fishPull(R),D=R.dashS||0,big=!!fishBig(R.nk),A=big?.5:.3,o=.06+.3*(1-(R.prog??.5))+.2*D,l=(R.lat||0)*A;x+=sp.dx*o-sp.dz*l+.02*Math.sin(t*11);z+=sp.dz*o+sp.dx*l+.02*Math.cos(t*9);y-=.035+.02*D;sag=0;if((R.spl=(R.spl||0)-dt)<=0){R.spl=(.62-.09*F_)*(.6+Math.random())*(1-.45*D);P[0]=x;P[2]=z;fishDrops(R,x,z,Math.round(2+2.2*F_+5*D),.55+.12*F_+.25*D,{r:.05+.03*F_});fishRipple(R,.8+.35*F_)}if(R.jump&&R.jumpAt)[x,y,z]=R.jumpAt}
- if(st!=='show'){P[0]=x;P[1]=y;P[2]=z;F.position.set(x,y,z);F.rotation.set(st==='wait'?.12*Math.sin(t*1.7):st==='fight'?.6:0,0,st==='wait'?.1*Math.sin(t*2.1):0)}
- else if(!shown){const u=vs(q/.5),hx=(h1[0]+h0[0])/2,hy=h1[1],hz=(h1[2]+h0[2])/2;x=vmix(P[0],hx,u);z=vmix(P[2],hz,u);y=vmix(P[1],hy,u)+Math.sin(Math.PI*u)*.34;F.position.set(x,y,z);sag=0;if(!R.hit){R.hit=1;fishSplash(R,12);if(R.you)afSound('splash')}}
- const L=G.line.geometry.attributes.position,n=G.n;for(let i=0;i<n;i++){const u=i/(n-1);L.setXYZ(i,vmix(tx,x,u),Math.max(sp.y+.004,vmix(ty,y+.03,u)-sag*4*u*(1-u)*(ty-y>.2?1:.4)),vmix(tz,z,u))}L.needsUpdate=true;{const T_=st==='fight'?R.ten||0:0;G.line.material.color.setRGB(1,1-.62*T_,1-.72*T_);G.line.material.opacity=.85+.15*T_;if(T_>.25){for(let i=1;i<n-1;i++){const w=.012*T_*Math.sin(t*95+i*1.9)*Math.sin(Math.PI*i/(n-1));L.setX(i,L.getX(i)+w);L.setZ(i,L.getZ(i)-w)}}}
+ else if(st==='cast'){if(q<.5){x=tx;y=ty-.12;z=tz;sag=0}else{R.from||=[tx,ty-.1,tz];const u=clamp((q-.5)/fishFly(R),0,1);x=vmix(R.from[0],sp.X,u);z=vmix(R.from[2],sp.Z,u);y=vmix(R.from[1],sp.y,u)+4*u*(1-u)*(.2+.18*(1.25+(R.far||0)));sag=.027+.102*Math.sin(Math.PI*u);if(u>=1&&!R.hit){R.hit=1;P[0]=x;P[2]=z;fishSplash(R,6+Math.round(3*Math.max(0,R.far||0)));if(R.you)afSound('splash')}}}
+ else if(st==='wait'){y+=.009*Math.sin(t*2.2)+.004-.035*Math.cos(q*21)*Math.exp(-q*5);x+=.015*Math.sin(t*.77);z+=.012*Math.cos(t*.68);
+  if(q>=(R.rippleAt||0)){fishRipple(R,.5,x,z);R.rippleAt=q+1.46}const n=R.nib;if(n!==undefined&&q>n){const u=(q-n)/.5;if(u<1){y-=.031*Math.sin(Math.PI*u);z+=.013*Math.sin(6.28*u);if(!R.hit){R.hit=1;fishRipple(R,.8)}}else{R.nib=q+.8+Math.random()*2.4;R.hit=0}}else if(n===undefined)R.nib=q+1+Math.random()*2.5;sag=.2}
+ else if(st==='bite'){y-=.05+.026*Math.sin(q*17);x+=.036*Math.sin(q*9);if(!R.hit){R.hit=1;fishSplash(R,9)}if(q>.29&&R.hit===1){R.hit=2;fishRipple(R,1.18,x,z)}sag=.03}
+ else if(st==='fight'){const F_=fishPull(R),D=R.dashS||0,big=!!fishBig(R.nk),A=big?.5:.3,o=.06+.3*(1-(R.prog??.5))+.2*D,l=(R.lat||0)*A;x+=sp.dx*o-sp.dz*l+.02*Math.sin(t*11);z+=sp.dz*o+sp.dx*l+.02*Math.cos(t*9);y-=.035+.02*D;sag=0;if((R.spl=(R.spl||0)-dt)<=0){R.spl=(.62-.09*F_)*(.6+Math.random())*(1-.45*D);P[0]=x;P[2]=z;fishDrops(R,x,z,Math.round(2+2.2*F_+5*D),.55+.12*F_+.25*D,{r:.05+.03*F_});fishRipple(R,.8+.35*F_)}if(R.jump&&R.jumpAt)[x,y,z]=R.jumpAt;else if(R.dashS>.25&&(R.wakeAt||0)<R.t){R.wakeAt=R.t+.11;fishRipple(R,.5+.3*D,x,z)}}
+ if(st!=='show'){P[0]=x;P[1]=y;P[2]=z;F.position.set(x,y,z);F.rotation.set(st==='wait'?.14*Math.sin(t*1.7)+.28*Math.exp(-q*4)*Math.sin(q*21):st==='fight'?.6:st==='cast'?-.51*Math.sin(Math.PI*clamp((q-.5)/fishFly(R),0,1)):0,0,st==='wait'?.12*Math.sin(t*2.1):st==='bite'?.7*Math.sin(q*9):0)}
+  else if(!shown){const u=clamp(q/.76,0,1),s=1-(1-u)**2;
+   x=vmix(P[0],(h1[0]+h0[0])/2,s);z=vmix(P[2],(h1[2]+h0[2])/2,s);
+   y=vmix(P[1],h1[1],s)+4*u*(1-u)*.46;sag=.05*u;
+   if(!R.hit){R.hit=1;fishSplash(R,15);if(R.you)afSound('splash')}}
+ const L=G.line.geometry.attributes.position,n=G.n;for(let i=0;i<n;i++){const u=i/(n-1);L.setXYZ(i,vmix(tx,x,u),Math.max(sp.y+.004,vmix(ty,y+.03,u)-sag*4*u*(1-u)*(ty-y>.2?1:.4)),vmix(tz,z,u))}L.needsUpdate=true;{const T_=st==='fight'?R.ten||0:0;G.line.material.color.setRGB(1,1-.62*T_,1-.72*T_);G.line.material.opacity=(.85+.15*T_)*(st==='show'?1-vs((q-.28)/.28):1);if(T_>.25){for(let i=1;i<n-1;i++){const w=.012*T_*Math.sin(t*95+i*1.9)*Math.sin(Math.PI*i/(n-1));L.setX(i,L.getX(i)+w);L.setZ(i,L.getZ(i)-w)}}}
  shadeTick(R,t,dt,x,z);
  // a shadow under the water comes nearer
  const M=G.shadow;if(R.nk)M.material.opacity=0;else if(st==='wait'&&R.long){const u=clamp((q-R.long+2.6)/2.6,0,1),r=.75*(1-u)+.03,an=2.4+u*2.6;M.position.set(sp.X+Math.sin(an)*r,sp.y+.006,sp.Z+Math.cos(an)*r);M.rotation.y=an+1.9;M.material.opacity=.34*vs(u*1.6)}else if(st==='fight'||st==='bite'){M.position.set(x,sp.y+.006,z);M.rotation.y=t*2.6;M.material.opacity=.34}else M.material.opacity=0;
- // the catch: out of the water in a curve, then held up
- if(st==='show'){if(R.fig?.userData.k!==R.fk){R.fig?.removeFromParent();const m=R.fig=fishMesh(R.fk);m.userData.k=R.fk;m.scale.setScalar(fishLong(R.fk,R.cm)*(a.p?.kind==='child'?.8:1));root.add(m);R.props.push(m)}const m=R.fig;m.visible=true;
-  if(!shown){m.position.set(x,y-.05,z);m.rotation.set(0,f.rotation.y+Math.PI/2,1.3-.6*q+.4*Math.sin(t*30))}
-  else{const w=.05*Math.sin(t*(q<2?19:7))*(q<2?1:.35),yy=f.rotation.y,up=-.012-.1*Math.max(0,m.scale.x-.3);m.position.set((h1[0]+h0[0])/2+Math.sin(yy)*(big?.05:.01),(h1[1]+h0[1])/2+up,(h1[2]+h0[2])/2+Math.cos(yy)*(big?.05:.01));m.rotation.set(0,yy,w);if(!R.cheer){R.cheer=1;const T_=fishTier(R.fk),c=FISH_HEX[Math.max(0,T_)];f.getWorldPosition(playV);sparkle(m.position.x,m.position.y+.05,m.position.z,c,7+7*Math.max(0,T_),.16,.4,.6);if(T_>1)for(let i=1;i<4;i++)setTimeout(()=>{if(gameRigs.includes(R)&&R.st==='show')sparkle(m.position.x,m.position.y+.08,m.position.z,[c,0xffffff,0xffe9a0][i%3],14,.22,.5,.9)},i*330)}}}
- else{R.cheer=0;if(R.fig)R.fig.visible=false}}
+ // Lift the catch through a ballistic arc, gather the line and settle it in the palms.
+ if(st==='show'){
+  if(!R.fig){
+   const m=R.fig=fishMesh(R.fk);
+   m.scale.setScalar(catchInHand(R.fk,R.cm,a.p?.kind==='child',m));
+   root.add(m);R.props.push(m)
+  }
+  const m=R.fig,u=clamp(q/.76,0,1),flight=1-(1-u)**2,arc=4*u*(1-u),hold=vs((q-.38)/.38),
+   yy=f.rotation.y,offset=.018+.023*m.scale.x,
+   hx=(h1[0]+h0[0])/2+Math.sin(yy)*offset,hz=(h1[2]+h0[2])/2+Math.cos(yy)*offset,
+   hy=(h1[1]+h0[1])/2+.008-.085*Math.max(0,m.scale.x-.32)-(m.userData.lower||0),
+   pull=Math.hypot(hx-P[0],hz-P[2]),weight=Math.min(1,m.scale.x*1.5),height=(catchQuiet.matches?.14:.33)+Math.min(.19,pull*.076),
+   land=Math.max(0,q-.76),w=(catchQuiet.matches?.01:.056)*Math.cos(land*17)*Math.exp(-land*1.45);
+  m.position.set(vmix(P[0],hx,flight)+sp.dz*arc*.088,vmix(P[1]-.035,hy,flight)+height*arc-.027*weight*Math.sin(land*16)*Math.exp(-land*6),vmix(P[2],hz,flight)-sp.dx*arc*.088);
+  m.rotation.set(-.64*clamp(el,.15,.86)*hold+.07*arc,yy+(1-vs(u))*.66+.15*hold*Math.sin(land*1.95),1.14*(1-vs(u))+.11*arc*Math.sin(14*u)+hold*(w+.024*Math.sin(land*4)),'YXZ');
+  catchMove(m,q,.23+.71*Math.exp(-land*2.1)+.16*Math.max(0,Math.sin(land*3))**6);
+  if(!catchQuiet.matches&&q<.56&&(R.sprayAt??0)<=q){
+   R.sprayAt=q+.067;fishDrops(R,m.position.x,m.position.z,2,.36,{y:m.position.y,r:m.scale.x*.34,out:.38,up:.4,s:.009})
+  }
+  if(q>=.71&&!R.cheer){
+   R.cheer=1;const rank=fishTier(R.fk),tier=Math.max(0,rank);
+   catchShine(R,rank);
+   if(!catchQuiet.matches)sparkle(m.position.x,m.position.y+.04,m.position.z,FISH_HEX[tier],5+4*tier,.14,.29,.59)
+  }
+ }
+}
 // ---- the islanders, now and then
 var fishFolkAt=0;
 const fishShore=(I,i)=>{const c=I.cells[i];if(!c||c[1]==='water'||c[1]==='rice'||['core','folk'].includes(c[2]))return null;const g=isleGeo(I),set=walkSets.find(s=>!s.uid),p=set&&walkAt.get('i'+g.side+':'+i);if(!p||p.no)return null;return fishSpots(p)[Math.floor(Math.random()*4)]||fishSpots(p)[0]||null};
@@ -22678,7 +23104,7 @@ var fishGame=null,fishMy=null,fishBusy=false;
 const fishAt=(sp,far)=>{const p=walkW?.pad,I=p?.side?p.set.isles?.find(I=>(I.side||'E')===p.side):null;return {w:far===undefined?sp.w:fishWhere(sp,far),...(far===undefined?{}:{r:clamp(Math.round((far+.4)/2.4*10),0,10)}),tod:timeOfDay==='sunset'?'dusk':timeOfDay==='night'?'night':'day',wx:['rain','drizzle','thunder'].includes(weatherKind)?'wet':weatherKind==='snow'?'snow':weatherKind==='fog'?'fog':'',season,isle:I?I.type||'meadow':p?.set.uid?'':cloudPlayer?.homeCore?.type||'',o:bigRoom(sp.b?{...sp,X:sp.b[0],Z:sp.b[1]}:sp,p?.set)}};
 async function fishCall(d){if(!cloudApi)throw Error('雲端尚未設定或登入');const f=(await cloudApi({action:'fish',...d})).data?.fish;if(!f)throw Error('釣具店還沒開門，請稍後再試');if(f.my){fishMy=f.my;if(cloudPlayer&&cloudPlayer.faith!==f.my.faith){cloudPlayer.faith=f.my.faith;cloudBalance()}}const add=k=>{if(k&&cloudPlayer)cloudPlayer.inventory={...cloudPlayer.inventory,[k]:(cloudPlayer.inventory?.[k]||0)+1};cloudToolCounts()};if(f.got?.item)add(f.got.item);if(f.swapped)add(f.swapped);if(f.gift?.item)add(f.gift.item);if(f.achNew?.length)try{achToast(f.achNew)}catch(e){}return f}
 const fishCan=()=>{if(cloudMode&&cloudPlayer?.generated)return true;message('登入雲端神社後就能釣魚。');return false};
-function fishOpen(){const W=walkW,sp=fishHere();if(!sp){message('走到水邊就能釣魚。');return false}if(!fishCan())return false;walkStop(W);const a=playMake(W,W.pad.set),f=a.fig.position,R=fishRig(a,sp,{you:true,pal:true,rodK:fishMy?.rod||'bamboo'});a.sea=!!W.pad.sea;if(sp.edge)R.go=[f.x,f.z,sp.edge[0],sp.edge[1]];
+function fishOpen(){const W=walkW,sp=fishHere();if(!sp){message('走到水邊就能釣魚。');return false}if(!fishCan())return false;if(visitor)visitor.follow=true;else if(walkOn)walkFollow=true;isleCam=null;walkStop(W);const a=playMake(W,W.pad.set),f=a.fig.position,R=fishRig(a,sp,{you:true,pal:true,rodK:fishMy?.rod||'bamboo'});a.sea=!!W.pad.sea;if(sp.edge)R.go=[f.x,f.z,sp.edge[0],sp.edge[1]];
  const G=fishGame={R,a,sp,st:'ready',line:null,lineAt:0,got:null,p:0,pos:.5,v:0,fx:.5,fv:0,tx:.5,hold:false,lost:false,key:''};playZoom(a,.56);playHud(W);fishUI();if(!fishMy)fishCall({do:'home'}).then(()=>{if(fishGame===G){fishRod();fishUI()}}).catch(e=>message(e.message));return true}
 function fishRod(){const G=fishGame,R=G?.R;if(!R?.gear||R.rodK===fishMy?.rod)return;for(const m of [R.gear.rod,R.gear.line,R.gear.float,R.gear.shadow,...R.gear.ring])m.removeFromParent();R.rodK=fishMy.rod;fishGear(R)}
 function fishBye(){const G=fishGame;if(!G)return;fishGame=null;fishHide();const a=G.a;if(G.swing&&Math.abs(fishTurn(az,G.swing.az))<.05&&Math.abs(fishTurn(G.az0,G.swing.az))>.05)fishBack={az:G.az0};if(a.zoom){walkZoom=a.zoom[0];a.zoom=null}gameEnd(G.R);if(a.W?.play===a&&a.mode!=='out')playStop(a.W)}
@@ -22715,10 +23141,10 @@ function fishAim(R,t){let m=R.ringA;const on=R.st==='charge';if(!on){if(m)m.visi
 // Out goes the line. The answer of the server is on its way while the float flies.
 async function fishCast(pw=.6){const G=fishGame;if(!G||!['ready','got','lost','charge'].includes(G.st))return;const far=fishLanding(G,clamp(pw,0,1)),at=fishAt(G.sp,far),keyOf=a=>JSON.stringify({...a,r:0}),key=keyOf(at)+fishMy?.rod+fishMy?.bait?.on,old=G.line,held=G.st==='charge';$('fishBar').classList.remove('charging');G.R.far=far;G.R.pw=clamp(pw,0,1);G.st='cast';G.got=null;G.R.nk='';G.R.flee=0;fishZoom(.56+.24*Math.max(0,far));fishState(G.R,'cast');if(held)G.R.s0-=.4;G.R.long0=99;afSound('push');fishUI();
  if(!old||G.key!==key||Date.now()-G.lineAt>240000||G.lost){try{const f=await fishCall({do:'cast',at,...(G.lost?{lost:1}:{})});if(fishGame!==G)return;G.line=f.line;G.lineAt=Date.now();G.key=keyOf(at)+f.my.rod+f.my.bait.on;G.lost=false}catch(e){if(fishGame!==G)return;message(e.message);G.st='ready';G.line=null;fishState(G.R,'idle');fishUI();return}}
- if(G.st==='cast'||G.st==='wait'){G.R.long0=G.R.long=Math.max(1.6,G.line.wait/1000);G.R.nk=G.line.k||'';G.R.nc=G.line.cm||20}fishUI()}
+ if(G.st==='cast'||G.st==='wait'){G.R.long0=G.R.long=Math.max(1.6,G.line.wait/1000);G.R.nk=G.line.k||'';catchPrepare(G.R.nk);G.R.nc=G.line.cm||20}fishUI()}
 function fishReel(){const G=fishGame;if(!G)return;if(G.st==='wait'||G.st==='cast'){G.st='ready';fishState(G.R,'idle');fishUI()}else if(G.st==='bite'){afSound('knock');G.hold=true;if(!G.line.pull){G.st='pull';fishState(G.R,'fight');fishUI();return}G.ten=0;G.dash=0;G.rt=undefined;G.R.prog=.34;if(fishBig(G.line.k))fishZoom(G.line.k==='mermaid'?.62:.92);G.st='fight';G.ten=G.dash=G.tired=0;G.rt=undefined;G.p=.34;G.pos=.36;G.v=0;G.fx=.42;G.fv=0;G.tx=.5;G.tt=.5;fishState(G.R,'fight');fishUI()}}
 function fishLose(w){const G=fishGame;w=FISH_LOST[G.line?.k]||w;G.R.flee=1;G.R.dash=0;if(fishBig(G.line?.k))setTimeout(()=>{if(fishGame===G&&G.st==='lost')fishZoom(.56)},1500);G.st='lost';G.lost=true;G.hold=false;G.why=w;fishState(G.R,'miss');afSound('hiss');fishUI()}
-async function fishLand(){const G=fishGame,L=G.line;G.st='land';G.hold=false;fishUI();try{const f=await fishCall({do:'land',id:L.id});if(fishGame!==G)return;G.got=f.got;G.line=null;G.lineAt=0;G.key='';const huge=fishBig(f.got.k);G.st=huge?'giant':'got';fishZoom(huge?{shark:1.05,whale:1.45,maid:.66}[fishWay(f.got.k)]:.38);fishState(G.R,'show',{fk:f.got.k,cm:f.got.cm||20});if(f.got.ticket&&cloudPlayer)cloudPlayer.tickets=(cloudPlayer.tickets||0)+1;fishUI();if(huge)return;const T_=fishTier(f.got.k);setTimeout(()=>{if(fishGame===G&&G.st==='got')afSound(T_>0||f.got.new?'done':'pick')},520)}catch(e){if(fishGame!==G)return;G.line=null;message(e.message);G.st='ready';fishState(G.R,'idle');fishUI()}}
+async function fishLand(){const G=fishGame,L=G.line;G.st='land';G.hold=false;fishUI();try{const f=await fishCall({do:'land',id:L.id});if(fishGame!==G)return;G.got=f.got;G.line=null;G.lineAt=0;G.key='';const huge=fishBig(f.got.k);G.st=huge?'giant':'got';fishZoom(huge?{shark:1.05,whale:1.45,maid:.66}[fishWay(f.got.k)]:.335);fishState(G.R,'show',{fk:f.got.k,cm:f.got.cm||20});if(f.got.ticket&&cloudPlayer)cloudPlayer.tickets=(cloudPlayer.tickets||0)+1;fishUI();if(huge)return;const T_=fishTier(f.got.k);setTimeout(()=>{if(fishGame===G&&G.st==='got')afSound(T_>0||f.got.new?'done':'pick')},710)}catch(e){if(fishGame!==G)return;G.line=null;message(e.message);G.st='ready';fishState(G.R,'idle');fishUI()}}
 // Once a frame: the wait, the bite, and the tug of war. The zone goes right while the button is held and back when it is let go.
 function fishTick(dt){const G=fishGame,R=G?.R;if(!G)return;if(!gameRigs.includes(R)||G.a.W?.play!==G.a){fishGame=null;fishHide();return}const q=R.t-R.s0;
  if(G.st==='charge'){fishChargeTick(G,dt);return}
@@ -22745,7 +23171,7 @@ function fishUI(){const G=fishGame,el=$('fishBar');if(!G){fishHide();return}el.h
  else if(G.st==='bite'){L.push(fishBtn('拉竿！',null,'fg-go fg-now'))}
  else if(['fight','pull','land'].includes(G.st)){const g=node('div',undefined,'fg-gain');g.append(node('i'));if(G.st==='fight'){const t=node('div',undefined,'fg-track'),f=node('span',undefined,'fg-fish');f.innerHTML='<svg viewBox="0 0 34 20" width="34" height="20"><path d="M32 10C27 2.5 15 1 9 8L2 3v14l7-5c6 7 18 5.5 23-2z" fill="#fff6dc" stroke="#4a3018" stroke-width="1.8" stroke-linejoin="round"/><circle cx="25" cy="8.6" r="1.7" fill="#4a3018"/></svg>';t.append(node('span',undefined,'fg-zone'),f);if(fishBig(G.line?.k))L.push(node('p',FISH_FEEL[fishWay(G.line.k)],'fg-say'));L.push(g,t,node('div','按住','fg-hold'))}else L.push(node('p','好重，再拉一下…','fg-say'),g)}
  else if(G.st==='giant'){const k=G.got.k,c=node('div',undefined,'fg-big');c.append(node('b',fishName(k)),node('small',G.got.cm?fishFill('全長 {n} 公尺',{n:Math.round(G.got.cm/10)/10}):'她從水裡探出頭來'));L.push(c,fishBtn('跳過',()=>{if(fishGame===G&&G.st==='giant')G.R.s0=G.R.t-bigLen(k)-.05},'fg-quiet fg-skip'))}
- else if(G.st==='got'){const r=G.got,c=node('div',undefined,'fg-got'),i=node('div',undefined,'fg-info'),T_=fishTier(r.k);c.style.setProperty('--fc',FISH_COL[Math.max(0,T_)]);if(FISH[r.k]||FISH_GIANT[r.k]){const album=fishBtn(undefined,()=>fishBook(r.k),'fd-catch-link');album.setAttribute('aria-label',fdText('查看圖鑑'));album.title=fdText('查看圖鑑');album.append(fishPic(r.k));c.append(album)}else c.append(fishPic(r.k));const t=node('div',undefined,'fg-name');t.append(node('b',fishName(r.k)));if(T_>=0)t.append(node('em',FISH_TIER[T_]));i.append(t);const line=[];if(r.cm)line.push(node('span',r.giant?fishFill('{n} 公尺',{n:Math.round(r.cm/10)/10}):fishFill('{n} 公分',{n:r.cm})));if(r.giant)line.push(node('span',r.k==='mermaid'?'她游回海裡了':'放回海裡了'));if(r.ticket)line.push(node('span','抽獎券 +1','hot'));if(FISH[r.k]&&!r.full)line.push(node('span',fishFill('值 {n} 信仰值',{n:r.v})));if(r.full)line.push(node('span',fishFill('魚簍滿了，換成信仰值 +{n}',{n:r.v})));if(r.new)line.push(node('span',fishFill(r.k==='mermaid'?'第一次遇見 +{n}':'第一次釣到 +{n}',{n:r.bonus}),'hot'));if(r.best)line.push(node('span','最大紀錄','hot'));if(r.faith&&!r.full)line.push(node('span',fishFill('信仰值 +{n}',{n:r.faith}),'hot'));if(r.item){const q=node('span',undefined,'mt-item');q.append(lazyThumb(r.item,'gacha-thumb'),node('small',itemName(r.item)));line.push(q)}const d=node('div',undefined,'fg-line');d.append(...line);i.append(d);if(r.text)i.append(node('p',r.text,'fg-text'));c.append(i);const b=node('div',undefined,'fg-two');b.append(fishBtn('收竿',()=>fishBye(),'fg-quiet'),fishCastBtn('按住再拋'));L.push(c,fishPower(),b)}
+ else if(G.st==='got'){const r=G.got,c=node('div',undefined,'fg-got'),i=node('div',undefined,'fg-info'),T_=fishTier(r.k);c.style.setProperty('--fc',FISH_COL[Math.max(0,T_)]);if(FISH[r.k]||FISH_GIANT[r.k]){const album=fishBtn(undefined,()=>fishBook(r.k),'fd-catch-link');album.setAttribute('aria-label',fdText('查看圖鑑'));album.title=fdText('查看圖鑑');album.append(fdImage(r.k,true,true));c.append(album)}else c.append(fishPic(r.k));const t=node('div',undefined,'fg-name');t.append(node('b',fishName(r.k)));if(T_>=0)t.append(node('em',FISH_TIER[T_]));i.append(t);const line=[];if(r.cm)line.push(node('span',r.giant?fishFill('{n} 公尺',{n:Math.round(r.cm/10)/10}):fishFill('{n} 公分',{n:r.cm})));if(r.giant)line.push(node('span',r.k==='mermaid'?'她游回海裡了':'放回海裡了'));if(r.ticket)line.push(node('span','抽獎券 +1','hot'));if(FISH[r.k]&&!r.full)line.push(node('span',fishFill('值 {n} 信仰值',{n:r.v})));if(r.full)line.push(node('span',fishFill('魚簍滿了，換成信仰值 +{n}',{n:r.v})));if(r.new)line.push(node('span',fishFill(r.k==='mermaid'?'第一次遇見 +{n}':'第一次釣到 +{n}',{n:r.bonus}),'hot'));if(r.best)line.push(node('span','最大紀錄','hot'));if(r.faith&&!r.full)line.push(node('span',fishFill('信仰值 +{n}',{n:r.faith}),'hot'));if(r.item){const q=node('span',undefined,'mt-item');q.append(lazyThumb(r.item,'gacha-thumb'),node('small',itemName(r.item)));line.push(q)}const d=node('div',undefined,'fg-line');d.append(...line);i.append(d);if(r.text)i.append(node('p',r.text,'fg-text'));c.append(i);const b=node('div',undefined,'fg-two');b.append(fishBtn('收竿',()=>fishBye(),'fg-quiet'),fishCastBtn('按住再拋'));L.push(c,fishPower(),b)}
  else if(G.st==='lost'){const b=node('div',undefined,'fg-two');b.append(fishBtn('收竿',()=>fishBye(),'fg-quiet'),fishCastBtn('按住再拋'));L.push(node('p',G.why,'fg-say'),fishPower(),b)}
  el.replaceChildren(...L);if(['fight','pull'].includes(G.st))fishBarDraw()}
 // Holding: anywhere on the lower part of the screen, or the space bar.
@@ -22762,9 +23188,16 @@ function fishSwing(q,now){const dt=Math.min(.4,(now-(q.t||now))/1000);q.t=now;if
 function fishView(W){const G=fishGame,now=performance.now();if(!G||G.a.W!==W){if(fishBack&&(isleCam||!fishSwing(fishBack,now)))fishBack=null;return fishV0}
  // It comes round to the side of the water, once, so that neither trees nor cliffs hide the float.
  if(!G.swing){const th=G.sp.th+(G.a.rot||0),hid=fishHidden(G),now0=Math.abs(fishTurn(az,th))<.95?az:null,L=[...(now0===null?[]:[now0]),...[.62,-.62,.3,-.3,.95,-.95,1.3,-1.3].map(d=>th+d)].map(x=>[hid(x)*2+Math.abs(fishTurn(x,az))*.18+(x===now0?-.3:0),x]).sort((a,b)=>a[0]-b[0]);G.az0=az;G.swing={az:L[0][1]}}if(!G.swing.done)fishSwing(G.swing,now);
- const o_=G.st==='charge'?G.R.aim||0:G.R.out||0,[x,,z]=W.pad?.set.xf(G.sp.b[0]+G.sp.dx*o_,0,G.sp.b[1]+G.sp.dz*o_)||[W.x,0,W.z],u=['got','land','lost'].includes(G.st)?.06:.4+.11*Math.max(0,G.st==='charge'?G.R.aim||0:G.R.out||0);if(G.st==='giant'&&G.R.big){const B=G.R.big,o=B.w==='whale'?B.d*.75:B.w==='shark'?.35:.1,[X,,Y]=W.pad?.set.xf(G.sp.X+G.sp.dx*o,0,G.sp.Z+G.sp.dz*o)||[W.x,0,W.z],n=.62;return [(X-W.x)*n,B.w==='whale'?.05:-.02,(Y-W.z)*n]}return [(x-W.x)*u,-.12,(z-W.z)*u]}
+ const o_=G.st==='charge'?G.R.aim||0:G.R.out||0,[x,,z]=W.pad?.set.xf(G.sp.b[0]+G.sp.dx*o_,0,G.sp.b[1]+G.sp.dz*o_)||[W.x,0,W.z],u=['got','land','lost'].includes(G.st)?.06:.4+.11*Math.max(0,G.st==='charge'?G.R.aim||0:G.R.out||0);if(G.st==='giant'&&G.R.big){const B=G.R.big,o=B.w==='whale'?B.d*.75:B.w==='shark'?.35:.1,[X,,Y]=W.pad?.set.xf(G.sp.X+G.sp.dx*o,0,G.sp.Z+G.sp.dz*o)||[W.x,0,W.z],n=.62;return [(X-W.x)*n,B.w==='whale'?.05:-.02,(Y-W.z)*n]}const show=G.st==='got'&&!fishBig(G.got?.k),q=G.R.t-G.R.s0,catchFocus=show?vs((q-.35)/.56):0,trail=show?.35*(1-vs(q/.66)):G.st==='land'?.35:0;return [(x-W.x)*(u+trail),-.12+.12*catchFocus,(z-W.z)*(u+trail)]}
 // ---- walking to the water
-async function fishVisit(){closeMore();if(shrineDialog.open)shrineDialog.close();if(!fishCan())return;if(fishGame)return;if(!walkOn&&!visitor)strollStart();for(let k=0;k<24&&!(walkW?.pad&&(walkOn||visitor));k++)await new Promise(r=>setTimeout(r,120));if(fishHere()){fishOpen();return}const W=walkW,p=W?.pad;if(!p)return;
+async function fishVisit(){closeMore();if(shrineDialog.open)shrineDialog.close();if(!fishCan())return;if(fishGame)return;
+ for(let k=0;k<24&&!(walkW?.pad&&(walkOn||visitor));k++){
+  if(!walkOn&&!visitor&&walkW)strollStart();
+  if(walkW?.pad&&(walkOn||visitor))break;
+  await new Promise(r=>setTimeout(r,120))
+ }
+ if(fishGame||(!walkOn&&!visitor))return;
+ if(fishHere()){fishOpen();return}const W=walkW,p=W?.pad;if(!p)return;
  const L=walkPads.filter(q=>q.set===p.set&&(q.side||'')===(p.side||'')&&!q.no&&!q.span&&q.nb.length).map(q=>[Math.hypot(q.x-W.x,q.z-W.z)+Math.abs(q.y-W.y)*1.5+(q.r?.6:0),q]).sort((a,b)=>a[0]-b[0]);let n=0;for(const [,q] of L){const sp=fishSpots(q)[0];if(!sp)continue;if(++n>40)break;if(walkFind(p,q,true)===null||!(walkFind(p,q,true)?.length))continue;const [x,z]=q.r?walkInto(q,...(([X,,Z])=>[X,Z])(q.set.xf(sp.edge[0],0,sp.edge[1])),FEET*q.sc):[q.x,q.z];if(!walkTo(q,x,z))continue;message('走去水邊。');for(let k=0;k<160;k++){await new Promise(r=>setTimeout(r,150));if(fishGame||!walkW||walkW.play)return;if(walkW.pad===q&&!walkW.way){if(fishHere())fishOpen();return}if(!walkW.way&&k>8)return}return}
  message('附近沒有走得到的水邊。')}
 const fishFill=(t,o)=>{const I=window.MORI_I18N;t=I?I.tr(t):t;for(const k in o)t=t.replaceAll('{'+k+'}',I&&typeof o[k]==='string'?I.tr(o[k]):o[k]);return t};
@@ -22854,7 +23287,7 @@ function fdImage(k,known,large=false){
  if(FISH_GIANT[k]){im.style.setProperty('--plate-height','203.2%')}
  im.alt='';im.draggable=false;im.decoding='async';im.loading=large||i<18?'eager':'lazy';
  im.style.left=(-.8-101.6*(slot%3))+'%';im.style.top=(-.8-101.6*Math.floor(slot/3))+'%';
- const path='./portraits/fish/plate-'+String(1+Math.floor(i/9)).padStart(2,'0');
+ const path=catchPlate(k);
  im.onerror=()=>{if(large&&!im.src.includes('-small.'))im.src=path+'-small.webp?v=359';else model()};
  im.src=path+(large?'':'-small')+'.webp?v=359';frame.append(im);return frame
 }
@@ -23551,7 +23984,7 @@ function roamCard(uid){const g=guestAvatars.get(uid);if(!g||visitor)return [];re
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=362;
+ const MORINIWA_RELEASE=363;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){moreRow('pwaUpdate','版本更新','v'+MORINIWA_RELEASE+(msg?' · '+msg:''))}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -25529,7 +25962,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  let cloudLeaving=false;async function cloudReturnHome(){if(cloudLeaving)return;cloudLeaving=true;const over=walkOver(),foot=over||!!visitor?.onFoot,own=over||visitor?.back==='gate';try{for(let k=0;k<80&&cloudBusy;k++)await new Promise(r=>setTimeout(r,120));const out=await cloudRequest('home');cloudSession=null;if(foot){walkHomeSpot();walkResume=true}leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message(own?'回到自己的島上了。':foot?'回到相連的島上，可以繼續走。':'已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}finally{cloudLeaving=false}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=362')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=363')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -25537,7 +25970,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=362'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=363'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
 cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{if(payload.action==='bootstrap'&&early){const b=await early;early=null;if(b)return {data:b.data}}const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次'),gone=new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}));gone.catch(()=>{});let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action));const pulseGo=payload.action.startsWith('admin')?null:pulseOut;let user=null;try{user=await Promise.race([signIn.then(async a=>{await a.authStateReady?.();return a.currentUser}),gone]);if(!user)throw Error('請先使用 Google 帳號登入')}catch(e){clearTimeout(timer);throw e}const token=force=>Promise.race([user.getIdToken(force),gone]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE,...(pulseGo?{perf:pulseGo}:{})})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}srvBusy=body?.busy|0;if(pulseGo&&pulseOut===pulseGo)pulseOut=null;return {data:body}}finally{clearTimeout(timer)}};let signedNow=false; // the player had to sign in during this visit
 const enter=async()=>{cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap',{home:1});try{localStorage.setItem('moriniwa-login-seen','1')}catch(e){}let me=out.player;if(!out.homed){await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;me=home.player}if(me?.dressLeft)out.island=await finishGoldDress(out.island,me.dressLeft);if(!out.island)cloudGate('',false);if(out.island){applyCloudIsland(out.island);firstLook();cloudGate('',false);if(!signedNow)pulseOpen();setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}};
 if(early)early.then(b=>{if(b&&!inAs){inAs=b.uid;enter()}});
