@@ -34,3 +34,20 @@ test('every catch uses its book plate and has one distinct profile in bounds', (
   }
   for (const k of Object.keys(GIANTS)) assert.equal(plate(k), './portraits/fish/plate-11');
 });
+
+test('all book fish have a sculpted body, island colours and an animation profile', () => {
+  const coats = runInNewContext('(' + html.match(/const CATCH_COATS=(\{[\s\S]*?\n\});/)[1] + ')');
+  assert.deepEqual(Object.keys(coats), order);
+  const special = new Set(['jelly', 'squid', 'octopus', 'shrimp', 'crab', 'lobster', 'ray', 'turtle', 'pony']);
+  for (const [k, spec] of Object.entries(coats)) {
+    assert.equal(spec.length, 9, k);
+    const [w, h, , , , , , pattern, fins] = spec;
+    if (special.has(pattern)) assert.ok(!w && !h, k);
+    else assert.ok(w > 0 && h > 0 && h < 300, k);
+    for (const colour of spec.slice(2, 7)) {
+      assert.ok(Number.isInteger(colour) && colour >= 0 && colour <= 0xffffff, k);
+    }
+    assert.ok(pattern && fins, k);
+  }
+  for (const k of Object.keys(GIANTS)) assert.equal(coats[k], undefined);
+});

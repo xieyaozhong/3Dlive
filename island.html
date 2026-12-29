@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="363"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="364"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -54,7 +54,7 @@
    const r=await fetch(String(cfg.api).replace(/\/+$/,'')+'/game',{method:'POST',signal:c.signal,body:JSON.stringify({action:'bootstrap',home:1,client:rel,idToken:token})});if(!r.ok)return null;const v=await r.json();return v?.player?{uid:me.uid,data:v}:null}
   catch(e){return null}finally{clearTimeout(timer)}})()})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=363"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=364"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #95bfa052;background:linear-gradient(165deg,#33594f,#203d37);border-radius:11px;padding:9px 11px;box-shadow:inset 0 1px #fff2,0 2px 3px #06161138;color:#f6f2df;transition:filter .14s,border-color .14s,box-shadow .14s; -webkit-tap-highlight-color:transparent}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.6;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -1815,8 +1815,8 @@ body{grid-template-columns:minmax(0,1fr)}#stats{overflow:hidden;text-overflow:el
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=363">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v363</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=364">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v364</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="mm-pane" role="tabpanel" data-pane="go"><h4>今天</h4><div class="mm-grid"><button id="todayMenu" data-mm-tile="sun">今日</button><button id="commMenu" data-mm-tile="ema">島民委託</button><button id="svcMenu" data-mm-tile="mmRite">神務</button><button id="storyMenu" data-mm-tile="book">主神物語</button><button id="festMenu" data-mm-tile="redLantern" hidden>節慶與節氣</button></div><h4>島與朋友</h4><div class="mm-grid"><button id="isleMenu" data-mm-tile="isle">島嶼群</button><button id="friendsMenu" data-mm-tile="friends">好友神社</button><button id="rankMenu" data-mm-tile="offering">好友供台</button><button id="clubMenu" data-mm-tile="chochin">結社</button><button id="hanaMenu" data-mm-tile="hanaro">牌樓</button><button id="fishMenu" data-mm-tile="fiRod">釣魚</button><button id="postMenu" data-mm-tile="fiPost">郵局</button><button id="heartMenu" data-mm-tile="mmHeart">島民的心事</button></div><h4>圖鑑</h4><div class="mm-grid"><button id="dexMenu" data-mm-tile="stamp">收藏圖鑑</button><button id="achMenu" data-mm-tile="mmMedal">成就與稱號</button><button id="shrineBook" data-mm-tile="torii">神社圖鑑</button><button id="kamiBook" data-mm-tile="mmKami">神明顯現錄</button><button id="animalBook" data-mm-tile="rabbit">島上生靈</button><button id="marineBook" data-mm-tile="mmFish">海洋生靈</button><button id="fishBookMenu" data-mm-tile="fiFish">魚圖鑑</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="look" hidden><h4>天氣<span id="weatherStatus"></span></h4><div id="weatherControls"><div class="mm-sky" id="mmSky"></div><select id="weatherSelect" aria-label="島嶼天氣" hidden><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><h4>鏡頭</h4><div class="mm-pills"><button id="fit">重設取景</button><button id="shot">截圖</button><button id="record">錄影</button><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button></div><h4>特效</h4><div class="mm-list two"><button id="skyFx" data-mm-sw="sun" aria-pressed="true">天空特效</button><button id="seaFx" data-mm-sw="water" aria-pressed="true">海面特效</button><button id="fallFx" data-mm-sw="mmFall" aria-pressed="true">瀑布特效</button><button id="kamiQuality" data-mm-sw="mmSpark" aria-pressed="true">神影細節</button></div><h4>島上看得到</h4><div class="mm-list two"><button id="animalToggle" data-mm-sw="rabbit" aria-pressed="true">小動物</button><button id="marineToggle" data-mm-sw="mmFish" aria-pressed="true">海洋生態</button><button id="fireflyToggle" data-mm-sw="firefly" aria-pressed="true">螢火蟲</button><button id="kamiToggle" data-mm-sw="mmKami" aria-pressed="true">神明顯現</button></div><h4>觀看方式</h4><div class="mm-list"><button id="powerSave" data-mm-sw="mmPower" data-note="畫面每秒 30 格，比較不耗電" aria-pressed="false">省電模式</button><button id="immerseToggle" data-mm-sw="view" data-note="一陣子沒動作，選單會自己收起來" aria-pressed="true">沉浸模式</button><button id="caveView" data-mm-sw="cave" data-note="移開洞頂，看得到洞裡" aria-pressed="false">洞窟剖視</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="sound" hidden><div id="musicSettings"><div class="mm-card"><button type="button" id="mmMusic" data-mm-sw="music" aria-pressed="false">配樂</button><span id="musicTitle" role="status">原創島嶼配樂</span><label for="musicVolume">音量<output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"></div><div class="mm-card"><button id="weatherSound" data-mm-sw="sound" aria-pressed="true">環境音效</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span><label for="weatherVolume">音量<output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"></div><button id="musicRetry" type="button">沒有聲音？重新啟用</button></div></div>
@@ -22445,7 +22445,7 @@ function fishSpots(p){
  return out}
 function fishBest(p,x,z,yaw){let b=null,bd=1e9;for(const q of fishSpots(p)){const a=Math.atan2(q.dx,q.dz)-yaw,c=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));if(c<bd){bd=c;b=q}}return b&&{...b,th:Math.atan2(b.dx,b.dz)}}
 const fishHere=()=>{const W=walkW,p=W?.pad;return p&&!W.play&&!W.ride&&!W.act&&!W.rail&&!afNow()?fishBest(p,0,0,W.yaw-(playLink(p.set)?.L?.rot||0)):null};
-// Fish in hand and on the line share the book's watercolor plates.
+// Shadows on the water follow the book. The catch uses the same carving tools as the pond koi.
 // Each entry uses the plate cell's 150 × 100 coordinates: contour | eye x y radius / feelers ...
 const CATCH_PROFILES={
 aji:'9 30 33 43 44 42 60 33 70 22 81 27 70 30 86 28 91 27 86 19 99 23 105 28 119 31 136 39 140 44 134 50 120 57 108 60 95 71 99 64 91 68 97 60 79 61 64 69 67 61 53 56 39 50 33 50 11 69 22 48|128 43 4',
@@ -22553,204 +22553,536 @@ function catchOutline(k){
  }
  return canvas
 }
-function catchInHand(k,cm,kid,model){
- const size=fishLong(k,cm);
- if(!Object.hasOwn(CATCH_PROFILES,k))return size*(kid?.82:1);
- const p=CATCH_PROFILES[k].split('|')[0].split(' ').map(Number),xs=p.filter((_,i)=>!(i%2)),ys=p.filter((_,i)=>i%2);
- const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
- // Keep the dorsal fin clear of the face without shrinking a long flowing tail.
- const factor=kid?.82:1,span=Math.max(w,1.27*h),display=Math.min(size,.245*span/h)*factor;
- const midX=(Math.max(...xs)+Math.min(...xs))/2,midY=(Math.max(...ys)+Math.min(...ys))/2;
- let crest=0;
- for(let i=0;i<xs.length;i++)if(Math.abs(xs[i]-midX)*display/span<.09*factor)crest=Math.max(crest,(midY-ys[i])*display/span);
- model.userData.lower=Math.max(0,crest-.069*factor);
- return display
-}
-function catchProfile(k){
- const [spec,...whiskers]=CATCH_PROFILES[k].split('/'),[outline,eye]=spec.split('|'),nums=s=>s.split(' ').map(Number);
- const edge=[],corners=nums(outline),[ex,ey,er]=nums(eye),way=fishWay(k),flat=way==='flat',shell=way==='crawl';
- const nx=151,ny=101,n=nx*ny,D=new Float32Array(n),U=new Float32Array(n),V=new Float32Array(n);
- // Round the broad arcs of the body while retaining sharp spines and forked tails.
- for(let i=0,l=corners.length;i<l;i+=2){
-  const x=corners[i],y=corners[i+1],a=corners[(i+l-2)%l]-x,b=corners[(i+l-1)%l]-y,c=corners[(i+2)%l]-x,d=corners[(i+3)%l]-y;
-  if(a*c+b*d>0){edge.push(x,y);continue}
-  const s=Math.min(.32,3.6/(Math.hypot(a,b)||1)),u=Math.min(.32,3.6/(Math.hypot(c,d)||1));
-  for(let j=0;j<=3;j++)edge.push(x+a*s*(1-j/3)**2+c*u*(j/3)**2,y+b*s*(1-j/3)**2+d*u*(j/3)**2)
- }
- let left=150,right=0,top=100,bottom=0;
- for(let i=0;i<edge.length;i+=2){left=Math.min(left,edge[i]);right=Math.max(right,edge[i]);top=Math.min(top,edge[i+1]);bottom=Math.max(bottom,edge[i+1])}
- for(const stroke of whiskers){const a=nums(stroke);for(let i=0;i<a.length;i+=2){
-  left=Math.min(left,a[i]);right=Math.max(right,a[i]);top=Math.min(top,a[i+1]);bottom=Math.max(bottom,a[i+1])
- }}
- left=Math.floor(left);top=Math.floor(top);right=Math.ceil(right);bottom=Math.ceil(bottom);
- if(k==='matsuri')right=135;
- // Signed distance to the hand-traced border. Keep very thin fin tips at grid crossings.
- D.fill(-10);
- for(let y=top-1;y<=bottom+1;y++)for(let x=left-1;x<=right+1;x++){
-  let inside=false,d=1e5;
-  for(let i=0,j=edge.length-2;i<edge.length;j=i,i+=2){
-   const ax=edge[j],ay=edge[j+1],dx=edge[i]-ax,dy=edge[i+1]-ay,X=x-ax,Y=y-ay;
-   if((ay>y)!==(edge[i+1]>y)&&X<dx*Y/dy)inside=!inside;
-   const u=Math.max(0,Math.min(1,(X*dx+Y*dy)/(dx*dx+dy*dy||1)));
-   d=Math.min(d,(X-u*dx)**2+(Y-u*dy)**2)
+// Local dimensions before fitting to the hands (thousandths), back, flank, belly, fins, accent, pattern, anatomy.
+const CATCH_COATS={
+ aji:[94,136,0x397286,0xa3ced1,0xfff0ca,0xf6bd51,0xe9a536,'stripe','fork'],
+ iwashi:[78,108,0x3e6688,0x9dc4dc,0xf1efe2,0x839dbc,0x364c79,'freckles','fork'],
+ saba:[90,142,0x167982,0x7acae1,0xfff0d5,0x6da2be,0x21455b,'tiger','fork'],
+ kisu:[85,105,0xc88f62,0xedce92,0xfff1db,0xf2c687,0xfff4c7,'stripe','round'],
+ sanma:[59,83,0x183d67,0x72add2,0xf4efdb,0x8dbad1,0xffbf37,'stripe','fork'],
+ kasago:[145,206,0xb63432,0xe86d45,0xffc598,0xf59267,0x873034,'marble','spines'],
+ karei:[64,255,0x805136,0xb08652,0xffdeaf,0xc5975a,0xf2c682,'freckles','disc'],
+ bora:[101,125,0x436a6e,0xadbfc1,0xecead8,0x788d9c,0x628693,'lines','fork'],
+ sayori:[54,78,0x417889,0xa0ddd9,0xf4f1d5,0x90cfc8,0xff7961,'stripe','needle'],
+ fugu:[220,243,0xd59c37,0xf5cd58,0xfff3dd,0xefbb3e,0x443145,'dots','round'],
+ tako:[0,0,0xb24c5c,0xe6745c,0xffd9bf,0xf98479,0xe94440,'octopus','curl'],
+ ika:[0,0,0xb676a0,0xf4b2b7,0xffe2d1,0xd6a0d6,0x974b75,'squid','veil'],
+ kani:[0,0,0x274681,0x527bc5,0xfdf1d3,0x91b8de,0xfff2c1,'crab','claws'],
+ ebi:[0,0,0xc08259,0xebb981,0xffebce,0xf8c78e,0x755762,'shrimp','curl'],
+ anago:[67,74,0x5e4e48,0xaf805e,0xffe3a7,0xab8c6d,0xfbe3bb,'pearls','eel'],
+ funa:[118,178,0xb8753d,0xe3ab57,0xffebbc,0xdc9850,0x9c552b,'scales','round'],
+ koi:[122,161,0x754c2b,0xb7823f,0xffe3ae,0xdb9149,0x85562c,'scales','round'],
+ medaka:[81,99,0xdf972a,0xffcc59,0xfff4d5,0xf8d885,0xfff8ce,'stripe','round'],
+ dojo:[69,82,0x8b5841,0xc5885e,0xffd8a0,0xc69457,0x483e31,'freckles','eel'],
+ namazu:[121,112,0x47455b,0x817689,0xf7dabe,0xb79578,0x483847,'marble','eel'],
+ zarigani:[0,0,0xb32336,0xe34939,0xffbea3,0xe36740,0x862737,'lobster','claws'],
+ kingyo:[142,187,0xe54221,0xff802b,0xffe7bd,0xff8756,0xfff2d8,'patches','veil'],
+ otama:[108,128,0x3c3040,0x66546a,0xc4abba,0x958394,0x85769d,'plain','larva'],
+ tai:[115,193,0xdb4d56,0xf49089,0xffebdc,0xf27064,0xffdfaa,'pearls','spines'],
+ suzuki:[102,138,0x426c75,0x90a7ae,0xfcf0db,0x688997,0x2e495f,'freckles','spines'],
+ buri:[109,149,0x275883,0x83bdd4,0xfbf2de,0xf9bb42,0xf4bc4d,'stripe','sickle'],
+ katsuo:[115,146,0x213969,0x7092be,0xf1eddd,0x5375a8,0x304873,'lines','sickle'],
+ tachiuo:[43,78,0x6779ab,0xc1d5ea,0xfff0ea,0xa4b4e7,0xfaf8fc,'stripe','ribbon'],
+ kurage:[0,0,0x8c82d4,0xc3b6fd,0xffe3f5,0xa7c2fc,0xff9fde,'jelly','veil'],
+ umauo:[0,0,0xb6732d,0xeeb34e,0xffe3aa,0xfdbd63,0xb26531,'pony','curl'],
+ tobiuo:[75,95,0x34689b,0x82bdde,0xf2efde,0x9ad8f6,0x547bce,'stripe','wing'],
+ ayu:[81,120,0x607854,0xa4c6b2,0xffeac2,0xd2c579,0xefbe46,'stripe','fork'],
+ unagi:[74,74,0x303954,0x596079,0xf4deb7,0x8798aa,0x485674,'plain','eel'],
+ nishiki:[119,145,0xf6edde,0xfff1d9,0xfff3e1,0xffe5be,0xe64524,'tricolor','round'],
+ yamame:[96,131,0x84694d,0xd59b76,0xffe0a4,0xe3b66e,0x51404b,'bars','round'],
+ suppon:[0,0,0x616639,0x939558,0xffdea0,0x9db273,0x614633,'turtle','shell'],
+ maguro:[136,162,0x152651,0x48769a,0xfaf0e0,0x6475ae,0xffd261,'stripe','sickle'],
+ kajiki:[88,101,0x152b66,0x3960ac,0xdce0fa,0x29428c,0x89cdff,'lines','sail'],
+ manbo:[121,269,0x587895,0x9bb5ce,0xffecc9,0x799dc2,0xfbedd0,'dots','disc'],
+ ryugu:[55,88,0x5965a1,0xabc5ee,0xf7ede9,0xdf4c4b,0x5665ac,'freckles','ribbon'],
+ iseebi:[0,0,0x953147,0xd24633,0xffc18b,0xf88440,0x6e2735,'lobster','claws'],
+ himemasu:[98,139,0x536593,0xc8cee8,0xffeae3,0xd6b7ed,0x565188,'freckles','fork'],
+ sakuradai:[118,186,0xdb4764,0xf387aa,0xffe4da,0xf79ea9,0xfff3dd,'sakura','veil'],
+ inauo:[86,109,0xc37d2c,0xf5bf59,0xfff4c5,0xfde190,0xfff4c0,'pearls','round'],
+ takeuo:[79,100,0x22604d,0x62a667,0xe9e29b,0x96bf50,0xf7df80,'bamboo','spear'],
+ hanauo:[106,143,0xcc3767,0xef889e,0xffe6c2,0xfc98b3,0xffea71,'sakura','petals'],
+ shiomaneki:[0,0,0x272546,0x504382,0xffd590,0xf78727,0xffd184,'crab','claws'],
+ matsurigyo:[175,209,0xfd7027,0xfba849,0xfff0c8,0xfeecc8,0xcf3425,'patches','veil'],
+ yogan:[134,188,0x322337,0x54404b,0xe16c33,0xff5a1c,0xffb324,'bolt','spines'],
+ wakasagi:[65,88,0x619abb,0xb3e9ed,0xf5fafa,0xc3e7f9,0xffffff,'stripe','fork'],
+ yukiuo:[99,136,0x3654ad,0x6a9ae9,0xe5f9ff,0xbeeeff,0xffffff,'snow','petals'],
+ denki:[82,120,0x212766,0x333d99,0x639fd3,0x408bdf,0x36fffe,'bolt','sickle'],
+ nekouo:[150,164,0xfff5dc,0xfff0d3,0xfff8ee,0xf6b044,0xec933a,'tricolor','veil'],
+ kinoko:[129,145,0xc68543,0xf6c788,0xffeece,0xf7be66,0xe04f34,'freckles','round'],
+ ame:[147,194,0xfb4b8e,0xff9bb7,0xfff3d6,0xf994bd,0xfff1d1,'swirl','veil'],
+ suisho:[91,142,0x633da4,0xa76ae4,0xf1dbff,0xb48ffc,0xf6cdf6,'gem','crystal'],
+ ginga:[106,143,0x272149,0x483675,0x827bd1,0x7550b0,0xffc96a,'stars','veil'],
+ hitodama:[101,142,0x374aa0,0x79bdff,0xeffeff,0x6dc4ff,0xcfffff,'stars','flame'],
+ sabaku:[87,105,0xc88939,0xf5be61,0xfff6d5,0xf3ca74,0x88d0db,'stripe','round'],
+ kumanomi:[124,171,0xf06613,0xff9223,0xffbf57,0xff8c1b,0xfff2d7,'clown','round'],
+ ryuodai:[170,215,0x116488,0x309997,0x6dc8ab,0x258993,0xffd572,'maze','round'],
+ shinshi:[101,139,0xfcf2ca,0xfff8ea,0xffedd6,0xd02b38,0xe9b240,'scales','veil'],
+ kinryu:[116,146,0xbd6620,0xf7b841,0xffe19b,0xe6a13f,0xffee87,'scales','round'],
+ tsukikoi:[115,143,0x8170b1,0xb6bbf0,0xfff0df,0xc3bff7,0xffda78,'moon','veil'],
+ nijihime:[118,162,0xda6496,0xf3a4c3,0xfff4bd,0xed9ac1,0xffc856,'rainbow','veil'],
+ hoshikujira:[167,169,0x20356b,0x3855a6,0xddecff,0x587adc,0xfff0aa,'stars','whale'],
+ ishidai:[128,198,0x65768f,0xd2dee3,0xf2f3ec,0x58607a,0x2d354d,'bars','spines'],
+ kawahagi:[96,195,0x96613d,0xe3b172,0xfde4b1,0xedba61,0x674637,'marble','disc'],
+ konoshiro:[86,126,0x29838b,0x91c9c9,0xffefbc,0xe5c778,0x28334d,'ocellus','fork'],
+ chouchou:[85,235,0xf2b217,0xffda39,0xffe675,0xfdd03d,0x402d32,'diagonal','disc'],
+ hotaru:[0,0,0x3c388b,0x7675cc,0xc0e5ff,0x6598dc,0x99fff8,'squid','veil'],
+ akaei:[0,0,0xc78349,0xe4ae69,0xffdfb9,0xf0bf73,0x257fd0,'ray','wings'],
+ shiira:[113,139,0x037891,0x73c969,0xffe35f,0xf7cf27,0x135892,'freckles','sickle'],
+ jinbei:[141,133,0x285376,0x4b87ab,0xf4f1dc,0x4e89ad,0xe9faf8,'dots','shark'],
+ anko:[199,228,0x392744,0x58425b,0xae795f,0x73547e,0xffd85b,'spiny','round'],
+ coel:[124,144,0x293253,0x506496,0xb8bdd2,0x495d87,0xebc591,'dots','lobed'],
+ tanago:[104,164,0x466ba1,0xa2bbe2,0xffccb9,0xf69677,0xd8729d,'rainbow','round'],
+ kawamutsu:[83,118,0x836447,0xe1ac6c,0xfff1cf,0xea7644,0x343d63,'stripe','fork'],
+ nijimasu:[99,134,0x727451,0xd2c690,0xffeeba,0xeca589,0xff708f,'trout','fork'],
+ demekin:[170,203,0x201a2b,0x342c4a,0xa4714a,0x433656,0xdca44a,'scales','veil'],
+ hasugoi:[127,147,0xfff3da,0xfff3e2,0xfff9ea,0xffc7cf,0xe75366,'lotus','veil'],
+ momiji:[114,151,0xb52d29,0xed6844,0xffc96e,0xea3e1c,0xffb026,'maple','petals'],
+ ajisai:[104,144,0x7153af,0x909be4,0xe1f3ff,0xa695f2,0xdba0ff,'hydrangea','petals'],
+ fubuki:[78,103,0x789ac6,0xc6edff,0xf5ffff,0xd6f5ff,0x7fc6f3,'snow','wing'],
+ suzuran:[0,0,0x79ac7d,0xf5f4d2,0xffffe7,0xe6f5c7,0xfbe6a2,'jelly','veil'],
+ matsuri:[170,225,0xb21f39,0xdb3035,0xffc17c,0xf05040,0xffd161,'bamboo','round'],
+ shiranui:[64,84,0x3b1e38,0x782432,0xff8c26,0xf04119,0xffbd2e,'bolt','eel'],
+ seiryu:[94,122,0x155773,0x369fa8,0xf5f4ce,0xbbefed,0xf6c352,'scales','flame'],
+ aurora:[0,0,0x2a2461,0x6252b1,0xf4eaff,0x358cc4,0x55ffd5,'ray','wings'],
+ raijin:[115,140,0x442970,0x764c9e,0xf4c37c,0x81488c,0xffcb4b,'bolt','veil']
+};
+// +Z faces the nose, just like the pond koi. One vertex-coloured mesh per animal.
+function catchCarve(k){
+ const [width,height,back,coat,belly,fin,trim,mark,form]=CATCH_COATS[k];
+ const b=carveBench(false,FD_INDEX.indexOf(k)+21),{sin,cos,PI,abs,pow,hypot,max,min}=Math,S=critterSoft,
+  {ball,tube,mix,paint,sheet}=b,sides=[-1,1],ink=0x422535,cream=0xfff0c7,W=width/1000,H=height/1000;
+ const thread=(c,p,r=.004,n=6)=>tube(c,p,t=>r*(1-.83*t),{s:Math.max(10,p.length*4),n});
+ const smile=(y,z,r,c=ink)=>tube(c,[[-r,y+.009,z-.011],[0,y,z],[r,y+.009,z-.011]],.0046,{s:10,n:6});
+ const eyes=(x,y,z,r,ry=1.12,hue=0xd7903d,o={})=>{
+  for(const s of sides){
+   if(o.base)ball(o.base,s*x,y,z,r*1.22,r*1.21,r*1.21,{n:15});
+   const q=o.base?r*.99:0;
+   woodlandEye(b,s*(x+q*sin(ry)),y,z+q*cos(ry),s*ry,r,hue,1,0,.65)
   }
-  D[x+y*nx]=(inside?1:-1)*Math.sqrt(d)+.21
- }
- // Sweep the maximal inscribed spheres in two passes. The belly is round, the membranes taper.
- for(let i=0;i<n;i++)if(D[i]>0){
-  const r=D[i],rr=r*r;
-  for(let dx=-Math.floor(r);dx<=r;dx++)U[i+dx]=Math.max(U[i+dx],rr-dx*dx)
- }
- for(let i=0;i<n;i++)if(U[i]){
-  const r=Math.sqrt(U[i]);
-  for(let dy=-Math.floor(r);dy<=r;dy++){const j=i+dy*nx;V[j]=Math.max(V[j],U[i]-dy*dy)}
- }
- const p=[],uv=[],idx=[],ids=new Int32Array(n).fill(-1),cuts=new Map(),cx=(right+left)/2,cy=(top+bottom)/2,
- span=Math.max(right-left,(bottom-top)*1.27),depth=flat?.32:shell?.54:way==='puff'?.87:way==='snake'?.86:.63;
- function add(x,y,z){p.push((x-cx)/span,(cy-y)/span,z/span);uv.push(x/150,1-y/100);return p.length/3-1}
- function joint(i,j){
-  if(i===j){
-   if(ids[i]>=0)return ids[i];
-   const x=i%nx,y=Math.floor(i/nx),r=Math.sqrt((4*V[i]+V[i+1]+V[i-1]+V[i+nx]+V[i-nx])/8);
-   let h=depth*r*Math.min(1,.26+D[i]*.2);
-   if(er)h+=.45*er*Math.max(0,1-((x-ex)**2+(y-ey)**2)/(er*er));
-   const a=add(x,y,h);add(x,y,-h);return ids[i]=a
+ };
+ const petal=(c,x,y,z,r,ry=0,n=5)=>b.on([x,y,z],[0,ry,0],1,()=>{
+  for(let i=0;i<n;i++){const a=2*PI*i/n;ball(i%2?mix(c,cream,.21):c,r*.51*sin(a),r*.51*cos(a),0,r*.34,r*.53,r*.20,{rz:-a,n:8})}
+  ball(0xffc357,0,0,.21*r,.29*r,.29*r,.19*r,{n:8})
+ });
+ const glyph=(x,y,z,r,s,col)=>b.on([s*x,y,z],[0,s*PI/2,0],1,()=>{
+  for(let i=0;i<2;i++)ball(col,0,0,0,r*(i?.21:1),r*(i?1.28:.21),.005,{n:8})
+ });
+ function skin(x,y,z,down){
+  const v=-down,f=z+.27,d=abs(x),t=y/H;
+  let c=mix(coat,back,S(.02,.86,v)),a=0;
+  if(mark==='stripe'||mark==='trout')a=1-S(.065,mark==='trout'?.31:.21,abs(v-.06-.08*cos(f*7)));
+  if(mark==='lines')a=S(.4,.86,cos((v+f*.26)*23))*S(.38,.08,v)*S(.35,.23,z);
+  if(mark==='tiger')a=S(.01,.28,v)*S(0,.61,cos(z*83+sin(v*12)*1.6));
+  if(mark==='bamboo'||mark==='bars')a=S(.25,.65,cos(f*(mark==='bars'?48:38)+.7*v))*S(.38,.28,z);
+  if(k==='yamame')a*=1-S(.19,.51,abs(v));
+  if(mark==='clown'){
+   const u=min(abs(z-.258-.019*v),abs(z-.005+.029*v),abs(z+.193-.018*v));
+   c=mix(c,0x37283c,1-S(.057,.083,u));a=1-S(.04,.054,u)
   }
-  const key=i<j?i*n+j:j*n+i;if(cuts.has(key))return cuts.get(key);
-  const u=D[i]/(D[i]-D[j]),x=(i%nx)*(1-u)+(j%nx)*u,y=Math.floor(i/nx)*(1-u)+Math.floor(j/nx)*u;
-  const a=add(x,y,0);cuts.set(key,a);return a
- }
- // March triangles on both flanks. A shared seam closes the mesh along its entire perimeter.
- function fan(a,b,c){
-  if(D[a]<=0&&D[b]<=0&&D[c]<=0)return;
-  const face=[],back=[];
-  for(let i=0,s=[a,b,c];i<3;i++){
-   const j=s[i],l=s[(i+1)%3];
-   if(D[j]>0){const v=joint(j,j);face.push(v);back.push(v+1)}
-   if((D[j]>0)!==(D[l]>0)){const v=joint(j,l);face.push(v);back.push(v)}
+  if(mark==='diagonal'){
+   a=max(1-S(.025,.048,abs(z-.322)),.8*S(.47,.9,cos(z*67+t*6))*S(.28,.21,z));
+   a=max(a,1-S(.039,.061,hypot(z+.114,y-.071)))
   }
-  for(let i=2;i<face.length;i++)idx.push(face[0],face[i-1],face[i],back[0],back[i],back[i-1])
+  if(mark==='marble')a=.72*S(.38,1.3,sin(z*53+v*4)+cos(v*12-z*42)+.45*cos(z*95+v*16));
+  if(mark==='maze')a=.91*S(.18,.88,cos(19*v+z*18+2.8*cos(z*45+sin(v*12))));
+  if(mark==='bolt'){
+   const zig=.13+.26*Math.asin(sin(f*31))+.082*cos(f*85);
+   const spark=S(.205,.032,abs(v-zig)),fork=S(.11,.01,abs(v+zig*.65+.42))*S(.2,.6,sin(z*41));
+   a=1.45*max(spark,fork)
+  }
+  if(mark==='swirl')a=S(.05,.5,cos(hypot(z-.04,y)*84-2*Math.atan2(y,z-.04)));
+  if(mark==='scales'||mark==='gem'){
+   const sc=cos(z*95+1.55*cos(v*16))+.54*cos(v*30);
+   a=(mark==='gem'?.53:.4)*S(.05,1.14,sc)*S(.36,.21,z)
+  }
+  if(mark==='tricolor'||mark==='patches'||mark==='lotus'){
+   const q=.014*sin(52*z+37*x)+.01*cos(102*x+10*z);
+   for(const [j,h,r] of [[-.15,.52,.08],[.0,.66,.107],[.21,.49,.083],[.36,.91,.065]])
+    a=max(a,S(r+.014,r-.016,hypot(z-j,(v-h)*.125)+q));
+   if(mark==='tricolor')c=mix(c,0x302732,S(.081,.042,hypot(z-.092,(v-.06)*.19)+q))
+  }
+  if(mark==='rainbow'){c=mix(c,0x79e8d7,.82*S(-.7,.9,cos(f*15+v*2)));a=.68*S(.35,.9,sin(f*15+v*2))}
+  if(mark==='ocellus')a=S(.059,.036,hypot(z-.158,y-.025));
+  if(mark==='moon'){
+   const r=hypot(z-.128,y-.034);
+   a=S(.084,.04,r)*.57;
+   c=mix(c,0xffe9a9,.57*S(.014,.004,abs(r-.098)));
+   c=mix(c,trim,.34*S(.28,.78,sin(f*54+v*1.5))*S(.21,.05,z))
+  }
+  const gloss=1+.039*cos(z*127+1.75*cos(v*19))+.03*sin(41*v);
+  c=mix(paint(c,gloss),paint(trim,max(1,a)),min(1,a));
+  const pale=mark==='clown'||mark==='bars'?.29:.96;
+  return mix(c,belly,pale*S(k==='fugu'?0:-.34,-.87,v))
  }
- for(let y=top-1;y<=bottom;y++)for(let x=left-1;x<=right;x++){
-  const a=y*nx+x;fan(a,a+nx,a+1);fan(a+1,a+nx,a+nx+1)
+ function fan(c,fn,tip=cream,rays=7,nu=24,nv=6){
+  sheet(c,fn,nu,nv,{under:.93,dye:(u,v)=>paint(mix(c,tip,.12*v+.56*S(.72,1,v)),.93+.12*cos(2*PI*u*rays))})
  }
- // Long antennae, whiskers and translucent ribbons follow their own curved axes.
- for(const stroke of whiskers){
-  const line=nums(stroke),path=[];
-  for(let i=0;i<line.length;i+=2)path.push(new T.Vector3(line[i],line[i+1],0));
-  const curve=new T.CatmullRomCurve3(path),steps=path.length*5,ring=6;
-  for(let i=0;i<=steps;i++){
-   const t=i/steps,q=curve.getPoint(t),b=curve.getTangent(t),r=(k==='suzuran'||k==='kurage'?1.5:.78)*(1-.79*t);
-   for(let j=0;j<ring;j++){
-    const a=2*Math.PI*j/ring,l=Math.sin(a)*r,v=add(q.x+b.y*l,q.y-b.x*l,r*Math.cos(a)+Math.sin(t*3.14)*1.8);
-    if(i){const w=j===ring-1?v-j:v+1;idx.push(v-ring,v,w,w,w-ring,v-ring)}
+ function fish(){
+  const snake=form==='eel'||form==='ribbon',disk=form==='disc',plump=W>=.155,veil=['veil','flame','petals','crystal'].includes(form);
+  const base=veil?-.154:snake?-.437:disk?-.195:-.248,head=form==='sail'?.349:form==='needle'?.407:.466;
+  const at=u=>base+(head-base)*u,chin=k==='anko'?-.032:-.012;
+  // Section through the snout and eye stays broad for the rounded face of the island animals.
+  const rows=[[0,snake?.16:.19,snake?.12:.235],[.092,snake?.44:.29,snake?.47:.3],[.24,snake?.62:.66,snake?.69:.63],[.44,.91,.941],[.59,1,1],[.725,.988,.93],[.837,.827,.78],[.93,.56,.49],[.99,.215,.194],[1,.04,.035]].map(([u,w,h])=>[at(u),W*w,H*h,0,-(snake?.035*sin(10*u)*(1-u):0)-chin*S(.76,1,u)]);
+  if(snake)for(let i=0;i<rows.length;i++){
+   const row=rows[i],u=(row[0]-base)/(head-base);row[4]=-.085*sin(9*u)*(1-u);
+   if(i>=1&&i<=4){row[1]*=1.17;row[2]*=1.17}
+  }
+  if(k==='otama')for(let i=0;i<4;i++){rows[i][1]*=.32;rows[i][2]*=.3}
+  critterTrunk(b,coat,rows,0,{n:48,sub:9,skin});
+  const e=at(.837),eyeW=.83*W,eyeH=H*.126,r=min(.058,.016+.188*H);
+  eyes(eyeW,eyeH,e,r,1.17,['denki','yukiuo','aurora','suisho'].includes(k)?0x53c4d9:0xd18a37,{base:k==='demekin'?back:0});
+  const snout=form==='needle'||form==='sail'||form==='spear';
+  if(snout)thread(k==='sayori'?0xd66553:back,[[0,chin+.006,head-.045],[0,.004,head+.041],[0,.013,head+(form==='sail'?.24:.141)]],.024,9);
+  else smile(chin-.007,head+.002,min(.043,W*.26),k==='nishiki'?0xd77a58:ink);
+  const whisk=['koi','nishiki','namazu','dojo','tsukikoi','hasugoi','kinryu','seiryu','raijin','nekouo'].includes(k);
+  for(const s of sides){
+   if(!['anko','jinbei','maguro','shiira'].includes(k))ball(mix(coat,0xf98986,.57),s*W*.919,-H*.22,e-.055,r*.11,.014,.027,{ry:-s*.31,n:11});
+   if(whisk)for(const i of [0,1]){
+    const len=(['nekouo','namazu','kinryu','seiryu','raijin'].includes(k)?.19:.096)*(1-.28*i);
+    thread(mix(trim,cream,.46),[[s*.019,chin-.003,head-.005],[s*(.026+len*.24),chin-.024,head+.031-i*.019],[s*(.037+len*.3),-.05-i*.024,head+.029-i*.014],[s*(.052+len*.33),-.038-len*.53-i*.017,head-len*.63]],.006)
+   }
+   // Swept, fluted pectorals curve out from the body. There are two distinct sides.
+   const wing=form==='wing',whale=form==='whale'||form==='shark',L=wing?.36:whale?.198:.12;
+   fan(fin,(u,v)=>{
+    const a=(u-.5)*1.86,D=v*(L+.035*sin(PI*u)-.005*cos(10*PI*u));
+    return [s*(.836*W+D*(.64+.32*cos(a))+.028*sin(v*PI)),H*(-.21+.17*(u-.5))+D*(sin(a)*.47+(wing?.41:-.24))+.023*sin(v*PI),at(.703)-v*(.049+L*.47+.09*sin(u*PI)**.71+.054*u-.005*cos(12*PI*u))]
+   },wing?0xdffaff:belly,6,18);
+   if(!plump&&!snake&&!whale&&H>.11)fan(fin,(u,v)=>[s*(.32*W+.042*v),-H*.65-v*(.047+.053*sin(u*PI)),at(.53)-.09*u-.077*v],belly,4,10,4)
+  }
+  const high=form==='spines'||mark==='spiny',sail=form==='sail',hump=k==='ryuodai'||k==='shiira',tall=k==='manbo',shark=form==='shark';
+  if(!snake&&!['kinoko','otama','nekouo'].includes(k)){
+   const ridge=(u,v)=>{
+    const a=.68-u*.43,peak=.07+(sail?.144:high?.045:tall?.153:shark?.105:hump?.043:0),
+     rays=high?.049*pow(abs(cos(u*PI*9)),4):.005*cos(44*u);
+    return [.011*v*sin(6*u),H*(.83-.31*pow(u,2))+v*(peak+rays)*pow(max(0,sin(PI*u)),.51),at(a)-v*(shark?.16:.059)*sin(PI*u)]
+   };
+   fan(sail?back:fin,ridge,trim,9,36);
+   if(high)for(let j=1;j<9;j++)thread(mix(fin,trim,.52),[ridge(j/9,0),ridge(j/9,1.12)],.009);
+   if(tall)fan(fin,(u,v)=>[0,-.147-.25*v*sin(u*PI),-.08+.19*u-.09*v],belly,7)
+  }
+  // Forked, round, horizontal and flowing caudal fins.
+  if(!snake){
+   const horizontal=form==='whale',crescent=form==='sickle'||form==='shark',round=form==='round'||disk||form==='lobed';
+   const radius=horizontal?.23:plump?.132:disk?.152:veil?.172:.137;
+   if(form!=='petals')fan(fin,(u,v)=>{
+    const a=2*u-1,q=abs(a),spread=a*(.018+radius*v**1.1),fold=.024*sin(a*7)*v*v,
+     end=round?.199-.07*q*q:veil?.227+.101*sin(q*3.9)-.018*cos(PI*a*3):crescent?.084+.188*q**1.55-.043*q**9:.156+.103*q**1.6-.061*q**8,
+     z=base+.028-v*(end+.006*cos(u*PI*16));
+    return horizontal?[spread,fold,z]:[fold*(veil?2:1),spread+.016*sin(7*v)*v,z]
+   },veil?belly:mix(fin,cream,.48),10,36,10);
+   if(veil)for(const s of sides){
+    fan(k==='raijin'?trim:fin,(u,v)=>[.028*sin(2*PI*v)+s*.054*v,s*(.012+.103*v+.048*sin(5.6*v)+.055*sin(PI*v)*(2*u-1)),base+.005-(.363+.036*sin(PI*u))*v],trim,4,14,9)
+   }
+   if(form==='lobed')for(const s of sides)ball(fin,0,s*.115,-.116,.044,.056,.128,{rx:s*.39})
+  }else{
+   for(const s of sides)fan(fin,(u,v)=>[.008*v*sin(u*22),s*v*(.012+.084*pow(sin(PI*u),.64))+.085*sin(7.2*u)*(1-.8*u),-.437+.72*u-.02*v],belly,13,38,6)
+  }
+  function surface(y,z){
+   const j=rows.findIndex(r=>r[0]>=z);if(j<1)return 0;
+   // Match the Catmull-Rom sections of carveBench.loft, including their nonuniform spacing.
+   const a=rows[max(0,j-2)],c=rows[j-1],d=rows[j],f=rows[min(rows.length-1,j+1)];
+   const dim=(i,u)=>c[i]+.5*u*(d[i]-a[i]+u*(2*a[i]-5*c[i]+4*d[i]-f[i]+u*(3*(c[i]-d[i])+f[i]-a[i])));
+   let lo=0,hi=1;
+   for(let step=0;step<11;step++){const t=(lo+hi)/2;if(dim(0,t)<z)lo=t;else hi=t}
+   const u=(lo+hi)/2;
+   return dim(1,u)*Math.sqrt(max(0,1-((y+dim(4,u))/dim(2,u))**2))
+  }
+  // Inlay the markings on the curved flanks, so that even small spots stay round in close-up.
+  function patch(s,y,z,r,c,wide=1,rim=0){
+   sheet(c,(u,v)=>{const d=r*(rim+(1-rim)*v),h=y+d*cos(u*2*PI),l=z+d*wide*sin(u*2*PI);
+    return [s*(surface(h,l)+.0017),h,l]},r>.032?28:10,r>.032?7:2,
+    {under:1,dye:(u,v)=>mix(c,cream,r>.032?.08+.22*pow(cos(u*13+v*9),4):.068)})
+  }
+  for(const s of sides){
+   if(mark==='moon'){
+    b.lit(.25,()=>patch(s,.034,.128,.069,trim));
+    patch(s,.034,.128,.081,0xffe4a0,1,.94)
+   }
+   if(['dots','freckles','pearls','trout','stars','spiny'].includes(mark)){
+    const radius=mark==='dots'?.019:mark==='pearls'?.009:.012;
+    for(let j=0;j<3;j++)for(let i=0;i<7;i++){
+     const z=-.152+.067*i+j*.017,y=H*(.64-.386*j+.05*sin(i*2));
+     if(z<base+.055||surface(y,z)<W*.41||surface(y+radius,z)<W*.24||z>.277)continue;
+     const c=mark==='trout'?0x504339:trim;
+     b.lit(mark==='stars'?.45:.018,()=>patch(s,y,z,radius*(.86+.17*sin(i*3+j)),c,1.09))
+    }
+   }
+   if(!snake&&W>.073&&mark!=='clown'){
+    const seam=[-.29,-.13,.09,.26].map((h,j)=>{
+     const z=e-.087-.009*sin(j*1.04);return [s*(surface(h*H,z)+.001),h*H,z]
+    });
+    tube(mix(coat,back,.55),seam,t=>.001+.0017*sin(t*PI),{n:4,s:7})
    }
   }
+  ornaments(e,head,at,surface);
  }
- if(k==='matsuri'||k==='anko'){
-  const [x,y,r,h]=k==='matsuri'?[123,29,11,12]:[134,22,3.6,4.4];
-  for(let j=0;j<=12;j++)for(let i=0;i<=24;i++){
-   const t=i*Math.PI/12,f=j*Math.PI/12,a=add(x+r*Math.cos(t)*Math.sin(f),y-h*Math.cos(f),r*Math.sin(t)*Math.sin(f));
-   if(i&&j)idx.push(a-26,a-25,a,a,a-1,a-26)
+ function ornaments(e,head,at,surface){
+  if(form==='petals'||form==='crystal'){
+   for(let i=-4;i<=4;i++){
+    const a=i*.258,deep=form==='crystal',z=at(.04),d=.34-.058*abs(sin(a*3.5));
+    fan(i%2?fin:mix(fin,coat,.32),(u,v)=>{
+     const w=(2*u-1)*(deep?.061:.079)*pow(sin(v*PI),deep?1:.62);
+     return [.025*sin(v*6+i)*v+.027*(i%2),v*d*sin(a)+w*cos(a),z-d*v*cos(a)+w*sin(a)]
+    },k==='momiji'?0xffac27:belly,4,9,9)
+   }
+  }
+  if(k==='hanauo'||k==='ajisai')for(let i=0;i<9;i++){
+   const a=i*2*PI/9;petal(i%2?fin:coat,.046*cos(a),.115*sin(a),-.275+.115*cos(a),.074,PI/2,k==='ajisai'?4:6)
+  }
+  if(k==='kinoko'){
+   ball(0xffe8bb,0,.136,.151,.24,.036,.279,{n:24});
+   ball(trim,0,.145,.151,.241,.135,.28,{cut:.5,n:30});
+   for(let j=0;j<13;j++){
+    const a=j*2.4,d=.24+(j%3)*.29;
+    ball(cream,.24*d*sin(a),.145+.132*Math.sqrt(1-d*d),.151+.28*d*cos(a),.027,.012,.029,{rx:d*cos(a)*.55,rz:-d*sin(a)*.55,n:10})
+   }
+  }
+  if(k==='matsurigyo')for(let j=0;j<20;j++){
+   const a=j*2.4,d=.13*Math.sqrt((j+.5)/20);ball(j%3?0xdf371f:0xf15a2b,d*sin(a),.19-.064*d*d/.017,.27+d*cos(a),.064,.056,.066,{n:11})
+  }
+  if(k==='anko'||k==='matsuri'){
+   const lantern=k==='matsuri',gold=0xffcc5e,c=lantern?0xb91e2f:back;
+   tube(c,[[0,.163,.218],[0,.359,.316],[0,.384,.495],[0,.332,.552]],.009,{n:8,s:22});
+   if(lantern)for(const s of sides)ball(0x874333,0,.258+s*.069,.552,.046,.015,.047);
+   b.lit(1.07,()=>ball(lantern?gold:0xffed96,0,lantern?.258:.30,.552,lantern?.061:.046,lantern?.072:.046,lantern?.061:.046,
+    {n:22,paint:(x,y,z)=>lantern?mix(gold,0xfd5830,.52*abs(sin(y*18))):gold}));
+   if(lantern)thread(0xdd3432,[[0,.19,.552],[0,.152,.552],[0,.131,.535]],.018)
+  }
+  if(k==='nekouo')for(const s of sides){
+   b.loft(coat,[[.102,.071,.061,s*.081,.255],[.157,.058,.048,s*.093,.251],[.236,.012,.009,s*.121,.249]],{n:14,sub:4});
+   b.loft(0xf29c88,[[.131,.045,.021,s*.09,.29],[.21,.008,.006,s*.116,.269]],{n:10,sub:3});
+   ball(0xed978b,0,.027,.459,.02,.013,.014,{n:12});
+   tube(ink,[[0,.017,.464],[s*.028,.001,.461],[s*.042,.013,.453]],.004,{n:5,s:8})
+  }
+  if(['nishiki','shinshi','hasugoi','sakuradai','tsukikoi','nijihime','momiji','yukiuo','fubuki','seiryu','raijin','kinryu','ginga','hoshikujira'].includes(k))for(const s of sides){
+   const flower={sakuradai:0xffcddc,hasugoi:0xf983b9,shinshi:0xe1343d,momiji:0xff9d29}[k];
+   if(flower){
+    petal(flower,s*W*.974,.04,.064,.057,s*1.59,k==='momiji'?7:5);
+    petal(cream,s*W*.83,H*.41,-.023,.034,s*1.55)
+   }
+   if(['tsukikoi','nijihime','yukiuo','fubuki','ginga','hoshikujira'].includes(k)){
+    for(const [z,h,r] of [[.225,.34,.018],[-.096,.08,.026],[.183,-.1,.012],[.141,.64,.014],[-.054,.53,.01]]){
+     const x=surface(h*H,z);if(x<.045)continue;
+     glyph(x+.001,h*H,z,r,s,k==='tsukikoi'||k==='ginga'?0xffdf8e:0xfffcfa)
+    }
+   }
+   if(k==='nijihime'){
+    for(let j=-1;j<=1;j++){const z=.248+.059*j;thread(trim,[[s*.045,.11,z],[s*.055,.24-abs(j)*.04,z+.03*j]],.013);ball(trim,s*.055,.232-abs(j)*.04,z+.03*j,.018)}
+   }
+   if(['raijin','kinryu','seiryu'].includes(k)){
+    thread(trim,[[s*.05,.071,.309],[s*.071,.166,.239],[s*.095,.198,.148],[s*.093,.269,.081]],.022);
+    thread(trim,[[s*.077,.179,.223],[s*.128,.23,.177]],.012);
+    for(let j=0;j<4;j++)thread(j%2?fin:cream,[[s*W*.93,.059,.234-j*.05],[s*W*1.15,.095,.159-j*.045],[s*.156,.144,.047-j*.074]],.015)
+   }
+  }
+  if(k==='ryugu')for(let j=0;j<5;j++)thread(fin,[[.008*j,.045,.375],[0,.165+.016*j,.235],[.03*sin(j),.131+j*.021,-.135]],.007);
+  if(k==='shinshi'){
+   for(let j=0;j<14;j++){
+    const a=j*PI/7;ball(0xe5ae3e,.104*sin(a),.144*cos(a),.2,.031,.032,.021,{n:9})
+   }
+   for(const s of sides)for(let i=0;i<3;i++)b.box(0xfff4dc,s*.098,-.08-.035*i,.2+.017*(i%2),.01,.048,.044,{rx:.76,foot:1})
+  }
+  if(k==='kawahagi')thread(fin,[[0,.13,.261],[0,.248,.238],[0,.299,.191]],.018)
+ }
+ function softBody(){
+  const jelly=mark==='jelly',octo=mark==='octopus';
+  if(jelly){
+   const lily=k==='suzuran';
+   ball(coat,0,.067,0,.268,.275,.26,{cut:.56,n:36,push:(x,y,z)=>.035*cos(Math.atan2(x,z)*10),
+    paint:(x,y,z)=>mix(coat,fin,.4+.28*sin(y*9)+.16*cos(Math.atan2(x,z)*11))});
+   ball(fin,0,.023,0,.27,.045,.26,{n:22});
+   for(let i=0;i<12;i++){
+    const a=i*PI/6,x=.206*sin(a),z=.206*cos(a);
+    ball(i%2?belly:coat,x,.034,z,.073,.049,.074,{n:10});
+    const p=[];for(let j=0;j<=7;j++){const u=j/7;
+     p.push([x+.05*sin(8*u+a)*u,.026-u*(i%2?.42:.56),z+.091*u*sin(7*u+a)-.19*u*u])}
+    thread(i%2?coat:fin,p,i%2?.019:.012)
+   }
+   if(lily)for(let i=0;i<5;i++){const a=i*1.257;ball(0xbace74,.071*sin(a),.306,.071*cos(a),.042,.021,.097,{ry:a})}
+   else b.on([0,.331,.012],[-1.57,0,0],1,()=>petal(trim,0,0,0,.085));
+   eyes(.137,.146,.218,.041,.62,0x854894);smile(.103,.261,.033);return
+  }
+  if(octo){
+   ball(coat,0,.113,.015,.234,.239,.229,{n:26,paint:(x,y,z)=>mix(coat,back,.55*S(.07,.93,y))});
+   for(let i=0;i<8;i++){
+    const a=i*PI/4+.37,s=sin(a),c=cos(a),p=(r,y,o=0)=>[s*r+c*o,y,c*r-s*o];
+    const path=[p(.08,.024),p(.171,-.111),p(.32,-.19,.065),p(.423,-.129,.02),p(.394,-.06,-.03),p(.353,-.083)];
+    tube(coat,path,t=>.073*(1-.93*t),{n:10,s:23,dye:(t,a)=>mix(coat,fin,.35*cos(a)**2)});
+    for(let j=0;j<4;j++)ball(belly,...p(.17+j*.05,-.173-.053*sin(j*.77),j*.012),.017,.012,.018,{n:7})
+   }
+   eyes(.159,.102,.183,.058,.84);ball(back,0,.052,.238,.057,.054,.035);ball(ink,0,.052,.263,.038,.036,.02);return
+  }
+  b.on([0,0,-.078],[PI/2,0,0],1,()=>b.loft(coat,[[-.33,.011,.014],[-.20,.122,.108],[-.016,.151,.128],[.153,.117,.114],[.21,.05,.046]],{n:30,sub:5,dye:(a,u)=>mix(fin,coat,S(0,.71,u))}));
+  for(const s of sides){
+   fan(fin,(u,v)=>[.035*sin(v*3),s*(.04+.19*v*pow(sin(PI*u),.59)),-.388+.409*u],belly,6);
+   for(let j=0;j<5;j++){
+    const a=j*.71,p=sin(a)*s,q=cos(a);
+    thread(coat,[[p*.059,q*.056,.081],[p*.119,q*.082,.231],[p*.142+.02,q*.163,.39],[p*.112,q*.168-.084,.475+.028*j]],.024)
+   }
+   if(k==='hotaru')b.lit(.84,()=>{for(let j=0;j<8;j++)ball(trim,s*(.08+.064*sin(j*.35)),.032*cos(j),-.293+.046*j,.014)})
+  }
+  eyes(.121,.014,.049,.058,1.23);smile(-.036,.133,.027)
+ }
+ function crustacean(){
+  const crab=mark==='crab',shrimp=mark==='shrimp',giant=k==='shiomaneki',z=crab?.099:.194;
+  if(crab){
+   ball(coat,0,0,0,.285,.149,.217,{n:28,paint:(x,y,z)=>mix(coat,back,S(-.2,.7,y))});
+   ball(belly,0,-.079,.016,.239,.083,.194,{n:20});
+   for(let i=0;i<11;i++){const x=.202*cos(i*2.39),z=.125*sin(i*3.1);ball(trim,x,.141*Math.sqrt(1-(x/.285)**2-(z/.217)**2),z,.019,.012,.021,{n:7})}
+   eyes(.108,.11,.16,.043,.5,0xe3b349,{base:coat});smile(.008,.218,.027)
+  }else{
+   ball(coat,0,.024,.098,.123,.121,.195,{n:24});
+   for(let j=0;j<6;j++){
+    const r=.118-.009*j;ball(j%2?coat:mix(coat,back,.36),0,.028-.006*j*j,-.05-j*.063,r,r,.076,{rx:-.12*j,n:14})
+   }
+   for(const j of [-1,0,1])ball(fin,j*.066,-.17,-.427,.055,.021,.112,{ry:-j*.62,rx:-.36,n:12});
+   eyes(.093,.061,.216,.032,1.09,0xe4b04d,{base:back});
+   for(const s of sides)thread(back,[[s*.019,.063,.27],[s*.084,.177,.349],[s*.137,.247,.137],[s*.18,.221,-.207]],.007)
+  }
+  for(const s of sides){
+   for(let j=0;j<4;j++){
+    const p=crab?.176:.069,v=z-j*.069;
+    thread(coat,[[s*p,-.02,v],[s*(p+.136),-.043,v-.03*j],[s*(p+.213),-.163,v-.05*j],[s*(p+.208),-.234,v-.044*j]],crab?.032:.018)
+   }
+   if(shrimp)continue;
+   const f=giant?(s<0?1.66:.58):crab?.92:.84;
+   tube(coat,[[s*.085,0,z],[s*.28,-.071,z+.106],[s*.298,.04,z+.201]],.043,{n:9,s:9});
+   b.on([s*.298,.055,z+.2],[.15,-s*.3,.07*s],f,()=>{
+    ball(fin,0,0,.034,.076,.094,.125,{n:15});
+    for(const side of sides)thread(fin,[[0,.024*side,.062],[0,.067*side,.132],[0,.069*side,.196],[0,.032*side,.244]],.053,11)
+   })
   }
  }
- const geo=new T.BufferGeometry();
- geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();geo.computeBoundingSphere();geo.boundingSphere.radius+=.22;
- return geo
-}
-const catchVS=`
-uniform float phase,effort,mode;
-varying vec2 coord;
-varying vec3 eyeDir,norm;
-void main(){
- coord=uv;
- vec3 p=position,n=normal;
- float tail=1.-smoothstep(-.54,.28,p.x);
- float wave=phase+p.x*(mode==1.?10.:6.);
- float def=effort*(mode==1.?.18:.14)*tail;
- float turn=def*(cos(wave)*(mode==1.?10.:6.)-sin(wave)*2.);
- float fin=smoothstep(.055,.225,abs(p.y));
- if(mode==2. || mode==3.){
-  float shell=step(2.5,mode);
-  float spread=smoothstep(.14,.47,length(p.xy));
-  float beat=sin(phase+p.x*8.+p.y*6.);
-  p.z+=beat*spread*effort*mix(.082,.044,shell);
-  p.xy*=1.+effort*mix(.048,.013,shell)*sin(phase*.65);
-  turn=spread*beat*effort*.19;
- }else if(mode==4.){
-  float flap=sin(phase+p.x*3.)*effort;
-  p.z+=p.y*p.y*.78*flap;
-  n.y-=n.z*1.56*p.y*flap;
-  p.z+=def*.36*sin(wave);turn*=.36;
- }else{
-  float breathe=1.+effort*sin(phase*.52)*(mode==5.?.09:.025);
-  p.yz*=breathe;
-  p.z+=def*sin(wave)+fin*.02*effort*sin(phase*1.55+p.x*7.);
-  p.y+=tail*effort*.023*cos(wave);
-  p.x+=def*.26*tail*(1.+cos(wave*2.));
+ function unusual(){
+  if(mark==='ray'){
+   ball(coat,0,0,.071,.193,.09,.309,{n:28,paint:(x,y,z)=>mix(belly,coat,S(-.7,.1,y))});
+   for(const s of sides){
+    fan(coat,(u,v)=>{
+     const r=pow(sin(u*PI),1.13);return [s*(.05+.45*r*v),.017+r*.08*v*v+.034*cos(2*PI*u),.35-.562*u-.14*v*r]
+    },k==='aurora'?trim:fin,10,24,9);
+    for(let j=0;j<12;j++){
+     const u=.24+(j%4)*.138,v=.31+.19*Math.floor(j/4),r=pow(sin(u*PI),1.13);
+     ball(trim,s*(.05+.45*r*v),.017+r*.08*v*v+.034*cos(2*PI*u),.35-.562*u-.14*v*r,.019,.008,.017,{n:8})
+    }
+    if(k==='aurora')thread(trim,[[s*.075,.02,.285],[s*.161,.061,.391],[s*.17,.133,.408]],.031)
+   }
+   thread(back,[[0,0,-.13],[0,-.03,-.36],[.07,.02,-.595],[.19,.096,-.726]],.017);
+   eyes(.115,.047,.262,.032,.86,0xe9b655,{base:coat});smile(-.012,.379,.024);
+   return
+  }
+  if(mark==='turtle'){
+   ball(0xc4a466,0,-.061,-.092,.244,.073,.301,{n:20});
+   ball(coat,0,.002,-.092,.268,.164,.313,{cut:.62,n:30,paint:(x,y,z)=>mix(coat,back,.37+.32*sin(z*19+x*6)*cos(x*16))});
+   ball(fin,0,0,.211,.096,.078,.198);ball(coat,0,.02,.332,.108,.095,.139);
+   for(const s of sides)for(const j of [-1,1])ball(coat,s*.249,-.05,-.084+j*.165,.149,.043,.078,{ry:s*.37,rz:-s*.29});
+   eyes(.082,.045,.394,.031,.94);ball(fin,0,.014,.472,.041,.026,.039);smile(-.017,.464,.027);return
+  }
+  const path=[[0,.275,.05],[0,.14,-.053],[0,.007,0],[0,-.156,-.097],[0,-.323,-.113],[0,-.406,.014],[0,-.331,.121],[0,-.251,.069],[0,-.299,.014]];
+  tube(coat,path,t=>.012+.079*(1-t)+.041*Math.exp(-((t-.26)**2)/.014),{n:22,s:42,dye:(t,a)=>mix(coat,back,.25+.21*sin(81*t))});
+  ball(coat,0,.253,.096,.129,.127,.163,{n:21});
+  tube(fin,[[0,.25,.142],[0,.204,.251],[0,.173,.349]],t=>.078-.042*t,{s:9,n:14});
+  for(let i=0;i<5;i++)thread(fin,[[0,.301,.196-i*.055],[0,.421-i*.013,.133-i*.056]],.035);
+  fan(fin,(u,v)=>[0,.168-.29*u,-.118-.128*sin(u*PI)*v],belly,7);
+  eyes(.113,.267,.152,.042,1.15)
  }
- turn=clamp(turn,-.94,.94);
- mat2 spin=mat2(cos(turn),sin(turn),-sin(turn),cos(turn));
- p.xz+=spin*vec2(0.,position.z)-vec2(0.,position.z);
- n.xz=spin*n.xz;
- vec4 view=modelViewMatrix*vec4(p,1.);
- eyeDir=-view.xyz;norm=normalMatrix*n;
- gl_Position=projectionMatrix*view;
-}`;
-const catchFS=`
-uniform sampler2D plate;
-varying vec2 coord;
-varying vec3 eyeDir,norm;
-void main(){
- vec3 tex=texture2D(plate,coord).rgb;
- vec3 N=normalize(norm)*(gl_FrontFacing?1.:-1.),V=normalize(eyeDir),L=normalize(vec3(-.36,.75,.65));
- float wet=pow(max(0.,dot(N,normalize(L+V))),48.);
- float rim=pow(1.-abs(dot(N,V)),3.);
- vec3 light=tex*(.68+.44*max(0.,dot(N,L)))+vec3(.9,.97,1.)*(.17*wet+.06*rim);
- gl_FragColor=vec4(light,1.);
- #include <colorspace_fragment>
-}`;
-function catchEvict(){
- for(const [k,b] of catchCache)if(catchCache.size>7&&!b.users&&!b.loading){
-  catchCache.delete(k);b.geo?.dispose();b.map?.dispose()
+ if(W)fish();else if(['jelly','octopus','squid'].includes(mark))softBody();
+ else if(['crab','lobster','shrimp'].includes(mark))crustacean();else unusual();
+ const geo=b.done({ao:.22,air:1,snow:0});geo.rotateY(PI/2);
+ if(!geo.hasAttribute('aGlow'))geo.setAttribute('aGlow',new T.BufferAttribute(new Float32Array(geo.attributes.position.count),1));
+ if(mark==='crab')geo.rotateY(-1.29);
+ if(mark==='jelly'||mark==='octopus')geo.rotateY(-.83);
+ if(['ray','crab','turtle'].includes(mark))geo.rotateX(.48);
+ geo.computeBoundingBox();const box=geo.boundingBox,span=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
+ const L=max(span.x,span.y*1.19,span.z*.86);
+ geo.translate(-center.x,-center.y,-center.z);geo.scale(1/L,1/L,1/L);
+ geo.computeBoundingSphere();geo.boundingSphere.radius+=.24;return geo
+}
+// Bending and fin motion run on the GPU. All instances use the island animals' material.
+const catchBend=`
+attribute float aGlow;
+varying float fishLight;
+uniform float fishPhase,fishPower,fishMotion;
+void bendCatch(inout vec3 p,inout vec3 n){
+ float a=fishPhase,amp=fishPower,x=p.x;
+ float t=1.-smoothstep(-.52,.23,x);
+ float spread=smoothstep(.075,.34,abs(p.z));
+ if(fishMotion==2.||fishMotion==3.){
+  float shell=step(2.5,fishMotion);
+  float w=(shell>.5?spread:1.-smoothstep(-.46,.12,p.y));
+  float beat=sin(a+x*9.+p.z*5.);
+  p.z+=amp*w*beat*mix(.068,.027,shell);
+  p.y+=amp*w*cos(a+x*7.)*.027;
+  p.xz*=1.+amp*mix(.054,.012,shell)*cos(a*.69);
+ }else if(fishMotion==4.){
+  p.y+=sin(a+x*4.)*p.z*p.z*amp*.67;
+  n.z-=n.y*p.z*amp*sin(a+x*4.)*1.34;
+  p.z+=t*amp*.058*sin(a+x*7.);
+ }else{
+  float snake=1.-step(.5,abs(fishMotion-1.));
+  float puff=1.-step(.5,abs(fishMotion-5.));
+  float k=mix(5.1,9.3,snake),phase=a+x*k;
+  float strength=amp*(.142+.047*snake-.056*puff);
+  float turn=clamp(strength*(k*t*cos(phase)-2.35*sin(phase)*t*(1.-t)),-1.,1.);
+  mat2 yaw=mat2(cos(turn),sin(turn),-sin(turn),cos(turn));
+  p.xz+=yaw*vec2(0.,p.z)-vec2(0.,p.z);
+  n.xz=yaw*n.xz;
+  p.z+=strength*t*sin(phase);
+  p.x+=strength*t*t*(.24+.19*cos(phase*2.));
+  p.yz*=1.+amp*(.018+.084*puff)*sin(a*.51);
+  p.y+=amp*(t*.021*sin(phase*.84)+spread*.061*sin(a*1.23+x*3.));
+  p.z+=sign(p.z)*amp*spread*.021*cos(a*1.23);
+ }
+}
+`;
+function catchEvict(keep){
+ for(const [k,b] of catchCache)if(catchCache.size>8&&!b.users&&b!==keep){
+  catchCache.delete(k);b.geo?.dispose()
  }
 }
 function catchPrepare(k){
- if(!Object.hasOwn(CATCH_PROFILES,k))return null;
- const old=catchCache.get(k);if(old){catchCache.delete(k);catchCache.set(k,old);return old}
- const b={users:0,loading:true};catchCache.set(k,b);
- const img=new Image(),path=catchPlate(k);
- img.onload=()=>{
-  const slot=FD_INDEX.indexOf(k)%9,w=img.naturalWidth/3,h=img.naturalHeight/3;
-  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=Math.round(h);
-  canvas.getContext('2d').drawImage(img,(slot%3)*w,Math.floor(slot/3)*h,w,h,0,0,canvas.width,canvas.height);
-  b.map=new T.CanvasTexture(canvas);b.map.colorSpace=T.SRGBColorSpace;b.map.anisotropy=4;
-  b.loading=false;catchEvict()
- };
- img.onerror=()=>{if(!img.src.includes('-small.'))img.src=path+'-small.webp?v=359';else{b.loading=false;catchCache.delete(k)}};
- img.src=path+'.webp?v=359';return b
+ if(!Object.hasOwn(CATCH_COATS,k))return null;
+ let b=catchCache.get(k);
+ if(b)catchCache.delete(k);
+ else{
+  b={users:0};
+  // Pre-carve while the float is travelling. A jump can also request the model immediately.
+  const job=()=>{if(catchCache.get(k)===b&&!b.geo)b.geo=catchCarve(k)};
+  if(window.requestIdleCallback)window.requestIdleCallback(job,{timeout:480});else setTimeout(job,20)
+ }
+ catchCache.set(k,b);catchEvict(b);return b
 }
 function fishMesh(k){
- const b=catchPrepare(k);if(!b)return fishLegacy(k);
- b.users++;
- const root=new T.Group(),data=root.userData;
- data.entry=b;data.k=k;
- if(!b.map)root.add(fishLegacy(k));
- catchMove(root,0,0);return root
+ const entry=catchPrepare(k);if(!entry)return fishLegacy(k);
+ entry.users++;
+ const root=new T.Group(),way=fishWay(k),mat=kitSolo.clone(),geo=entry.geo||=catchCarve(k);
+ const mode=({snake:1,jet:2,crawl:3,flat:4,puff:5})[way]||0;
+ const motion=['hotaru','ika','otama'].includes(k)?0:k==='umauo'?2:mode;
+ const u={fishPhase:{value:0},fishPower:{value:0},fishMotion:{value:motion}};
+ mat.roughness=.69;
+ mat.onBeforeCompile=shader=>{
+  Object.assign(shader.uniforms,u);
+  shader.vertexShader=catchBend+shader.vertexShader
+   .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n fishLight=.074+aGlow*(.91+.09*sin(fishPhase*.56)); vec3 caughtPosition=position; bendCatch(caughtPosition,objectNormal);')
+   .replace('#include <begin_vertex>','vec3 transformed=caughtPosition;');
+  shader.fragmentShader='varying float fishLight;\n'+shader.fragmentShader
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=fishLight*diffuseColor.rgb; float rimFish=1.-max(0.,dot(normalize(vNormal),normalize(vViewPosition))); diffuseColor.rgb*=1.+.16*rimFish*rimFish*rimFish;');
+ };
+ mat.customProgramCacheKey=()=>'moriniwa-catch-1';
+ const m=new T.Mesh(geo,mat);m.renderOrder=2;root.add(m);
+ Object.assign(root.userData,{k,entry,mat,u,speed:SHADE_WAY[way][2]*.69});
+ return root
 }
 function catchMove(root,t,power){
- const d=root.userData,b=d.entry;if(!b?.map)return;
- if(!d.mat){
-  root.clear();const way=fishWay(d.k);
-  const mode=({snake:1,jet:2,crawl:3,flat:4,puff:5})[way]||0;
-  const material=d.mat=new T.ShaderMaterial({vertexShader:catchVS,fragmentShader:catchFS,side:T.DoubleSide,toneMapped:false,
-   uniforms:{plate:{value:b.map},phase:{value:0},effort:{value:0},mode:{value:mode}}});
-  b.geo||=catchProfile(d.k);
-  const m=new T.Mesh(b.geo,material);m.renderOrder=2;root.add(m);
-  d.speed=SHADE_WAY[way][2]*.78;
- }
- const u=d.mat.uniforms;u.phase.value=t*d.speed;u.effort.value=catchQuiet.matches?power*.15:power;
-
+ const {u,speed}=root.userData;if(!u)return;
+ u.fishPhase.value=t*speed;u.fishPower.value=catchQuiet.matches?power*.15:power
+}
+function catchInHand(k,cm,kid,model){
+ const size=fishLong(k,cm),factor=kid?.82:1,geo=model.userData.entry?.geo;
+ if(!geo)return size*factor;
+ const box=geo.boundingBox,display=Math.min(size,.244/(box.max.y-box.min.y))*factor;
+ const p=geo.attributes.position;let crest=0;
+ for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i))*display<.092*factor)crest=Math.max(crest,p.getY(i)*display);
+ model.userData.lower=Math.max(0,crest-.069*factor);return display
 }
 function catchFree(R,m){
  if(!m)return;
@@ -23984,7 +24316,7 @@ function roamCard(uid){const g=guestAvatars.get(uid);if(!g||visitor)return [];re
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=363;
+ const MORINIWA_RELEASE=364;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){moreRow('pwaUpdate','版本更新','v'+MORINIWA_RELEASE+(msg?' · '+msg:''))}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -25962,7 +26294,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  let cloudLeaving=false;async function cloudReturnHome(){if(cloudLeaving)return;cloudLeaving=true;const over=walkOver(),foot=over||!!visitor?.onFoot,own=over||visitor?.back==='gate';try{for(let k=0;k<80&&cloudBusy;k++)await new Promise(r=>setTimeout(r,120));const out=await cloudRequest('home');cloudSession=null;if(foot){walkHomeSpot();walkResume=true}leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message(own?'回到自己的島上了。':foot?'回到相連的島上，可以繼續走。':'已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}finally{cloudLeaving=false}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=363')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=364')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -25970,7 +26302,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=363'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=364'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
 cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{if(payload.action==='bootstrap'&&early){const b=await early;early=null;if(b)return {data:b.data}}const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次'),gone=new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}));gone.catch(()=>{});let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action));const pulseGo=payload.action.startsWith('admin')?null:pulseOut;let user=null;try{user=await Promise.race([signIn.then(async a=>{await a.authStateReady?.();return a.currentUser}),gone]);if(!user)throw Error('請先使用 Google 帳號登入')}catch(e){clearTimeout(timer);throw e}const token=force=>Promise.race([user.getIdToken(force),gone]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE,...(pulseGo?{perf:pulseGo}:{})})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}srvBusy=body?.busy|0;if(pulseGo&&pulseOut===pulseGo)pulseOut=null;return {data:body}}finally{clearTimeout(timer)}};let signedNow=false; // the player had to sign in during this visit
 const enter=async()=>{cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap',{home:1});try{localStorage.setItem('moriniwa-login-seen','1')}catch(e){}let me=out.player;if(!out.homed){await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;me=home.player}if(me?.dressLeft)out.island=await finishGoldDress(out.island,me.dressLeft);if(!out.island)cloudGate('',false);if(out.island){applyCloudIsland(out.island);firstLook();cloudGate('',false);if(!signedNow)pulseOpen();setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}};
 if(early)early.then(b=>{if(b&&!inAs){inAs=b.uid;enter()}});
