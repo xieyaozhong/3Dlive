@@ -14,7 +14,7 @@ export const SHRINES = ['moai', 'olympus', 'valhalla', 'taiwanTemple', 'partheno
 export const OLD_SHRINES = ['sea', 'cave', 'caveMirror', 'caveDragon', 'caveHidden', 'caveSeal'];
 export const CATS = {
   shrines: { name: '神社', all: p => [...SHRINES, ...OLD_SHRINES.filter(k => p?.dex?.shrines?.includes(k))] },
-  items: { name: '物塊', all: () => Object.keys(C.items).filter(k => !GROUND.has(k)) },
+  items: { name: '物塊', all: () => Object.keys(C.items).filter(k => !GROUND.has(k) && k !== 'harbor' && k !== 'skyport') },
   wear: { name: '衣飾', all: () => Object.keys(W.WEAR) },
   kami: { name: '神明', all: () => [...Object.keys(G.BASES), ...Object.keys(G.EXTRA), 'raijin'] }, // v320: the thunder god counts too
   visitors: { name: '奇遇', all: () => Object.keys(VISITORS) },

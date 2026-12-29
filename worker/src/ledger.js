@@ -1,9 +1,9 @@
 // Bag returns (v152): recycling blocks for faith, taking placed blocks back into the bag, and storing added shrines.
 //
-// Only what the player paid for can come back: blocks placed from the bag (place / autoPlace) and shrines added with
-// a generation ticket (expand). Free things never do: the generated island, the first shrine, gold decorations,
-// city districts. Every placement records the cell before and after it; any later change to that cell (erase,
-// another block on top, a district) drops the record, so nothing can be returned twice or minted.
+// Every placement from the bag records the cell before and after it; any later change to that cell (erase, another block
+// on top, a district) drops the record. Shrines come back only when they were added with a ticket; the first one never does.
+// v365: every block on the island can be taken up, also what grew there by itself. Those are kept count of in p.freeStock:
+// they can be put down again, given away or offered, but not turned into faith, so a new island is no gold mine.
 import * as C from './core.js';
 
 const LEN = C.N * C.N, LAYERS = 8, STORE_CAP = 40, RECEIPTS = 40;
@@ -17,7 +17,7 @@ export const RECYCLE_RATES = Object.freeze({
   sausageCart: 5, marbleBoard: 3, balloonBunch: 2, fairBear: 3,
   goshuinDesk: 3, vowLanterns: 5, pilgrimStone: 6, seijinArch: 4, cloudHorse: 5, risshunFuda: 3, umeTree: 4, heartEma: 3, skyAltar: 5, hinaStand: 6, hanamiMat: 4, songkranBowl: 5, sandPagoda: 4, mermaidPearl: 4, kite: 2, zongzi: 1, dragonBoat: 4, magpieLamp: 3, waterLantern: 2, mooncake: 1, pomelo: 1, jadeRabbit: 3,
   redLantern: 2, springCouplet: 2, firecracker: 2, tangerine: 2, rabbitLantern: 3, skyLantern: 3, lionStatue: 5, oniMask: 3, fukumame: 2,
-  raise: 1, path: 1, grass: 1, water: 1, rice: 1, tree: 1, bamboo: 1, flower: 1, lamp: 2, rock: 1, stonewall: 1, torii: 2,
+  harbor: 5, skyport: 5, raise: 1, path: 1, grass: 1, water: 1, rice: 1, tree: 1, bamboo: 1, flower: 1, lamp: 2, rock: 1, stonewall: 1, torii: 2,
   basin: 2, jizo: 2, fox: 2, firefly: 2, pier: 2, city: 3, cybercity: 5, shop: 3, cybershop: 5, saisen: 3,
   sakura: 1, maple: 1, hydrangea: 1, bench: 2, ema: 2, well: 2, chochin: 2, bell: 2, stall: 3, pagoda: 5, teahouse: 5,
   xmastree: 5, snowman: 2, giftbox: 1, candycane: 1, reindeer: 3,
@@ -46,7 +46,10 @@ export function ledger(p) {
 export function resetLedger(p) { p.prov = { v: 1, paid: {}, shrines: {} }; }
 
 // Forget every record the island no longer matches. Only recorded cells are compared, so this is cheap.
+export const freeOf = (p, k) => Math.min(p.freeStock?.[k] || 0, p.inventory?.[k] || 0);
+function freeAdd(p, k, n) { const v = Math.max(0, (p.freeStock?.[k] || 0) + n), f = { ...(p.freeStock || {}) }; if (v) f[k] = v; else delete f[k]; p.freeStock = f; }
 export function syncLedger(p) {
+  for (const k of Object.keys(p.freeStock || {})) if (p.freeStock[k] > (p.inventory?.[k] || 0)) freeAdd(p, k, (p.inventory?.[k] || 0) - p.freeStock[k]);
   if (!p.island) { if (p.prov) resetLedger(p); return; }
   const l = ledger(p), t = p.island.tiles;
   for (const k of Object.keys(l.paid)) {
@@ -71,7 +74,8 @@ export function recordPlacement(p, before, tool, indices) {
     const steps = tool === 'raise' ? n : 1;
     for (let k = 0; k < steps; k++) {
       const next = k === steps - 1 ? copy(t[i]) : { ...cur, h: cur.h + 1 };
-      stack.push({ tool, before: cur, after: next }); cur = next;
+      const free = (p.freeStock?.[tool] || 0) > 0; if (free) freeAdd(p, tool, -1); // (what cost nothing goes first)
+      stack.push({ tool, before: cur, after: next, ...(free ? { free: 1 } : {}) }); cur = next;
     }
     l.paid[i] = stack.slice(-LAYERS);
   }
@@ -89,7 +93,7 @@ export function recordShrine(p, root) {
 export function reclaimView(p) {
   const l = ledger(p);
   return {
-    reclaimVersion: 1,
+    reclaimVersion: 1, takeAll: 1, freeStock: p.freeStock || {},
     reclaimableCells: Object.keys(l.paid).map(Number).filter(i=>!C.fireBurning(p.island?.tiles?.[i])&&p.island?.tiles?.[i]?.o!=='charred'),
     reclaimableShrines: Object.keys(l.shrines).map(Number),
     storedShrines: (p.storedShrines || []).map(s => ({ id: s.id, name: s.root.lore?.name || '神社', family: s.root.complex?.family || 'classic', size: s.size })),
@@ -114,6 +118,7 @@ export function recycle(p, d) {
   if (old) return { recycle: old, replayed: true };
   const have = p.inventory?.[tool] || 0;
   C.ensure(have >= count, '背包數量不足');
+  C.ensure(have - freeOf(p, tool) >= count, '島上原有的物塊只能再放回島上，不能換成信仰值');
   const faith = count * RECYCLE_RATES[tool];
   p.inventory = { ...p.inventory, [tool]: have - count }; p.faith += faith;
   return { recycle: keep(p, { action: 'recycle', requestId: d.requestId, tool, count, faith }) };
@@ -127,7 +132,7 @@ export function bulkPlan(p, keepN, scope) {
   for (let t = 0; t <= scope; t++) for (const k of C.pools[t].items) {
     if (seen.has(k) || BULK_SKIP.has(k) || !Object.hasOwn(RECYCLE_RATES, k)) continue;
     seen.add(k);
-    const have = p.inventory?.[k] || 0, n = have - keepN;
+    const have = p.inventory?.[k] || 0, n = have - Math.max(keepN, freeOf(p, k));
     if (Number.isSafeInteger(have) && n > 0) { out.push([k, n]); faith += n * RECYCLE_RATES[k]; count += n; }
   }
   return { items: out, faith, count };
@@ -147,11 +152,11 @@ export function recycleBulk(p, d) {
 
 export function reclaim(p, d) {
   C.ensure(p.island && !p.session, '請先回到自己的島嶼');
+  if (Array.isArray(d.cells)) return takeMany(p, d);
   const i = d.i; C.ensure(cellIndex(i), '地格不符');
   const old = previous(p, d.requestId, 'reclaim', r => r.i === i);
   if (old) return { reclaim: old, replayed: true };
   const l = ledger(p), g = C.clone(p.island), t = g.tiles, a = t[i];
-  C.ensure(!C.fireBurning(a) && a.o!=='charred', '燃燒或焦黑的物塊不可收回，請先滅火或清除');
   const root = a.o === 'shrine' ? i : a.o === 'shrine_part' && cellIndex(a.owner) ? a.owner : -1;
   let res;
   if (root >= 0) {
@@ -178,17 +183,54 @@ export function reclaim(p, d) {
     p.storedShrines = [...stored, entry];
     res = { kind: 'shrine', name: r0.lore?.name || '神社', quantity: 1, storedId: entry.id, movedStaff: staff.length };
   } else {
-    const s = l.paid[i];
-    C.ensure(Array.isArray(s) && s.length && same(s[s.length - 1].after, a), '初始生成或來源未確認的物塊不能收回，請用清除工具');
-    const top = s[s.length - 1];
-    t[i] = copy(top.before);
-    C.ensure(C.allShrinesReachable(t), '收回後會封閉神社參道');
-    p.inventory = { ...p.inventory, [top.tool]: (p.inventory?.[top.tool] || 0) + 1 };
-    if (s.length > 1) l.paid[i] = s.slice(0, -1); else delete l.paid[i];
-    res = { kind: 'item', tool: top.tool, quantity: 1 };
+    const x = takeBlock(p, t, i); res = { kind: x.tool ? 'item' : 'ash', tool: x.tool, quantity: x.tool ? 1 : 0 };
   }
   p.island = g;
   return { reclaim: keep(p, { action: 'reclaim', requestId: d.requestId, i, ...res }) };
+}
+
+// v365: one block off the island. What was put there leaves the cell as it was before; what grew there leaves its ground, and the
+// ground itself (a path, a pond, a paddy) comes up when nothing stands on it.
+function takeBlock(p, t, i) {
+  const l = ledger(p), a = t[i];
+  C.ensure(!C.fireBurning(a), '請先撲滅火災');
+  C.ensure(!['shrine', 'shrine_part'].includes(a.o), '神社要一座一座收回');
+  C.ensure(a.o !== 'homecore', '本島核心要收起來，請到「島嶼」裡的本島核心。');
+  const s = l.paid[i], top = Array.isArray(s) && s.length && same(s[s.length - 1].after, a) ? s[s.length - 1] : null;
+  let next, tool = '', free = true;
+  if (top) { next = copy(top.before); tool = top.tool; free = !!top.free; }
+  else if (a.o) {
+    C.ensure(a.o === 'charred' || Object.hasOwn(C.items, a.o), '這個收不起來');
+    next = copy(a); next.o = ''; for (const k of ['v', 'd', 'fireUntil']) delete next[k];
+    if (a.o !== 'charred') tool = a.o;
+  } else {
+    C.ensure(!a.b && !a.u && !a.c && !a.l, '橋、隧道、石階和熔岩是島的一部分，收不起來');
+    C.ensure(a.h > 0 && ['path', 'water', 'rice'].includes(a.t), '這裡是原本的地面，沒有可以收回的物塊');
+    next = { ...copy(a), t: 'grass' }; delete next.hs; tool = a.t;
+  }
+  t[i] = next;
+  if (!C.allShrinesReachable(t)) { t[i] = a; C.ensure(false, '收回後會封閉神社參道'); }
+  if (tool) { p.inventory = { ...p.inventory, [tool]: (p.inventory?.[tool] || 0) + 1 }; if (free) freeAdd(p, tool, 1); }
+  if (top && s.length > 1) l.paid[i] = s.slice(0, -1); else delete l.paid[i];
+  return { i, tool };
+}
+// Several at once: what cannot be taken stays where it is, and says why.
+function takeMany(p, d) {
+  const cells = [...new Set(d.cells)];
+  C.ensure(cells.length > 0 && cells.length <= 40 && cells.every(cellIndex), '地格不符');
+  const old = previous(p, d.requestId, 'reclaim', r => same(r.cells, cells));
+  if (old) return { reclaim: old, replayed: true };
+  const g = C.clone(p.island), list = []; let why = '';
+  for (const i of cells) try { list.push(takeBlock(p, g.tiles, i)); } catch (e) { why = String(e?.message || e); }
+  C.ensure(list.length, why || '沒有可以收回的物塊');
+  p.island = g;
+  return { reclaim: keep(p, { action: 'reclaim', requestId: d.requestId, cells, kind: 'items', list, left: cells.length - list.length, why }) };
+}
+// A block turned round is still the block that was put there.
+export function turn(p, i, d) {
+  const l = ledger(p), was = p.island.tiles[i], g = C.turnBlock(p.island, i, d), s = l.paid[i];
+  if (Array.isArray(s) && s.length && sameTile(s[s.length - 1].after, was)) l.paid[i] = [...s.slice(0, -1), { ...s[s.length - 1], after: copy(g.tiles[i]) }];
+  return g;
 }
 
 // Put a stored shrine back. `i` is the top-left cell of its footprint; no generation ticket is spent.

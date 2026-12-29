@@ -592,7 +592,7 @@ export function handle(db, auth, d, now, rnd) {
     }
     case 'place': {
       C.ensure(p.island, '請先生成島嶼');
-      const before = p.island.tiles, x = C.place(p.island, p.inventory, d.tool, d.i);
+      const before = p.island.tiles, x = C.place(p.island, p.inventory, d.tool, d.i, d.dir);
       p.island = x.island; p.inventory = x.inventory; p.revision++; invalidateSession(p);
       if (d.tool !== 'erase') { L.recordPlacement(p, before, d.tool, [d.i]); Q.progress(p, 'place', 1, { item: d.tool }); }
       break;
@@ -717,6 +717,11 @@ export function handle(db, auth, d, now, rnd) {
       Object.assign(result, L.recycle(p, d));
       const extra = FX(p, now).recycle; // maid set; the ledger keeps the base amount
       if (extra && !result.replayed) { const b = Math.floor(result.recycle.faith * extra); p.faith += b; result.recycleBonus = b; }
+      break;
+    }
+    case 'turnBlock': { // v365: a block looks another way
+      C.ensure(p.island && !p.session, '請先回到自己的島嶼');
+      p.island = L.turn(p, d.i, d.d); p.revision++; invalidateSession(p); result.turned = { i: d.i, d: p.island.tiles[d.i].d || 0 };
       break;
     }
     case 'reclaim': {
@@ -848,7 +853,7 @@ export function handle(db, auth, d, now, rnd) {
       const tool = String(d.tool || ''), have = p.inventory?.[tool] || 0;
       C.ensure(have > 0, '物塊不足，請至信仰商店抽取');
       const count = Math.min(have, 10, Number.isInteger(d.count) && d.count > 0 ? d.count : have); // ≤10 per call keeps CPU low; the client chains calls
-      const before = p.island.tiles, x = C.autoPlace(p.island, p.inventory, tool, count, seed());
+      const before = p.island.tiles, x = C.autoPlace(p.island, p.inventory, tool, count, seed(), { dir: d.dir });
       C.ensure(x.placed.length > 0, '島上找不到適合放置的位置；可以先清出一些空地');
       p.island = x.island; p.inventory = x.inventory; p.revision++; invalidateSession(p);
       L.recordPlacement(p, before, tool, x.placed); Q.progress(p, 'place', x.placed.length, { item: tool });
