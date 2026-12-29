@@ -40,5 +40,5 @@ test('all that is laid out in the shop, the tank and the baskets is on the sheet
 
 test('the pages of the shop take their fish from the book', () => {
   const shop = html.slice(html.indexOf('async function fishShopOpen('), html.indexOf('// ---- the two houses on the island'));
-  assert.ok(shop.includes('fishArt(M.want') && shop.includes('fishArt(k)') && !shop.includes('fishPic('));
+  assert.ok(shop.includes('fishArt(M.want') && shop.includes('fishArt(q,false,a)') && !shop.includes('fishPic('));
 });

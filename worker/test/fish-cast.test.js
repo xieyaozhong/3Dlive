@@ -20,7 +20,7 @@ test('a line thrown again before a bite is the same line, near or far, and costs
 });
 
 test('far out they are bigger and take longer; an older page that says nothing gets the middle', () => {
-  const sum = r => { let cm = 0, wait = 0, n = 0; const rnd = dice(); for (let i = 0; i < 1500; i++) { const p = make(); p.fish = {}; const l = act(p, { do: 'cast', at: shore(r) }, 1800000000000, rnd).line; const F = FISH[l.k]; if (F) { cm += (l.cm - F[6]) / (F[7] - F[6]); wait += l.wait; n++; assert.ok(l.cm >= F[6] && l.cm <= F[7]); } } return [cm / n, wait / n]; };
+  const sum = r => { let cm = 0, wait = 0, n = 0; const rnd = dice(); for (let i = 0; i < 1500; i++) { const p = make(); p.fish = {}; const l = act(p, { do: 'cast', at: shore(r) }, 1800000000000, rnd).line; const F = FISH[l.k]; if (F) { cm += (l.cm - F[6]) / (F[7] - F[6]); wait += l.wait; n++; assert.ok(l.cm >= F[6] && (l.a === 'm' || l.cm <= F[7])); } } return [cm / n, wait / n]; };
   const near = sum(0), mid = sum(undefined), far = sum(10);
   assert.ok(near[0] < mid[0] && mid[0] < far[0]); assert.ok(near[1] < mid[1] && mid[1] < far[1]);
 });
