@@ -251,3 +251,4 @@ Cloudflare 已透過 Workers Builds 連結這個 GitHub 儲存庫，根目錄設
 - v357 渡船頭與港口：頁面 port1.js 段決定渡船停哪裡（portShores 找前面有兩三格開闊海面的岸、portWant 依島民人數和土地決定 0 棧橋、1 候船亭、2 港口、portLine 算航線），port2.js 段蓋出來（portDraw），portPads 是分身走的樓梯和棧橋。找不到位置就用以前的幾片木板（isleFerryRoute）。連線好友的離島靠 isle2.js linkView 的 boat:1 知道要不要畫。
 - v358 盪鞦韆：十三種新鞦韆進抽獎池（worker/src/core.js、ledger.js、deity.js）。頁面 swing.js 段是真的擺動（SWING 表：支點高、繩長、週期、最高角度、座位），swingMotion 每格算一次；島民自己會盪，分身用 swingBar 的「用力盪」加力、「跳出去」飛出去。盪到最高時問 worker/src/swing.js（action swing）要一點信仰值；roam.js 的 act.h 讓好友看到盪多高。
 - v360 長按蓄力拋竿：頁面 cast.js 段（fishCharge/fishThrow，按住 1.35 秒拋到最遠）。sp.b 是浮標平常的位置，R.far 是再往外多遠，fishRange 看前面有多少水面和釣竿的射程（FISH_FAR）；超過 FISH_DEEP 就算外海（at.w=d）。伺服器 fish.js：at.r 0–10 影響等待時間和魚的大小；還沒咬鉤就換地方重拋不吃餌，原本那條線會留著（cast.alt）；seen.d 讓好友看到浮標落在哪裡。
+- v361 神社島的車站：home1.js 段 homeStation 在鐵軌的外側（靠海）找一段空的水面放月台，從旁邊的地面架天橋跨過鐵軌、樓梯下到月台；homeModel 蓋、homeLand 是分身走的板子、homeWay 是島民的路。P.stops 的 main 有 home 就用它，沒有空間（約 1.5% 的島）才用以前貼著岸的小月台。homeFoot 讓船繞開月台。
