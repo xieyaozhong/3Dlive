@@ -23,6 +23,15 @@ export const FISH = {
   nekouo: ['貓臉鯰', 1, 'sp', '', '', '', 20, 50, 20, 'cat'], kinoko: ['菇帽魚', 1, 'sp', '', '', '', 12, 30, 18, 'mushroom'], ame: ['糖果魚', 1, 's', '', '', '', 10, 28, 18, 'candy'], suisho: ['水晶魚', 1, 's', '', '', '', 15, 40, 24, 'crystal'], ginga: ['銀河魚', 2, 's', '', '', '', 25, 70, 48, 'starry'],
   hitodama: ['鬼火魚', 2, 's', 'night', '', '', 15, 40, 46, 'yokai'], sabaku: ['綠洲鱂', 1, 'sp', '', '', '', 6, 14, 16, 'oasis'], kumanomi: ['小丑魚', 0, 's', '', '', '', 6, 12, 7, 'coral'], ryuodai: ['龍王鯛', 2, 's', '', '', '', 80, 180, 50, 'coral'], shinshi: ['神使魚', 2, 'sp', '', '', '', 30, 60, 50, 'divine'],
   kinryu: ['金鱗龍魚', 3, 'sp', 'dusk', '', '', 80, 160, 220], tsukikoi: ['月輪錦鯉', 3, 'p', 'night', '', '', 60, 110, 200], nijihime: ['虹姬鯛', 3, 's', '', 'wet', '', 50, 95, 210], hoshikujira: ['星屑小鯨', 3, 'd', 'night', '', '', 180, 360, 260],
+  // The second volume. The first 66 IDs and their order remain stable for existing albums.
+  ishidai: ['石鯛', 1, 's', 'day', '', '', 25, 68, 16], kawahagi: ['剝皮魚', 0, 's', '', '', 'autumn', 12, 33, 5], konoshiro: ['斑鰶', 0, 'sd', '', '', 'spring', 14, 30, 4],
+  chouchou: ['黃蝶魚', 1, 's', 'day', '', 'summer', 9, 21, 16], hotaru: ['螢火魷', 1, 'sd', 'night', '', 'spring', 5, 10, 18], akaei: ['藍點魟', 2, 's', '', '', 'summer', 35, 85, 48],
+  shiira: ['鬼頭刀', 1, 'd', 'day', '', '', 55, 165, 23], jinbei: ['鯨鯊', 2, 'd', 'day', '', 'summer', 350, 950, 70], anko: ['燈籠鮟鱇', 2, 'd', 'night', '', '', 18, 62, 52],
+  coel: ['腔棘魚', 2, 'd', '', 'wet', '', 95, 190, 66], tanago: ['鰟鮍', 0, 'p', '', '', 'spring', 4, 10, 4], kawamutsu: ['溪哥', 0, 'p', 'day', '', '', 9, 21, 4],
+  nijimasu: ['虹鱒', 1, 'p', '', 'wet', '', 24, 76, 18], demekin: ['黑出目金', 1, 'p', 'dusk', '', '', 7, 19, 16], hasugoi: ['蓮華錦鯉', 2, 'p', '', '', 'summer', 35, 94, 49],
+  momiji: ['紅葉扇魚', 1, 'sp', '', '', 'autumn', 14, 32, 19], ajisai: ['繡球花魚', 1, 'sp', '', 'wet', '', 16, 28, 20, 'sakura'], fubuki: ['吹雪冰魚', 1, 'sd', '', 'snow', '', 7, 22, 19],
+  suzuran: ['鈴蘭水母', 2, 'sp', '', '', '', 10, 35, 50, 'snow'], matsuri: ['提燈鮟鱇', 2, 's', 'night', '', '', 22, 55, 52, 'festival'], shiranui: ['不知火鰻', 2, 's', '', '', '', 65, 135, 54, 'ember'],
+  seiryu: ['霧海青龍', 3, 'd', '', 'fog', '', 170, 390, 250], aurora: ['極光鬼蝠魟', 3, 'sd', '', 'snow', '', 180, 420, 250], raijin: ['雷鳴錦鯉', 3, 'p', '', 'wet', '', 80, 155, 230],
 };
 // What is not a fish at all.
 export const ODD = { boot: ['舊靴子', 1], geta: ['單隻木屐', 1], drift: ['漂流木', 2], shell: ['貝殼', 3], bottle: ['瓶中信', 0], chest: ['小寶箱', 0] };
