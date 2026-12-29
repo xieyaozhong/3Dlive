@@ -31,6 +31,7 @@ import * as HT from './hearts.js';
 import * as BD from './bonds.js';
 import * as FI from './fish.js';
 import * as PO from './post.js';
+import * as SG from './swing.js';
 import * as NM from './names.js';
 import { homeKind, homeNames } from './homecores.js';
 // v355: what the shrine island goes by.
@@ -342,6 +343,13 @@ export function handle(db, auth, d, now, rnd) {
     const out = FI.act(p, d, now, rnd); { const fresh = d.do === 'land' ? A.tally(p, 'fish', out, now) : null; if (fresh) out.achNew = fresh; }
     if (JSON.stringify([p.fish, p.faith]) !== was) { p.lastAction = now; db.put(p); }
     return { fish: out };
+  }
+
+  // v358 盪鞦韆: as high as it goes.
+  if (action === 'swing') {
+    const p = migrate(read(uid), now); delete p._migrated; delete p._gift; const out = SG.top(p, d, now), fresh = A.tally(p, 'swing', out, now); if (fresh) out.achNew = fresh;
+    if (out.faith || fresh) { p.lastAction = now; db.put(p); }
+    return { swing: out };
   }
 
   // v290 連島: the linked friends' islands, read-only and light (no player state is sent back).

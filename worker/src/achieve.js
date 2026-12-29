@@ -41,6 +41,8 @@ const LIST = [
   ['fishKing1', 'collect', '傳說的那一條', '釣到一條傳說的魚', 'fishKing', 1, '傳說的釣手', 200],
   ['giants1', 'collect', '大海的回信', '釣魚時遇見一種大傢伙', 'giants', 1, '見過世面的人', 80],
   ['giants5', 'collect', '海的老朋友', '鯊魚、鯨魚和美人魚，五種大傢伙全都遇見過', 'giants', 5, '海的老朋友', 400],
+  ['swing1', 'collect', '離天空近一點', '把一種鞦韆盪到最高', 'swingKinds', 1, '愛盪鞦韆的人', 30],
+  ['swing8', 'collect', '鞦韆大王', '把 8 種鞦韆都盪到最高', 'swingKinds', 8, '鞦韆大王', 200],
   ['fair20', 'fair', '廟口常客', '玩廟口小遊戲 20 局', 'fair', 20, '廟口常客', 80],
   ['dice10', 'fair', '香腸攤熟客', '在香腸攤擲骰子 10 次', 'dice', 10, '骰子王', 50],
   ['triple1', 'fair', '豹子！', '在香腸攤擲出豹子', 'triple', 1, '豹子', 100],
@@ -69,6 +71,7 @@ function have(p, key) {
     case 'sign': return Math.max(t.signBest || 0, p.signTotal || 0);
     case 'spirits': return (p.spiritSeen || []).length;
     case 'mermaid': return p.mermaidSongs || 0;
+    case 'swingKinds': return (p.swing?.k || []).length;
     default: return t[key] || 0;
   }
 }

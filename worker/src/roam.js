@@ -26,7 +26,7 @@ export function say(db, p, d, now, host = '') {
     n: String(r.n || '').replace(/[^a-z0-9]/gi, '').slice(0, 10), kind: r.kind, a, b, // which trip, from which island to which
     u: Number.isFinite(r.u) && r.u >= 0 ? Math.min(1, r.u) : -1, d: Math.max(2, Math.min(90, Number(r.d) || 20)), // how far along (-1: still ashore), and how many seconds it takes
   } : null;
-  const does = !ride && d.act && PLACE.test(String(d.act.k)) ? { k: String(d.act.k), s: Math.max(0, Math.min(9, d.act.s | 0)) } : null;
+  const does = !ride && d.act && PLACE.test(String(d.act.k)) ? { k: String(d.act.k), s: Math.max(0, Math.min(9, d.act.s | 0)), ...(Number.isFinite(d.act.h) ? { h: Math.max(0, Math.min(9, d.act.h | 0)) } : {}) } : null; // h: v358, how high a swing goes
   const duo = !ride && d.duo && typeof d.duo === 'object' && PAL.has(d.duo.k) && /^[\w-]{4,64}$/.test(String(d.duo.u)) ? { u: String(d.duo.u), k: d.duo.k, n: String(d.duo.n || '').replace(/[^a-z0-9]/gi, '').slice(0, 10) } : null;
   const fish = !ride && !does ? angling(d.fish) : null;
   const hold = typeof d.hold === 'string' && Object.hasOwn(RODS, d.hold) && (p.fish?.rods || ['bamboo']).includes(d.hold) ? d.hold : ''; // v355: the rod it carries
