@@ -25,6 +25,7 @@ export const RECYCLE_RATES = Object.freeze({
   castle: 5, waterwheel: 5, kagura: 5,
   xtree_snow: 5, xtree_pink: 5, xtree_gold: 5, xtree_shrine: 5, xtree_giant: 5, xwreath: 1, xsleigh: 5, xgingerbread: 3, xarch: 3,
   xglobe: 3, xcandle: 1, xsanta: 5, xpenguin: 3, jfhouse: 3, jflantern: 2, jfstall: 2, kappaSpring: 5, tenguFan: 5, onsen: 3, yuya: 5, ashiyu: 2, holotree: 2, holoflower: 2, holosign: 4, ginkgo: 2, willow: 1, sunflower: 1, lavender: 1, reeds: 1, cosmos: 1, lotus: 2, shimenawa: 2, omamori: 3, ryubasin: 2, taiko: 2, postbox: 2, vending: 2, ramen: 3, busstop: 2, koinobori: 2, takeakari: 2, kadomatsu: 2, kagamimochi: 2, senbon: 5, shinme: 5, windmill: 5, kamiSapling: 5, kamiLantern: 5, kamiGohei: 5, kamiOrb: 5, kamiIwakura: 5, kamiFox: 5, kamiHalo: 5, kareeda: 1, yabureChochin: 1, kamiDeer: 5, kamiToriiLight: 5, kamiKoi: 5, kamiTree: 5, kamiPhoenix: 5, kamiCloud: 5,
+  kingyoBells: 2, kingyoStand: 3, kingyoGate: 5, kingyoMoon: 15, inariEma: 2, inariLamp: 3, inariBasin: 5, inariNine: 15, novaGarden: 2, novaGlass: 3, novaArch: 5, novaOrrery: 15, taleRyomon: 30, taleKitsune: 30, taleTanabata: 30, taleRyugu: 30,
   taleMomo: 30, taleTake: 30, taleTama: 30, taleTsuru: 30, taleChagama: 30, taleIssun: 30, taleHana: 30, taleJizo: 30, // v368 (the holy beasts cannot be turned into faith at all)
 });
 

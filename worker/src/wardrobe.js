@@ -199,7 +199,12 @@ export const WEAR_CHANCE = [0.3, 0.28, 0.36]; // (v368: a third fewer everyday d
 export const DUP_REFUND = [3, 8, 20];
 const POOLS = [0, 1, 2].map(t => Object.keys(WEAR).filter(k => WEAR[k].tier === t && !WEAR[k].event));
 export const isWear = k => Object.hasOwn(WEAR, k);
-export function rollWear(tier, random) { const list = POOLS[tier]; return list[Math.floor(random() * list.length)]; }
+export function rollWear(tier, random, wardrobe, seen) {
+  const all = POOLS[tier], missing = wardrobe ? all.filter(k => !wardrobe[k]) : all;
+  const fresh = missing.length || !seen?.size ? missing : all.filter(k => !seen.has(k));
+  const list = fresh.length ? fresh : all;
+  return list[Math.floor(random() * list.length)];
+}
 
 export function activeSet(p) {
   const look = Object.values(p?.look || {});

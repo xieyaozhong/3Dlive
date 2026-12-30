@@ -106,7 +106,7 @@ function publicPlayer(p, now) {
     kami: { seen: p.kamiDay === C.day(now) ? p.kamiSeen || 0 : 0, limit: OBSERVE_DAILY },
     guestsNew: guestView(p, now).unseen, silver: p.silver || 0, gold: p.gold || 0, wanderer: wanderView(p, now), yokai: yokaiView(p, now), kamiGuest: G.view(p, now), blessing: G.blessView(p, now), guideRewarded: !!p.guideReward, dressLeft: (p.dressPlan || []).length,
     recycleRates: L.RECYCLE_RATES, ...L.reclaimView(p), ...W.wardrobeView(p), ...D.view(p, now), ...I2.view(p, now), ...K.view(p, now), ...HC.view(p, now), ...LK.view(p, now), ...JT.view(p, now), ...SV.view(p, now), ...HT.view(p, now),
-    popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, shrineSwap: p.island ? C.replaceInfo(p.island, new Set(Object.keys(L.ledger(p).shrines).map(Number))) : null, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, ...MY.view(p), drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
+    popWeek: p.pop && p.pop.week === Soc.weekKey(now) ? p.pop.n : 0, staffSeen: p.staffSeen || {}, staffBond: p.staffBond || {}, staffMet: p.dex?.staff || [], bondSteps: ROLE_BOND_STEPS, shrineSwap: p.island ? C.replaceInfo(p.island, new Set(Object.keys(L.ledger(p).shrines).map(Number))) : null, freeDraw: p.freeDrawDay !== C.day(now), pity: { n: p.pity || 0, need: C.PITY }, ...MY.view(p), drawThemes: [...MY.owned(p, C.THEME_KEYS)], drawTotal: p.drawTotal || 0, drawLog: p.drawLog || [],
     drawCost: [1, 10].map(n => Math.round(C.COST_DRAW * n * (1 - (FX(p, now).drawDiscount || 0)))),
     event: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme || 'xmas', until: ev.to, pool: ev.pool.map(([item, w, q, rarity]) => ({ item, chance: w, quantity: q, rarity })), buy: ev.buy, bag: ev.bag ? { ...ev.bag, bought: p.bagDay === C.day(now) } : null })(C.activeEvent(now)),
     eventNext: (ev => ev && { id: ev.id, name: ev.name, theme: ev.theme, from: ev.from, show: ev.show, fresh: ev.fresh })(C.nextEvent(now)),
@@ -426,11 +426,17 @@ export function handle(db, auth, d, now, rnd) {
       C.ensure(p.island && p.faith >= cost, '需要 ' + cost + ' 信仰值');
       if (free) { p.freeDrawDay = C.day(now); result.freeDraw = true; }
       const random = () => rnd.int(0, 1000000) / 1000000, list = [], extraPity = new Set(), beasts = MY.owned(p); if (!ev) p.mythPity = MY.count(p);
+      const batch = ev ? null : { seen: new Set(), tales: MY.owned(p, C.pools[4].items), themes: MY.owned(p, C.THEME_KEYS) };
       for (let k = 0; k < n; k++) {
         const guard = n === 10 && k === n - 1 && list.every(r => C.LOW.has(r.rarity)), sure = !ev && MY.sure(p), pity = !ev && (p.pity || 0) >= C.PITY - 1;
-        const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard, pity, sure, beasts);
+        const x = ev ? C.eventDraw(p.inventory, random, ev, guard) : C.draw(p.inventory, random, p.shards, guard, pity, sure, beasts, { ...batch, wardrobe: p.wardrobe });
         if (!ev) { p.pity = C.TOP.has(x.rarity) ? 0 : (p.pity || 0) + 1; p.mythPity = x.rarity === '神話' ? 0 : p.mythPity + 1; if (pity || sure) extraPity.add(k); }
         if (x.rarity === '神話') beasts.add(x.item);
+        if (batch && (x.kind === 'item' || x.kind === 'wear')) {
+          batch.seen.add(x.item);
+          if (x.rarity === '傳說') batch.tales.add(x.item);
+          if (C.THEME_KEYS.includes(x.item)) batch.themes.add(x.item);
+        }
         p.drawTotal = (p.drawTotal || 0) + 1;
         p.inventory = x.inventory; if (x.shards) p.shards = x.shards;
         const got = x.kind === 'wear' ? W.gain(p, x.item) : null; // duplicates of clothes turn into faith

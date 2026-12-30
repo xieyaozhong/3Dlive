@@ -42,8 +42,15 @@ Object.assign(items,{swingPlank:'樹枝鞦韆',swingTyre:'輪胎鞦韆',swingBam
 // v368: a grade between 普通 and 稀有, and two above 超級稀有. 精良: the prettier ones of the everyday blocks, drawn from a slot of their own.
 // 傳說: eight old tales, each of them still going on. 神話: the five holy beasts; while its stone stands on the shrine island, the beast
 // itself lives in the sky above (myth.js). What is KEPT is never lost: nobody takes it away, and clearing the ground puts it into the bag.
-Object.assign(items,{taleMomo:'桃太郎的桃',taleTake:'輝夜姬的竹',taleTama:'浦島玉手箱',taleTsuru:'報恩鶴的織機',taleChagama:'分福茶釜',taleIssun:'一寸法師的碗',taleHana:'花咲爺爺的樹',taleJizo:'笠地藏',beastDragon:'青龍',beastBird:'朱雀',beastTiger:'白虎',beastTurtle:'玄武',beastKirin:'麒麟'});pools.push({weight:0,items:['taleMomo','taleTake','taleTama','taleTsuru','taleChagama','taleIssun','taleHana','taleJizo']},{weight:0,items:['beastDragon','beastBird','beastTiger','beastTurtle','beastKirin']});
-const FINE=new Set(['sakura','maple','ginkgo','morningGlory','mushroomRing','appleTree','orangeTree','palmTree','pumpkinPatch','birdHouse','bunting','pinwheelRow','flowerBarrow','petalPath','tilePath','peonyBed','spiderLily','osmanthus','melonPatch','strawberryBed','lotusJar','bicycle','picnicSpread','hammock','dogHouse','sandbox','umbrellaYard','persimmonRack','weathercock','easel','laundry','nobori','powerStone','granary','swingPlank','swingTyre']),PLAIN=pools[0].items.filter(k=>!FINE.has(k)),KEPT=new Set([...pools[4].items,...pools[5].items]);
+Object.assign(items,{taleMomo:'桃太郎的桃',taleTake:'輝夜姬的竹',taleTama:'浦島玉手箱',taleTsuru:'報恩鶴的織機',taleChagama:'分福茶釜',taleIssun:'一寸法師的碗',taleHana:'花咲爺爺的樹',taleJizo:'笠地藏',taleRyomon:'鯉躍龍門',taleKitsune:'狐狸出嫁',taleTanabata:'七夕鵲橋',taleRyugu:'龍宮潮珠',beastDragon:'青龍',beastBird:'朱雀',beastTiger:'白虎',beastTurtle:'玄武',beastKirin:'麒麟'});pools.push({weight:0,items:['taleMomo','taleTake','taleTama','taleTsuru','taleChagama','taleIssun','taleHana','taleJizo','taleRyomon','taleKitsune','taleTanabata','taleRyugu']},{weight:0,items:['beastDragon','beastBird','beastTiger','beastTurtle','beastKirin']});
+// Permanent sets share the existing block slots, one piece per set in each grade.
+Object.assign(items,{kingyoBells:'金魚風鈴架',kingyoStand:'撈金魚攤',kingyoGate:'錦鯉燈門',kingyoMoon:'月映金魚樓',inariEma:'小狐繪馬',inariLamp:'狐火行燈',inariBasin:'白狐手水舍',inariNine:'稻荷九尾像',novaGarden:'流星花圃',novaGlass:'星砂沙漏',novaArch:'星河拱門',novaOrrery:'星軌觀測堂'});
+export const THEME_KEYS=['kingyoBells','kingyoStand','kingyoGate','kingyoMoon','inariEma','inariLamp','inariBasin','inariNine','novaGarden','novaGlass','novaArch','novaOrrery'];
+pools[0].items.push('kingyoBells','inariEma','novaGarden');
+pools[1].items.push('kingyoStand','inariLamp','novaGlass');
+pools[2].items.push('kingyoGate','inariBasin','novaArch');
+pools[3].items.push('kingyoMoon','inariNine','novaOrrery');
+const FINE=new Set(['kingyoBells','inariEma','novaGarden','sakura','maple','ginkgo','morningGlory','mushroomRing','appleTree','orangeTree','palmTree','pumpkinPatch','birdHouse','bunting','pinwheelRow','flowerBarrow','petalPath','tilePath','peonyBed','spiderLily','osmanthus','melonPatch','strawberryBed','lotusJar','bicycle','picnicSpread','hammock','dogHouse','sandbox','umbrellaYard','persimmonRack','weathercock','easel','laundry','nobori','powerStone','granary','swingPlank','swingTyre']),PLAIN=pools[0].items.filter(k=>!FINE.has(k)),KEPT=new Set([...pools[4].items,...pools[5].items]);
 const RARITY=['普通','稀有','極稀有','超級稀有','傳說','神話'],LOW=new Set(['普通','精良']),TOP=new Set(['超級稀有','傳說','神話']);
 // Limited events: their own draw, a direct buy and a one-time gift while the event runs. Items placed stay forever.
 const EVENTS=[{id:'xmas2026',name:'聖誕祭',from:Date.UTC(2026,11,12,16),to:Date.UTC(2026,11,31,16),pool:[['candycane',12,3,'普通'],['giftbox',12,3,'普通'],['xcandle',11,3,'普通'],['xwreath',11,2,'普通'],['snowman',7,2,'稀有'],['reindeer',5,1,'稀有'],['w_hat_santa',3,1,'稀有'],['w_body_xsweater',3,1,'稀有'],['w_hand_candycane',2,1,'稀有'],['xpenguin',6,1,'稀有'],['xarch',5,1,'稀有'],['xglobe',4,1,'稀有'],['xgingerbread',4,1,'稀有'],['xtree_snow',3,1,'稀有'],['xtree_pink',2,1,'稀有'],['xmastree',3,1,'極稀有'],['xtree_gold',2,1,'極稀有'],['xtree_shrine',1.5,1,'極稀有'],['xsleigh',1.5,1,'極稀有'],['xsanta',1,1,'極稀有'],['xtree_giant',1,1,'極稀有']],buy:{xmastree:200,xtree_snow:240,xtree_pink:240,xtree_gold:320,xtree_shrine:320,xtree_giant:480},gift:{xmastree:1,giftbox:3}}];
@@ -944,7 +951,7 @@ const DRAW_TABLE=[['common',27],['link',7],['core',5],['faith',4],['fine',12.4],
 const PITY=60,DRAW_LEGEND_FROM=DRAW_TABLE.slice(0,DRAW_TABLE.findIndex(e=>e[0]==='legend')).reduce((n,e)=>n+e[1],0);
 const DRAW_RARE_FROM=DRAW_TABLE.slice(0,DRAW_TABLE.findIndex(e=>e[0]==='rare')).reduce((n,e)=>n+e[1],0);
 function drawSlot(r){for(const [k,w] of DRAW_TABLE){if(r<w)return k;r-=w}return 'common'}
-function draw(inv,random,shards={staff:0,pet:0},minRare=false,legend=false,myth=false,owned=null){
+function draw(inv,random,shards={staff:0,pet:0},minRare=false,legend=false,myth=false,owned=null,batch=null){
   const r=legend?DRAW_LEGEND_FROM+random()*(100-DRAW_LEGEND_FROM):minRare?DRAW_RARE_FROM+random()*(100-DRAW_RARE_FROM):random()*100,pickFrom=list=>list[Math.floor(random()*list.length)],slot=myth?'myth':drawSlot(r),sh={...shards},same={inventory:{...inv},shards:sh};
   if(slot==='link'){let x=random()*100,pick=LINK_DRAW[0];for(const e of LINK_DRAW){x-=e[1];if(x<0){pick=e;break}}const key='link_'+pick[0];sh[key]=(sh[key]||0)+pick[2];return {...same,kind:'link',item:key,quantity:pick[2],rarity:pick[3]}}
   if(slot==='core'){sh.core=(sh.core||0)+1;return {...same,kind:'coreShard',item:'coreShard',quantity:1,rarity:'精良'}} // v206 島嶼核心碎片
@@ -957,11 +964,24 @@ function draw(inv,random,shards={staff:0,pet:0},minRare=false,legend=false,myth=
   if(slot==='staff')return {...same,kind:'staff',item:pickWeighted(STAFF_SHARD_ROLES,random),quantity:1,rarity:'超級稀有'};
   if(slot==='pet'){const kinds=Object.keys(PETS);return {...same,kind:'pet',item:pickFrom(kinds),quantity:1,rarity:'稀有'}}
   const one=(item,quantity,rarity)=>({inventory:{...inv,[item]:(inv[item]||0)+quantity},shards:sh,kind:'item',item,quantity,rarity});
-  if(slot==='fine'){const item=pickFrom([...FINE]);return one(item,FLOORS.has(item)?FLOOR_DRAW:3,'精良')}
-  if(slot==='myth'){const left=pools[5].items.filter(k=>!owned?.has(k));return one(pickFrom(left.length?left:pools[5].items),1,'神話')} // those that are not there yet come first
-  const tier={common:0,rare:1,epic:2,legend:3,tale:4}[slot]??0;
-  if(tier<3&&random()<WEAR_CHANCE[tier])return {...same,kind:'wear',item:rollWear(tier,random),quantity:1,rarity:RARITY[tier]};
-  const item=pickFrom(tier?pools[tier].items:PLAIN);return one(item,FLOORS.has(item)?FLOOR_DRAW:[3,2,1,1,1][tier],RARITY[tier]);
+  // One selection per slot. No reroll of rarity, wear chance or pity. Keep repeated entries as weights.
+  const choose=(list,collected)=>{
+    const fresh=collected?list.filter(k=>!collected.has(k)):list;
+    const pool=fresh.length?fresh:list, unseen=batch?.seen.size?pool.filter(k=>!batch.seen.has(k)):pool;
+    return pickFrom(unseen.length?unseen:pool);
+  };
+  const block=list=>{
+    const item=choose(list);
+    if(!batch?.themes.has(item))return item;
+    const missing=list.filter(k=>THEME_KEYS.includes(k)&&!batch.themes.has(k));
+    return missing.length?pickFrom(missing):item;
+  };
+  if(slot==='fine'){const item=block([...FINE]);return one(item,FLOORS.has(item)?FLOOR_DRAW:3,'精良')}
+  if(slot==='myth')return one(choose(pools[5].items,owned),1,'神話');
+  if(slot==='tale')return one(choose(pools[4].items,batch?.tales),1,'傳說');
+  const tier={common:0,rare:1,epic:2,legend:3}[slot]??0;
+  if(tier<3&&random()<WEAR_CHANCE[tier])return {...same,kind:'wear',item:rollWear(tier,random,batch?.wardrobe,batch?.seen),quantity:1,rarity:RARITY[tier]};
+  const item=block(tier?pools[tier].items:PLAIN);return one(item,FLOORS.has(item)?FLOOR_DRAW:[3,2,1,1][tier],RARITY[tier]);
 }
 
 // ---------- Shrine staff (神職人員) and pets (小動物) ----------
