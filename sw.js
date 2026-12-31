@@ -1,6 +1,6 @@
 
 'use strict';
-const RELEASE=369;
+const RELEASE=370;
 const PREFIX='moriniwa-pwa-';
 const CACHE=PREFIX+'v'+RELEASE;
 // v303: portraits and the 3D engine have the version in their address, so they are kept when the game is updated.
@@ -15,8 +15,8 @@ const SIGNIN=['app','auth'].map(k=>'https://www.gstatic.com/firebasejs/10.14.1/f
 const HTML={'content-type':'text/html; charset=utf-8'},JS={'content-type':'text/javascript; charset=utf-8'};
 const SHELL=asset('island.html');
 const OFFLINE_HTML='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>森庭離線</title><body style="background:#162a29;color:#eee9d9;font:16px system-ui;padding:32px"><h1>森庭 MORINIWA</h1><p>尚未下載完整遊戲。請連線後重新開啟；原本的島嶼存檔不會被刪除。</p><button onclick="location.reload()">重新連線</button></body></html>';
-const core=['manifest.webmanifest?v=369','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
-const optional=['city-roster','cityGuard','net','royalGuardian','skyTransit','trade'].map(k=>'portraits/kami-'+k+'.webp.b64?v=135').concat(['sea','water','rice','harvest','mountain','forest','plain'].map(k=>'portraits/kami-'+k+'.webp?v=103'),'vendor/halls.js?v=320');
+const core=['design/forest.css?v=370','design/kamon.svg','design/ridges.svg','design/waves.svg','design/tsukiyo.webp','manifest.webmanifest?v=370','vendor/qrcode-generator.js?v=137','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/moriniwa.svg'];
+const optional=['city-roster','cityGuard','net','royalGuardian','skyTransit','trade'].map(k=>'portraits/kami-'+k+'.webp.b64?v=135').concat(['sea','water','rice','harvest','mountain','forest','plain'].map(k=>'portraits/kami-'+k+'.webp?v=103'),'vendor/halls.js?v=370');
 async function fetchTimed(request,ms=9000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{return await fetch(request,{cache:'no-store',signal:c.signal})}finally{clearTimeout(timer)}}
 // The time limit covers the whole answer. A page whose download stalled half-way used to be waited for without end.
 async function textTimed(url,ms){const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{cache:'no-store',credentials:'same-origin',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.text()}finally{clearTimeout(timer)}}
@@ -65,7 +65,7 @@ async function navigation(req){const u=new URL(req.url);
  return whole?hit:new Response(OFFLINE_HTML,{status:503,headers:HTML})}
 // The script that belongs to a kept page. Should it ever be missing, it is read out of the page on the server again.
 async function gameCode(req){const v=Number(new URL(req.url).searchParams.get('v'))||RELEASE;for(const name of [CACHE,NEXT]){const r=await (await caches.open(name)).match(gameUrl(v));if(r)return r}try{const p=split(await textTimed(pageUrl(v),20000));if(p)return new Response(p.code,{headers:JS})}catch(e){}return new Response('',{status:503,statusText:'Offline'})}
-function allowedAsset(u){return remote(u.href)||u.origin===ROOT.origin&&u.pathname.startsWith(ROOT.pathname)&&(/^(?:icons|portraits|vendor|i18n)\//.test(u.pathname.slice(ROOT.pathname.length))||u.pathname===new URL('manifest.webmanifest',ROOT).pathname)}
+function allowedAsset(u){return remote(u.href)||u.origin===ROOT.origin&&u.pathname.startsWith(ROOT.pathname)&&(/^(?:icons|portraits|vendor|i18n|design)\//.test(u.pathname.slice(ROOT.pathname.length))||u.pathname===new URL('manifest.webmanifest',ROOT).pathname)}
 async function getAsset(req){if(lasting(new URL(req.url))){const art=await caches.open(ART),had=await art.match(req.url);if(had)return had;try{const r=await fetchTimed(req,20000);if(r.ok)await keepArt(req.url,r.clone());return r}catch(e){return new Response('',{status:503,statusText:'Offline'})}}const cache=await caches.open(CACHE);const hit=await cache.match(req);if(hit)return hit;try{const r=await fetchTimed(req,12000);if(r.ok)await cache.put(req,r.clone());return r}catch(e){return new Response('',{status:503,statusText:'Offline'})}}
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||req.headers.has('range'))return;const u=new URL(req.url);if(req.mode==='navigate'&&isGameNav(u)){event.respondWith(navigation(req));return}if(u.origin===ROOT.origin&&u.pathname===ROOT.pathname+'game.js'){event.respondWith(gameCode(req));return}if(allowedAsset(u)){event.respondWith(getAsset(req));return}});
 // version.json is deliberately never cached so update checks reflect the deployed release.

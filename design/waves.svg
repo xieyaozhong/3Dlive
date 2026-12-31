@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="25" viewBox="0 0 50 25">
+ <defs><path id="a" d="M-24.5 0a24.5 24.5 0 0 1 49 0 M-19.5-12a22.9 22.9 0 0 1 39 0 M-15-10A18 18 0 0 1 15-10 M-10-8.5A13 13 0 0 1 10-8.5 M-5.8-6A8.4 8.4 0 0 1 5.8-6"/></defs>
+ <g fill="none" stroke="#e6ce98" opacity=".095" stroke-width="1">
+ <use href="#a" x="0" y="12.5"/><use href="#a" x="50" y="12.5"/><use href="#a" x="25" y="25"/><use href="#a" x="0" y="37.5"/><use href="#a" x="50" y="37.5"/>
+ </g>
+</svg>
