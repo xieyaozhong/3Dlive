@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="372"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="373"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -54,7 +54,7 @@
    const r=await fetch(String(cfg.api).replace(/\/+$/,'')+'/game',{method:'POST',signal:c.signal,body:JSON.stringify({action:'bootstrap',home:1,client:rel,idToken:token})});if(!r.ok)return null;const v=await r.json();return v?.player?{uid:me.uid,data:v}:null}
   catch(e){return null}finally{clearTimeout(timer)}})()})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=372"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=373"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #95bfa052;background:linear-gradient(165deg,#33594f,#203d37);border-radius:11px;padding:9px 11px;box-shadow:inset 0 1px #fff2,0 2px 3px #06161138;color:#f6f2df;transition:filter .14s,border-color .14s,box-shadow .14s; -webkit-tap-highlight-color:transparent}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.6;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -1901,8 +1901,8 @@ body{grid-template-columns:minmax(0,1fr)}#stats{overflow:hidden;text-overflow:el
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=372">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v372</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=373">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v373</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="mm-pane" role="tabpanel" data-pane="go"><h4>今天</h4><div class="mm-grid"><button id="todayMenu" data-mm-tile="sun">今日</button><button id="commMenu" data-mm-tile="ema">島民委託</button><button id="svcMenu" data-mm-tile="mmRite">神務</button><button id="storyMenu" data-mm-tile="book">主神物語</button><button id="festMenu" data-mm-tile="redLantern" hidden>節慶與節氣</button></div><h4>島與朋友</h4><div class="mm-grid"><button id="isleMenu" data-mm-tile="isle">島嶼群</button><button id="friendsMenu" data-mm-tile="friends">好友神社</button><button id="rankMenu" data-mm-tile="offering">好友供台</button><button id="clubMenu" data-mm-tile="chochin">結社</button><button id="hanaMenu" data-mm-tile="hanaro">牌樓</button><button id="fishMenu" data-mm-tile="fiRod">釣魚</button><button id="postMenu" data-mm-tile="fiPost">郵局</button><button id="heartMenu" data-mm-tile="mmHeart">島民的心事</button></div><h4>圖鑑</h4><div class="mm-grid"><button id="dexMenu" data-mm-tile="stamp">收藏圖鑑</button><button id="achMenu" data-mm-tile="mmMedal">成就與稱號</button><button id="shrineBook" data-mm-tile="torii">神社圖鑑</button><button id="kamiBook" data-mm-tile="mmKami">神明顯現錄</button><button id="animalBook" data-mm-tile="rabbit">島上生靈</button><button id="marineBook" data-mm-tile="mmFish">海洋生靈</button><button id="fishBookMenu" data-mm-tile="fiFish">魚圖鑑</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="look" hidden><h4>天氣<span id="weatherStatus"></span></h4><div id="weatherControls"><div class="mm-sky" id="mmSky"></div><select id="weatherSelect" aria-label="島嶼天氣" hidden><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><h4>鏡頭</h4><div class="mm-pills"><button id="fit">重設取景</button><button id="shot">截圖</button><button id="record">錄影</button><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button></div><h4>特效</h4><div class="mm-list two"><button id="skyFx" data-mm-sw="sun" aria-pressed="true">天空特效</button><button id="seaFx" data-mm-sw="water" aria-pressed="true">海面特效</button><button id="fallFx" data-mm-sw="mmFall" aria-pressed="true">瀑布特效</button><button id="kamiQuality" data-mm-sw="mmSpark" aria-pressed="true">神影細節</button></div><h4>島上看得到</h4><div class="mm-list two"><button id="animalToggle" data-mm-sw="rabbit" aria-pressed="true">小動物</button><button id="marineToggle" data-mm-sw="mmFish" aria-pressed="true">海洋生態</button><button id="fireflyToggle" data-mm-sw="firefly" aria-pressed="true">螢火蟲</button><button id="kamiToggle" data-mm-sw="mmKami" aria-pressed="true">神明顯現</button></div><h4>觀看方式</h4><div class="mm-list"><button id="powerSave" data-mm-sw="mmPower" data-note="畫面每秒 30 格，比較不耗電" aria-pressed="false">省電模式</button><button id="immerseToggle" data-mm-sw="view" data-note="一陣子沒動作，選單會自己收起來" aria-pressed="true">沉浸模式</button><button id="caveView" data-mm-sw="cave" data-note="移開洞頂，看得到洞裡" aria-pressed="false">洞窟剖視</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="sound" hidden><div id="musicSettings"><div class="mm-card"><button type="button" id="mmMusic" data-mm-sw="music" aria-pressed="false">配樂</button><span id="musicTitle" role="status">原創島嶼配樂</span><label for="musicVolume">音量<output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"></div><div class="mm-card"><button id="weatherSound" data-mm-sw="sound" aria-pressed="true">環境音效</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span><label for="weatherVolume">音量<output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"></div><button id="musicRetry" type="button">沒有聲音？重新啟用</button></div></div>
@@ -2754,6 +2754,41 @@ function roofKit(kind,skin,a,p,q){
  // Exclude projecting ridge ornaments from the original walkable bounds.
  const roofSolids=courtWork&&!broken?[tile.solidBounds(),edge.solidBounds()]:null;
  if(roofSolids){
+  // Bundles of cypress and reed cut at the lip of the roof.
+  for(const F of faces){
+   const {at,dir,ks}=F,reed=skin==='thatch',bark=skin==='bark';
+   const n=Math.max(6,Math.round((F.hi-F.lo)*(q?16:8)));
+   const y0=(reed||bark?-th:-th*.38);
+   const shift=(p,r,y)=>[p[0]+dir[0]*r,p[1]+y,p[2]+dir[2]*r];
+   if(reed||bark)for(let i=0;i<n;i++){
+    const k=lerp(F.lo,F.hi,(i+.5)/n),w=(F.hi-F.lo)/n*.285;
+    const a=at(k-w,1),b=at(k+w,1),shade=.818+.243*noise(i,1);
+    const r=reed?.037:.009;
+    tile.quad(shift(a,r,-.015),shift(b,r,-.015),shift(b,r,y0),shift(a,r,y0),dir,shade,.54*shade);
+    if(q){
+     const h=reed?.004:.002;
+     for(let j=1;j<ny;j++){
+      const u=j/ny,v=(j+1)/ny,stain=(j%2?.94:.83)*shade;
+      tile.quad(shift(at(k-w,u),0,h),shift(at(k+w,u),0,h),shift(at(k+w,v),0,h),shift(at(k-w,v),0,h),F.out,stain,1.13*stain)
+     }
+    }
+   }
+   if(!q)continue;
+   for(let j=1;j<ks.length;j++){
+    if(ks[j]-ks[j-1]<.0001)continue;
+    const a=at(ks[j-1],1),b=at(ks[j],1);
+    edge.quad(shift(a,-.011,y0-.012),shift(b,-.011,y0-.012),shift(b,-.01,y0-.038),shift(a,-.01,y0-.038),dir,.58,.75);
+    edge.quad(shift(a,-.01,y0-.042),shift(b,-.01,y0-.042),shift(b,-.015,y0-.05),shift(a,-.015,y0-.05),dir,1.55,1.14)
+   }
+   if(!reed)for(const s of [-1,1]){
+    // A pair of folded bronze straps links the end tiles to the fascia.
+    const end=s<0?F.lo:F.hi;
+    for(const w of [.057,.128]){
+     const a=at(end-w*s,1),b=at(end-(w+.032)*s,1);
+     edge.quad(shift(a,.032,.022),shift(b,.032,.022),shift(b,.026,y0-.06),shift(a,.026,y0-.06),dir,1.36,.84)
+    }
+   }
+  }
   // Narrow lead flashing follows the hip and the curved ridge. A low-lit course
   // below each lip separates the overlapping rows even in the island view.
   const copper=skin==='copper',straw=skin==='thatch',shingle=skin==='bark';
@@ -2797,6 +2832,7 @@ function roofKit(kind,skin,a,p,q){
 // Places a roof. (x,y,z) is the middle of its eaves; hw, hd are half the eave size and rise the height of the ridge above it.
 // Friends' islands are seen from afar and take the simpler roofs.
 function templeRoof(x,y,z,hw,hd,rise,o={}){
+ if(courtWork)o=shrineLacquer(o,true);
  let kind=o.kind||'irimoya',skin=o.skin||'tile',ry=0;
  if(o.turn||(kind==='hip'||kind==='irimoya')&&hw<hd*.999&&!o.keep){[hw,hd]=[hd,hw];ry=Math.PI/2}
  let a=hw/hd;if(kind==='irimoya'&&a<.86)kind='hip';
@@ -2813,13 +2849,56 @@ kitPart('kitBase',m=>{ // dressed stone platform, courses staggered
  m.box(0,.5,0,.90,.72,.90,.45)});
 kitPart('kitDeck',m=>{for(let i=0;i<13;i++)m.box(-.5+(i+.5)/13,.62,0,1/13-.006,.36,1,.92+.13*Math.abs(Math.sin(i*2.3)));m.box(0,.25,.487,1,.5,.026,.80);m.box(0,.25,-.487,1,.5,.026,.80);for(const s of [-1,1])m.box(s*.487,.25,0,.026,.5,.95,.78)});
 const kitF={front:true},kitB={bar:true},kitH={front:true,flat:true},kitBack=(m,s,z=-.10)=>m.quad([-.5,1,z],[.5,1,z],[.5,0,z],[-.5,0,z],[0,0,1],s,s*.86);
-kitPart('kitDoor',m=>{ // 板唐戸: two framed leaves
+// Shallow reliefs fit inside the rail depth. Keep the original panels for
+// the other island buildings and use this joinery only on shrine walls.
+function shrinePanel(name,build){
+ kitPart(name,build);
+ kitPart(name+'Carved',m=>{
+  build(m);
+  const face=[0,0,1],strip=(x,y,w,h,z,k)=>m.quad([x-w,y+h,z],[x+w,y+h,z],[x+w,y-h,z],[x-w,y-h,z],face,k,k*.76);
+  const rhombus=(x,y,w,h,z,k)=>{
+   const pts=[[x-w,y,z],[x,y+h,z],[x+w,y,z],[x,y-h,z]];
+   for(let j=0;j<4;j++)m.tri(pts[j],pts[(j+1)%4],[x,y,z+.039],face,k*.68,k*.8,k*1.36)
+  };
+  if(name==='kitDoor'){
+   for(const s of [-1,1]){
+    for(const y of [.205,.501]){
+     rhombus(s*.25,y,.119,.083,.233,1.45);
+     rhombus(s*.25,y,.067,.052,.275,.61);
+     rhombus(s*.25,y,.023,.022,.316,1.92)
+    }
+    for(const y of [.302,.587,.891])strip(s*.25,y,.165,.009,.22,1.57)
+   }
+  }else if(name==='kitBoards'){
+   for(const y of [.12,.88]){
+    strip(0,y,.49,.041,.215,.52);
+    strip(0,y+.009,.49,.024,.23,1.21);
+    for(const s of [-1,1])rhombus(s*.37,y,.026,.02,.235,1.85)
+   }
+   for(const s of [-1,1])for(const y of [.303,.697]){
+    strip(s*.32,y,.121,.008,.224,.59);
+    strip(s*.32,y+.014,.121,.006,.223,1.04)
+   }
+  }else if(name==='kitWindow'){
+   strip(0,.145,.419,.092,.239,.5);
+   strip(0,.145,.402,.074,.251,1);
+   for(const x of [-.248,0,.248])rhombus(x,.145,.092,.065,.258,1.45);
+   for(const y of [.45,.827])strip(0,y,.421,.012,.24,1.06)
+  }else{
+   for(const y of [.108,.892]){
+    strip(0,y,.438,.011,.267,1.35);
+    for(const x of [-.316,.316])rhombus(x,y,.049,.035,.271,1.53)
+   }
+  }
+ })
+}
+shrinePanel('kitDoor',m=>{ // 板唐戸: two framed leaves
  kitBack(m,.40);for(const s of [-1,1]){m.box(s*.25,.5,-.02,.47,.96,.34,.80,kitF);for(const y of [.055,.36,.64,.945])m.box(s*.25,y,.24,.47,y===.055||y===.945?.075:.055,.26,1.06,kitH);for(const u of [.045,.455])m.box(s*u,.5,.24,.050,.96,.26,1.04,kitB);for(const y of [.205,.50])m.box(s*.25,y,.13,.26,.17,.20,.92,kitF);for(let i=0;i<4;i++)m.box(s*(.13+i*.08),.79,.16,.022,.22,.22,1.0,kitB)}});
-kitPart('kitLattice',m=>{ // 蔀戸: a square grid over a dark board
+shrinePanel('kitLattice',m=>{ // 蔀戸: a square grid over a dark board
  kitBack(m,.50);for(const [y,h] of [[.03,.06],[.5,.05],[.97,.06]])m.box(0,y,.1,1,h,.5,1.05,kitH);for(const s of [-1,1])m.box(s*.47,.5,.1,.06,1,.5,1.02,kitB);
  for(let i=1;i<6;i++)m.box(-.47+i*.94/6,.5,.02,.034,.9,.36,.92,kitB);for(let i=1;i<8;i++)if(i!==4)m.box(0,.03+i*.94/8,.06,.9,.024,.36,.98,kitH)});
-kitPart('kitWindow',m=>{kitBack(m,.58);m.box(0,.16,.05,.98,.30,.36,.92,kitF);for(const [y,h] of [[.03,.06],[.33,.055],[.96,.08]])m.box(0,y,.14,1,h,.5,1.06,kitH);for(const s of [-1,1])m.box(s*.47,.5,.12,.06,1,.5,1.03,kitB);for(let i=0;i<8;i++)m.box(-.385+i*.11,.64,.02,.042,.58,.40,.96,kitB)});
-kitPart('kitBoards',m=>{for(let i=0;i<6;i++)m.box(-.5+(i+.5)/6,.5,0,1/6-.012,1,.4,.84+.14*Math.abs(Math.sin(i*2.9)),kitF);m.box(0,.5,.16,1,.07,.34,1.06,kitH);for(const s of [1])m.quad([-.5,1,-.2],[.5,1,-.2],[.5,0,-.2],[-.5,0,-.2],[0,0,-1],.8)});
+shrinePanel('kitWindow',m=>{kitBack(m,.58);m.box(0,.16,.05,.98,.30,.36,.92,kitF);for(const [y,h] of [[.03,.06],[.33,.055],[.96,.08]])m.box(0,y,.14,1,h,.5,1.06,kitH);for(const s of [-1,1])m.box(s*.47,.5,.12,.06,1,.5,1.03,kitB);for(let i=0;i<8;i++)m.box(-.385+i*.11,.64,.02,.042,.58,.40,.96,kitB)});
+shrinePanel('kitBoards',m=>{for(let i=0;i<6;i++)m.box(-.5+(i+.5)/6,.5,0,1/6-.012,1,.4,.84+.14*Math.abs(Math.sin(i*2.9)),kitF);m.box(0,.5,.16,1,.07,.34,1.06,kitH);for(const s of [1])m.quad([-.5,1,-.2],[.5,1,-.2],[.5,0,-.2],[-.5,0,-.2],[0,0,-1],.8)});
 kitPart('kitPlaster',m=>{m.box(0,.5,0,1,1,.5,1,{lo:.88})});
 kitPart('kitBracket',m=>{ // 出三斗
  m.box(0,.17,0,.30,.34,.30,.95,{lo:.7});m.box(0,.45,0,1.06,.22,.17,1.02);m.box(0,.45,.18,.17,.22,.64,1.0);for(const [u,z] of [[-.43,0],[0,0],[.43,0],[0,.42]])m.box(u,.68,z,.235,.25,.235,1.10,{lo:.72});m.box(0,.90,0,1.24,.20,.17,.92);m.box(0,.90,.42,.80,.20,.15,.98)});
@@ -2862,11 +2941,14 @@ for(const form of ['Myojin','Shinmei','Ryobu']){
 kitPart('toriiPlaque',m=>{m.box(0,.805,.046,.112,.150,.024,1.05);m.box(0,.805,.060,.078,.116,.012,.40);m.box(0,.805,.068,.030,.080,.006,1.2)});
 // A torii with pillars "span" apart and "tall" to the top of its cap.
 function toriiAt(x,y,z,span,tall,o={}){
+ if(courtWork&&(!courtWork.gate||z>courtWork.gate.z))courtWork.gate={x,y,z,span,tall,form:o.form,rope:o.rope,depth:o.depth};
  const f=o.form||'Myojin',d=o.depth||(span*.62+tall*.38);add('torii'+f,o.body,x,y,z,span,tall,d,0,0,0,0,true);add('torii'+f+'K',o.dark??0x33302e,x,y,z,span,tall,d,0,0,0,0,true);if(f!=='Shinmei'&&o.plaque!==false)add('toriiPlaque',o.gold??0xd9b466,x,y,z,span,tall,d,0,0,0,0,true)
 }
 // 殿身: a timber hall between its corner pillars. (x,y,z) is the middle of the floor; W, D between the outer pillars, H pillar height.
 function templeHall(x,y,z,W,D,H,o={}){
- const wood=o.wood??0x8a6040,wall=o.wall??wood,gold=o.gold??0xd9b466,r=o.r??Math.max(.016,Math.min(.042,W*.030)),P=(g,c,u,h,t,sx,sy,sz,rx=0,ry=0,rz=0,e=0)=>add(g,c,x+u,y+h,z+t,sx,sy,sz,rx,ry,rz,e,!e);
+ const boardWall=(o.wall??o.wood)===o.wood,carvedPanel=courtWork&&W>.34&&H>.15;
+ if(courtWork)o=shrineLacquer(o,false);
+ const wood=o.wood??0x8a6040,wall=o.wall??wood,gold=o.gold??0xd9b466,r=o.r??Math.max(.016,Math.min(.042,W*.030)),P=(g,c,u,h,t,sx,sy,sz,rx=0,ry=0,rz=0,e=0)=>add(carvedPanel&&['kitDoor','kitWindow','kitGrid','kitBoards','kitLattice'].includes(g)?g+'Carved':g,c,x+u,y+h,z+t,sx,sy,sz,rx,ry,rz,e,!e);
  if(courtWork&&!o.open&&W>.17&&H>.098&&(!courtWork.door||W*H>courtWork.door.area))courtWork.door={x,y,z:z+D/2+r*1.21,W,H,area:W*H};
  const nf=o.bays??(W>.95?5:W>.42?3:1),mid=W/nf*(nf>1?1.18:1),us=[...Array(nf+1)].map((_,i)=>nf===1?-W/2+i*W:i===0?-W/2:i===nf?W/2:(i<=nf/2?-1:1)*(mid/2+(i<=nf/2?(nf-1)/2-i:i-(nf+1)/2)*(W-mid)/(nf-1)));
  const ns=Math.max(1,Math.min(3,Math.round(D/(W/nf)))),zs=[...Array(ns+1)].map((_,i)=>-D/2+i*D/ns),low=H*.07,face=H*.80,th=r*1.1;
@@ -2881,10 +2963,10 @@ function templeHall(x,y,z,W,D,H,o={}){
    const u=(us[i]+us[i+1])/2,w=us[i+1]-us[i]-r*1.9,m=nf>1&&i===(nf-1)/2||nf===1;
    if(m){W0(u,D/2,w,'kitDoor',o.door??wood,0);if(o.fit!==false)for(const s of [-1,1]){P('box',gold,u+s*w*.045,low+face*.5,D/2+th*.95,w*.05,face*.055,th*.25);for(const h of [.12,.88])P('box',gold,u+s*w*.42,low+face*h,D/2+th*.90,w*.12,face*.030,th*.25)}}
    else if(o.lit||o.shoji&&!(nf>3&&(i===0||i===nf-1))){P('box',o.lit||o.shoji,u,low+face*.5,D/2-th*.35,w*.96,face*.96,th*.4,0,0,0,o.glow??.5);W0(u,D/2,w,'kitGrid',o.lattice??wood,0)}
-   else{if(wall!==wood&&(i===0||i===nf-1)&&nf>3)W0(u,D/2,w,'kitPlaster',wall,0);W0(u,D/2,w,nf>3&&(i===0||i===nf-1)?'kitWindow':'kitLattice',o.lattice??wood,0)}
-   W0(u,-D/2,w,wall===wood?back:'kitPlaster',wall,Math.PI)
+   else{if(!boardWall&&(i===0||i===nf-1)&&nf>3)W0(u,D/2,w,'kitPlaster',wall,0);W0(u,D/2,w,nf>3&&(i===0||i===nf-1)?'kitWindow':'kitLattice',o.lattice??wood,0)}
+   W0(u,-D/2,w,boardWall?back:'kitPlaster',wall,Math.PI)
   }
-  for(let j=0;j<ns;j++){const t=(zs[j]+zs[j+1])/2,w=zs[j+1]-zs[j]-r*1.9;for(const s of [-1,1]){if(o.lit){P('box',o.lit,s*(W/2-th*.35),low+face*.5,t,th*.4,face*.96,w*.96,0,0,0,o.glow??.5);P('kitGrid',o.lattice??wood,s*W/2,low,t,w,face,th*2,0,s*Math.PI/2);continue}if(wall!==wood)P('kitPlaster',wall,s*W/2,low,t,w,face,th*1.2,0,s*Math.PI/2);P(j===ns-1||wall===wood?'kitWindow':'kitWindow',o.lattice??wood,s*W/2,low+(wall!==wood?face*.26:0),t,w*(wall!==wood?.62:1),face*(wall!==wood?.60:1),th*2,0,s*Math.PI/2)}}
+  for(let j=0;j<ns;j++){const t=(zs[j]+zs[j+1])/2,w=zs[j+1]-zs[j]-r*1.9;for(const s of [-1,1]){if(o.lit){P('box',o.lit,s*(W/2-th*.35),low+face*.5,t,th*.4,face*.96,w*.96,0,0,0,o.glow??.5);P('kitGrid',o.lattice??wood,s*W/2,low,t,w,face,th*2,0,s*Math.PI/2);continue}if(!boardWall)P('kitPlaster',wall,s*W/2,low,t,w,face,th*1.2,0,s*Math.PI/2);P(j===ns-1||boardWall?'kitWindow':'kitWindow',o.lattice??wood,s*W/2,low+(!boardWall?face*.26:0),t,w*(!boardWall?.62:1),face*(!boardWall?.60:1),th*2,0,s*Math.PI/2)}}
  }
  if(o.brackets!==false&&W>.30){const b=o.bracketSize??Math.max(.05,Math.min(.14,W/nf*.40)),c=o.bracket??wood;for(const [i,u] of us.entries()){P('kitBracket',c,u,H,D/2,b,b*.72,b);P('kitBracket',c,u,H,-D/2,b,b*.72,b,0,Math.PI);if(i<nf&&W/nf>.17){P('kitBracket',c,(us[i]+us[i+1])/2,H,D/2,b*.8,b*.72,b*.8)}}for(let j=0;j<=ns;j++)for(const s of [-1,1])if(j>0&&j<ns)P('kitBracket',c,s*W/2,H,zs[j],b,b*.72,b,0,s*Math.PI/2);return H+b*.72}
  return H
@@ -2974,7 +3056,7 @@ kitPart('kitTaru',m=>{m.lathe([[0,.40,.7],[.06,.45,.95],[.5,.48,1],[.94,.45,1],[
 kitPart('kitPetalRing',m=>{for(let r=0;r<2;r++)for(let k=0;k<8;k++){const a=(k+r*.5)*Math.PI/4,q=r?.62:1,c=Math.cos(a),s=Math.sin(a),R=[c,0,-s],f=(u,v)=>{const w=.30*Math.sin(Math.PI*Math.min(1,v*.86+.10))*u*q,d=(.16+v*.76)*q,h=(r?.34:.05)+v*v*.58*(r?1.1:.9)+.10*u*u;return [s*d+R[0]*w,h,c*d+R[2]*w]};for(let j=0;j<4;j++)for(const [u0,u1] of [[-1,0],[0,1]]){m.quad(f(u0,j/4),f(u1,j/4),f(u1,(j+1)/4),f(u0,(j+1)/4),[-s*.4,1,-c*.4],.80+.09*j,.86+.10*j);m.quad(f(u0,j/4),f(u1,j/4),f(u1,(j+1)/4),f(u0,(j+1)/4),[s,-.7,c],.70+.09*j,.76+.10*j)}}});
 kitPart('kitWave',m=>{const n=18;for(let i=0;i<n;i++){const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n,h=i%2?.9:.5,k=i%2?.5:.9;m.quad([Math.sin(a)*.5,0,Math.cos(a)*.5],[Math.sin(b)*.5,0,Math.cos(b)*.5],[Math.sin(b)*.44,k,Math.cos(b)*.44],[Math.sin(a)*.44,h,Math.cos(a)*.44],[Math.sin(a),.4,Math.cos(a)],.8,1.2)}});
 
-kitPart('kitGrid',m=>{for(const [y,h] of [[.03,.06],[.5,.045],[.97,.06]])m.box(0,y,.1,1,h,.5,1.05,kitH);for(const s of [-1,1])m.box(s*.47,.5,.1,.06,1,.5,1.02,kitB);for(let i=1;i<5;i++)m.box(-.47+i*.94/5,.5,.05,.028,.92,.30,.92,kitB);for(let i=1;i<8;i++)if(i!==4)m.box(0,.03+i*.94/8,.07,.92,.022,.30,.98,kitH)});
+shrinePanel('kitGrid',m=>{for(const [y,h] of [[.03,.06],[.5,.045],[.97,.06]])m.box(0,y,.1,1,h,.5,1.05,kitH);for(const s of [-1,1])m.box(s*.47,.5,.1,.06,1,.5,1.02,kitB);for(let i=1;i<5;i++)m.box(-.47+i*.94/5,.5,.05,.028,.92,.30,.92,kitB);for(let i=1;i<8;i++)if(i!==4)m.box(0,.03+i*.94/8,.07,.92,.022,.30,.98,kitH)});
 kitPart('kitRabbit',m=>{const B=(...a)=>kitBall(m,...a);B(0,.24,-.06,.20,.22,.24,.96);B(0,.40,.05,.14,.20,.14,1);B(0,.62,.09,.125,.115,.125,1.06);B(0,.23,-.30,.07,.07,.07,1.1);for(const s of [-1,1]){B(s*.045,.86,.05,.032,.17,.030,1.04,{roll:-s*.12});B(s*.10,.07,.12,.055,.05,.11,1.02);kitLimb(m,[s*.10,.42,.10],[s*.05,.40,.24],.035,.026,1.04,6);B(s*.085,.64,.175,.018,.022,.014,.25)}});
 kitPart('kitMoonWall',m=>{ // a plastered wall with a round moon window, one unit wide and tall
  const n=28,R=.34,cy=.50,P=(a,r)=>[Math.sin(a)*r,cy+Math.cos(a)*r],E=a=>{const s=Math.sin(a),c=Math.cos(a),k=.5/Math.max(Math.abs(s),Math.abs(c));return [s*k,cy+c*k]};
@@ -2999,7 +3081,9 @@ function polyRoof(sides){
  G[N.t]=t.done();G[N.e]=e.done();G[N.w]=w.done();G[N.s]=sn.done();return N
 }
 function polyCanopy(x,y,z,sides,rx,rise,rz,tile,edge,wood=0x6b4d38,ry=0){const N=polyRoof(sides),put=(g,c)=>add(g,c,x,y,z,rx,rise,rz,0,ry,0,0,true);put(N.t,tile);put(N.e,edge);put(N.w,wood);if(season==='winter')put(N.s,0xe4ebe8)}
-function karahafu(x,y,z,W,h,d,tile,board){add('kitKara',tile,x,y,z,W,h,d,0,0,0,0,true);add('kitKaraBoard',board,x,y,z,W,h,d,0,0,0,0,true);if(season==='winter')add('kitKara',0xe4ebe8,x,y+h*.05,z+d*.02,W*.92,h*.98,d*.92,0,0,0,0,true)}
+function karahafu(x,y,z,W,h,d,tile,board){
+ if(courtWork&&(!courtWork.porch||W>courtWork.porch.W))courtWork.porch={x,y,z,W,h,d};
+ add('kitKara',tile,x,y,z,W,h,d,0,0,0,0,true);add('kitKaraBoard',board,x,y,z,W,h,d,0,0,0,0,true);if(season==='winter')add('kitKara',0xe4ebe8,x,y+h*.05,z+d*.02,W*.92,h*.98,d*.92,0,0,0,0,true)}
 kitPart('kitShachi',m=>{const B=(...a)=>kitBall(m,...a),f=t=>[.0,.06+.86*Math.sin(t*1.75)*.96,.30-.62*Math.pow(t,1.5)+.36*Math.pow(t,4)];for(let j=0;j<9;j++){const a=j/9,b=(j+1)/9,R=t=>.150*(1-t*.86)+.02;kitLimb(m,f(a),f(b),R(a),R(b),.92+.14*(j%2),8);if(j<8){const p=f(b),q=R(b);kitLimb(m,[0,p[1]+.01,p[2]-q*.9],[0,p[1]+.09,p[2]-q*1.9],.030,.004,1.12,5)}}
  B(0,.12,.34,.150,.130,.150,1.05);B(0,.10,.46,.105,.060,.075,1.12);m.box(0,.065,.50,.12,.014,.06,.35);for(const s of [-1,1]){B(s*.085,.175,.42,.030,.030,.026,1.3);B(s*.095,.180,.440,.014,.014,.010,.2);kitLimb(m,[s*.12,.14,.28],[s*.32,.28,.14],.050,.008,1.15,5);kitLimb(m,[s*.09,.40,.16],[s*.22,.52,.04],.036,.006,1.12,5)}
  const e=f(1);for(const s of [-1,0,1])kitLimb(m,e,[s*.17,e[1]+.20-.05*Math.abs(s),e[2]+.06],.042,.010,1.18,5)});
@@ -5807,6 +5891,7 @@ function bendPlants(t,strength){
 
 const batch=new Map(),object=new T.Object3D();let world=new T.Group();scene.add(world);let birdPerches=[],animalActors=[],animalHits=[],shrineHits=[],residentHits=[],residentActors=[],residentNav=new Map(),captureShrine=null,hits=[],glows=[],falls=[],lanterns=[];
 function add(g,c,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0,e=0,paint=false){
+ if(courtWork&&(g==='kitSteps'||g==='kitStoneSteps')&&(!courtWork.steps||z>courtWork.steps.z))courtWork.steps={x,y,z,sx,sy,sz,ry,wood:g==='kitSteps'};
  if(FINER[g]&&(sx>.052||sy>.052&&g!=='cyl'&&g!=='trunk'||sz>.052))g=FINER[g];
  const tint=!e&&(paint||!!G[g].attributes.color),k=tint?'shrine|'+g:g+'|'+c+'|'+e;
  if(!batch.has(k))batch.set(k,{g,m:tint?paintOf(g):material(c,e),data:[],colors:tint?[]:null});
@@ -11439,6 +11524,28 @@ function renderComplex(i){
    return carved(key)
   };
   const old=c.style==='ruin'||f==='ruin';
+  // Fit only the main porch, front gate and outer flight. Use the original
+  // builder's anchors so the same joinery fits both small and large plans.
+  const {gate,porch,steps}=p;
+  const simple=R?.skin==='thatch'||['ruin','shinmei','taisha','valhalla'].includes(f);
+  if(!old&&R&&!R.ry&&!simple&&R.hw>w*.146&&R.hd>w*.078&&!['tsukimi','starTower','jiufen','kirizaka','taiwanTemple','cyber','sakuraCloud','sanzan','ebisu','goshinboku'].includes(f)){
+   const snow=season==='winter',skin=R.skin==='bark'?'bark':palette,roof=unit('barge_'+skin+n+(snow?'_snow':''),b=>festivalGable(b,skin,n,snow));
+   if(porch){
+    add(roof,0xffffff,porch.x,porch.y+.006,porch.z,porch.W*1.018,porch.h,porch.d*1.055)
+   }else{
+    const W=Math.min(R.hw*.98,R.hd*1.5),H=Math.min(W*.96,R.rise*1.58);
+    add(roof,0xffffff,R.x,R.y+.012*R.hd-(R.kind==='nagare'?.234*R.rise:0),R.z+(R.kind==='nagare'?1.15:.53)*R.hd,W,H,R.hd*.626)
+   }
+  }
+  if(gate&&!old){
+   const plain=gate.form==='Shinmei',bare=gate.rope||['alien','stellar','cyber','benten'].includes(f);
+   const id=unit('gate_'+(plain?'plain':'curved')+(bare?'':'_braid'),b=>gateBronze(b,plain,!bare));
+   add(id,0xffffff,gate.x,gate.y,gate.z,gate.span,gate.tall,gate.depth||gate.span*.62+gate.tall*.38)
+  }
+  if(steps&&!old&&steps.sy>.018&&steps.sz>.025){
+   const id=unit(steps.wood?'stair_wood':'stair_stone',b=>flightCoping(b,steps.wood));
+   add(id,0xffffff,steps.x,steps.y,steps.z,steps.sx,steps.sy,steps.sz,0,steps.ry,0)
+  }
   if(D&&!old&&D.W/w>.15){
    const id=unit('door_'+palette+n,b=>courtDrape(b,col,n));
    add(id,0xffffff,D.x,D.y,D.z,Math.min(D.W*.97,D.H*2.62),D.H,Math.min(.27*D.H,.067*w))
@@ -11465,7 +11572,11 @@ function renderComplex(i){
    if(deco){
     const ratio=w/h,compact=theme==='classic'&&c.size<3;
     const name=theme==='thunderDrum'?theme+c.size:compact?'classic_small':theme;
-    const id=unit(name,b=>deco(courtTools(b,old?COURT_FINISH.ruin:col),theme,ratio,compact));
+    const id=unit(name,b=>{
+     const tools=courtTools(b,old?COURT_FINISH.ruin:col);
+     deco(tools,theme,ratio,compact);
+     if(COURT_RELIEF[theme])COURT_RELIEF[theme](tools,theme)
+    });
     add(id,0xffffff,x,y,z,w,h,w)
    }
   }
@@ -11503,19 +11614,203 @@ function courtTools(b,[cloth,gold,light,ink]){
 }
 // Entrance curtains have a lifted, folded lower edge. The opening between the
 // two tails keeps the door, its lockplates and the steps visible from the path.
-function courtDrape(b,col,n){
- const {box,cloth,gold,light,ink,crest,sides,sin,line,rod}=courtTools(b,col);
- box(ink,0,.904,0,1,.072,.23);box(gold,0,.877,.114,1,.021,.034);
- for(const s of sides){
-  const p=(u,v)=>[s*(.026+u*.439+(.245-.255*u)*Math.pow(v,.78)),.88-v*(.288+.175*u+.045*sin(u*3.14)),.125+.092*sin(u*17+.23)+.08*v];
-  b.sheet(cloth,p,b.N(18,12),b.N(4,2),{under:.7,dye:(u,v)=>v>.87?gold:.78+.27*sin(u*17+1.4)});
-  line(gold,Array.from({length:13},(_,j)=>p(j/12,.97)),.008);
-  rod(gold,[s*.418,.46,.185],[s*.418,.29,.185],.009);
-  b.tassel(cloth,s*.418,.341,.185,.155,.028);
-  if(!b.lite)for(let j=0;j<4;j++)box(gold,s*(.17+j*.072),.766,.245,.015,.033,.024,0,.785)
+// v373. Patinated copper, oiled timber and iron fittings. Only tint opaque
+// architectural pieces while a shrine is being built, preserving lamps and snow.
+function shrineLacquer(o,roof){
+ const {f}=courtWork;
+ if(f==='cyber'||f==='ruin')return o;
+ const c={...o},tint=(k,to,w)=>{if(typeof c[k]==='number')c[k]=mixHex(c[k],to,w)};
+ if(roof){
+  const straw=c.skin==='thatch',bark=c.skin==='bark';
+  tint('tile',straw?0x805334:bark?0x41271d:0x13202a,straw?.22:bark?.36:.27);
+  tint('edge',0x9e7036,.28);
+  tint('wood',0x371c18,.34)
+ }else{
+  tint('wood',0x381910,.29);tint('lattice',0x1e191c,.25);
+  tint('pillar',0x5d150e,.18);tint('door',0x311713,.28);
+  tint('wall',0xdec89c,.13);tint('bracket',0x592c1c,.24);tint('gold',0xc39348,.37)
  }
- crest(0,.76,.226,.115,n);
- for(const s of sides)box(gold,.483*s,.898,.04,.047,.08,.27)
+ return c
+}
+// Flat braided borders are far cheaper than rows of miniature cylinders.
+function fillet(b,color,F,width,n=24,side=1){
+ b.sheet(color,(u,v)=>{const [x,y,z]=F(u);return [x,y+width*(v-.5),z]},n,1,{one:true,flip:side<0})
+}
+// The crests of the curved barge boards sit above a recessed, carved tympanum.
+// A dark soffit closes the underside at walking height.
+function festivalGable(b,skin,n,snow){
+ const gold=0xc59546,high=0xf1d28b,soot=0x271b19,red=({pine:0x503521,indigo:0x372047,tide:0x125049,frosted:0x24426d,night:0x1c3050,bark:0x45291f,silk:0x792339})[skin]||0x74291a;
+ const tile=({pine:0x30443e,tide:0x254f51,night:0x20283b,indigo:0x292538,frosted:0x334658,fire:0x292027,bark:0x553426})[skin]||0x293335;
+ const {box,sides,leaf,line,rod,crest}=courtTools(b,[red,gold,high,soot]);
+ const N=32,y=x=>karaY(x)+.036;
+ const board=(c,Y,H,Z)=>b.sheet(c,(u,v)=>{
+  const x=u-.5;return [x,Y(x)+H(x)*v,Z]
+ },N,1,{one:true,dye:(u,v)=>.75+.32*v});
+ // Curved cover tiles and flashing. The strips are sampled at the same
+ // stations as the boards so low-detail edges still line up.
+ b.sheet(tile,(u,v)=>[u-.5,y(u-.5)+.028*(1-v),v],N,3,{flip:true,one:true,dye:(u,v)=>.97+.11*Math.cos(16*b.TAU*u)-.1*v});
+ if(snow)b.sheet(0xe5edf2,(u,v)=>{
+  const x=u-.5;return [x,y(x)+.044-.019*v,.026+v*(.91+.025*Math.cos(9*u*b.TAU))]
+ },N,3,{flip:true,one:true,dye:(u,v)=>1-.07*v});
+ b.sheet(soot,(u,v)=>[u-.5,y(u-.5)-.106,.2+.8*v],N,1,{one:true});
+ for(const s of sides){
+  b.sheet(tile,(u,v)=>[s*.5,y(.5)+.028*(1-u)-v*.128,u],1,1,{one:true,flip:s<0});
+  const K=b.N(7,4);
+  for(let j=0;j<=K;j++){
+   if(!j&&s<0)continue;
+   const x=.492*s*j/K,h=y(x);
+   rod(j===K?gold:b.mix(tile,high,.12),[x,h+.023,.04],[x,h,1.012],.012);
+   if(!b.lite)b.ball(j===K?high:gold,x,h,1.014,.011,.009,.01,{n:5})
+  }
+ }
+ board(soot,()=>-.127,x=>y(x)+.106,.94);
+ board(red,()=>-.106,x=>Math.max(.01,y(x)-.005),.953);
+ board(soot,x=>y(x)-.135,()=>.158,1.004);
+ board(0x623524,x=>y(x)-.098,()=>.064,1.01);
+ for(const [d,w,c] of [[-.009,.013,high],[-.034,.012,gold],[-.103,.018,gold],[-.131,.007,high]]){
+  fillet(b,c,t=>[t-.5,y(t-.5)+d,1.019],w,N)
+ }
+ box(soot,0,-.113,.944,.96,.047,.116);
+ box(gold,0,-.094,1.008,.849,.012,.015);
+ for(const s of sides){
+  const start=[s*.04,.038,1.018];
+  line(gold,[start,[s*.094,.035,1.025],[s*.17,.005,1.02],[s*.205,.017,1.02],[s*.192,.048,1.02],[s*.174,.036,1.02]],.009);
+  for(let k=0;k<4;k++){
+   const x=s*(.069+k*.041),h=.005-.012*k;
+   leaf(k%2?high:gold,[x,h,1.024],[s,.87-k*.26,.18],.063,.032);
+   if(!b.lite)leaf(gold,[x,h-.018,1.025],[s,-.66,.13],.052,.021)
+  }
+  for(let j=1;j<=b.N(8,4);j++){
+   const x=s*.457*j/b.N(8,4);
+   box(high,x,y(x)-.066,1.02,.013,.016,.007,0,.785)
+  }
+ }
+ crest(0,.084,1.024,.099,n,gold,high);
+ if(n===3||n===5)b.bloom(high,[0,.084,1.06],[0,0,1],.063,{n,eye:gold});
+ box(gold,0,.299,1.023,.038,.075,.016,0,0);
+ b.bloom(high,[0,.268,1.046],[0,0,1],.036,{n:6,eye:soot});
+ b.leaf(gold,[0,.27,1.037],[0,-1,.01],.093,.05,{two:true,up:[0,0,1],droop:0})
+}
+function courtDrape(b,col,n){
+ const {box,cloth,ink,sides,sin,line,rod,leaf}=courtTools(b,col);
+ const silk=b.mix(cloth,0x271621,.32),gold=0xc49b54,parchment=0xffdfa1,ebony=0x291915;
+ box(ebony,0,.902,0,1.03,.084,.24);
+ box(gold,0,.879,.135,1,.013,.036);
+ for(const s of sides){
+  const cut=(u,v)=>[s*(.017+u*.453+(.214-.217*u)*v**.72),.86-v*(.21+.256*u+.068*sin(u*b.PI)),.132+.076*sin(u*21+.3)+.1*v];
+  b.sheet(silk,cut,24,5,{flip:s>0,under:.82,dye:(u,v)=>.81+.2*sin(u*21+1.22)+v*.12});
+  for(const t of [.88,.974])b.sheet(t>.9?parchment:gold,(u,v)=>{
+   const p=cut(u,t+v*.026);p[2]+=.011;return p
+  },24,1,{flip:s>0,one:true});
+  // Roundels sewn onto the two inner folds.
+  const x=s*.223;
+  b.bloom(parchment,[x,.751,.245],[0,0,1],.048,{n,eye:gold,w:.98});
+  if(!b.lite)for(let j=0;j<4;j++)box(gold,s*(.32+j*.038),.747,.254,.011,.028,.017,0,.785);
+  rod(gold,[s*.418,.44,.195],[s*.418,.286,.195],.007);
+  b.tassel(cloth,s*.418,.32,.195,.137,.023);
+  // Bronze foot straps, rivets and upturned carved corbels.
+  const X=s*.478;
+  box(ebony,X,.088,-.103,.058,.168,.278);
+  for(const y of [.024,.14])box(gold,X,y,-.101,.061,.016,.298);
+  box(gold,X,.088,.05,.023,.047,.019,0,.785);
+  box(ebony,X,.876,.027,.073,.146,.326);
+  for(const j of [.828,.911])box(gold,X,j,.039,.081,.021,.32);
+  leaf(parchment,[X,.855,.231],[0,1,.012],.041,.022);
+  for(let j=0;j<3;j++)box(j===1?gold:ink,s*(.404+j*.022),.921+j*.029,.087,.076+j*.027,.031,.27+j*.032)
+ }
+ // A bell hangs under the lintel. Its bronze skirt and two knotted cords
+ // leave the lock plates and panel work visible.
+ box(ebony,0,.816,.225,.142,.158,.085);
+ for(const s of sides){
+  box(gold,.068*s,.816,.278,.008,.163,.039);
+  box(gold,0,.816+s*.075,.278,.133,.01,.039)
+ }
+ b.bloom(parchment,[0,.816,.314],[0,0,1],.05,{eye:gold,n});
+ line(0xa77e3a,[[0,.729,.297],[0,.65,.316]],.009);
+ b.lathe(gold,[[.569,.061],[.581,.06],[.593,.046],[.643,.034],[.663,.012]],{n:b.N(10,6),z:.32});
+ b.ball(ebony,0,.562,.32,.019,.024,.019,{n:6});
+ if(!b.lite)for(const s of sides)line(s>0?parchment:0xa63921,Array.from({length:12},(_,k)=>[s*.005*sin(k*1.63),.55-k*.022,.317+s*.021*Math.cos(k*1.63)]),.0045);
+ b.tassel(gold,0,.324,.318,.108,.017)
+}
+// Gate shoes and sleeves follow the slight lean of the two pillars.
+function gateBronze(b,plain,braid){
+ const bronze=0xb48647,glint=0xf4ce7a,iron=0x29201c,white=0xf6ebcd;
+ const {sides,box,rod,sin,cos,leaf}=courtTools(b,[iron,bronze,white,iron]);
+ for(const s of sides){
+  for(const y of [.162,.63,.826]){
+   const x=s*(.5+(plain?0:.03*(.9-y))),r=y<.3?.081:.072;
+   b.lathe(iron,[[y-.048,r*.94],[y-.04,r,bronze],[y-.028,r],[y+.015,r],[y+.027,r,bronze],[y+.03,r*.94]],{x,n:b.N(12,8),cap:0});
+   box(glint,x,y-.005,r,.018,.021,.007,0,.785)
+  }
+  const X=s*(plain?.696:.704),Y=plain?.884:.93;
+  box(iron,X,Y,0,.064,.106,plain?.137:.174);
+  box(bronze,X+s*.025,Y,0,.015,.114,plain?.141:.18);
+  box(glint,X-.01*s,Y,plain?.072:.09,.017,.034,.007,0,.79);
+  if(!plain)for(const t of sides)box(bronze,s*.646,.671,t*.033,.039,.072,.013);
+  if(plain)box(iron,s*.59,.83,0,.148,.019,.124)
+ }
+ if(!plain){
+  box(bronze,0,.778,.073,.153,.192,.026);box(iron,0,.78,.092,.123,.165,.019);
+  for(let k=-1;k<=1;k++)box(glint,0,.78+k*.041,.108,.031,.031,.012,0,.785);
+  box(iron,0,.886,.079,.194,.024,.058)
+ }
+ if(!braid)return;
+ const y=t=>.64-.093*sin(b.PI*t),r=t=>.014+.015*sin(b.PI*t);
+ // The white paper streamers are cut into zigzags, with straw tails between.
+ for(let k=0;k<2;k++){
+  const count=b.N(42,20);
+  const span=Array.from({length:count+1},(_,j)=>{
+   const t=j/count,a=t*b.TAU*9+k*b.PI;
+   return [t-.5,y(t)+r(t)*.39*sin(a),.064+r(t)*.42*cos(a)]
+  });
+  b.tube(k?0xd6b06e:0x9b703f,span,.016,{n:b.N(5,3),s:count})
+ }
+ for(let j=-3;j<=3;j++){
+  const x=j*.111,h=y(x+.5);
+  if(j%2){
+   for(let k=0;k<4;k++)box(white,x+(k%2?.012:-.002),h-.034-k*.027,.082+k*.004,.031,.044,.005,0,k%2?.58:-.60)
+  }else{
+   for(let k=-1;k<=1;k++)leaf(0xc79951,[x,h,.066],[k*.15,-1,.21],j?.109:.142,.025);
+   box(bronze,x,h-.025,.068,.028,.017,.046)
+  }
+ }
+}
+function flightCoping(b,wood){
+ const dark=wood?0x4d3121:0x65665e,pale=wood?0xd1ac70:0xcac2ab;
+ const {sides,box,rod}=courtTools(b,[0,pale,pale,dark]),n=wood?5:4;
+ for(let j=0;j<n;j++){
+  const y=(j+1)/n,z=.5-j/n+(wood?.025:.002);
+  box(dark,0,y-.038,z+.004,wood?.849:.986,.048,.019);
+  box(pale,0,y-.01,z+.008,wood?.852:.994,.02,.027)
+ }
+ for(const s of sides){
+  const x=s*.467;
+  b.box(dark,x,.5,0,.073,.146,1.46,{rx:b.PI/4,r:0,foot:1});
+  b.box(pale,x,.576,0,.076,.038,1.45,{rx:b.PI/4,r:0,foot:1});
+  for(const t of sides){
+   const z=t*.477,y=t>0?0:.88;
+   box(dark,x,y+.094,z,.097,.192,.118);
+   box(pale,x,y+.2,z,.102,.035,.125)
+  }
+ }
+}
+// Hexagonal votive lights have open fretwork around warm paper. Their
+// oil-blackened canopies turn up at the six corners.
+function votiveLight(b,x,y,z,post,flame){
+ const ink=0x35272a,brass=0xc29551,stone=0x736659;
+ const spin=(c,rows)=>b.lathe(c,rows,{x,y,z,n:6,ph:b.PI/6,cap:0});
+ spin(stone,[[0,.049],[.018,.049],[.023,.043],[.033,.043],[.04,.03]]);
+ spin(post,[[.04,.028],[.054,.031],[.064,.019,brass],[.179,.017],[.196,.024,brass],[.207,.038],[.213,.041,ink]]);
+ spin(brass,[[.213,.041],[.221,.04],[.225,.033]]);
+ b.lit(.45,()=>spin(b.mix(flame,0xffdeb3,.46),[[.224,.03],[.287,.03]]));
+ spin(ink,[[.284,.034],[.29,.037],[.292,.055],[.307,.055],[.313,.036],[.33,.018],[.335,.015]]);
+ spin(brass,[[.297,.056],[.303,.056],[.304,.054],[.33,.012],[.34,.014],[.362,.001]]);
+ for(let j=0;j<6;j++){
+  const a=b.TAU*(j+.5)/6,X=Math.sin(a),Z=Math.cos(a);
+  b.box(ink,x+.03*X,y+.254,z+.03*Z,.006,.066,.006,{ry:a,r:0});
+  if(!b.lite)b.rod(ink,[x+.014*X,y+.334,z+.014*Z],[x+.056*X,y+.314,z+.056*Z],.004,.006,{n:4})
+ }
+ if(!b.lite)for(const h of [.235,.275])spin(ink,[[h,.032],[h+.003,.032]])
 }
 function courtCrest(b,col,n){
  const {gold,light,ink,cloth,sides,leaf,line,crest}=courtTools(b,col);
@@ -11572,10 +11867,7 @@ courtGroup('classic forest bamboo mountain heian tenmangu sengen ookami teaSprin
   }
   if(!compact&&['urban','taisha','onbashira','peak','sky','shinmei','sanzan','classic','gongen'].includes(f)){
    const X=x-s*.026,Z=z-(f==='classic'?.023:.054);
-   box(ink,X,y+.026,Z,.079,.054,.079);box(gold,X,y+.052,Z,.069,.009,.069);
-   rod(cloth,[X,y+.056,Z],[X,y+.222,Z],.019,.014);
-   lamp(X,y+.22,Z,.031);
-   box(ink,X,y+.285,Z,.082,.011,.081);gem(gold,X,y+.29,Z,.018,.051,.1)
+   votiveLight(b,X,y,Z,cloth,light)
   }
  }
 });
@@ -11966,6 +12258,7 @@ courtGroup('alien stellar cyber',({b,box,sides,tau,sin,cos,gem,line,rod,ring},f)
 // These details live on the removable shell. Entering a cave hides both the
 // cliff and its ornaments without changing the permanent shrine or stairway.
 function courtCliff(b,f,col){
+ cliffWards(courtTools(b,col),f);
  const {sides,sin,cos,tau,ink,gold,light,line,rod,box,leaf,lamp,gem,ring,posy,crest}=courtTools(b,col);
  const mirror=f==='caveMirror',seal=f==='caveSeal',wild=f==='caveHidden';
  if(f==='caveDragon'){
@@ -12064,6 +12357,253 @@ function courtCliff(b,f,col){
   const t=j*.367,x=t*.34,z=Z(t),y=H(t);
   rod(gold,[x,y+.023,z],[x,y-.028,z],.019);
   for(let k=0;k<3;k++)box(seal?0xffca58:0xfff3d8,x+(k%2?.009:0),y-.04-.027*k,z,.02,.039,.005,0,k%2?-.74:.74)
+ }
+}
+// Reliefs on buildings that do not share a timber entrance. Each stays in
+// its existing carved mesh and reuses the same light and shadow pass.
+const COURT_RELIEF={};
+function addRelief(families,make){for(const f of families.split(' '))COURT_RELIEF[f]=make}
+addRelief('olympus parthenon',({b,sides,box,line,leaf,rod},f)=>{
+ const cloud=f==='olympus',n=cloud?6:8,W=cloud?.25:.304,D=cloud?.27:.355,t=cloud?-.07:-.022;
+ const bronze=cloud?0xc09347:0x93653d,stone=cloud?0xffedce:0xdbc893,blue=cloud?0x203f6c:0x183345;
+ const collar=(x,z)=>{
+  b.lathe(bronze,[[.694,.024],[.701,.027],[.727,.027],[.736,.027,stone]],{x,z,n:b.N(10,7),cap:0});
+  if(!b.lite)b.lathe(blue,[[.279,.026],[.31,.026],[.316,.025,bronze]],{x,z,n:10,cap:0})
+ };
+ for(const s of sides){
+  const z=t+s*D;
+  for(let i=0;i<n;i++){
+   const x=W*(2*i/(n-1)-1);
+   collar(x,z);
+   box(blue,x,.775,z+.032*s,.04,.039,.008);
+   box(bronze,x,.775,z+.039*s,.019,.021,.006,0,Math.PI/4)
+  }
+  const count=cloud?7:10;
+  for(let j=1;j<count;j++)collar(W*s,t+D*(j*2/count-1));
+  // Laurel festoons beneath the cornice, with tied ends.
+  for(let j=0;j<n-1;j++){
+   const L=W*2/(n-1),X=-W+L*j,H=u=>.79-.084*Math.sin(Math.PI*u);
+   b.tube(bronze,Array.from({length:7},(_,k)=>[X+L*k/6,H(k/6),z+s*.033]),.004,{n:4,s:7});
+   if(!b.lite)for(let k=1;k<8;k++)leaf(k%2?stone:bronze,[X+L*k/8,H(k/8),z+s*.035],[k-4,.95,0],.019,.009)
+  }
+ }
+});
+addRelief('tutPyramid',({b,box,sides,leaf,rod,line},f)=>{
+ const lapis=0x17345d,gilt=0xca913c,light=0xffdc79,blue=0x268987;
+ // A winged sun above the lintel, and lapis collars flanking each course.
+ box(lapis,0,.568,.426,.327,.055,.012);
+ b.lathe(gilt,[[0,.036],[.012,.032],[.013,.026,0xb74726],[.014,0,0xc85127]],{x:0,y:.569,z:.436,sz:1.38,rx:b.PI/2,n:18});
+ for(const s of sides){
+  for(let i=0;i<8;i++){
+   const x=s*(.024+i*.015),y=.578+.014*i/7;
+   leaf(i%2?light:blue,[x,y,.445],[s*.6,-1,.02],.034+.01*i/7,.016)
+  }
+  line(gilt,[[.017*s,.573,.445],[s*.081,.585,.446],[s*.154,.59,.445]],.005);
+  for(let i=0;i<5;i++){
+   const y=.194+i*.087;
+   box(blue,s*.111,y,.426,.021,.03,.01,0,.785);
+   box(light,s*.111,y,.433,.008,.015,.004)
+  }
+  const z=-.067;
+  for(let j=0;j<4;j++){
+   const X=(d,h)=>[s*(.419-(h-.107)*.292),h,z+d];
+   const h=.327+j*.174;
+   rod(lapis,X(-.026,h),X(-.026,h+.173),.008);
+   rod(lapis,X(.026,h),X(.026,h+.173),.008);
+   for(let k=-1;k<=1;k++){
+    const y=h+.081+.045*k;
+    rod(k?gilt:blue,X(-.018,y),X(.018,y),.008)
+   }
+  }
+ }
+});
+addRelief('mayaTemple',({b,box,sides,rod,leaf})=>{
+ // Two carved serpent heads terminate each stair rail.
+ const green=0x236455,ivory=0xf5d699,amber=0xd19642;
+ for(const s of sides)for(const d of sides)for(const side of [false,true]){
+  const piece=(c,x,y,z,a,h,l)=>side?box(c,z,y,x,l,h,a):box(c,x,y,z,a,h,l);
+  const x=.1*s;
+  piece(0x6e664e,x,.152,d*.442,.083,.154,.082);
+  piece(green,x,.236,d*.435,.075,.079,.085);
+  piece(amber,x,.192,d*.468,.072,.047,.045);
+  piece(green,x,.139,d*.472,.075,.036,.042);
+  for(const k of sides){
+   piece(ivory,x+.021*k,.168,d*.483,.009,.031,.011);
+   piece(ivory,x+.022*k,.246,d*.478,.018,.015,.008);
+   piece(0x222322,x+.022*k,.246,d*.484,.008,.011,.006)
+  }
+  for(let j=2;j<=8;j++){
+   const h=.169+.846*j/9,z=d*(.477-.335*j/9);
+   piece(j%2?amber:green,.087*s,h+.009,z,.037,.043,.031)
+  }
+ }
+});
+addRelief('moai',({b,box,sides,sin,cos,tau,rod})=>{
+ // Dark volcanic cobbles inlaid into a circular ceremonial pavement.
+ for(let j=0;j<36;j++){
+  const a=j*tau/36;
+  for(const [r,y,c,w] of [[.136,.075,0x63463b,.021],[.107,.076,j%3?0xa57450:0xe4c499,.016]]){
+   box(c,.02+r*sin(a),y,.20+r*cos(a),w,.016,.023,a)
+  }
+ }
+ for(const s of sides)for(let j=0;j<7;j++){
+  const x=s*(.035+.056*j);
+  box(0x3f342d,x,.207,-.169,.05,.043,.026);
+  box(j%2?0x95503a:0xbf8655,x,.207,-.152,.025,.025,.011,0,.785)
+ }
+});
+addRelief('valhalla',({b,box,line,sides,sin,cos,tau,rod})=>{
+ const brass=0xc59351,wood=0x60341f;
+ for(const s of sides){
+  // Interlaced relief on the nave and the two sides of the belfry.
+  for(const [y,L,z] of [[.514,.228,.108],[.882,.145,.043]]){
+   box(wood,0,y,z,L*2,.086,.018);
+   for(const d of sides){
+    box(brass,0,y+.042*d,z+.014,L*2,.006,.01);
+    const P=Array.from({length:25},(_,j)=>[s*j*L/24,y+d*.026*sin(tau*j/12),z+.013+.006*d*cos(tau*j/12)]);
+    b.tube(d>0?brass:0xaf6c3a,P,.005,{n:4,s:24})
+   }
+  }
+  for(const d of sides)for(let j=-2;j<=2;j++){
+   const z=-.1+d*.298;
+   box(brass,.122*j,.361,z,.012,.083,.019,0,s*.64)
+  }
+ }
+});
+addRelief('mageTower',({b,box,line,sides,sin,cos,tau,rod,leaf})=>{
+ const stone=0x4b415a,brass=0xc49350;
+ // Lancet arcades, buttresses and a pierced crown below the large cone.
+ for(let j=0;j<8;j++){
+  const a=(j+.5)*tau/8;
+  const P=(u,h,r=.167)=>[-.017+r*sin(a+u),h,-.117+r*cos(a+u)];
+  box(stone,...P(0,.613),.026,.575,.038,a);
+  for(const h of [.37,.69,.81])box(brass,...P(0,h),.031,.02,.046,a);
+  for(const s of sides)line(brass,[P(0,.69,.188),P(.082*s,.803,.187),P(.19*s,.863,.178),P(.393*s,.887,.178)],.005);
+  box(stone,...P(0,.969,.183),.061,.085,.02,a);
+  box(brass,...P(0,.964,.196),.025,.037,.012,a,.785)
+ }
+});
+addRelief('lotusLake phantom benten',({b,sides,box,sin,cos,tau,line,leaf},f)=>{
+ const moon=f==='phantom',lotus=f==='lotusLake';
+ const n=moon?8:6,r=moon?.287:lotus?.159:.138,t=moon?-.065:lotus?0:-.06;
+ const crown=moon?.706:lotus?.887:.385,H=moon?.126:lotus?.119:.071;
+ const join=moon?0x302451:lotus?0x853a4d:0x823a23,metal=0xd3a352;
+ for(let j=0;j<n;j++){
+  const a=tau*j/n,A=tau/(2*n),W=r*sin(A);
+  const P=(u,y,h=0)=>[sin(a)*(r*cos(A)+h)+cos(a)*u,y,t+cos(a)*(r*cos(A)+h)-sin(a)*u];
+  // Carved spandrels and a gilt lotus boss between the columns.
+  box(join,...P(0,crown),W*2,.031,.025,a);
+  box(metal,...P(0,crown-.014),W*2,.009,.03,a);
+  const arch=Array.from({length:13},(_,k)=>P((k/6-1)*W,crown-.039-H*(1-Math.sin(k*b.PI/12))**1.3));
+  b.tube(join,arch,.013,{n:5,s:12});
+  b.tube(metal,arch.map(([x,y,z])=>[x,y-.012,z]),.004,{n:4,s:12});
+  b.bloom(metal,P(0,crown-.042,.015),[sin(a),0,cos(a)],moon?.035:.025,{eye:moon?0x87eceb:0xf1dab0,n:7});
+  if(!b.lite)for(const s of sides)box(metal,...P(s*W*.66,crown-.045),.012,.038,.023,a)
+ }
+});
+addRelief('starTower',({b,box,rod,leaf,sides,crest})=>{
+ const gold=0xc89744;
+ for(const [y,r,H] of [[.159,.283,.307],[.55,.207,.237],[.862,.136,.189]]){
+  const t=-.087,Z=t+.91*r;
+  for(const s of sides)for(const d of sides){
+   const x=r*.903*s,z=t+r*.903*d;
+   box(0x27465c,x,y+H*.5,z,.03,H,.03);
+   for(const k of [.146,.816])box(gold,x,y+H*k,z,.036,.019,.036)
+  }
+  const w=r*.265;
+  box(0x19304c,0,y+H*.64,Z+.01,w,.68*H,.017);
+  crest(0,y+H*.695,Z+.026,w*.437,8)
+ }
+});
+addRelief('snowCitadel',({b,sides,box,line,rod})=>{
+ const gilt=0xe2c489,dark=0x1b3647;
+ for(let j=-1;j<=1;j++){
+  const x=j*.284,z=-.174+(j?.203:0),q=j?.49:1,y=j?.115:.236;
+  for(const s of sides){
+   for(const t of [1,2,3,4,5])box(dark,x+s*(t*.032-.012)*q,y+.228*q,z+.221*q,.008*q,.226*q,.012*q);
+   for(const h of [.158,.238])box(gilt,x+s*.098*q,y+h*q,z+.219*q,.135*q,.01*q,.013*q);
+   for(const k of [0,1])line(k?gilt:dark,[[x+s*.046*q,y,z+.23*q],[x+s*.046*q,y+.277*q,z+.23*q],[x,y+.358*q,z+.23*q]],q*(k?.005:.012));
+   box(gilt,x+s*.025*q,y+.141*q,z+.231*q,.011*q,.024*q,.015*q)
+  }
+ }
+});
+addRelief('royal',({b,sides,box,line,rod,leaf,crest})=>{
+ const gilt=0xd1a04e,indigo=0x243143;
+ for(const [x,h,W,H,z] of [[0,.575,.24,.15,-.025],[-.12,.838,.13,.105,-.048],[.12,.838,.13,.105,-.048],[0,1.078,.165,.115,-.068]]){
+  box(indigo,x,h+.024,z,W*.702,.04,.014);
+  for(const s of sides){
+   const X=x+s*W*.47;
+   rod(gilt,[X,h+.012,z],[x,h+H*.853,z],.005);
+   box(gilt,x+.223*W*s,h+.02,z+.01,W*.333,.008,.012)
+  }
+  crest(x,h+H*.335,z+.009,W*.116,7,gilt,0xffedbb)
+ }
+ for(const s of sides){
+  const X=s*.088;
+  for(const t of [.074,.114,.358,.392])box(gilt,X,t,.445,.033,.01,.033);
+  const x=s*.258;
+  box(0x46301c,x,.317,.498,.148,.014,.011);
+  for(let j=-1;j<=1;j++){
+   const u=x+.043*j;
+   box(indigo,u,.246,.498,.041,.136,.009);
+   box(gilt,u,.191,.504,.041,.009,.007);
+   b.bloom(gilt,[u,.268,.504],[0,0,1],.016,{n:7,eye:0})
+  }
+ }
+});
+addRelief('taiwanTemple',({b,box,leaf,line,sides,tau,sin,cos})=>{
+ const bronze=0x785133,gold=0xc79a52;
+ // Stone incense plinth and paired cast handles on the forecourt censer.
+ for(const [h,r,c] of [[.094,.107,0x665951],[.115,.096,0xaa9483],[.128,.085,0x716159]]){
+  b.lathe(c,[[0,r],[.014,r*.96]],{y:h,z:.335,n:8})
+ }
+ for(let j=0;j<12;j++){
+  const a=tau*j/12,X=.054*sin(a),Z=.335+.054*cos(a);
+  leaf(gold,[X,.153,Z],[sin(a)*.17,1,cos(a)*.17],.061,.017)
+ }
+ for(const s of sides){
+  line(bronze,[[s*.043,.155,.335],[s*.087,.202,.335],[s*.09,.282,.335],[s*.072,.307,.335],[s*.066,.273,.335]],.008);
+  box(0xac842d,s*.067,.278,.335,.014,.018,.021)
+ }
+});
+addRelief('ruin',({b,box,sides,leaf,line})=>{
+ for(const s of sides){
+  const x=.342*s,z=.281;
+  for(let j=0;j<3;j++)box(j===1?0x716958:0x939079,x,.07+j*.031,z,.113-.012*j,.038,.09,j*.038*s);
+  const top=s<0?.294:.376;
+  box(0x777668,x,(top+.129)/2,z,.058,top-.129,.046,.08*s);
+  box(0x484938,x,(top+.139)/2,z+.026,.041,top-.145,.007);
+  for(let j=0;j<4;j++)box(0xae955f,x,.163+j*.03,z+.032,.014,.018,.005,0,.785);
+  b.rock(0x52633d,x,top,z,.041,.022,.038,{rough:.22})
+ }
+});
+function cliffWards({b,sides,sin,cos,box,line,leaf,lamp,crest},f){
+ const basalt=0x49403a,stone=f==='caveMirror'?0x819ea5:f==='caveSeal'?0x62546b:0x7f705e,brass=0xbf914c;
+ for(const s of sides){
+  // Low, stepped votive niches embedded in the shoulders of the rock.
+  const x=s*.375,z=.56;
+  for(const [h,r,c] of [[.172,.085,basalt],[.201,.081,stone],[.225,.063,basalt],[.237,.056,stone]]){
+   box(c,x,h,z,2*r,.034,r*1.6)
+  }
+  if(f==='caveMirror'||f==='caveSeal'){
+   const cold=f==='caveMirror';
+   const band=cold?0xa8d4c6:brass;
+   box(basalt,x,.256,z,.126,.055,.108);
+   for(const h of [.239,.279])box(band,x,h,z,.138,.009,.12);
+   for(let j=-2;j<=2;j++)box(band,x+j*.022,.26,z+.055,.01,.017,.008,0,.785);
+   continue
+  }
+  const plain=f==='cave';
+  box(stone,x,.38,z,.104,.271,.086);
+  box(basalt,x,.392,z+.046,.077,.202,.015);
+  for(let k=0;k<4;k++)box(brass,x,.323+k*.046,z+.057,.024,.025,.009,0,.785);
+  for(let j=0;j<(plain?1:2);j++){
+   const h=.51+j*.106,r=.087-j*.014;
+   box(stone,x,h,z,r*1.83,.039,r*1.44);
+   b.lathe(basalt,[[.006,r],[.024,r*1.05],[.066,r*.54],[.074,r*.51]],{x,y:h,z,n:6});
+   box(stone,x,h+.084,z,.07,.041,.075)
+  }
+  if(!plain)b.lathe(brass,[[0,.025],[.031,.034],[.084,.004]],{x,y:.704,z,n:7})
  }
 }
 function renderCourtStructure(i){const a=tiles[i],c=complexInfo(a,i),n=i,v=variant(i%N,Math.floor(i/N)),f=formOf(a,i,4),x=(c.x+(c.size-1)/2-10)*S,z=(c.z+(c.size-1)/2-10)*S,y=baseY(a),wet=!a.h||a.t==='water';
@@ -26442,7 +26982,7 @@ function roamCard(uid){const g=guestAvatars.get(uid);if(!g||visitor)return [];re
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=372;
+ const MORINIWA_RELEASE=373;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){moreRow('pwaUpdate','版本更新','v'+MORINIWA_RELEASE+(msg?' · '+msg:''))}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -28480,7 +29020,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  let cloudLeaving=false;async function cloudReturnHome(){if(cloudLeaving)return;cloudLeaving=true;const over=walkOver(),foot=over||!!visitor?.onFoot,own=over||visitor?.back==='gate';try{for(let k=0;k<80&&cloudBusy;k++)await new Promise(r=>setTimeout(r,120));const out=await cloudRequest('home');cloudSession=null;if(foot){walkHomeSpot();walkResume=true}leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message(own?'回到自己的島上了。':foot?'回到相連的島上，可以繼續走。':'已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}finally{cloudLeaving=false}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=372')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=373')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -28488,7 +29028,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=372'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=373'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
 cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{if(payload.action==='bootstrap'&&early){const b=await early;early=null;if(b)return {data:b.data}}const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次'),gone=new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}));gone.catch(()=>{});let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action));const pulseGo=payload.action.startsWith('admin')?null:pulseOut;let user=null;try{user=await Promise.race([signIn.then(async a=>{await a.authStateReady?.();return a.currentUser}),gone]);if(!user)throw Error('請先使用 Google 帳號登入')}catch(e){clearTimeout(timer);throw e}const token=force=>Promise.race([user.getIdToken(force),gone]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE,...(pulseGo?{perf:pulseGo}:{})})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}srvBusy=body?.busy|0;if(pulseGo&&pulseOut===pulseGo)pulseOut=null;return {data:body}}finally{clearTimeout(timer)}};let signedNow=false; // the player had to sign in during this visit
 const enter=async()=>{cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap',{home:1});try{localStorage.setItem('moriniwa-login-seen','1')}catch(e){}let me=out.player;if(!out.homed){await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;me=home.player}if(me?.dressLeft)out.island=await finishGoldDress(out.island,me.dressLeft);if(!out.island)cloudGate('',false);if(out.island){applyCloudIsland(out.island);firstLook();cloudGate('',false);if(!signedNow)pulseOpen();setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}};
 if(early)early.then(b=>{if(b&&!inAs){inAs=b.uid;enter()}});
