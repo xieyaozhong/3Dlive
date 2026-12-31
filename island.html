@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="370"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="371"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -54,7 +54,7 @@
    const r=await fetch(String(cfg.api).replace(/\/+$/,'')+'/game',{method:'POST',signal:c.signal,body:JSON.stringify({action:'bootstrap',home:1,client:rel,idToken:token})});if(!r.ok)return null;const v=await r.json();return v?.player?{uid:me.uid,data:v}:null}
   catch(e){return null}finally{clearTimeout(timer)}})()})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=370"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=371"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #95bfa052;background:linear-gradient(165deg,#33594f,#203d37);border-radius:11px;padding:9px 11px;box-shadow:inset 0 1px #fff2,0 2px 3px #06161138;color:#f6f2df;transition:filter .14s,border-color .14s,box-shadow .14s; -webkit-tap-highlight-color:transparent}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.6;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -1901,8 +1901,8 @@ body{grid-template-columns:minmax(0,1fr)}#stats{overflow:hidden;text-overflow:el
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=370">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v370</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=371">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v371</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="mm-pane" role="tabpanel" data-pane="go"><h4>今天</h4><div class="mm-grid"><button id="todayMenu" data-mm-tile="sun">今日</button><button id="commMenu" data-mm-tile="ema">島民委託</button><button id="svcMenu" data-mm-tile="mmRite">神務</button><button id="storyMenu" data-mm-tile="book">主神物語</button><button id="festMenu" data-mm-tile="redLantern" hidden>節慶與節氣</button></div><h4>島與朋友</h4><div class="mm-grid"><button id="isleMenu" data-mm-tile="isle">島嶼群</button><button id="friendsMenu" data-mm-tile="friends">好友神社</button><button id="rankMenu" data-mm-tile="offering">好友供台</button><button id="clubMenu" data-mm-tile="chochin">結社</button><button id="hanaMenu" data-mm-tile="hanaro">牌樓</button><button id="fishMenu" data-mm-tile="fiRod">釣魚</button><button id="postMenu" data-mm-tile="fiPost">郵局</button><button id="heartMenu" data-mm-tile="mmHeart">島民的心事</button></div><h4>圖鑑</h4><div class="mm-grid"><button id="dexMenu" data-mm-tile="stamp">收藏圖鑑</button><button id="achMenu" data-mm-tile="mmMedal">成就與稱號</button><button id="shrineBook" data-mm-tile="torii">神社圖鑑</button><button id="kamiBook" data-mm-tile="mmKami">神明顯現錄</button><button id="animalBook" data-mm-tile="rabbit">島上生靈</button><button id="marineBook" data-mm-tile="mmFish">海洋生靈</button><button id="fishBookMenu" data-mm-tile="fiFish">魚圖鑑</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="look" hidden><h4>天氣<span id="weatherStatus"></span></h4><div id="weatherControls"><div class="mm-sky" id="mmSky"></div><select id="weatherSelect" aria-label="島嶼天氣" hidden><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><h4>鏡頭</h4><div class="mm-pills"><button id="fit">重設取景</button><button id="shot">截圖</button><button id="record">錄影</button><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button></div><h4>特效</h4><div class="mm-list two"><button id="skyFx" data-mm-sw="sun" aria-pressed="true">天空特效</button><button id="seaFx" data-mm-sw="water" aria-pressed="true">海面特效</button><button id="fallFx" data-mm-sw="mmFall" aria-pressed="true">瀑布特效</button><button id="kamiQuality" data-mm-sw="mmSpark" aria-pressed="true">神影細節</button></div><h4>島上看得到</h4><div class="mm-list two"><button id="animalToggle" data-mm-sw="rabbit" aria-pressed="true">小動物</button><button id="marineToggle" data-mm-sw="mmFish" aria-pressed="true">海洋生態</button><button id="fireflyToggle" data-mm-sw="firefly" aria-pressed="true">螢火蟲</button><button id="kamiToggle" data-mm-sw="mmKami" aria-pressed="true">神明顯現</button></div><h4>觀看方式</h4><div class="mm-list"><button id="powerSave" data-mm-sw="mmPower" data-note="畫面每秒 30 格，比較不耗電" aria-pressed="false">省電模式</button><button id="immerseToggle" data-mm-sw="view" data-note="一陣子沒動作，選單會自己收起來" aria-pressed="true">沉浸模式</button><button id="caveView" data-mm-sw="cave" data-note="移開洞頂，看得到洞裡" aria-pressed="false">洞窟剖視</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="sound" hidden><div id="musicSettings"><div class="mm-card"><button type="button" id="mmMusic" data-mm-sw="music" aria-pressed="false">配樂</button><span id="musicTitle" role="status">原創島嶼配樂</span><label for="musicVolume">音量<output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"></div><div class="mm-card"><button id="weatherSound" data-mm-sw="sound" aria-pressed="true">環境音效</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span><label for="weatherVolume">音量<output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"></div><button id="musicRetry" type="button">沒有聲音？重新啟用</button></div></div>
@@ -2546,7 +2546,7 @@ function updateCamera(keepSunset=false){if(sunsetViewActive&&!keepSunset)leaveSu
 function resize(){const w=$('view').clientWidth,h=$('view').clientHeight;if(!w||!h)return;const fit=fitZoom();zoom=lastFit?clamp(zoom*fit/lastFit,Math.min(3.5,fit),zoomMax()):fit;lastFit=fit;renderer.setSize(w,h,false);updateCamera(true)}
 function homePanY(){return tiles.some(a=>a.f&&a.h&&!a.b)?3.1:tiles.some(a=>a.c)?2.3:1.7}
 function resetView(){if(walkOn&&walkW){isleCam=null;walkFollow=true;az=.78;el=.62;walkZoom=walkZoomFit();return}isleCam=null;isleFocus=false;if(visitor&&!visitor.stage)visitor.follow=true;inspectEnd(false);setTimeout(()=>{try{isleSwitchUI()}catch(e){}},0);az=.78;el=.62;pan.set(0,homePanY(),0);lastFit=fitZoom();zoom=lastFit;updateCamera()}
-/* a new size empties the picture, so draw it again at once instead of showing one empty frame */new ResizeObserver(()=>{resize();if(!inside&&!glLostAt&&$('load').hidden&&!veiled())try{renderer.render(scene,viewCamera())}catch(e){}}).observe($('view'));window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);resize();
+/* a new size empties the picture, so draw it again at once instead of showing one empty frame */new ResizeObserver(()=>{resize();if(!inside&&!glLostAt&&$('load').hidden&&!veiled())try{drawView(true)}catch(e){}}).observe($('view'));window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);resize();
 const G={box:new T.BoxGeometry(1,1,1),rock:new T.DodecahedronGeometry(1,0),leaf:new T.IcosahedronGeometry(1,0),pine:new T.ConeGeometry(1,1,7),cyl:new T.CylinderGeometry(1,1,1,8),trunk:new T.CylinderGeometry(.62,1,1,7),ball:new T.SphereGeometry(1,8,6)};
 // The eave and the ridges follow the same flared profile. Each patch faces
 // outwards, including the fascia and the underside visible at low angles.
@@ -5802,7 +5802,7 @@ function isleLinkCells(I){const g=isleGeo(I),L=I.link||{},ex=L.ex??-1;if(ex<0||!
  return L.seg.map((s,j)=>{const lx=ex+1+j,f=(j+1)/(n+1),h=hm+(hi-hm)*f,[X,Z]=g.W(lx,g.row);return {s,j,X,Z,Y:h*.56,h:Math.max(1,Math.round(h))}})}
 
 var isleSeaSig='',isleSeaTex=null;
-function isleSea(list){const sig=list.map(I=>[I.side||'E',I.M||15,I.GAP??3,I.row??10,I.cells.map(c=>c?1:0).join(''),(I.link?.seg||[]).map(q=>q==='l'?1:0).join('')].join(':')).join('|')+(visitor?'v':'');if(sig===isleSeaSig&&seaU.uIsleOn.value)return;isleSeaSig=sig;let far=0;const at=[];for(const I of list){const g=isleGeo(I);I.cells.forEach((c,i)=>{if(!c)return;const [X,Z]=g.P(i%g.M,Math.floor(i/g.M));at.push([X,Z]);far=Math.max(far,Math.abs(X),Math.abs(Z))});for(const c of isleLinkCells(I))if(c.s==='l')at.push([c.X,c.Z])}if(!at.length){seaU.uIsleOn.value=0;return}
+function isleSea(list){const sig=list.map(I=>[I.side||'E',I.M||15,I.GAP??3,I.row??10,I.cells.map(c=>c?1:0).join(''),(I.link?.seg||[]).map(q=>q==='l'?1:0).join('')].join(':')).join('|')+(visitor?'v':'');if(sig===isleSeaSig&&seaU.uIsleOn.value)return;isleSeaSig=sig;let far=0;const at=[];for(const I of list){const g=isleGeo(I);I.cells.forEach((c,i)=>{if(!c)return;const [X,Z]=g.P(i%g.M,Math.floor(i/g.M));at.push([X,Z]);far=Math.max(far,Math.abs(X),Math.abs(Z))});for(const c of isleLinkCells(I))if(c.s==='l')at.push([c.X,c.Z])}isleSeaAt=at;seaVer++;if(!at.length){seaU.uIsleOn.value=0;return}
  const res=224,span=(far+3)*2,step=span/res,d=new Float32Array(res*res).fill(SEA_MAX),diag=step*Math.SQRT2,h=S/2;for(const [X,Z] of at){const x0=Math.ceil((X-h+span/2)/step-.5),x1=Math.floor((X+h+span/2)/step-.5),z0=Math.ceil((Z-h+span/2)/step-.5),z1=Math.floor((Z+h+span/2)/step-.5);for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)d[z*res+x]=0}
  for(let z=1;z<res;z++)for(let x=1;x<res-1;x++){const i=z*res+x;d[i]=Math.min(d[i],d[i-1]+step,d[i-res]+step,d[i-res-1]+diag,d[i-res+1]+diag)}for(let z=res-2;z>=0;z--)for(let x=res-2;x>0;x--){const i=z*res+x;d[i]=Math.min(d[i],d[i+1]+step,d[i+res]+step,d[i+res+1]+diag,d[i+res-1]+diag)}
  const P=new Uint8Array(res*res*4);for(let i=0;i<d.length;i++){P[i*4]=Math.min(255,Math.round(255*d[i]/SEA_MAX));P[i*4+3]=255}if(!isleSeaTex){isleSeaTex=new T.DataTexture(P,res,res,T.RGBAFormat);isleSeaTex.minFilter=isleSeaTex.magFilter=T.LinearFilter}else isleSeaTex.image.data=P;isleSeaTex.needsUpdate=true;seaU.uIsleField.value=isleSeaTex;seaU.uIsleSpan.value=span;seaU.uIsleOn.value=1}
@@ -6797,14 +6797,9 @@ const RITE_WORD=a=>{const R=a.rite;return !R?'正在島上走走':R.phase==='com
 // ---------- v225 交通: one ferry or railcar per island ----------
 var isleVehicles=new Map();
 const ISLE_SEA_Y=-.15,isleSeatV=new T.Vector3();
-// A wake: one soft picture of foam, spreading in a V, that lies on the sea behind a hull and grows with its speed.
-let wakeGeo=null,wakeMat=null;
-function vehWake(host,w,l,back){if(!wakeGeo){wakeGeo=new T.PlaneGeometry(1,1).rotateX(-Math.PI/2).translate(0,0,-.5);const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d'),dab=(x,y,r,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
-  for(let i=0;i<460;i++){const t=Math.pow(rng(i*3+1),1.15),side=i%2?1:-1,x=64+side*(7+41*Math.pow(t,.85)+(rng(i*5+2)-.5)*(9+13*t));dab(x,248-t*238,(3.6+6.5*rng(i*7+3))*(1+.5*t),.8*Math.pow(1-t,1.15))}
-  for(let i=0;i<300;i++){const t=Math.pow(rng(i*11+4),1.5)*.8;dab(64+(rng(i*13+5)-.5)*(18+34*t),250-t*232,3+7*rng(i*17+6),.5*Math.pow(1-t/.8,1.3))}
-  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;wakeMat=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})}
- const m=new T.Mesh(wakeGeo,wakeMat);m.renderOrder=2;m.visible=false;m.userData={w,l,back,k:0};host.add(m);return m}
-function wakeRun(m,v,dt){const q=m.userData,g=m.parent;q.k+=(v-q.k)*Math.min(1,dt*(v>q.k?1.5:.9));m.visible=q.k>.03;if(!m.visible)return;const y=g.position.y,z=g.scale.y||1;m.position.set(0,(MARINE_Y+.03-y)/z,-q.back);m.scale.set(q.w*(.5+.5*q.k),1,q.l*(.12+.88*q.k));wakeMat.color.copy(seaU.uFoam.value);wakeMat.opacity=seaU.uMode.value===2?.42:seaU.uMode.value===1?.66:.85}
+// A wake: the place at the stern from which the foam goes out (wakeTick, by the sea, draws the lines).
+function vehWake(host,w,l,back){const m=new T.Object3D();m.visible=false;m.userData={w,l,back,k:0,tr:[]};host.add(m);return m}
+function wakeRun(m,v,dt){const q=m.userData;q.k+=(v-q.k)*Math.min(1,dt*(v>q.k?1.5:.9));m.position.set(0,0,-q.back);m.visible=q.k>.03;if(m.visible)wakeLive.add(m)}
 function isleGrid(X,Z){return [Math.round(X/S)+10,Math.round(Z/S)+10]}
 // Every cell a boat cannot sail through: the shrine island's ground, every satellite island, and filled-in links.
 function isleSeaBlocked(){
@@ -6940,7 +6935,6 @@ function isleVehicleStep(V,t,dt){
   const dir=V.state==='toMain'?1:-1;if(V.kind==='plane')islePlaneMove(V,t,dt,dir);else{const ramp=Math.min(1,(V.s+.3)/1.2,(V.len-V.s+.3)/1.2);
   V.s+=dir*V.speed*Math.max(.25,ramp)*(V.turning>.5?.22:V.nose&&(dir>0?V.s<PORT_BACK:V.nose.main&&V.len-V.s<PORT_BACK)?.55:1)*dt}
   if(dir>0?V.s>=V.len:V.s<=0){V.s=dir>0?V.len:0;V.state=dir>0?'main':'islet';if(V.kind==='boat')portBell(V,V.state);V.turned=dir<0;V.out=V.pax;V.pax=[];V.gap=.5;V.dwell=1.2;V.idle=0}
-  else if(V.kind==='boat'&&(V.fx-=dt)<=0){V.fx=.5;const g=rideAt(V),w_=rideYaw(V);sharkRipple(g.x-Math.sin(w_)*.45,g.z-Math.cos(w_)*.45,.55,.9)}
  }
  if(V.kind==='plane')islePlanePlace(V,t,dt);else isleVehiclePlace(V,t,dt)
 }
@@ -7194,8 +7188,8 @@ function islePlanePlace(V,t,dt){const p=isleVehicleAt(V,V.s),a=isleVehicleAt(V,M
  // the propeller winds up once someone has sat down, and stops at the jetty
  V.rpm+=((moving?30:V.pax.some(q=>q.board>=1)?14:0)-V.rpm)*Math.min(1,dt*1.4);V.prop.rotation.z+=V.rpm*dt;V.scarf.rotation.x=(.5-Math.min(1,V.rpm/14)*.45)+.09*Math.sin(t*13)*Math.min(1,V.rpm/14);V.scarf.rotation.y=.16*Math.sin(t*9)*Math.min(1,V.rpm/14);
  V.shade.position.set(p.x,Math.min(p.y,ISLE_SEA_Y)-.045,p.z);V.shade.scale.setScalar(.34+.05*Math.min(4,alt));V.shade.visible=V.base[0]===V.base[1]&&alt>.12;
- // spray on the run, a splash as the floats touch down, rings while it turns
- if(moving&&base===ISLE_SEA_Y&&wet>.6&&(V.fx-=dt)<=0){const v=V.phase==='fly'?V.v:.6,sx=Math.sin(V.yaw),cz=Math.cos(V.yaw);V.fx=v>1?.16:.45;sharkRipple(p.x-sx*.3,p.z-cz*.3,v>1?.7:.5,.9);if(v>1)for(const q of [-1,1])sparkle(p.x-sx*.35+cz*q*.2,ISLE_SEA_Y+.05,p.z-cz*.35-sx*q*.2,0xdff2f4,1,.13,.12,.4)}
+ // spray on the run, a splash as the floats touch down
+ if(moving&&base===ISLE_SEA_Y&&wet>.6&&(V.fx-=dt)<=0){const v=V.phase==='fly'?V.v:.6,sx=Math.sin(V.yaw),cz=Math.cos(V.yaw);V.fx=v>1?.16:.45;if(v>1)for(const q of [-1,1])sparkle(p.x-sx*.35+cz*q*.2,ISLE_SEA_Y+.05,p.z-cz*.35-sx*q*.2,0xdff2f4,1,.13,.12,.4)}
  for(const [q,x] of [[0,-.2],[1,.2]]){V.wakes||=[];const w=V.wakes[q]||(V.wakes[q]=vehWake(V.group,.42,2.3,.26));wakeRun(w,moving&&base===ISLE_SEA_Y&&wet>.5?(V.phase==='fly'?Math.min(1,V.v/2):V.phase==='back'?0:.12):0,dt);w.position.x=x}
  if(flying&&V.wasAir&&air<.12&&base===ISLE_SEA_Y){sharkRipple(p.x,p.z,2.3,1.5);sparkle(p.x,ISLE_SEA_Y+.08,p.z,0xdff2f4,9,.2,.6,.6)}V.wasAir=air>.12?1:0;
  isleSeatPax(V,dt)}
@@ -8255,12 +8249,13 @@ function animateLinkLife(t){linkFrame++;if(!linkWorld?.visible||!linkCache.size)
   catch(e){console.error('link life',e);C.broken=true}
   finally{C.life=linkState();linkSwap(keep);linkRendering=false;linkNow=null}}}
 // Their shores and glass-topped seabeds, one slot each beside our own coast texture.
+var linkSeaLie='';
 function linkSea(slots){const W=SEA_RES*3;if(!linkSeaTex){linkSeaTex=new T.DataTexture(new Uint8Array(W*SEA_RES*4).fill(255),W,SEA_RES,T.RGBAFormat,T.UnsignedByteType);linkSeaTex.minFilter=T.LinearFilter;linkSeaTex.magFilter=T.LinearFilter;linkSeaTex.generateMipmaps=false;seaU.uLinkField.value=linkSeaTex}
- const px=linkSeaTex.image.data,sig=slots.map(C=>C.sig).join('#');seaU.uLinks.value=slots.length;
+ const px=linkSeaTex.image.data,sig=slots.map(C=>C.sig).join('#'),lie=slots.map(({L,sig})=>[L.ox,L.oz,L.rot,L.s].map(v=>v.toFixed(2)).join()+sig).join('#');seaU.uLinks.value=slots.length;seaSlots=slots;if(lie!==linkSeaLie){linkSeaLie=lie;seaVer++}
  slots.forEach((C,i)=>{const L=C.L;seaU.uLinkT.value[i].set(L.ox,L.oz,Math.cos(L.rot)/L.s,Math.sin(L.rot)/L.s)});
  if(sig!==linkSeaSig){linkSeaSig=sig;slots.forEach((C,i)=>{for(let z=0;z<SEA_RES;z++)px.set(C.sea.subarray(z*SEA_RES*4,(z+1)*SEA_RES*4),(z*W+i*SEA_RES)*4)});linkSeaTex.needsUpdate=true}}
 // Their pieces share one draw per shape: plain colours ride on the instances, glowing ones keep their own material.
-function linkFlush(grp){glassFlush(grp);const merged=new Map(),col=new T.Color();
+function linkFlush(grp){postVer++;glassFlush(grp);const merged=new Map(),col=new T.Color();
  for(const [k,b] of batch){if(!b.data.length)continue;const tint=k.startsWith('shrine|'),parts=k.split('|'),e=tint?0:+parts[2]||0,c=tint?0:+parts[1];
   if(e){const inst=new T.InstancedMesh(G[b.g],b.m,b.data.length);b.data.forEach((m,i)=>inst.setMatrixAt(i,m));inst.computeBoundingSphere();grp.add(inst);continue}
   let M=merged.get(b.g);if(!M)merged.set(b.g,M={g:b.g,mats:[],cols:[]});for(let i=0;i<b.data.length;i++){M.mats.push(b.data[i]);M.cols.push(tint?b.colors[i]:c)}}
@@ -8495,11 +8490,9 @@ function isleMapShot(w,h){const own=islandSpots().filter(q=>!q.uid),free=(cloudP
  const A=.78,E=.92,cam=new T.OrthographicCamera(-1,1,1,-1,.1,400),dir=new T.Vector3(Math.sin(A)*Math.cos(E),Math.sin(E),Math.cos(A)*Math.cos(E)),right=new T.Vector3(Math.cos(A),0,-Math.sin(A)),up=new T.Vector3().crossVectors(dir,right);
  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of all)for(const [dx,dz] of q.free?[[-2,-2],[2,-2],[-2,2],[2,2]]:[[q.x0-q.x,q.z0-q.z],[q.x1-q.x,q.z0-q.z],[q.x0-q.x,q.z1-q.z],[q.x1-q.x,q.z1-q.z]])for(const y of [0,q.free?.5:q.y*2]){const v=new T.Vector3(q.x+dx,y,q.z+dz),a=v.dot(right),b=v.dot(up);x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)}
  const cx=(x0+x1)/2,cy=(y0+y1)/2,k=Math.max((x1-x0)/w,(y1-y0)/h)*.5*1.05,W=w*k,H=h*k,at=new T.Vector3().addScaledVector(right,cx).addScaledVector(up,cy);
- const el0=renderer.domElement,aspect=el0.width/el0.height,VH=Math.max(H,W/aspect),VW=VH*aspect;cam.left=-VW;cam.right=VW;cam.top=VH;cam.bottom=-VH;cam.position.copy(at).addScaledVector(dir,120);cam.up.set(0,1,0);cam.lookAt(at);cam.updateProjectionMatrix();cam.updateMatrixWorld();
- const cv=node('canvas'),dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const hide=[...linkLabels,skyRoot].filter(o=>o?.visible),mist=scene.fog?.density||0;for(const o of hide)o.visible=false;if(scene.fog)scene.fog.density=0; // thin air, but the same shaders: taking the fog away would have them all built anew
- try{renderer.render(scene,cam);const sw=el0.width*W/VW,sh=el0.height*H/VH;const g=cv.getContext('2d');g.drawImage(el0,(el0.width-sw)/2,(el0.height-sh)/2,sw,sh,0,0,cv.width,cv.height);
-  // from straight above the sea is pale: give it back the colour it has on the island, more by day than by night
-  const c=g.getImageData(3,3,1,1).data,l=(c[0]*.3+c[1]*.59+c[2]*.11);g.globalCompositeOperation=l>80?'multiply':'screen';g.globalAlpha=l>80?clamp((l-80)/90,0,1)*.8:clamp((80-l)/80,0,1)*.5;g.fillStyle=l>80?'rgb(140,200,204)':'rgb(60,98,116)';g.fillRect(0,0,cv.width,cv.height)}catch(e){console.warn('isle map',e)}finally{for(const o of hide)o.visible=true;if(scene.fog)scene.fog.density=mist;try{renderer.render(scene,viewCamera())}catch(e){}}
+ const el0=renderer.domElement,aspect=el0.width/el0.height,VH=Math.max(H,W/aspect),VW=VH*aspect;cam.left=-VW;cam.right=VW;cam.top=VH;cam.bottom=-VH;cam.position.copy(at).addScaledVector(dir,120);cam.up.set(0,1,0);cam.lookAt(at);cam.updateProjectionMatrix();cam.updateMatrixWorld();seaView(cam);
+ const cv=node('canvas'),dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const hide=[...linkLabels,skyRoot,seaGlints].filter(o=>o?.visible),mist=scene.fog?.density||0,haze=seaU.uFogDensity.value;for(const o of hide)o.visible=false;seaU.uFogDensity.value=0;if(scene.fog)scene.fog.density=0; // thin air, but the same shaders: taking the fog away would have them all built anew
+ try{renderer.render(scene,cam);const sw=el0.width*W/VW,sh=el0.height*H/VH;const g=cv.getContext('2d');g.drawImage(el0,(el0.width-sw)/2,(el0.height-sh)/2,sw,sh,0,0,cv.width,cv.height);}catch(e){console.warn('isle map',e)}finally{for(const o of hide)o.visible=true;if(scene.fog)scene.fog.density=mist;seaU.uFogDensity.value=haze;try{drawView(true)}catch(e){}}
  const at2=(x,y,z)=>{const v=new T.Vector3(x,y,z).sub(at);return [.5+v.dot(right)/(2*W),.5-v.dot(up)/(2*H)]};
  const spots=all.map(q=>{const [u,v]=at2(q.x,q.y,q.z);return {...q,u,v,low:q.free?v:Math.max(v,...[[q.x0,q.z0],[q.x1,q.z0],[q.x0,q.z1],[q.x1,q.z1]].map(([x,z])=>v+(at2(x,q.y,z)[1]-v)*.62))}});return {cv,spots}}
 // What is waiting on all islands, the most pressing first.
@@ -12032,7 +12025,7 @@ function stageHUD(){const el=$('stageHUD');el.hidden=!visitor?.stage;if(!visitor
  $('stageScore').textContent=j?'完整度 '+Math.round(j.score*100)+'%':'還沒有供品';const g=$('stageGrade');g.textContent=j?WORK_NAMES[j.grade]:'';g.className='work-grade work-g-'+(j?.grade||'none');g.hidden=!j;
  $('stageTip').textContent=!j?(v?v.persona+'喜歡'+v.likes.map(t=>TRAIT_NAMES[t]).join('、')+'類的物塊。':''):j.tip?(j.tip==='harmony'?'多擺一些'+v.likes.map(t=>TRAIT_NAMES[t]).join('、')+'類的物塊。':WORK_TIPS[j.tip]):'已經是一件神作了。';
  $('stageUndo').disabled=!st.hist.length;$('stageClear').disabled=!n;$('stageAuto').disabled=!(st.cap>0);$('stageOffer').disabled=!n;$('stageOffer').textContent=n?'獻上 '+n+' 個':'獻上';{const busy=stageBuild?.i===i;$('stageAuto').textContent=busy?'立即完成':st.autoN?'再生成':'一鍵生成';$('stageAuto').classList.toggle('busy',busy);if(busy){$('stageAuto').disabled=false;$('stageUndo').disabled=$('stageClear').disabled=true;$('stageOffer').disabled=true}}}
-function stageShot(){try{renderer.render(scene,viewCamera());const src=renderer.domElement,side=Math.min(src.width,src.height)*.86,c=document.createElement('canvas');c.width=c.height=360;c.getContext('2d').drawImage(src,(src.width-side)/2,(src.height-side)/2,side,side,0,0,360,360);return c.toDataURL('image/jpeg',.86)}catch(e){return ''}}
+function stageShot(){try{drawView(true);const src=renderer.domElement,side=Math.min(src.width,src.height)*.86,c=document.createElement('canvas');c.width=c.height=360;c.getContext('2d').drawImage(src,(src.width-side)/2,(src.height-side)/2,side,side,0,0,360,360);return c.toDataURL('image/jpeg',.86)}catch(e){return ''}}
 $('stageUndo').onclick=()=>{const st=visitor?.stage&&offerStages[visitor.i],h=st?.hist.pop();if(!h)return;if(h.all){h.all.forEach((p,k)=>stageSet(k,p))}else stageSet(h.k,h.p);cloudToolCounts();stageHUD()};
 
 // v263 一鍵生成: every press dreams up a different mirrored piece from the bag, then lays it down block by block.
@@ -12468,30 +12461,32 @@ function landBuild(cells,ux,uz,vx,vz){const dir=[ux,uz,vx,vz].map(v=>v.toFixed(3
 // ---------- v314 地形精雕：完 ----------
 // One procedural sea surface and a small terrain-aware coast distance texture.
 const SEA_RES=192,SEA_SPAN=(N+4)*S,SEA_MAX=2.4;
-function seaDistance(grid,kind,res=SEA_RES,span=SEA_SPAN){
+function seaDistance(grid,res=SEA_RES,span=SEA_SPAN){
  const d=new Float32Array(res*res),step=span/res,diag=Math.SQRT2*step;d.fill(SEA_MAX);
  for(let z=0;z<res;z++)for(let x=0;x<res;x++){
  const tx=Math.round(((x+.5)*step-span*.5)/S+10),tz=Math.round(((z+.5)*step-span*.5)/S+10);
  if(!valid(tx,tz))continue;const a=grid[key(tx,tz)];
- if(kind==='land'?a.h>0&&!a.f&&!a.u&&!(a.b&&!a.gh):!a.h&&['torii','pier','shrine','shrine_part'].includes(a.o))d[z*res+x]=0;
+ if(a.h>0&&!a.f&&!a.u&&!(a.b&&!a.gh))d[z*res+x]=0;
  }
  for(let z=0;z<res;z++)for(let x=0;x<res;x++){const i=z*res+x;let v=d[i];if(x)v=Math.min(v,d[i-1]+step);if(z){v=Math.min(v,d[i-res]+step);if(x)v=Math.min(v,d[i-res-1]+diag);if(x+1<res)v=Math.min(v,d[i-res+1]+diag)}d[i]=v}
  for(let z=res-1;z>=0;z--)for(let x=res-1;x>=0;x--){const i=z*res+x;let v=d[i];if(x+1<res)v=Math.min(v,d[i+1]+step);if(z+1<res){v=Math.min(v,d[i+res]+step);if(x)v=Math.min(v,d[i+res-1]+diag);if(x+1<res)v=Math.min(v,d[i+res+1]+diag)}d[i]=v}
  return d;
 }
-function seaField(grid,res=SEA_RES,span=SEA_SPAN){const mask=seabedWindow(grid),land=seaDistance(grid,'land',res,span),structures=seaDistance(grid,'structure',res,span),pixels=new Uint8Array(res*res*4);for(let i=0;i<land.length;i++){pixels[i*4]=Math.round(255*Math.min(1,land[i]/SEA_MAX));pixels[i*4+1]=Math.round(255*Math.min(1,structures[i]/SEA_MAX));pixels[i*4+3]=255}const step=span/res;for(let z=0;z<res;z++)for(let x=0;x<res;x++){const tx=Math.round(((x+.5)*step-span*.5)/S+10),tz=Math.round(((z+.5)*step-span*.5)/S+10);if(valid(tx,tz)&&mask[key(tx,tz)])pixels[(z*res+x)*4+2]=255}return pixels}
+function seaField(grid,res=SEA_RES,span=SEA_SPAN){const mask=seabedWindow(grid),land=seaDistance(grid,res,span),pixels=new Uint8Array(res*res*4);for(let i=0;i<land.length;i++){pixels[i*4]=Math.round(255*Math.min(1,land[i]/SEA_MAX));pixels[i*4+1]=255;pixels[i*4+3]=255}const step=span/res;for(let z=0;z<res;z++)for(let x=0;x<res;x++){const tx=Math.round(((x+.5)*step-span*.5)/S+10),tz=Math.round(((z+.5)*step-span*.5)/S+10);if(valid(tx,tz)&&mask[key(tx,tz)])pixels[(z*res+x)*4+2]=255}return pixels}
 let seaSignature='',seaRich=true;try{seaRich=localStorage.getItem('moriniwa-sea-fx')!=='off'}catch(e){}
 const seaPixels=new Uint8Array(SEA_RES*SEA_RES*4);seaPixels.fill(255);
 const seaTexture=new T.DataTexture(seaPixels,SEA_RES,SEA_RES,T.RGBAFormat,T.UnsignedByteType);seaTexture.minFilter=T.LinearFilter;seaTexture.magFilter=T.LinearFilter;seaTexture.generateMipmaps=false;seaTexture.needsUpdate=true;
-const seaU={uTime:{value:0},uMode:{value:2},uRich:{value:1},uField:{value:seaTexture},uSpan:{value:SEA_SPAN},uMax:{value:SEA_MAX},uDetail:{value:1},uEye:{value:new T.Vector3(.5,.6,.5)},uLight:{value:new T.Vector3(-.5,.75,.3)},uFog:{value:new T.Color(0x223c38)},uFogDensity:{value:.023},uDeep:{value:new T.Color(0x21545b)},uShallow:{value:new T.Color(0x548b83)},uSky:{value:new T.Color(0x738a92)},uGlint:{value:new T.Color(0xc0d6df)},uFoam:{value:new T.Color(0xc4ddd3)},uSunsetStrength:{value:1},uSunsetAnchor:{value:new T.Vector2(0,0)},uCloudShade:{value:0},uHorizonMix:{value:0},uHorizon:{value:new T.Color(0xd6a690)},uWeatherRain:{value:0},uWeatherWind:{value:0},uStorm:{value:0},uFlash:{value:0},uStrike:{value:new T.Vector2()},uLinks:{value:0},uLinkS:{value:.75},uLinkField:{value:seaTexture},uLandTex:landU.uLandTex,uIsleField:{value:seaTexture},uIsleSpan:{value:1},uIsleOn:{value:0},uLinkT:{value:[new T.Vector4(1e6,1e6,1,0),new T.Vector4(1e6,1e6,1,0),new T.Vector4(1e6,1e6,1,0)]}};
+// stands in for the pictures that are not ready yet: even sand, no stones, no light
+const seaBlank=new T.DataTexture(new Uint8Array([200,0,0,128]),1,1,T.RGBAFormat);seaBlank.needsUpdate=true;
+const seaU={uTime:{value:0},uMode:{value:2},uRich:{value:1},uField:{value:seaTexture},uSpan:{value:SEA_SPAN},uMax:{value:SEA_MAX},uEye:{value:new T.Vector3(.5,.6,.5)},uLight:{value:new T.Vector3(-.5,.75,.3)},uFog:{value:new T.Color(0x223c38)},uFogDensity:{value:.023},uDeep:{value:new T.Color(0x21545b)},uShallow:{value:new T.Color(0x548b83)},uSky:{value:new T.Color(0x738a92)},uGlint:{value:new T.Color(0xc0d6df)},uFoam:{value:new T.Color(0xc4ddd3)},uSunsetStrength:{value:1},uSunsetAnchor:{value:new T.Vector2(0,0)},uCloudShade:{value:0},uHorizonMix:{value:0},uHorizon:{value:new T.Color(0xd6a690)},uWeatherRain:{value:0},uWeatherWind:{value:0},uStorm:{value:0},uFlash:{value:0},uStrike:{value:new T.Vector2()},uLinks:{value:0},uLinkS:{value:.75},uLinkField:{value:seaTexture},uLandTex:landU.uLandTex,uMid:{value:new T.Color(0x33696e)},uNet:{value:new T.Color(0xd8f06a)},uMoss:{value:new T.Color(0x7fa64d)},uRock:{value:new T.Color(0x325449)},uSand:{value:new T.Color(0x5b9a62)},uWeed:{value:new T.Color(0x38624f)},uFar:{value:seaBlank},uFarSpan:{value:50},uBed:{value:seaBlank},uBedIn:{value:0},uRefl:{value:seaBlank},uReflZ:{value:seaBlank},uReflK:{value:0},uReflM:{value:new T.Matrix4()},uAcross:{value:new T.Vector4(1,0,0,1)},uPx:{value:.03},uPer:{value:0},uIsleField:{value:seaTexture},uIsleSpan:{value:1},uIsleOn:{value:0},uLinkT:{value:[new T.Vector4(1e6,1e6,1,0),new T.Vector4(1e6,1e6,1,0),new T.Vector4(1e6,1e6,1,0)]}};
 const waterMat=new T.ShaderMaterial({uniforms:seaU,depthWrite:true,transparent:false,vertexShader:`
 varying vec2 vSea;
 varying float vDepth;
 void main(){vec4 world=modelMatrix*vec4(position,1.0);vec4 view=viewMatrix*world;vSea=world.xz;vDepth=-view.z;gl_Position=projectionMatrix*view;}
 `,fragmentShader:`
-uniform float uTime,uMode,uRich,uSpan,uMax,uDetail,uFogDensity,uSunsetStrength,uCloudShade;
-uniform sampler2D uLandTex,uIsleField;uniform float uIsleSpan,uIsleOn;
-uniform vec2 uSunsetAnchor;
+uniform float uTime,uMode,uRich,uSpan,uMax,uFogDensity,uSunsetStrength,uCloudShade,uPx,uPer,uReflK,uFarSpan,uBedIn;
+uniform sampler2D uLandTex,uIsleField,uFar,uBed,uRefl,uReflZ;uniform float uIsleSpan,uIsleOn;
+uniform vec2 uSunsetAnchor;uniform vec4 uAcross;uniform mat4 uReflM;
 uniform float uHorizonMix,uWeatherRain,uWeatherWind,uStorm,uFlash;
 uniform vec2 uStrike;
 uniform vec3 uHorizon;
@@ -12499,103 +12494,264 @@ uniform sampler2D uField;
 uniform sampler2D uLinkField;
 uniform vec4 uLinkT[3];
 uniform float uLinks,uLinkS;
-uniform vec3 uEye,uLight,uFog,uDeep,uShallow,uSky,uGlint,uFoam;
+uniform vec3 uEye,uLight,uFog,uDeep,uMid,uShallow,uSky,uGlint,uFoam,uNet,uMoss,uRock,uSand,uWeed;
 varying vec2 vSea;
 varying float vDepth;
-float crest(float x){return .5+.5*sin(x);}
 void main(){
  vec2 p=vSea;float t=uTime;
  vec2 uv=p/uSpan+.5;
  float inside=step(0.0,uv.x)*step(0.0,uv.y)*step(uv.x,1.0)*step(uv.y,1.0);
- if(inside>.5&&texture2D(uField,clamp(uv,0.0,1.0)).b>.5)discard;
- vec2 field=mix(vec2(uMax),texture2D(uField,clamp(uv,0.0,1.0)).rg*uMax,inside);
+ vec4 own=texture2D(uField,clamp(uv,0.0,1.0));
+ if(inside>.5&&own.b>.5)discard;
+ float shore=mix(uMax,own.r*uMax,inside);
  for(int i=0;i<3;i++){
    if(float(i)>=uLinks)break;
    vec4 T=uLinkT[i];vec2 d=p-T.xy;vec2 q=vec2(d.x*T.z-d.y*T.w,d.x*T.w+d.y*T.z)/uSpan+.5;
    if(q.x>0.0&&q.y>0.0&&q.x<1.0&&q.y<1.0){
      vec4 L=texture2D(uLinkField,vec2((clamp(q.x,.003,.997)+float(i))/3.0,q.y));
      if(L.b>.5)discard;
-     field=min(field,L.rg*uMax*uLinkS);
+     shore=min(shore,L.r*uMax*uLinkS);
    }
  }
- if(uIsleOn>.5){vec2 q=p/uIsleSpan+.5;if(q.x>0.0&&q.y>0.0&&q.x<1.0&&q.y<1.0)field.x=min(field.x,texture2D(uIsleField,q).r*uMax);}
- float shore=field.x,structure=field.y;
- // soft noise bends the wave lines and tears the foam, so nothing on the water runs dead straight
- vec4 w1=texture2D(uLandTex,p*.037+vec2(t*.0026,t*.0017)),w2=texture2D(uLandTex,p.yx*.101-vec2(t*.0052,-t*.0037)+w1.rg*.05),w3=texture2D(uLandTex,p*.43+vec2(-t*.011,t*.008)+w2.rg*.07);
- vec2 wp=p+(w1.rg-.5)*3.4+(w2.rg-.5)*1.15;
- float shallow=1.0-smoothstep(.02,1.85,shore);
- float a=dot(wp,vec2(2.15,.92))-t*(.95+uWeatherWind*.85);
- float b=dot(wp,vec2(-.65,3.25))+t*(.71+uWeatherWind*.52);
- float c=dot(wp,vec2(4.9,-2.25))-t*1.18;
- float d=dot(wp,vec2(-9.3,6.8))+t*1.75;
- float fine=uDetail*uRich;
- float waves=(sin(a)*.42+sin(b)*.25+sin(c)*.15+sin(d)*.05*fine)*(1.0+uWeatherWind*.42);
- float dx=cos(a)*.075-cos(b)*.022+cos(c)*.045-cos(d)*.03*fine+(w2.g-.5)*.26+(w3.g-.5)*.22*fine;
- float dz=cos(a)*.034+cos(b)*.066-cos(c)*.022+cos(d)*.02*fine+(w2.r-.5)*.24+(w3.r-.5)*.24*fine;
- vec3 n=normalize(vec3(-dx,1.0,-dz)),eye=normalize(uEye),light=normalize(uLight);
- float fresnel=pow(1.0-clamp(dot(n,eye),0.0,1.0),3.0);
- vec3 col=mix(uDeep*(.9+.2*w1.r),uShallow,shallow*.8);
- // near the shore the bottom shows through: pale sand with darker weed and stones
- float bed=1.0-smoothstep(.06,.95,shore),weed=smoothstep(.5,.66,w3.g*.45+w2.g*.55);
- col=mix(col,mix(uShallow*1.12+vec3(.065,.062,.035),mix(uDeep,uShallow,.35),weed*.62),bed*.52*uRich);
- col*=.965+waves*(.085+.06*uRich)+(w2.g-.5)*.10*uRich;
- col=mix(col,uSky,fresnel*.35+.055);
+ if(uIsleOn>.5){vec2 q=p/uIsleSpan+.5;if(q.x>0.0&&q.y>0.0&&q.x<1.0&&q.y<1.0)shore=min(shore,texture2D(uIsleField,q).r*uMax);}
+ // soft noise at three sizes, drifting; nothing on the water runs dead straight
+ vec4 w1=texture2D(uLandTex,p*.037+vec2(t*.0032,t*.0021)),w2=texture2D(uLandTex,p.yx*.101-vec2(t*.0068,-t*.0049)+w1.rg*.05),w3=texture2D(uLandTex,p*.43+vec2(-t*.016,t*.012)+w2.rg*.07);
+ float px=uPx*mix(1.0,vDepth,uPer),far=texture2D(uFar,clamp(p/uFarSpan+.5,0.0,1.0)).r*12.0;
+ vec2 ri=uAcross.xy,up=uAcross.zw;vec3 eye=normalize(uEye),light=normalize(uLight);
+ // from green shallows over the slope to deep blue; the bottom falls away unevenly, so the colours never follow the shore like a rim
+ float deep=max(0.0,far+(texture2D(uLandTex,p*.021).r-.5)*5.2*smoothstep(.1,2.6,far)+(w1.g-.5)*1.1);
+ vec3 water=mix(mix(uShallow,uMid,smoothstep(.15,2.6,deep)),uDeep,smoothstep(1.7,8.2,deep));
+ vec3 col=water*(1.0+(w2.r-.5)*.31+(w1.r-.5)*.22);
  if(uRich>.5){
-   float ripple=pow(crest(a*2.0+b*.33+sin(c)*.50),6.0)*smoothstep(.52,.82,w2.r*.45+w1.g*.55+w3.r*.16);
-   float glints=smoothstep(.60,.76,w3.b*.55+w3.a*.45)*smoothstep(.5,.72,w2.g)*fine;
-   col+=uGlint*(ripple*.045+glints*.10);
-   float irregular=(w2.g-.5)*.30+(w3.g-.5)*.15;
-   float travel=fract(shore*1.35+t*.26+irregular);
-   float edge=smoothstep(.035,.12,shore)*(1.0-smoothstep(.50,1.20,shore));
-   float foam=(1.0-smoothstep(.035,.16,abs(travel-.49)))*edge;
-   float lace=smoothstep(.36,.62,w3.b*.5+w3.a*.5+(w3.g-.5)*.5);
-   col=mix(col,uFoam,foam*(.2+.8*lace)*(uMode==2.0?.40:.62));
-   float surf=1.0-smoothstep(.03,.24,abs(shore-.07-.05*sin(t*.9+w1.r*9.0)+irregular*.55));
-   col=mix(col,uFoam,surf*(.34+.5*lace)*(uMode==2.0?.58:1.0));
-   float caustic=pow(crest(c+sin(b)*1.7)*crest(a*2.8-sin(c)*.9),3.0);
-   col+=uFoam*caustic*shallow*.045*fine;
-   float wake=(1.0-smoothstep(.08,.83,structure))*smoothstep(.015,.09,structure);
-   float rings=pow(crest(structure*27.0-t*2.25+sin(a)*.38),7.0);
-   col=mix(col,uFoam,wake*rings*.25);
-   float spec=pow(max(dot(reflect(-light,n),eye),0.0),mix(35.0,76.0,fine));
-   float width=uMode==1.0?2.7:1.8;
-   vec2 dir=normalize(light.xz+vec2(.0001));
-   vec2 reflectionP=p-uSunsetAnchor*(uMode==1.0?1.0:0.0);
-   float crossDist=dot(reflectionP,vec2(-dir.y,dir.x)),along=dot(reflectionP,dir);
-   float axis=crossDist/(width+.12*abs(along)),reach=(along-3.0)/23.0;
-   float band=exp(-axis*axis-reach*reach);
-   float shimmer=smoothstep(.50,.78,w3.a*.55+w2.b*.45);
-   float spark=smoothstep(.45,.75,w3.b*.6+w2.a*.4);
-   float strength=uMode==1.0?.94*uSunsetStrength:uMode==2.0?.19:.24;
-   col+=uGlint*(spec*.33*(uMode==1.0?uSunsetStrength:1.0)+band*strength*(.08+.75*shimmer*(.38+.62*spark)));
+   float dep=max(mix(shore,far,smoothstep(1.0,1.6,shore))-.03,0.0);
+   if(dep<2.9){
+     // what lies on the bottom, moved a little by the waves above it
+     vec2 bend=(w3.rg-.5)*.15+vec2(sin(p.y*7.0+t*1.3+w2.r*5.0),cos(p.x*6.0-t*1.1+w2.g*5.0))*.014;
+     vec2 bp=p-eye.xz/max(eye.y,.25)*dep*.30+bend*(.3+dep*.5);
+     float lod=clamp(log2(118.0*px),0.0,6.0),patchy=texture2D(uLandTex,p*.067+.37).g*.6+texture2D(uLandTex,p*.021+.11).r*.4;
+     // each stone has a mossy top in the light and, below it towards the eye, a dark side; fewer of them the farther out
+     vec4 B=texture2DLodEXT(uBed,bp*.20,lod),A=texture2DLodEXT(uBed,(bp-up*.085)*.20,lod);
+     float some=smoothstep(.41,.50,patchy+.09*(1.0-dep))*uBedIn,top=smoothstep(.16,.26,A.g)*some,st=max(top,smoothstep(.05,.14,B.g)*some);
+     float grown=smoothstep(.47,.60,w2.a*.35+w3.g*.25+patchy*.4);
+     vec3 bed=mix(mix(uSand,uWeed,grown*.9)*(.50+.55*B.r)*(.84+.32*B.a),uRock*(.75+.5*A.a),st);
+     bed=mix(bed,mix(mix(uRock,uSand,.45),uMoss,smoothstep(.22,.62,A.a))*(.34+.80*A.r),top);
+     // two nets of light slide over each other; where both are bright the light comes through
+     float net=min(texture2DLodEXT(uBed,(bp-up*.05*top)*.36+vec2(t*.026,t*.017),lod+.8).b,texture2DLodEXT(uBed,bp.yx*.43-vec2(t*.021,-t*.028),lod+1.0).b);
+     bed+=uNet*uBedIn*smoothstep(.05,.40,net)*smoothstep(.36,.56,w2.g*.5+w1.b*.2+patchy*.3)*smoothstep(.02,.3,dep)*(.30+.42*A.r)*(1.0-.8*uCloudShade-.6*uWeatherRain)*(1.0-.62*smoothstep(1.6,3.6,lod));
+     float clear=exp(-dep*(1.0-.30*st))*(1.0-smoothstep(1.5,2.9,dep))*(1.0-.45*uWeatherRain)*(1.0-.20*smoothstep(1.6,3.6,lod));
+     vec3 through=mix(vec3(1.0),water/max(max(water.r,max(water.g,water.b)),.001),.30+.45*smoothstep(0.0,1.4,dep));
+     col=mix(col,bed*through,clear*.94);
+     // the thin bright line where the water touches the rock, and one or two that run after it
+     float n=(w3.g-.5)*.34+(w2.g-.5)*.22,e1=dep-.05-.03*sin(t*.9+w1.r*9.0)+n*.33,run=fract(dep*1.55+t*.17+n*.9);
+     float l1=1.0-smoothstep(.008+px*.35,.022+px,abs(e1)),l2=(1.0-smoothstep(.02,.07,abs(run-.5)))*smoothstep(.10,.2,dep)*(1.0-smoothstep(.30,.8,dep));
+     float lace=smoothstep(.40,.62,w3.b*.45+w3.a*.35+w2.a*.25);
+     col=mix(col,uFoam,clamp(l1*(.6+.4*lace)+l2*lace*(.42+.3*uWeatherWind),0.0,1.0)*(uMode==2.0?.62:.92));
+   }
+   // the surface itself: darker and lighter patches, drawn out level with the eye
+   vec2 lp=p*.175+vec2(t*.014,-t*.010)+(w2.rg-.5)*.035;float lv=(texture2D(uLandTex,lp-ri*.115).g+texture2D(uLandTex,lp-ri*.038).g+texture2D(uLandTex,lp+ri*.038).g+texture2D(uLandTex,lp+ri*.115).g)*.25;
+   float calm=smoothstep(.3,2.2,far)*mix(1.0,.5,smoothstep(.02,.05,px));
+   col*=1.0-smoothstep(.52,.34,lv)*.15*calm;
+   col+=(uSky*.55+water*.45)*smoothstep(.52,.72,lv)*(.04+.075*smoothstep(.35,.65,w1.g))*calm*(1.0-uCloudShade*.7);
+   // wind: small white heads
+   if(uWeatherWind>.3)col=mix(col,uFoam,smoothstep(.555,.635,lv+(w3.g-.5)*.16)*smoothstep(.40,.62,w3.r)*(uWeatherWind-.3)*.95*calm);
+   // the path of light under a low sun, and under the moon
+   if(uMode>.5){
+     vec2 dir=normalize(light.xz+vec2(.0001)),rp=p-uSunsetAnchor*(uMode<1.5?1.0:0.0);
+     float crossDist=dot(rp,vec2(-dir.y,dir.x)),along=dot(rp,dir),axis=crossDist/((uMode<1.5?2.7:1.8)+.12*abs(along)),reach=(along-3.0)/23.0,band=exp(-axis*axis-reach*reach);
+     if(band>.015){
+       vec2 gp=p*vec2(.37,.41)+vec2(-t*.024,t*.019)+(w3.rg-.5)*.05;float gl=(texture2D(uLandTex,gp-ri*.135).g+texture2D(uLandTex,gp-ri*.045).g+texture2D(uLandTex,gp+ri*.045).g+texture2D(uLandTex,gp+ri*.135).g)*.25;
+       col+=uGlint*band*(uMode<1.5?.86*uSunsetStrength:.12)*(.08+smoothstep(.50,.66,gl+(w2.g-.5)*.22)*(.30+.70*smoothstep(.40,.60,w3.r*.55+w3.g*.45)));
+     }
+   }
  }
- if(uWeatherRain>.01){vec2 rp=p*6.0;vec2 id=floor(rp);float h=fract(sin(dot(id,vec2(127.1,311.7)))*43758.5453);vec2 q=fract(rp)-vec2(.5+.17*sin(h*31.0),.5+.17*cos(h*29.0));float age=fract(t*(1.5+h*.7)+h);float ripple=1.0-smoothstep(.025,.075,abs(length(q)-age*.38));col=mix(col,uFoam,ripple*(1.0-age)*uWeatherRain*.20*(1.0-smoothstep(24.0,64.0,vDepth)));}
+ float fresnel=pow(1.0-clamp(eye.y,0.0,1.0),3.0);
+ col=mix(col,uSky,fresnel*.28+.02);
+ if(uWeatherRain>.01){vec2 rp=p*6.0;vec2 id=floor(rp);float h=fract(sin(dot(id,vec2(127.1,311.7)))*43758.5453);vec2 q=fract(rp)-vec2(.5+.17*sin(h*31.0),.5+.17*cos(h*29.0));float age=fract(t*(1.5+h*.7)+h);float ripple=1.0-smoothstep(.025,.075,abs(length(q)-age*.38));col=mix(col,uFoam,ripple*(1.0-age)*uWeatherRain*.24*(1.0-smoothstep(24.0,64.0,vDepth)));}
  col*=1.0-uCloudShade*.13;
  if(uWeatherRain>.01){
    // Cloud cover cools the sea. The flash is brightest near the point of contact.
-   col*=mix(vec3(1.0),vec3(.56,.64,.78),uWeatherRain);
-   col=mix(col,col*vec3(.43,.47,.79)+vec3(.003,.012,.036),uStorm);
+   col*=mix(vec3(1.0),vec3(.62,.68,.80),uWeatherRain);
+   col=mix(col,dot(col,vec3(.25,.55,.2))*vec3(.50,.66,.86)+vec3(.003,.008,.018),uStorm*.85);
    if(uFlash>.001){
      vec2 d=vSea-uStrike;
      col+=vec3(.38,.49,.79)*uFlash*(.11+.72*exp(-.081*dot(d,d)));
    }
  }
- float fog=1.0-exp(-uFogDensity*uFogDensity*vDepth*vDepth);
+ // thin air hardly veils the water; real fog does
+ float fog=(1.0-exp(-uFogDensity*uFogDensity*vDepth*vDepth))*mix(.4,1.0,max(uPer,smoothstep(.009,.018,uFogDensity)));
  col=mix(col,uFog,clamp(fog,0.0,.94));
  gl_FragColor=vec4(max(col,vec3(0.0)),1.0);
  #include <tonemapping_fragment>
  // Match the display-referred sky at the distant horizon, after tone mapping.
  gl_FragColor.rgb=mix(gl_FragColor.rgb,uHorizon,smoothstep(65.0,235.0,vDepth)*uHorizonMix);
  #include <colorspace_fragment>
+ // the island upside down: what stands high above the water trembles more and is lost sooner
+ if(uReflK>.001){
+   vec4 r0=uReflM*vec4(p.x,-.21,p.y,1.0);float high=min(texture2D(uReflZ,r0.xy/r0.w*.5+.5).r*24.0,5.0),qy=dot(p,up),qx=dot(p,ri);
+   float sway=sin(qy*19.0-t*1.9+w3.r*9.0+w2.g*6.0)*.6+sin(qy*43.0+t*2.7+qx*2.0+w3.g*8.0)*.4;
+   vec2 rq=p+ri*(sway*(.012+.020*high)+(w3.g-.5)*(.02+.07*high))+up*(w3.b-.5)*(.02+.10*high);
+   vec4 r1=uReflM*vec4(rq.x,-.21,rq.y,1.0);vec2 ru=r1.xy/r1.w*.5+.5,dy=vec2(0.0,(.9+1.5*high)/float(textureSize(uRefl,0).y));vec4 R=texture2D(uRefl,ru)*.4+(texture2D(uRefl,ru+dy)+texture2D(uRefl,ru-dy))*.3;
+   float k=uReflK*(1.0-clamp(fog,0.0,1.0))*(1.0-smoothstep(.6,6.5,texture2D(uReflZ,ru).r*24.0)*.72)*mix(.32,1.0,smoothstep(.2,2.0,shore));
+   gl_FragColor.rgb=gl_FragColor.rgb*(1.0-R.a*k)+R.rgb*vec3(.72,.90,.92)*k;
+ }
 }
 `});
+// for a graphics chip that can't build the paint above: the colours alone
+const SEA_SIMPLE=`
+uniform float uSpan,uFogDensity,uFarSpan;uniform sampler2D uField,uFar;uniform vec3 uFog,uDeep,uMid,uShallow;varying vec2 vSea;varying float vDepth;
+void main(){vec2 uv=vSea/uSpan+.5;if(uv.x>0.0&&uv.y>0.0&&uv.x<1.0&&uv.y<1.0&&texture2D(uField,uv).b>.5)discard;
+ float far=texture2D(uFar,clamp(vSea/uFarSpan+.5,0.0,1.0)).r*12.0,fog=1.0-exp(-uFogDensity*uFogDensity*vDepth*vDepth);
+ gl_FragColor=vec4(mix(mix(mix(uShallow,uMid,smoothstep(.1,2.7,far)),uDeep,smoothstep(2.1,9.6,far)),uFog,clamp(fog,0.0,.94)),1.0);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}
+`;
 const ocean=new T.Mesh(new T.PlaneGeometry(6000,6000),waterMat);ocean.rotation.x=-Math.PI/2;ocean.position.y=-.21;scene.add(ocean);
 const skyCanvas=document.createElement('canvas');skyCanvas.width=8;skyCanvas.height=256;const skyCtx=skyCanvas.getContext('2d'),skyGrad=skyCtx.createLinearGradient(0,0,0,256);skyGrad.addColorStop(0,'#7c809d');skyGrad.addColorStop(.42,'#c18c91');skyGrad.addColorStop(.78,'#e8a779');skyGrad.addColorStop(1,'#e8bc8c');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,8,256);const sunsetSky=new T.CanvasTexture(skyCanvas);sunsetSky.colorSpace=T.SRGBColorSpace;
-function updateSeaField(){const sig=tiles.map(a=>a.u?'U':!a.h&&(a.o||a.f||a.r)?'O':a.b&&!a.gh?'F':a.h&&!a.f?'L':a.h?'F':['torii','pier','shrine','shrine_part'].includes(a.o)?'S':'.').join('');if(sig===seaSignature)return;seaSignature=sig;seaPixels.set(seaField(tiles));seaTexture.needsUpdate=true}
+function updateSeaField(){const sig=tiles.map(a=>a.u?'U':!a.h&&(a.o||a.f||a.r)?'O':a.b&&!a.gh?'F':a.h&&!a.f?'L':a.h?'F':['torii','pier','shrine','shrine_part'].includes(a.o)?'S':'.').join('');if(sig===seaSignature)return;seaSignature=sig;seaPixels.set(seaField(tiles));seaTexture.needsUpdate=true;seaVer++}
 function seaSettings(){seaU.uRich.value=seaRich?1:0;iconLabel($('seaFx'),'water',seaRich?'海面特效 · 開':'海面特效 · 關');$('seaFx').setAttribute('aria-pressed',String(seaRich));$('seaFx').classList.toggle('active',seaRich)}
-$('seaFx').onclick=()=>{seaRich=!seaRich;try{localStorage.setItem('moriniwa-sea-fx',seaRich?'on':'off')}catch(e){}seaSettings();closeMore();message(seaRich?'已開啟海浪、反光與浪花。':'已切換簡約海面模式。')};
-function seaLighting(){const dusk=timeOfDay==='sunset',night=timeOfDay==='night',u=seaU;u.uMode.value=dusk?1:night?2:0;u.uDeep.value.set(night?0x163f4b:dusk?0x575b74:0x397b85);u.uShallow.value.set(night?0x3e746b:dusk?0x9a9990:0x7fb8ad);if(primaryRealm){const p=realmPalette[primaryRealm];u.uShallow.value.lerp(new T.Color(p.surf),night?.22:dusk?.36:.83);u.uDeep.value.lerp(new T.Color(p.sea),night?.21:dusk?.31:.78)}u.uSky.value.set(night?0x536d81:dusk?0xc28b83:0x9fc5c5);u.uGlint.value.set(night?0xa2cbe1:dusk?0xffbd76:0xe3f1e0);u.uFoam.value.set(night?0x98c8c6:dusk?0xe7c4a3:0xe0eee2);if(primaryRealm==='cosmos'){u.uDeep.value.set(0x04061a);u.uShallow.value.set(dusk?0x2a2466:0x1a2668);u.uSky.value.set(dusk?0x3a2a5a:0x10163a);u.uGlint.value.set(0xcfe0ff);u.uFoam.value.set(0x8fa4ff)}if(kamiWorldSea.k>.002){const k=kamiWorldSea.k;u.uDeep.value.lerp(kamiWorldSea.a,.4*k);u.uShallow.value.lerp(kamiWorldSea.b,.42*k);u.uGlint.value.lerp(kamiWorldSea.b,.7*k);u.uFoam.value.lerp(kamiWorldSea.b,.4*k)}u.uFog.value.copy(scene.fog.color);u.uFogDensity.value=scene.fog.density;u.uLight.value.copy(sun.position).normalize();if(night)u.uLight.value.set(-.6,.65,.35).normalize()}
-function animateSea(t){seaU.uTime.value=t;viewCamera().getWorldDirection(seaU.uEye.value).negate();seaU.uDetail.value=clamp(8/Math.max(zoom,1),.18,1)}
+$('seaFx').onclick=()=>{seaRich=!seaRich;try{localStorage.setItem('moriniwa-sea-fx',seaRich?'on':'off')}catch(e){}seaSettings();closeMore();message(seaRich?'已開啟倒影、水底石頭與光斑。':'已切換簡約海面模式。')};
+// What the sea looks like by day, at dusk and at night: open water, the slope, the shallows, the sky on it, glints and foam; and on the bottom
+// the nets of light, moss, stone, sand and weed. SEA_SPACE is the sea among the stars.
+const SEA_KEYS=['uDeep','uMid','uShallow','uSky','uGlint','uFoam','uNet','uMoss','uRock','uSand','uWeed'],seaColors=L=>L.map(c=>new T.Color(c)),
+ SEA_LOOK=[[0x2a4966,0x33696e,0x3f8065,0x84e5d1,0xffffff,0xb4f0e6,0xd8f06a,0x7fa64d,0x325449,0x5b9a62,0x38624f],[0x3d4062,0x625472,0x976e6a,0xdc8c70,0xffc060,0xffd8b0,0xffba54,0x8f7b4f,0x4e4452,0xa87a64,0x5f5056],[0x1e3147,0x254a55,0x346962,0x506d88,0xc8ecff,0x8fcdd0,0x5ab882,0x467053,0x233c3f,0x3a695e,0x294b44]].map(seaColors),
+ SEA_SPACE=seaColors([0x04061a,0x0b1238,0x1a2668,0x10163a,0xcfe0ff,0x8fa4ff,0x6f8cff,0x39509a,0x0e1536,0x24337e,0x141c4a]),seaCa=new T.Color(),seaCb=new T.Color(),seaCc=new T.Color();
+var seaDusk=0;
+function seaPaint(a,b,k){const u=seaU,V=n=>u[n].value;SEA_KEYS.forEach((n,i)=>V(n).copy(SEA_LOOK[a][i]).lerp(SEA_LOOK[b][i],k));
+ if(primaryRealm==='cosmos'){SEA_KEYS.forEach((n,i)=>V(n).copy(SEA_SPACE[i]));if(a===1){V('uShallow').set(0x2a2466);V('uSky').set(0x3a2a5a)}}
+ else if(primaryRealm){const p=realmPalette[primaryRealm],w=a===0?1:a===2?.34:.5-.16*k,B=seaCb.set(p.surf).multiplyScalar(.68),A=seaCa.set(p.sea).multiplyScalar(.86),M=seaCc.copy(B).lerp(A,.5);V('uDeep').lerp(A,.72*w);V('uMid').lerp(M,.75*w);V('uShallow').lerp(B,.62*w);V('uSand').lerp(B,.55*w);V('uWeed').lerp(M,.6*w);V('uMoss').lerp(B,.32*w);V('uRock').lerp(A,.45*w);V('uNet').lerp(B,.3*w)}
+ if(kamiWorldSea.k>.002){const q=kamiWorldSea.k,{a:A,b:B}=kamiWorldSea;V('uDeep').lerp(A,.4*q);V('uMid').lerp(A,.2*q).lerp(B,.25*q);V('uShallow').lerp(B,.42*q);V('uSand').lerp(B,.3*q);V('uNet').lerp(B,.6*q);V('uGlint').lerp(B,.7*q);V('uFoam').lerp(B,.4*q)}}
+function seaLighting(){const dusk=timeOfDay==='sunset',night=timeOfDay==='night',u=seaU;u.uMode.value=dusk?1:night?2:0;if(dusk)seaPaint(1,2,seaDusk);else seaPaint(night?2:0,night?2:0,0);u.uFog.value.copy(scene.fog.color);u.uFogDensity.value=scene.fog.density;u.uLight.value.copy(sun.position).normalize();if(night)u.uLight.value.set(-.6,.65,.35).normalize()}
+function animateSea(t){const u=seaU.uBedIn;if(seaBedDone&&u.value<1)u.value=Math.min(1,u.value+Math.max(0,Math.min(.1,t-seaU.uTime.value))*.8);seaU.uTime.value=t;const key=seaVer+','+seaU.uIsleOn.value+','+seaU.uLinks.value;if(key!==seaFarKey){seaFarKey=key;seaFarMake()}
+ if(!seaBedDone&&!lateIsles&&$('load').hidden)seaBedWork(4);
+ if(postVer!==postSeen){postSeen=postVer;postAt=t+.4;postAgain=t+5}if(postAt&&t>postAt){postAt=0;seaRingsMake()}else if(postAgain&&!postAt&&t>postAgain){postAgain=0;seaRingsMake()}}
+// ---------- v371 海面：始 ----------
+// Green over the shallows, blue over the deep; stones and nets of light on the bottom; the island upside down on the surface; glints; rings of
+// ripples round whatever stands in the water; and behind every hull two lines of foam that lie where it has been.
+// How far it is to any shore (ours, the outer islands', the friends'), out to twelve steps, on one coarse map.
+var seaVer=0,seaFarKey='',seaSlots=[],isleSeaAt=[],postVer=0,postSeen=-1,postAt=0,postAgain=0;
+const SEA_FAR=12,seaFar={d:null,res:0,span:1,tex:null};
+function seaFarMake(){const at=[];tiles.forEach((a,i)=>{if(a.h>0&&!a.f&&!a.u&&!(a.b&&!a.gh))at.push([(i%N-10)*S,(Math.floor(i/N)-10)*S,S/2])});
+ if(seaU.uIsleOn.value)for(const [x,z] of isleSeaAt)at.push([x,z,S/2]);
+ if(seaU.uLinks.value)for(const C of seaSlots){const L=C.L,c=Math.cos(L.rot),n=Math.sin(L.rot),st=6,k=SEA_SPAN/SEA_RES*L.s;for(let z=st/2;z<SEA_RES;z+=st)for(let x=st/2;x<SEA_RES;x+=st)if(C.sea[(z*SEA_RES+x)*4]<20){const a=(x+.5-SEA_RES/2)*k,b=(z+.5-SEA_RES/2)*k;at.push([L.ox+a*c+b*n,L.oz-a*n+b*c,st/2*k])}}
+ let far=9;for(const q of at)far=Math.max(far,Math.abs(q[0]),Math.abs(q[1]));const span=(far+SEA_FAR+1)*2,res=Math.min(256,Math.max(96,Math.ceil(span/.45))),k=res/span,st=1/k,dg=st*Math.SQRT2,d=new Float32Array(res*res).fill(SEA_FAR),cell=v=>Math.round((v+span/2)*k-.5);
+ for(const [x,z,h] of at){const x0=Math.max(0,cell(x-h)),x1=Math.min(res-1,cell(x+h)),z0=Math.max(0,cell(z-h)),z1=Math.min(res-1,cell(z+h));for(let b=z0;b<=z1;b++)for(let a=x0;a<=x1;a++)d[b*res+a]=0}
+ for(let z=1;z<res;z++)for(let x=1;x<res-1;x++){const i=z*res+x;d[i]=Math.min(d[i],d[i-1]+st,d[i-res]+st,d[i-res-1]+dg,d[i-res+1]+dg)}
+ for(let z=res-2;z>=0;z--)for(let x=res-2;x>0;x--){const i=z*res+x;d[i]=Math.min(d[i],d[i+1]+st,d[i+res]+st,d[i+res+1]+dg,d[i+res-1]+dg)}
+ const o=new Uint8Array(res*res*4);for(let z=0;z<res;z++)for(let x=0;x<res;x++){let s=0,c=0;for(let b=Math.max(0,z-1);b<=Math.min(res-1,z+1);b++)for(let a=Math.max(0,x-1);a<=Math.min(res-1,x+1);a++){s+=d[b*res+a];c++}const i=(z*res+x)*4;o[i]=Math.round(255*Math.min(1,s/c/SEA_FAR));o[i+3]=255}
+ const F=seaFar;F.d=d;F.span=span;if(F.tex&&F.res===res)F.tex.image.data=o;else{F.tex?.dispose();F.tex=new T.DataTexture(o,res,res,T.RGBAFormat);F.tex.minFilter=F.tex.magFilter=T.LinearFilter}F.res=res;F.tex.needsUpdate=true;seaU.uFar.value=F.tex;seaU.uFarSpan.value=span}
+// Steps from a point to the nearest shore: exact beside our own island, roughly elsewhere.
+function seaOff(x,z){const u=Math.floor((x/SEA_SPAN+.5)*SEA_RES),v=Math.floor((z/SEA_SPAN+.5)*SEA_RES);if(u>=0&&v>=0&&u<SEA_RES&&v<SEA_RES){const q=seaPixels[(v*SEA_RES+u)*4]/255*SEA_MAX;if(q<1.4)return q}
+ const F=seaFar;if(!F.d)return SEA_FAR;const a=Math.round((x/F.span+.5)*F.res-.5),b=Math.round((z/F.span+.5)*F.res-.5);return a<0||b<0||a>=F.res||b>=F.res?SEA_FAR:F.d[b*F.res+a]}
+// The bottom, one square picture that repeats: light and shade, stones, nets of light, tone. It is painted a few rows at a time while the game runs.
+function* seaBedPaint(n){const D=new Uint8Array(n*n*4),H=new Float32Array(n*n),K=new Float32Array(n*n),wr=a=>a<0?a+n:a>=n?a-n:a,
+ grain=(m,k)=>{const L=new Float32Array(m*m);for(let j=0;j<m;j++)for(let i=0;i<m;i++)L[j*m+i]=landH(i,k,j);return (u,v)=>{const x=u*m,y=v*m,I=Math.floor(x),J=Math.floor(y),a=x-I,b=y-J,p=a*a*(3-2*a),q=b*b*(3-2*b),i0=(I%m+m)%m,i1=(i0+1)%m,j0=(J%m+m)%m*m,j1=(j0+m)%(m*m),A=L[j0+i0],C=L[j1+i0];return A+(L[j0+i1]-A)*p+(C-A)*q+(A-L[j0+i1]-C+L[j1+i1])*p*q}},
+ stones=(m,s,keep,r0,r1,tall)=>{const L=[];for(let j=0;j<m;j++)for(let i=0;i<m;i++){const h=k=>landH(i,s+k,j);if(h(0)>keep)continue;const a=h(1)*3.14159,r=r0+(r1-r0)*h(2);L.push({x:(i+.5+(h(4)-.5)*.7)/m,y:(j+.5+(h(5)-.5)*.7)/m,c:Math.cos(a),s:Math.sin(a),rx:r/m,ry:r*(.62+.38*h(3))/m,t:tall*(.75+.5*h(6)),id:h(7)})}return L};
+ const edge=grain(15,91),knob=grain(44,92),grit=grain(118,90);let work=0;
+ for(const q of [...stones(6,31,.78,.27,.44,1),...stones(11,51,.55,.24,.42,.7),...stones(21,71,.42,.2,.4,.4)]){const R=Math.max(q.rx,q.ry)*1.1,y0=Math.floor((q.y-R)*n),y1=Math.ceil((q.y+R)*n),x0=Math.floor((q.x-R)*n),x1=Math.ceil((q.x+R)*n);
+  for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){const dx=X/n-q.x,dy=Y/n-q.y,u=Math.abs(dx*q.c+dy*q.s)/q.rx,v=Math.abs(dy*q.c-dx*q.s)/q.ry;if(u>1.1||v>1.1)continue;const d=(Math.pow(u,2.5)+Math.pow(v,2.5))/Math.pow(.90+.18*edge(X/n,Y/n),2.5);if(d>=1)continue;const h=q.t*Math.pow(1-d,.40)*(.80+.30*knob(X/n,Y/n)+.10*grit(X/n,Y/n)),i=wr(Y)*n+wr(X);if(h>H[i]){H[i]=h;K[i]=q.id}}
+  if((work+=(x1-x0)*(y1-y0))>5000){work=0;yield}}
+ // the shade a stone throws on the ground beside it
+ const r=Math.round(n/56),t1=new Float32Array(n*n),soft=new Float32Array(n*n);for(let y=0;y<n;y++){let s=0;for(let x=-r;x<=r;x++)s+=H[y*n+wr(x)];for(let x=0;x<n;x++){t1[y*n+x]=s/(2*r+1);s+=H[y*n+wr(x+r+1)]-H[y*n+wr(x-r)]}}yield;
+ for(let x=0;x<n;x++){let s=0;for(let y=-r;y<=r;y++)s+=t1[wr(y)*n+x];for(let y=0;y<n;y++){soft[y*n+x]=s/(2*r+1);s+=t1[wr(y+r+1)*n+x]-t1[wr(y-r)*n+x]}}yield;
+ const M=7,cx=[],cy=[],b1=grain(6,95),b2=grain(6,96),g52=grain(52,93),g36=grain(36,94),g18=grain(18,97),g60=grain(60,98),kx=n/34,sy=Math.round(r*.6),sx=Math.round(r*.8);for(let j=0;j<M;j++)for(let i=0;i<M;i++){cx.push(landH(i,111,j));cy.push(landH(i,112,j))}
+ for(let y=0;y<n;y++){for(let x=0;x<n;x++){const i=y*n+x,h=H[i],o=i*4,u=x/n,v=y/n;let lit;
+   if(h>.015){const gx=(H[y*n+wr(x+2)]-H[y*n+wr(x-2)])*kx,gy=(H[wr(y+2)*n+x]-H[wr(y-2)*n+x])*kx;lit=(.80+gx*.17-gy*.14)/Math.sqrt(1+(gx*gx+gy*gy)*.11)}else lit=1-Math.min(.62,soft[wr(y-sy)*n+wr(x-sx)]*1.9);
+   const X=(u+(b1(u,v)-.5)*.13)*M,Y=(v+(b2(u+.5,v+.333)-.5)*.13)*M,ci=Math.floor(X),cj=Math.floor(Y);let d1=9,d2=9;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const p=(ci+a+M)%M+(cj+b+M)%M*M,ex=ci+a+cx[p]-X,ey=cj+b+cy[p]-Y,d=ex*ex+ey*ey;if(d<d1){d2=d1;d1=d}else if(d<d2)d2=d}
+   const e=Math.sqrt(d2)-Math.sqrt(d1),net=(e<.34?Math.pow(1-e/.34,2.6):0)+(e<.09?.55*Math.pow(1-e/.09,1.5):0);
+   D[o]=Math.max(0,Math.min(255,lit*(.9+.2*g52(u,v))*200));D[o+1]=Math.min(255,h*215);D[o+2]=Math.min(255,net*175);D[o+3]=255*(h>.015?.12+.36*K[i]+.52*(g36(u,v)*.6+g60(u,v)*.4):g18(u,v)*.6+g60(u,v)*.4)}
+  if(y%12===11)yield}
+ return D}
+var seaBedJob=null,seaBedDone=false;
+function seaBedWork(ms){if(!seaBedJob)seaBedJob=seaBedPaint(512);const t=performance.now();do{const r=seaBedJob.next();if(!r.done)continue;seaBedDone=true;seaBedJob=null;const x=new T.DataTexture(r.value,512,512,T.RGBAFormat);x.wrapS=x.wrapT=T.RepeatWrapping;x.magFilter=T.LinearFilter;x.minFilter=T.LinearMipmapLinearFilter;x.generateMipmaps=true;x.needsUpdate=true;seaU.uBed.value=x;return}while(performance.now()-t<ms)}
+// Glints: small level stars, always a few points wide, each for a moment at a place of its own.
+const seaGlints=(()=>{const n=460,P=new Float32Array(n*3);for(let i=0;i<n;i++)for(let k=0;k<3;k++)P[i*3+k]=landH(i,201+k,k+1);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));
+ const m=new T.ShaderMaterial({uniforms:{uTime:seaU.uTime,uMode:seaU.uMode,uGlint:seaU.uGlint,uLandTex:seaU.uLandTex,uCloudShade:seaU.uCloudShade,uSunsetStrength:seaU.uSunsetStrength,uSunsetAnchor:seaU.uSunsetAnchor,uLight:seaU.uLight,uAt:{value:new T.Vector2()},uD:{value:32},uSize:{value:1}},transparent:true,depthWrite:false,vertexShader:`
+uniform float uTime,uD,uSize,uMode,uSunsetStrength,uCloudShade;uniform vec2 uAt,uSunsetAnchor;uniform vec3 uLight;uniform sampler2D uLandTex;varying float vA,vW;
+void main(){float a=uTime*(.13+.17*position.z)+position.z*37.0,k=floor(a),f=a-k;vec2 h=fract(position.xy+mod(k,512.0)*vec2(.61803,.75488)),w=h*uD;w+=uD*floor((uAt-w)/uD+.5);
+ float on=smoothstep(.34,.52,textureLod(uLandTex,w*.037+vec2(uTime*.0032,uTime*.0021),0.0).r*.55+textureLod(uLandTex,w*.013,0.0).g*.45);
+ if(uMode>.5){vec2 d=normalize(uLight.xz+vec2(.0001)),r=w-uSunsetAnchor*(uMode<1.5?1.0:0.0);float c=dot(r,vec2(-d.y,d.x)),l=dot(r,d),b=exp(-pow(c/(3.4+.16*abs(l)),2.0)-pow((l-3.0)/26.0,2.0));on*=mix(.30,1.5,b)*(uMode<1.5?.45+.55*uSunsetStrength:.8);}
+ vA=on*smoothstep(0.0,.22,f)*(1.0-smoothstep(.5,1.0,f))*(.62+.38*sin(uTime*(3.0+4.0*h.x)+position.z*50.0))*(1.0-uCloudShade*.8);vW=step(.86,fract(position.z*91.7));
+ gl_Position=projectionMatrix*viewMatrix*vec4(w.x,-.2,w.y,1.0);gl_PointSize=uSize*(6.5+10.0*pow(fract(position.z*13.31),2.2));if(vA<.02)gl_Position=vec4(2.0,2.0,2.0,1.0);}
+`,fragmentShader:`
+uniform vec3 uGlint;varying float vA,vW;
+void main(){vec2 c=abs(gl_PointCoord*2.0-1.0);float bar=(1.0-c.x)*smoothstep(.20,.05,c.y/(1.001-c.x*.72)),spike=max(0.0,1.0-c.y*2.4)*smoothstep(.20,.04,c.x),core=smoothstep(.26,.08,length(c*vec2(.8,1.0)));
+ float a=clamp(max(max(bar*1.35,spike),core),0.0,1.0)*vA;if(a<.02)discard;gl_FragColor=vec4(mix(uGlint*1.4,uGlint*vec3(1.4,1.15,.6),vW),a);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`});
+ const o=new T.Points(g,m);o.frustumCulled=false;o.renderOrder=1;scene.add(o);return o})();
+// Rings: whatever reaches through the surface and is no wider than a rock gets its circles. All of them are one draw.
+const seaRings=(()=>{const m=new T.ShaderMaterial({uniforms:{uTime:seaU.uTime,uMode:seaU.uMode,uFoam:seaU.uFoam,uLandTex:seaU.uLandTex,uPx:seaU.uPx},transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,vertexShader:`attribute vec4 aQ;varying vec4 vQ;varying vec2 vP;void main(){vQ=aQ;vP=position.xz;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.0);}`,fragmentShader:`
+uniform float uTime,uMode,uPx;uniform vec3 uFoam;uniform sampler2D uLandTex;varying vec4 vQ;varying vec2 vP;
+void main(){float ph=fract(vQ.w)*6.283,R=floor(vQ.w)*.01;vec4 n=texture2D(uLandTex,vP*.31+vec2(uTime*.012,-uTime*.009));float d=length(vQ.xy)-vQ.z+(n.g-.5)*.05;
+ float line=pow(.5+.5*sin((d*52.0-uTime*3.1+ph)+(n.r-.5)*2.4),mix(11.0,3.5,smoothstep(.004,.030,uPx))),near=1.0-smoothstep(.008,.018+uPx*1.1,abs(d-.012));
+ float a=max(near*.8,line*(1.0-smoothstep(.04,R*.92,d))*smoothstep(-.01,.03,d)*(.35+.65*smoothstep(.35,.6,n.b*.5+n.a*.5)))*(uMode==2.0?.42:uMode==1.0?.6:.72)*(1.0-smoothstep(.05,.11,uPx));if(a<.012)discard;gl_FragColor=vec4(uFoam,a);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`});const o=new T.Mesh(new T.BufferGeometry(),m);o.frustumCulled=false;o.renderOrder=1;o.visible=false;scene.add(o);return o})();
+const postM=new T.Matrix4();
+function seaPosts(){const Y=ocean.position.y,L=[],look=(g,A,n,M)=>{if(!g?.attributes.position)return;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox,cx=(b.min.x+b.max.x)/2,cy=(b.min.y+b.max.y)/2,cz=(b.min.z+b.max.z)/2,hx=(b.max.x-b.min.x)/2,hy=(b.max.y-b.min.y)/2,hz=(b.max.z-b.min.z)/2,R=Math.hypot(hx,hy,hz)+Math.hypot(cx,cy,cz),W=M.elements,flat=W[0]===1&&W[5]===1&&W[10]===1&&!W[12]&&!W[13]&&!W[14];
+   for(let k=0;k<n*16;k+=16){if(flat){const s=Math.max(Math.abs(A[k])+Math.abs(A[k+1])+Math.abs(A[k+2]),Math.abs(A[k+4])+Math.abs(A[k+5])+Math.abs(A[k+6]),Math.abs(A[k+8])+Math.abs(A[k+9])+Math.abs(A[k+10]));if(Math.abs(A[k+13]-Y)>R*s)continue}
+    postM.fromArray(A,k);if(!flat)postM.premultiply(M);const e=postM.elements,y=e[1]*cx+e[5]*cy+e[9]*cz+e[13],ey=Math.abs(e[1])*hx+Math.abs(e[5])*hy+Math.abs(e[9])*hz;if(y-ey>Y+.004||y+ey<Y+.05)continue;const ex=Math.abs(e[0])*hx+Math.abs(e[4])*hy+Math.abs(e[8])*hz,ez=Math.abs(e[2])*hx+Math.abs(e[6])*hy+Math.abs(e[10])*hz;if(ex>.75||ez>.75||ex<.012||ez<.012)continue;
+    const x=e[0]*cx+e[4]*cy+e[8]*cz+e[12],z=e[2]*cx+e[6]*cy+e[10]*cz+e[14];if(seaOff(x,z)<.09)continue;const p=L.find(p=>Math.abs(p[0]-x)<.1&&Math.abs(p[1]-z)<.1);if(p){p[2]=Math.max(p[2],ex);p[3]=Math.max(p[3],ez)}else if(L.length<900)L.push([x,z,ex,ez])}};
+ for(const root of [world,linkWorld])if(root?.visible)root.traverse(m=>{if(!m.isInstancedMesh||m.material===kitPaint)return;m.updateWorldMatrix(true,false);look(m.geometry,m.instanceMatrix.array,m.instanceMatrix.count,m.matrixWorld)});
+ // carved pieces come and go with the view; their full list is kept apart
+ for(const c of carveInst){let o=c.host;while(o&&o!==scene)o=o.visible?o.parent:null;if(!o||!G[c.id]||G[c.id].userData.hold)continue;c.host.updateWorldMatrix(true,false);look(G[c.id],c.mat,c.n,c.host.matrixWorld)}
+ // where stones lie close together one ring does for several
+ const K=[];for(const q of L.sort((a,b)=>a[2]+a[3]-b[2]-b[3]))if(!K.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<.12+(q[2]+q[3])*1.6))K.push(q);
+ return K.sort((a,b)=>a[0]*a[0]+a[1]*a[1]-b[0]*b[0]-b[1]*b[1]).slice(0,320)}
+function seaRingsMake(){const L=seaPosts(),n=L.length,P=new Float32Array(n*12),Q=new Float32Array(n*16),I=new Uint16Array(n*6);L.forEach(([x,z,hx,hz],i)=>{const R=.40+Math.min(.18,(hx+hz)*.25);for(let k=0;k<4;k++){const u=(k&1?1:-1)*(hx+R),v=(k&2?1:-1)*(hz+R);P.set([x+u,-.2,z+v],(i*4+k)*3);Q.set([u,v,Math.min(hx,hz)*.92,landH(i,7,7)*.99+Math.floor(R*100)],(i*4+k)*4)}I.set([0,2,1,1,2,3].map(q=>q+i*4),i*6)});
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('aQ',new T.BufferAttribute(Q,4));g.setIndex(new T.BufferAttribute(I,1));seaRings.geometry.dispose();seaRings.geometry=g;seaRings.visible=n>0&&!seaRings.userData.lost;return n}
+// Wakes. The hull leaves marks where it goes; the two lines spread away from those marks, so they bend when it turns and thin out behind it.
+const wakeLive=new Set(),WAKE_V=4200,WAKE_LIFE=5.5;var wakeMesh=null;
+function wakeMake(){const g=new T.BufferGeometry();for(const [k,n] of [['position',3],['aW',4]]){const a=new T.BufferAttribute(new Float32Array(WAKE_V*n),n);a.setUsage(T.DynamicDrawUsage);g.setAttribute(k,a)}g.setIndex(new T.BufferAttribute(new Uint16Array(WAKE_V*3),1).setUsage(T.DynamicDrawUsage));
+ const m=new T.ShaderMaterial({uniforms:{uMode:seaU.uMode,uFoam:seaU.uFoam,uLandTex:seaU.uLandTex},transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,vertexShader:`attribute vec4 aW;varying vec4 vW;varying vec2 vP;void main(){vW=aW;vP=position.xz;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.0);}`,fragmentShader:`
+uniform float uMode;uniform vec3 uFoam;uniform sampler2D uLandTex;varying vec4 vW;varying vec2 vP;
+void main(){float old=vW.y,n=texture2D(uLandTex,vP*.52).g*.55+texture2D(uLandTex,vP.yx*1.35+.3).g*.45,b=(1.0-abs(vW.x))*(.62+2.5*(n-.5)),a;
+ if(vW.w>.5)a=smoothstep(.10+.5*old,.42+.5*old,b)*.62;
+ else{float cut=mix(.06,.60,old);a=smoothstep(cut,cut+.20,b)*(.72+.28*smoothstep(.45,.8,b))+.22*(1.0-abs(vW.x))*(1.0-old);}
+ a*=vW.z*(uMode==2.0?.55:uMode==1.0?.74:.95);if(a<.012)discard;gl_FragColor=vec4(uFoam,a);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`});wakeMesh=new T.Mesh(g,m);wakeMesh.frustumCulled=false;wakeMesh.renderOrder=2;wakeMesh.visible=false;scene.add(wakeMesh)}
+function wakeTick(t){if(!wakeLive.size){if(wakeMesh)wakeMesh.visible=false;return}if(!wakeMesh)wakeMake();const G=wakeMesh.geometry,P=G.attributes.position,W=G.attributes.aW,p=P.array,a=W.array,I=G.index.array;let nv=0,ni=0;
+ for(const m of wakeLive){const q=m.userData,R=q.tr,life=WAKE_LIFE*Math.min(1,q.l/2);while(R.length&&(t-R[0].t>life||R[0].t>t))R.shift();let up=m.visible&&q.k>.03;if(up){let o=m;while(o.parent){if(!o.parent.visible)break;o=o.parent}up=o===scene}let head=null;
+  if(up){m.updateWorldMatrix(true,false);const e=m.matrixWorld.elements,s=Math.hypot(e[8],e[10])||1,x=e[12],z=e[14];let L=R[R.length-1],d=L?Math.hypot(x-L.x,z-L.z):0;if(d>2){R.length=0;L=null;d=0}head={x,z,nx:e[10]/s,nz:-e[8]/s,k:q.k,s,t,d:L?L.d+d:0};if(!L||d>.085*s)R.push(head)}
+  else if(!R.length){wakeLive.delete(m);continue}
+  const L=head&&R[R.length-1]!==head?[...R,head]:R,n=L.length;if(n<2||nv+n*6>WAKE_V)continue;const D=L[n-1].d;
+  for(let b=0;b<3;b++){const v0=nv,mid=b===1;for(let i=0;i<n;i++){const o=L[i],s=o.s,old=Math.min(1,(t-o.t)/(mid?life*.31:life)),run=D-o.d,off=(b-1)*s*(q.w*.30+.26*run+.035*(t-o.t)),half=mid?s*q.w*(.26+.10*old):s*(.030+.085*Math.min(1,run*.55)+.05*old),k=o.k*Math.pow(1-old,1.15)*(mid?1:.35+.65*Math.min(1,run/(.25*s)));
+    for(let c=-1;c<2;c+=2){const w=off+c*half;p[nv*3]=o.x+o.nx*w;p[nv*3+1]=-.196;p[nv*3+2]=o.z+o.nz*w;a[nv*4]=c;a[nv*4+1]=old;a[nv*4+2]=k;a[nv*4+3]=mid?1:0;nv++}}
+   for(let i=0;i<n-1;i++){const k=v0+i*2;I[ni++]=k;I[ni++]=k+1;I[ni++]=k+2;I[ni++]=k+1;I[ni++]=k+3;I[ni++]=k+2}}}
+ wakeMesh.visible=ni>0&&!wakeMesh.userData.lost;G.setDrawRange(0,ni);if(ni){for(const [A,n] of [[P,nv*3],[W,nv*4],[G.index,ni]]){A.clearUpdateRanges();A.addUpdateRange(0,n);A.needsUpdate=true}}}
+// The island upside down: the scene once more from below the surface, at half size, every second picture (less often on a phone that has
+// trouble keeping up, not at all in power saving). What can't be seen there from the water stays out of it.
+const seaMir={rt:null,oc:new T.OrthographicCamera(),pc:new T.PerspectiveCamera(),x:new T.Vector3(),y:new T.Vector3(),z:new T.Vector3(),n:0,ok:false,off:false,now:false,lamp:new WeakMap()};
+function seaMirEvery(){if(!seaRich||powerSave||seaMir.off||resting||lastEnd.n>1||zoom>34&&!sunsetViewActive)return 0;const d=perfMax()-perfRatio;return d<.05?2:perfRatio<=.81?0:d<.25?3:5}
+function seaMirLamp(o){const q=seaMir.lamp.get(o),n=o.children.length;if(q&&q.n===n&&q.t>performance.now())return q.on;let on=false;o.traverse(m=>{if(m.isLight)on=true});seaMir.lamp.set(o,{n,on,t:performance.now()+3000});return on}
+function seaMirror(force){const M=seaMir,every=seaMirEvery();if(!every)return M.ok=false;const s=renderer.domElement,w=Math.max(2,Math.ceil(s.width/2)),h=Math.max(2,Math.ceil(s.height/2));
+ if(!M.rt||M.rt.width!==w||M.rt.height!==h){M.rt?.dispose();M.rt=new T.WebGLRenderTarget(w,h,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false,stencilBuffer:false,colorSpace:T.SRGBColorSpace,internalFormat:'RGBA8'});M.rt.depthTexture=new T.DepthTexture(w,h);
+  // three.js then uses the very programs of the screen, tone and all; otherwise every paint would have to be built a second time
+  M.rt.isXRRenderTarget=true;M.ok=false}
+ if(M.ok&&!force&&++M.n%every)return true;
+ const cam=viewCamera(),per=!!cam.isPerspectiveCamera,v=per?M.pc:M.oc,Y=ocean.position.y;cam.updateMatrixWorld();const e=cam.matrixWorld.elements;v.matrixAutoUpdate=v.matrixWorldAutoUpdate=false;v.matrixWorld.makeBasis(M.x.set(-e[0],e[1],-e[2]),M.y.set(e[4],-e[5],e[6]),M.z.set(e[8],-e[9],e[10])).setPosition(e[12],2*Y-e[13],e[14]);v.matrixWorldInverse.copy(v.matrixWorld).invert();v.projectionMatrix.copy(cam.projectionMatrix);v.near=cam.near;v.far=cam.far;
+ // the near side of the picture lies on the water, so nothing below it is drawn; by an upright plane the depth is then simply the height
+ const P=v.projectionMatrix.elements,V=v.matrixWorldInverse.elements,lift=Y+.03,a=V[4],b=V[5],c=V[6],d=-(a*(a*lift+V[12])+b*(b*lift+V[13])+c*(c*lift+V[14]));
+ if(per){const qx=(Math.sign(a)+P[8])/P[0],qy=(Math.sign(b)+P[9])/P[5],k=2/(a*qx+b*qy-c+d*(1+P[10])/P[14]);P[2]=a*k;P[6]=b*k;P[10]=c*k+1;P[14]=d*k}else{const k=2/24;P[2]=a*k;P[6]=b*k;P[10]=c*k;P[14]=d*k-1}
+ v.projectionMatrixInverse.copy(v.projectionMatrix).invert();
+ const away=[],bg=scene.background,al=renderer.getClearAlpha(),see=SEE_U.value.w,F=T.Frustum.prototype,spr=F.intersectsSprite,ghost=walkGhost;
+ for(const o of scene.children)if(o.visible&&o!==world&&o!==linkWorld&&!o.isLight&&(!o.isGroup||!o.children.length||(!o.position.x&&!o.position.z||seaOff(o.position.x,o.position.z)<.06)&&!seaMirLamp(o))){o.visible=false;away.push(o)}
+ try{F.intersectsSprite=()=>false;if(ghost)ghost.visible=false;SEE_U.value.w=0;scene.background=null;renderer.setClearAlpha(0);renderer.setRenderTarget(M.rt);renderer.render(scene,v);M.ok=true;M.now=true}catch(x){M.off=true;M.ok=false;console.error('mirror',x)}
+ finally{renderer.setRenderTarget(null);renderer.setClearAlpha(al);scene.background=bg;SEE_U.value.w=see;F.intersectsSprite=spr;if(ghost)ghost.visible=true;for(const o of away)o.visible=true}
+ seaU.uRefl.value=M.rt.texture;seaU.uReflZ.value=M.rt.depthTexture;seaU.uReflM.value.multiplyMatrices(v.projectionMatrix,v.matrixWorldInverse);return M.ok}
+// How the eye stands to the water: which way is level and which way is up on it, and how wide one dot of the screen is there.
+function seaView(c=viewCamera()){const per=!!c.isPerspectiveCamera;c.updateMatrixWorld();c.getWorldDirection(seaU.uEye.value).negate();const e=c.matrixWorld.elements,l=Math.hypot(e[0],e[2])||1,k=Math.hypot(e[8],e[10])||1,h=Math.max(1,renderer.domElement.height),u=seaGlints.material.uniforms;seaU.uAcross.value.set(e[0]/l,e[2]/l,-e[8]/k,-e[10]/k);seaU.uPer.value=per?1:0;seaU.uPx.value=per?2*Math.tan(c.fov*Math.PI/360)/h:(c.top-c.bottom)/c.zoom/h;
+ u.uD.value=Math.pow(2,Math.ceil(Math.log2(per?46:Math.max(2,zoom*3.5))));u.uAt.value.set(per?seaU.uSunsetAnchor.value.x:pan.x,per?seaU.uSunsetAnchor.value.y:pan.z);u.uSize.value=renderer.getPixelRatio();seaGlints.visible=seaRich&&ocean.visible&&!seaGlints.userData.lost}
+// One picture of the game: the mirror first, then everything. Pictures taken in other ways (the map, the backpack) have no mirror.
+function drawView(force){seaView();try{wakeTick(seaU.uTime.value)}catch(e){wakeLive.clear()}const m=seaU.uMode.value;seaMir.now=false;seaU.uReflK.value=ocean.visible&&seaMirror(force)?(m===2?.44:m===1?.48:.52)*(1-.55*seaU.uWeatherRain.value)*(1-.35*seaU.uStorm.value):0;
+ // right after the mirror everything already knows where it stands
+ try{if(seaMir.now)scene.matrixWorldAutoUpdate=false;renderer.render(scene,viewCamera())}finally{scene.matrixWorldAutoUpdate=true;seaU.uReflK.value=0}}
+// ---------- v371 海面：終 ----------
 // Terrain-aware cascades: continuous curved sheets, animated surface foam and shared splash instances.
 let fallRich=true;try{fallRich=localStorage.getItem('moriniwa-waterfall-fx')!=='off'}catch(e){}
 let fallSplash=null,fallMist=null,fallSamples=[],fallMistSamples=[];
@@ -15415,7 +15571,7 @@ for(const c of bathCells.values())renderOnsenApproach(c,tiles,bathGraph);
 for(const m of landBuild(landCells,1,0,0,1))world.add(m)}
 // Plain colours ride on the instances, so a shape is one draw however many colours it has; the shrine island and each island
 // around it are kept apart so those out of view are skipped. Glowing parts and plants that sway keep their own meshes.
-function flushWorld(){glassFlush(world);const merged=new Map(),color=new T.Color(),part=(m)=>{const x=m.elements[12],z=m.elements[14],ax=Math.abs(x),az=Math.abs(z);return Math.max(ax,az)<10.5*S?0:ax>az?x>0?1:2:z>0?3:4};
+function flushWorld(){postVer++;glassFlush(world);const merged=new Map(),color=new T.Color(),part=(m)=>{const x=m.elements[12],z=m.elements[14],ax=Math.abs(x),az=Math.abs(z);return Math.max(ax,az)<10.5*S?0:ax>az?x>0?1:2:z>0?3:4};
  for(const [k,b] of batch){if(!b.data.length)continue;const plant=plantBatches.has(b),plain=!plant&&(b.colors||k.endsWith('|0'));
   if(!plain){const inst=new T.InstancedMesh(G[b.g],b.m,b.data.length);b.data.forEach((m,i)=>inst.setMatrixAt(i,m));if(b.colors)b.colors.forEach((c,i)=>inst.setColorAt(i,color.set(c)));if(plant){b.mesh=inst;inst.instanceMatrix.setUsage(T.DynamicDrawUsage);inst.computeBoundingSphere();inst.boundingSphere.radius+=1}inst.instanceMatrix.needsUpdate=true;world.add(inst);continue}
   const c=b.colors?null:+k.split('|')[1];for(let i=0;i<b.data.length;i++){const m=b.data[i],key=b.g+'|'+part(m);let M=merged.get(key);if(!M)merged.set(key,M={g:b.g,mats:[],cols:[]});M.mats.push(m);M.cols.push(c??b.colors[i])}}
@@ -15747,7 +15903,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());cv.addEventListener('po
 cv.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)){if(e.pointerType==='mouse'&&tool!=='view'){const c=cell(e);hover.visible=!!c&&!c.isle2;if(c&&!c.isle2)hover.position.set((c.x-10)*S,get(c.x,c.z).h?get(c.x,c.z).h*.56+.047:-.16,(c.z-10)*S)}return}const p=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1&&petRub(e)){if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>9)moved=true;return}if(walkHold&&pointers.size===1&&walkHold.id===e.pointerId){walkHold.x=e.clientX;walkHold.y=e.clientY;if(Math.hypot(e.clientX-walkHold.x0,e.clientY-walkHold.y0)>12)walkHold.far=true;return}if(pointers.size>=2){if(walkHold)walkHoldEnd();const a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),mx=(a[0].x+a[1].x)/2,my=(a[0].y+a[1].y)/2;if(panMid&&!sunsetViewActive)panBy(mx-panMid.x,my-panMid.y);panMid={x:mx,y:my};if(pinch>0){const ratio=pinch/Math.max(1,d);if(sunsetViewActive){sunsetOrbit.distanceScale=clamp(sunsetOrbit.distanceScale*ratio,.65,1.8);updateSunsetLens()}else{walkZoom=0;zoom=clamp(zoom*ratio,zoomMin(),zoomMax());updateCamera()}}pinch=d;return}if(start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>(e.pointerType==='touch'?9:6))moved=true;if(moved&&(e.shiftKey||e.buttons===2)&&!sunsetViewActive){hover.visible=false;panBy(e.clientX-p.x,e.clientY-p.y);return}if(moved){hover.visible=false;if(sunsetViewActive){sunsetOrbit.yaw-=(e.clientX-p.x)*.0024;sunsetOrbit.pitch+=(e.clientY-p.y)*.0015;updateSunsetLens()}else{az-=(e.clientX-p.x)*.008;el=clamp(el+(e.clientY-p.y)*.005,.27,1.28);updateCamera()}}});
 function end(e){if(!pointers.has(e.pointerId))return;clearTimeout(pressTimer);{const P=petNow();if(P?.finger?.id===e.pointerId){P.finger=null;if(!moved&&e.type==='pointerup'){pressFired=true;petPress()}}}if(walkHold?.id===e.pointerId){const H=walkHold;walkHoldEnd();if(e.type==='pointerup'&&!H.far&&performance.now()-H.t0<240){walkStop(walkW);tapGuard=performance.now()+500;edit(cell(e))}}if(e.type==='pointerup'&&pointers.size===1&&!moved&&!pressFired){tapGuard=performance.now()+500;edit(cell(e))}pointers.delete(e.pointerId);if(pointers.size<2)panMid=null;if(pointers.size===0){start=null;pinch=0;if(panned){panned=false;islandSync()}}}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('lostpointercapture',end);cv.addEventListener('pointerleave',()=>hover.visible=false);cv.addEventListener('wheel',e=>{e.preventDefault();if(sunsetViewActive){sunsetOrbit.distanceScale=clamp(sunsetOrbit.distanceScale*Math.exp(e.deltaY*.001),.65,1.8);updateSunsetLens()}else{walkZoom=0;zoom=clamp(zoom*Math.exp(e.deltaY*.001),zoomMin(),zoomMax());updateCamera()}},{passive:false});
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
-$('shot').onclick=()=>{renderer.render(scene,viewCamera());cv.toBlob(b=>{if(b)download(b,'moriniwa-'+Date.now()+'.png')},'image/png')};
+$('shot').onclick=()=>{drawView(true);cv.toBlob(b=>{if(b)download(b,'moriniwa-'+Date.now()+'.png')},'image/png')};
 let recorder=null,chunks=[],recordStream=null;const rec=$('record');if(!window.MediaRecorder||!cv.captureStream){rec.disabled=true;rec.title='此瀏覽器不支援錄影'}else rec.onclick=()=>{if(recorder?.state==='recording'){recorder.stop();return}try{recordStream=cv.captureStream(24);const type=['video/mp4','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));recorder=type?new MediaRecorder(recordStream,{mimeType:type}):new MediaRecorder(recordStream);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const m=recorder.mimeType||type||'video/webm';download(new Blob(chunks,{type:m}),'moriniwa-'+Date.now()+(m.includes('mp4')?'.mp4':'.webm'));recordStream.getTracks().forEach(t=>t.stop());rec.classList.remove('active');iconLabel(rec,'video','錄影');message('已匯出島嶼錄影。')};recorder.start(1000);rec.classList.add('active');iconLabel(rec,'stop','停止錄影');message('錄影中，可繼續建造與旋轉島嶼。')}catch(e){recordStream?.getTracks().forEach(t=>t.stop());message('此裝置無法開始錄影，可使用截圖。')}};
 
 // Original fictional shrine manifestations, tied to the actual enshrined kami.
@@ -18148,7 +18304,9 @@ function sharkSea(x,z,r=.5){
 }
 function sharkAdd(kind,mode,data){const m=buildShark(kind);m.root.visible=false;scene.add(m.root);const sh={kind,m,mode,age:0,ripple:0,...data};sharks.push(sh);return sh}
 function sharkDrop(sh){const i=sharks.indexOf(sh);if(i>=0)sharks.splice(i,1);scene.remove(sh.m.root);sh.m.dispose();if(sh.ghost){scene.remove(sh.ghost);sh.ghost=null}}
-function sharkRipple(x,z,r=1.1,life=1.2){try{isleAssets();const w=new T.Mesh(ISLE_RING,isleMats.wave.clone());w.rotation.x=Math.PI/2;w.position.set(x,MARINE_Y+.02,z);world.add(w);isleWaves.push({mesh:w,age:0,life,r})}catch(e){}}
+let rippleGeo=null,rippleMap=null;
+function rippleStuff(){rippleGeo=new T.PlaneGeometry(.76,.76).rotateX(-Math.PI/2);const c=document.createElement('canvas');c.width=c.height=192;const g=c.getContext('2d');for(const [r,w,a] of [[.9,3.2,.95],[.72,2.6,.6],[.55,2.2,.34],[.4,1.8,.18]])for(let i=0;i<90;i++){const k=.45+.55*landN(i*.21+r*37,r*9,5);g.strokeStyle='rgba(255,255,255,'+a*Math.min(1,k*1.25)+')';g.lineWidth=w*(.6+.6*k);g.beginPath();g.arc(96,96,96*r*(.985+.03*landN(i*.16,r*21,6)),i/90*6.2832,(i+1.35)/90*6.2832);g.stroke()}rippleMap=new T.CanvasTexture(c);rippleMap.colorSpace=T.SRGBColorSpace}
+function sharkRipple(x,z,r=1.1,life=1.2){try{if(!rippleGeo)rippleStuff();const w=new T.Mesh(rippleGeo,new T.MeshBasicMaterial({map:rippleMap,color:seaU.uFoam.value,transparent:true,opacity:.75,depthWrite:false}));w.rotation.y=Math.random()*6.28;w.renderOrder=2;w.position.set(x,MARINE_Y+.02,z);world.add(w);isleWaves.push({mesh:w,age:0,life,r})}catch(e){}}
 function sharkSighted(kind,text){sharkLog[kind]++;try{localStorage.setItem('moriniwa-shark-sightings',JSON.stringify(sharkLog))}catch(e){}if(text&&!sharkTold.has(kind+text)){sharkTold.add(kind+text);message(text)}}
 // A straight pass through open water, somewhere around the islands.
 function sharkPatrol(kind=Math.random()<.35?'megalodon':'goblin'){
@@ -18400,7 +18558,7 @@ const skyBeams=[],beamSide=new T.Vector2(),skyColor=new T.Color(),skyPalette={
  top:[new T.Color(0x7c809d),new T.Color(0x40495f),new T.Color(0x223c38)],
  middle:[new T.Color(0xc18c91),new T.Color(0x9b6b78),new T.Color(0x223c38)],
  horizon:[new T.Color(0xe8bc8c),new T.Color(0xce8564),new T.Color(0x223c38)],
- deep:[new T.Color(0x575b74),new T.Color(0x163f4b)],shallow:[new T.Color(0x9a9990),new T.Color(0x3e746b)],waterSky:[new T.Color(0xc28b83),new T.Color(0x536d81)],glint:[new T.Color(0xffbd76),new T.Color(0xa2cbe1)],foam:[new T.Color(0xe7c4a3),new T.Color(0x98c8c6)],fog:[new T.Color(0xd6a690),new T.Color(0x223c38)],sun:[new T.Color(0xffb05e),new T.Color(0xe56437)],hemi:[new T.Color(0xffd2b2),new T.Color(0xc6d9dc)],ground:[new T.Color(0x6d5368),new T.Color(0x344b3c)],rim:[new T.Color(0xb8a3d1),new T.Color(0x8cbcc6)]
+ fog:[new T.Color(0xd6a690),new T.Color(0x223c38)],sun:[new T.Color(0xffb05e),new T.Color(0xe56437)],hemi:[new T.Color(0xffd2b2),new T.Color(0xc6d9dc)],ground:[new T.Color(0x6d5368),new T.Color(0x344b3c)],rim:[new T.Color(0xb8a3d1),new T.Color(0x8cbcc6)]
 };
 for(let j=0;j<6;j++){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(new Float32Array(12),3));geo.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,0,1,1,1],2));geo.setIndex([0,1,2,1,3,2]);const o=new T.Mesh(geo,beamMat);o.frustumCulled=false;o.renderOrder=5;o.visible=false;scene.add(o);skyBeams.push({o,j})}
 function skyMix(target,colors,u){target.copy(colors[0]).lerp(colors[1],u)}
@@ -18425,7 +18583,7 @@ $('returnIslandView').onclick=()=>{leaveSunsetView();closeMore();message('已返
 function animateSky(t){const dt=skyLast?Math.min(.08,Math.max(0,t-skyLast)):0;skyLast=t;if(document.hidden)return;skyClock+=dt;const realNow=syncRealTime(),q=skyClock,mode=timeOfDay,isDay=mode==='day',isDusk=mode==='sunset';
  if(mode!==skyLastMode){if(isDusk)beginSunset(false);else{if(skyLastMode==='sunset')endSunset();skyLastMode=mode}if(isDay){sunbeamClock=0;sunbeamLength=0;sunbeamWait=6+Math.random()*11}}
  let state=isDusk?sunsetState(sunsetElapsed):null;
- if(state){if(realNow.mode==='sunset')sunsetElapsed=realNow.elapsed;state=sunsetState(sunsetElapsed);drawSunsetSky(state);scene.background=sunsetSky;const k=state.twilight,s=state.remainingSun;skyMix(scene.fog.color,skyPalette.fog,k);seaU.uFog.value.copy(scene.fog.color);fallU.uFog.value.copy(scene.fog.color);skyMix(hemi.color,skyPalette.hemi,k);skyMix(hemi.groundColor,skyPalette.ground,k);skyMix(rim.color,skyPalette.rim,k);hemi.intensity=1.25-.40*k;rim.intensity=.85+.40*k;sun.intensity=.48+2.1*s*(1-.27*k);skyMix(sun.color,skyPalette.sun,state.amber);sun.position.set(skyDir.x*20,Math.max(.6,state.height+1.2),skyDir.y*20);seaU.uLight.value.copy(sun.position).normalize();seaU.uSunsetStrength.value=s;seaU.uSunsetAnchor.value.copy(skyAnchor);skyMix(seaU.uDeep.value,skyPalette.deep,k);skyMix(seaU.uShallow.value,skyPalette.shallow,k);skyMix(seaU.uSky.value,skyPalette.waterSky,k);skyMix(seaU.uGlint.value,skyPalette.glint,k);skyMix(seaU.uFoam.value,skyPalette.foam,k);for(const o of world.children)if(o.isPointLight)o.intensity=2.1+1.7*k;glowMat.opacity=.57+.28*k;
+ if(state){if(realNow.mode==='sunset')sunsetElapsed=realNow.elapsed;state=sunsetState(sunsetElapsed);drawSunsetSky(state);scene.background=sunsetSky;const k=state.twilight,s=state.remainingSun;skyMix(scene.fog.color,skyPalette.fog,k);seaU.uFog.value.copy(scene.fog.color);fallU.uFog.value.copy(scene.fog.color);skyMix(hemi.color,skyPalette.hemi,k);skyMix(hemi.groundColor,skyPalette.ground,k);skyMix(rim.color,skyPalette.rim,k);hemi.intensity=1.25-.40*k;rim.intensity=.85+.40*k;sun.intensity=.48+2.1*s*(1-.27*k);skyMix(sun.color,skyPalette.sun,state.amber);sun.position.set(skyDir.x*20,Math.max(.6,state.height+1.2),skyDir.y*20);seaU.uLight.value.copy(sun.position).normalize();seaU.uSunsetStrength.value=s;seaU.uSunsetAnchor.value.copy(skyAnchor);seaDusk=k;seaPaint(1,2,k);for(const o of world.children)if(o.isPointLight)o.intensity=2.1+1.7*k;glowMat.opacity=.57+.28*k;
  skySun.position.set(skyAnchor.x+skyDir.x*700,state.height*20,skyAnchor.y+skyDir.y*700);skySun.quaternion.copy(sunsetLens.quaternion);skySunU.uGlow.value=s;skySunU.uTint.value.copy(sun.color);skySun.visible=false;seaU.uHorizonMix.value=0;
  }
  else{skySun.visible=false;seaU.uHorizonMix.value=0;seaU.uSunsetStrength.value=1;seaU.uSunsetAnchor.value.set(0,0);if(isDay)sun.intensity=2.8}
@@ -25564,7 +25722,7 @@ function roamCard(uid){const g=guestAvatars.get(uid);if(!g||visitor)return [];re
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=370;
+ const MORINIWA_RELEASE=371;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){moreRow('pwaUpdate','版本更新','v'+MORINIWA_RELEASE+(msg?' · '+msg:''))}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -27602,7 +27760,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  let cloudLeaving=false;async function cloudReturnHome(){if(cloudLeaving)return;cloudLeaving=true;const over=walkOver(),foot=over||!!visitor?.onFoot,own=over||visitor?.back==='gate';try{for(let k=0;k<80&&cloudBusy;k++)await new Promise(r=>setTimeout(r,120));const out=await cloudRequest('home');cloudSession=null;if(foot){walkHomeSpot();walkResume=true}leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message(own?'回到自己的島上了。':foot?'回到相連的島上，可以繼續走。':'已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}finally{cloudLeaving=false}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=370')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=371')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -27610,7 +27768,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=370'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=371'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
 cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{if(payload.action==='bootstrap'&&early){const b=await early;early=null;if(b)return {data:b.data}}const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次'),gone=new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}));gone.catch(()=>{});let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action));const pulseGo=payload.action.startsWith('admin')?null:pulseOut;let user=null;try{user=await Promise.race([signIn.then(async a=>{await a.authStateReady?.();return a.currentUser}),gone]);if(!user)throw Error('請先使用 Google 帳號登入')}catch(e){clearTimeout(timer);throw e}const token=force=>Promise.race([user.getIdToken(force),gone]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE,...(pulseGo?{perf:pulseGo}:{})})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}srvBusy=body?.busy|0;if(pulseGo&&pulseOut===pulseGo)pulseOut=null;return {data:body}}finally{clearTimeout(timer)}};let signedNow=false; // the player had to sign in during this visit
 const enter=async()=>{cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap',{home:1});try{localStorage.setItem('moriniwa-login-seen','1')}catch(e){}let me=out.player;if(!out.homed){await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;me=home.player}if(me?.dressLeft)out.island=await finishGoldDress(out.island,me.dressLeft);if(!out.island)cloudGate('',false);if(out.island){applyCloudIsland(out.island);firstLook();cloudGate('',false);if(!signedNow)pulseOpen();setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}};
 if(early)early.then(b=>{if(b&&!inAs){inAs=b.uid;enter()}});
@@ -28032,8 +28190,11 @@ async function openNewYearBag(){const r=await cloudRequest('eventBag'),list=r.ba
  book.append(node('p','打開福袋，裡面有：','sub'),box,cloudAction('回到新春祭',async()=>showCloudShop('event')),plainAction('好',()=>shrineDialog.close()))}
 // v237 最新更新: a one-time card for players who were already here, introducing what has been added lately.
 // It waits until no other window is open, and can be opened again from the ⋯ menu.
-const NEWS_ID='2026-12-news-69',NEWS_KEY='moriniwa-news-seen';
+const NEWS_ID='2026-12-news-70',NEWS_KEY='moriniwa-news-seen';
+// To the shore in front, close enough to see the stones under the water.
+function seaLook(){shrineDialog.close();if(walkOn||visitor)return;let b=null;tiles.forEach((a,i)=>{if(a.h>0&&!a.f&&!a.u){const x=i%N-10,z=Math.floor(i/N)-10,v=x+z-Math.abs(x-z)*.35;if(!b||v>b.v)b={v,x,z}}});if(!b)return;if(sunsetViewActive)leaveSunsetView();isleCam=null;isleFocus=false;az=.78;el=.62;zoom=Math.max(4.4,2.7/viewAspect());pan.set((b.x+.9)*S,0,(b.z+.9)*S);updateCamera()}
 function newsItems(){const p=cloudPlayer||{},sh=tiles.findIndex(a=>a.o==='shrine'),list=[];
+ list.push(['海水煥然一新','岸邊是清澈的淺綠，看得見水底長著青苔的石頭和晃動的光網；越往外越深藍，水面閃著細細的亮點。島、船和碼頭會倒映在海上，船開過會留下跟著航線彎的波紋，木樁旁也有一圈圈漣漪。','看看海面',()=>seaLook()]);
  if(cloudMode&&cloudPlayer?.generated)list.push(['抽獎有了七個品級','多了精良、傳說和神話。傳說有十二個會動的故事，抽到時繪卷會自己打開。最稀有的神話是五聖獸：把祂放在本島上，青龍、朱雀、白虎、玄武、麒麟就會真的住在島的上空，給你加護。','去抽御神籤',()=>showCloudShop('gacha')]);
  if(cloudMode&&cloudPlayer?.generated)list.push(['異色、變異、神佑的魚','九十種魚都多了三種少見的樣子：異色換了一身顏色；變異會特別大隻，或多一隻眼睛、長出尖牙；神佑則有神明看著牠。影子發亮的時候，竿子握緊一點。','翻翻魚圖鑑',()=>{shrineDialog.close();fishBook()}]);
  if(cloudMode&&cloudPlayer?.generated)list.push(['魚屋換上圖鑑立繪','魚屋頁面裡的魚都換成圖鑑的立繪了。冰台上的漁獲、玻璃魚缸、活魚池、大漁旗和魚拓也照著圖鑑重做，在島上點一下就能放大看。','去魚屋看看',()=>{shrineDialog.close();houseVisit('fishShop')}]);
@@ -28161,7 +28322,7 @@ function photoGuide(){const g=$('photoGuide');if(!photo||photo.ratio==='full'){g
  Object.assign(g.style,{left:(r.left+(r.width-w)/2)+'px',top:(r.top+(r.height-h)/2)+'px',width:w+'px',height:h+'px'});g.hidden=false}
 function photoText(c,text,x,y,size,color,font,align='left',weight=''){c.font=weight+' '+Math.round(size)+'px '+font;c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(text,x,y)}
 function photoSeal(c,x,y,s,label='森庭'){c.save();c.fillStyle='#b8342a';c.fillRect(x,y,s,s);c.strokeStyle='#f6e6d0';c.lineWidth=Math.max(1,s*.04);c.strokeRect(x+s*.08,y+s*.08,s*.84,s*.84);c.fillStyle='#fbefe0';c.font='bold '+Math.round(s*.36)+'px "Noto Serif TC","Songti TC",serif';c.textAlign='center';c.textBaseline='middle';c.fillText(label[0],x+s/2,y+s*.3);c.fillText(label[1],x+s/2,y+s*.72);c.restore()}
-function photoCapture(){renderer.render(scene,viewCamera());const src=renderer.domElement,W=src.width,H=src.height;let cw=W,ch=H;
+function photoCapture(){drawView(true);const src=renderer.domElement,W=src.width,H=src.height;let cw=W,ch=H;
  if(photo.ratio!=='full'){const [a,b]=photo.ratio.split(':').map(Number),want=a/b;if(W/H>want)cw=Math.round(H*want);else ch=Math.round(W/want)}
  const f=photo.frame,u=Math.min(cw,ch),pad=f==='none'?0:Math.round(u*(f==='polaroid'?.055:.05)),foot=f==='none'?0:f==='polaroid'?Math.round(u*.2):f==='shuin'?Math.round(u*.17):Math.round(u*.14);
  const out=document.createElement('canvas');out.width=cw+pad*2;out.height=ch+pad+foot;const c=out.getContext('2d'),OW=out.width,OH=out.height;
@@ -29418,7 +29579,7 @@ function perfWatch(now){const dt=now-perfPrev;perfPrev=now;pulseTick(now,dt);if(
 var paintLost=0,pageErr=0,paintAt=0;const paintSeen=new WeakMap(),paintPlain=new T.MeshLambertMaterial({color:0x6fa9a6});
 window.addEventListener('error',e=>{if(e.message&&!/ResizeObserver|Script error/i.test(e.message))pageErr++});
 function paintFix(p){paintLost++;const uses=m=>{const q=renderer.properties.get(m);if(q.currentProgram===p)return true;if(q.programs)for(const x of q.programs.values())if(x===p)return true;return false},done=new Map();
- scene.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;if(!done.has(m))done.set(m,uses(m));if(!done.get(m))continue;if(m.isShaderMaterial){if(m.transparent)o.visible=false;else o.material=paintPlain;continue}if(m.userData.plain)continue;const spare=m.userData.spare;m.userData.spare=null;if(!spare)m.userData.plain=true;m.onBeforeCompile=spare||(()=>{});m.customProgramCacheKey=()=>spare?'spare':'plain';m.needsUpdate=true}})}
+ scene.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m)continue;if(!done.has(m))done.set(m,uses(m));if(!done.get(m))continue;if(m.isShaderMaterial){if(m.transparent){o.visible=false;o.userData.lost=true}else if(m===waterMat&&!m.userData.simple){m.userData.simple=true;m.fragmentShader=SEA_SIMPLE;m.needsUpdate=true;seaMir.off=true}else o.material=paintPlain;continue}if(m.userData.plain)continue;const spare=m.userData.spare;m.userData.spare=null;if(!spare)m.userData.plain=true;m.onBeforeCompile=spare||(()=>{});m.customProgramCacheKey=()=>spare?'spare':'plain';m.needsUpdate=true}})}
 function paintWatch(now){if(now<paintAt||document.hidden)return;paintAt=now+350;const L=renderer.info.programs;if(!L)return;let n=0;for(const p of L){const s=paintSeen.get(p);if(s===0)continue;if(s===undefined){paintSeen.set(p,now);continue}if(now-s<2000)continue;if(glGone())return;paintSeen.set(p,0);const G=renderer.getContext();if(!G.getProgramParameter(p.program,G.LINK_STATUS))try{paintFix(p)}catch(e){console.error('paint',e)}if(++n>=2)break}}
 
 // 畫面復原: phones sometimes throw a page's 3D picture away while it is in the background. three.js draws again by itself once the
@@ -29437,7 +29598,7 @@ setInterval(glWatch,3000);
 // While the game is in the background it needs no fine picture: phones close whatever takes much room. Back in front it is as before.
 var resting=0;
 function restDown(){if(resting||!renderer||recorder?.state==='recording'||photo||glGone())return;resting=renderer.getPixelRatio();try{thumbRelease();renderer.setPixelRatio(.4);if(!inside)renderer.render(scene,viewCamera())}catch(e){}}
-function restUp(){if(!resting)return;const r=resting;resting=0;try{renderer.setPixelRatio(powerSave?1:Math.min(r,sharpMax()));if(!inside&&!glGone()&&$('load').hidden&&!veiled())renderer.render(scene,viewCamera())}catch(e){}}
+function restUp(){if(!resting)return;const r=resting;resting=0;try{renderer.setPixelRatio(powerSave?1:Math.min(r,sharpMax()));if(!inside&&!glGone()&&$('load').hidden&&!veiled())drawView(true)}catch(e){}}
 // A mark that one is here, renewed every few seconds and taken away on leaving.
 {const mark=hid=>{try{localStorage.setItem('moriniwa-live',JSON.stringify({id:lastEnd.id,t:Date.now(),...(hid?{hid:1}:{})}))}catch(e){}},gone=()=>{try{localStorage.removeItem('moriniwa-live')}catch(e){}};mark(document.hidden);setInterval(()=>{if(!document.hidden)mark()},4000);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){mark(true);restDown()}else{mark();restUp()}});window.addEventListener('pagehide',gone);window.addEventListener('pageshow',()=>mark(document.hidden))}
@@ -29887,6 +30048,6 @@ const lateEnd=()=>{lateIsles=false;lateJobs=null;dirty=true};
 const lateSeen=new Set();
 function lateCheck(){if(lateIsles)return;const owner=visitor?'v:'+(visitor.id||''):'me',L=isleList();if(lateSeen.has(owner)||!L.length)return;lateSeen.add(owner);let n=0;for(const I of L){n+=(I.cats||[]).length;for(const p of I.people||[])if(p.st!=='gone'&&p.st!=='away'&&!isleFigCache.has([p.kind,isleSeed(p.id),p.stage==='elder'?1:0,I.fest&&p.st==='ok'?1:0].join('|')))n++}if(n>3||!lateFrom){lateIsles=true;lateFrom=performance.now();lateJobs=null}}
 function animate(now){requestAnimationFrame(animate);if(veiled())return;frame(now)}
-function frame(now){if(inside||hana.open){SEE_U.value.w=0;return}perfWatch(now);paintWatch(now);lateWork();lodUpdate();carveUpdate(); /* v289: the island rests while you are inside a hall */if(powerSave){if(now-psLast<30)return;psLast=now}restoreWeatherLighting();autoStep(now);if(dirty)rebuild();const t=now*.001;landU.uLandT.value=t%4096;animateSea(t);animateSky(t);animateWeather(t);if(primaryRealm==='cosmos'&&timeOfDay!=='night')seaU.uFog.value.set(timeOfDay==='sunset'?0x2a2050:0x0e1236);animateShrineMotions(t);markTick(t);animateIslandFires(t);animateFlies(t);animateResidents(t);animateFauna(t);animateKami(t);animateWaterfalls(t);animateMarine(t);try{animateSharks(t)}catch(e){for(const sh of [...sharks])try{sharkDrop(sh)}catch(x){sharks=[]}}animateCaves(t);animateBridges(t);animateChores();animateIsle2(t);animateLinkLife(t);animateCyber(t);animateHolo(t);animateAirTraffic(t);animateVessels(t);animateTrain(t);animateTrain(t,metroRun);try{animateRiders(t)}catch(e){for(const a of rideFolk)a.fig.visible=false;rideFolk=[];console.error('riders',e)}animateVolcano(t);animateVisitor(t);animateGuests(t);animateWanderer(t);try{animateYokai(t)}catch(e){try{dropYokai()}catch(x){yokai=null}}try{animateBride(t)}catch(e){try{dropBride()}catch(x){bride=null}}try{animateFestLanterns(t)}catch(e){lanDrop();console.error('lanterns',e)}try{animateImmerse(t)}catch(e){console.error('immerse',e)}animateSunsetFlare(t);try{beastTick(t)}catch(e){beastFail(e)}seeTick();audioFrameWatch();if(!garaLive.size||!shrineDialog.open)renderer.render(scene,viewCamera());renderResidentSpeech()}
+function frame(now){if(inside||hana.open){SEE_U.value.w=0;return}perfWatch(now);paintWatch(now);lateWork();lodUpdate();carveUpdate(); /* v289: the island rests while you are inside a hall */if(powerSave){if(now-psLast<30)return;psLast=now}restoreWeatherLighting();autoStep(now);if(dirty)rebuild();const t=now*.001;landU.uLandT.value=t%4096;animateSea(t);animateSky(t);animateWeather(t);if(primaryRealm==='cosmos'&&timeOfDay!=='night')seaU.uFog.value.set(timeOfDay==='sunset'?0x2a2050:0x0e1236);animateShrineMotions(t);markTick(t);animateIslandFires(t);animateFlies(t);animateResidents(t);animateFauna(t);animateKami(t);animateWaterfalls(t);animateMarine(t);try{animateSharks(t)}catch(e){for(const sh of [...sharks])try{sharkDrop(sh)}catch(x){sharks=[]}}animateCaves(t);animateBridges(t);animateChores();animateIsle2(t);animateLinkLife(t);animateCyber(t);animateHolo(t);animateAirTraffic(t);animateVessels(t);animateTrain(t);animateTrain(t,metroRun);try{animateRiders(t)}catch(e){for(const a of rideFolk)a.fig.visible=false;rideFolk=[];console.error('riders',e)}animateVolcano(t);animateVisitor(t);animateGuests(t);animateWanderer(t);try{animateYokai(t)}catch(e){try{dropYokai()}catch(x){yokai=null}}try{animateBride(t)}catch(e){try{dropBride()}catch(x){bride=null}}try{animateFestLanterns(t)}catch(e){lanDrop();console.error('lanterns',e)}try{animateImmerse(t)}catch(e){console.error('immerse',e)}animateSunsetFlare(t);try{beastTick(t)}catch(e){beastFail(e)}seeTick();audioFrameWatch();if(!garaLive.size||!shrineDialog.open)drawView();renderResidentSpeech()}
 for(const [id,k,label] of [['undo','undo','復原'],['fireflyToggle','firefly','螢火蟲'],['shot','camera','截圖'],['record','video','錄影'],['fit','fit','重設取景'],['reset','reset','新島'],['shrineBook','book','神社圖鑑'],['animalBook','rabbit','島上生靈'],['marineBook','water','海洋生靈'],['kamiBook','stamp','神明顯現錄'],['autoStop','stop','停止'],['more','more','']])iconLabel($(id),k,label);$('more').setAttribute('aria-label','更多功能');iconLabel($('toolToggle'),'plus','建造工具');animalSettings();seaSettings();fallSettings();kamiSettings();marineSettings();skySettings();weatherUI();caveSettings();autoUI('待命');repairComplexes(tiles);syncShrines();syncResidents();const outfitGalleryId=new URLSearchParams(location.search).get('outfit');if(cloudMode&&!outfitGalleryId)dirty=true;else rebuild();$('load').hidden=true;if(outfitGalleryId){showOutfitGallery(outfitGalleryId)}else{save();requestAnimationFrame(animate);loadFriendHash();initMoriniwaPWA();initCloud();}
 </script><script>{const e=document.getElementById('loadStep');if(e&&window.__i18nIs(e,'下載遊戲資料…'))e.textContent='載入 3D 引擎…'}setTimeout(()=>{const l=document.getElementById('load'),e=document.getElementById('loadStep');if(!l.hidden&&e)e.textContent='網路較慢，仍在載入中…'},12000);setTimeout(()=>{const l=document.getElementById('load');if(!l.hidden){const w=document.createElement('div'),t=document.createElement('span'),b=document.createElement('button');w.className='load-in';t.textContent='無法載入 3D 引擎，請確認網路或使用 Safari / Chrome 重新開啟。';b.textContent='重新載入';b.style.cssText='padding:10px 22px;border-radius:999px;border:1px solid #dec79c;background:#dec79c;color:#1c2b26;font:600 15px system-ui';b.onclick=()=>location.reload();w.append(t,b);l.replaceChildren(w)}},45000)</script><div id="photoGuide" hidden></div><div id="photoFlash" hidden></div><div id="photoBar" hidden><div class="photo-row" id="photoFrames"></div><div class="photo-row" id="photoRatios"></div><div class="photo-main"><button id="photoExit">離開</button><button id="photoShutter" aria-label="拍照"></button><button id="photoMark" aria-pressed="true">署名</button></div></div></body></html>
