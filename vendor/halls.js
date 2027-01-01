@@ -305,6 +305,445 @@ function hallFinials(h,x,y,z,W,H,rx,ry){
   b.tassel(hallMix(c,light,.33),U,V-.188,Z,.132,.038)
  })
 }
+// v374. The paired ornaments are behind the altar, outside the officiant's
+// reach. Layout: type, motif, distance from centre, height, width, depth.
+// Screen and lantern heights are measured from the dais. Banners hang from
+// their own standards; the height there is the elevation of the crossbar.
+const SANCTUM_LAYOUT={
+ classic:['silk','pine',1.57,2.6,.52,-2.98],
+ inari:['silk','rice',1.739,2.592,.403,-2.64],
+ sea:['fold','tide',1.35,1.52,.94,-3.09],
+ mountain:['silk','peak',1.46,2.57,.45,-2.95],
+ forest:['lamp','leaf',1.425,1.32,.338,-2.43],
+ ruin:['slab','peak',1.44,1.47,.41,-2.85],
+ cyber:['slab','star',1.52,1.8,.29,-2.9],
+ royal:['fold','wing',1.66,2.27,.91,-3.06],
+ urban:['silk','fan',1.77,2.62,.51,-2.8],
+ gongen:['silk','flame',1.83,2.63,.45,-2.87],
+ snow:['fold','pine',1.4,1.49,1.02,-3.11],
+ bamboo:['lamp','leaf',1.28,1.19,.33,-2.85],
+ mirror:['silk','ice',1.63,2.62,.41,-2.94],
+ jiufen:['fold','peak',1.6,1.37,.83,-3.07],
+ kirizaka:['silk','moon',1.83,2.56,.41,-2.95],
+ phantom:['silk','star',1.57,2.85,.56,-2.82],
+ fujiCourt:['fold','peak',1.31,1.36,1.06,-3.06],
+ starTower:['slab','star',1.45,1.53,.37,-2.83],
+ crane:['fold','wing',1.43,1.55,.89,-3.09],
+ windChime:['lamp','moon',1.36,1.11,.33,-2.78],
+ taisha:['silk','cloud',1.135,2.205,.376,-2.77],
+ shinmei:['silk','sun',1.53,2.52,.431,-2.78],
+ heian:['lamp','wing',1.38,1.19,.32,-2.71],
+ sanzan:['lamp','peak',1.777,1.065,.274,-2.28],
+ tenmangu:['fold','plum',1.44,1.49,1,-3.06],
+ hachiman:['lamp','wing',1.39,1.1,.38,-2.7],
+ onbashira:['silk','pine',1.22,2.43,.31,-2.95],
+ goshinboku:['lamp','leaf',1.29,1.28,.36,-2.68],
+ tsukimi:['fold','moon',1.64,1.04,.91,-3.07],
+ sengen:['silk','peak',1.68,2.47,.43,-2.94],
+ benten:['lamp','lotus',1.29,1.33,.34,-2.76],
+ ebisu:['silk','tide',1.73,2.51,.44,-2.91],
+ tanabata:['silk','star',1.4,2.46,.36,-2.95],
+ ookami:['fold','moon',1.4,1.43,.96,-3.11],
+ volcano:['lamp','flame',1.36,1.35,.39,-2.8],
+ peak:['silk','cloud',1.64,2.53,.45,-2.9],
+ seabed:['lamp','shell',1.19,1.47,.36,-2.63],
+ sky:['silk','wing',1.67,2.8,.45,-2.89],
+ alien:['slab','star',1.48,1.42,.31,-2.67],
+ stellar:['lamp','moon',1.42,1.6,.31,-2.69],
+ cave:['slab','pine',1.23,1.63,.423,-2.499],
+ caveMirror:['slab','ice',1.36,1.7,.37,-2.84],
+ caveDragon:['lamp','tide',1.37,1.18,.38,-2.56],
+ caveHidden:['slab','leaf',1.36,1.45,.44,-2.83],
+ caveSeal:['slab','star',1.252,1.62,.38,-2.37],
+ moai:['slab','tide',1.48,1.19,.4,-2.86],
+ olympus:['silk','wing',1.45,2.76,.45,-2.51],
+ parthenon:['silk','laurel',1.322,2.34,.371,-2.375],
+ valhalla:['silk','knot',1.606,2.67,.469,-2.67],
+ taiwanTemple:['lamp','flame',1.016,1.36,.309,-2.53],
+ tutPyramid:['slab','sun',1.59,1.908,.34,-2.961],
+ mayaTemple:['slab','key',1.26,1.7,.39,-2.76],
+ mageTower:['silk','moon',1.41,2.81,.49,-2.95],
+ sunPhoenix:['lamp','sun',1.112,1.27,.309,-2.58],
+ dragonFalls:['slab','tide',1.39,1.21,.44,-2.61],
+ foxGates:['silk','rice',1.965,2.525,.426,-2.449],
+ sakuraCloud:['fold','plum',1.43,1.42,1,-3.13],
+ snowCitadel:['silk','ice',1.41,2.52,.4,-2.68],
+ lanternFair:['lamp','fan',1.39,1.26,.31,-2.78],
+ thunderDrum:['lamp','star',1.44,1.11,.33,-2.62],
+ tideTurtle:['silk','key',1.56,2.55,.46,-2.91],
+ lotusLake:['lamp','lotus',1.34,1.23,.36,-2.54],
+ teaSpring:['fold','leaf',1.22,1.31,1.1,-3.09]
+};
+function sanctuaryTones(h){
+ const [,,base,metal,light]=h.art;
+ const cool=['ice','shell','circuit'].includes(h.art[0]);
+ const natural=['forest','bamboo','shinmei','goshinboku','teaSpring','caveHidden','windChime'].includes(h.fam);
+ const gold=hallMix(metal,cool?0xabc1bb:0xb58b4b,.37);
+ const cedar=natural?0x70482c:cool?0x28323e:0x421f18,ink=hallMix(base,0x160f13,.69);
+ return {ink,base:hallMix(base,cedar,.14),gold,light,ivory:hallMix(gold,0xffefc9,.68)}
+}
+// A single textile or painting per hall. Mirror the whole design on the
+// opposite side of the sanctuary so the birds and branches turn inwards.
+function sanctuaryArt(h,p,type,motif){
+ const fold=type==='fold',slab=type==='slab';
+ return h.tex((c,w,l,R)=>{
+  const {gold,ivory,ink,base,light}=p;
+  const g=c.createLinearGradient(0,0,w*.3,l);
+  for(const [y,k] of [[0,.54],[.15,1.18],[.49,.95],[.78,.62],[1,1.1]])
+   g.addColorStop(y,hallHex(fold?hallMix(gold,base,.24):base,k));
+  c.fillStyle=g;c.fillRect(0,0,w,l);
+  c.save();
+  c.beginPath();c.rect(.073*w,.049*l,.854*w,.902*l);c.clip();
+  // Lozenge damask, with a gold leaf ground on the screens.
+  const t=w/(fold?9:5);
+  c.lineWidth=1.7;c.strokeStyle=hallHex(ivory);
+  for(let y=0;y<=l+t;y+=t)for(let x=0;x<=w;x+=t){
+   c.globalAlpha=R(.025,.13);c.fillStyle=hallHex(fold?ivory:gold);
+   if(fold)c.fillRect(x,y,t,t);
+   else{c.beginPath();c.moveTo(x-t*.5,y);c.lineTo(x,y-t*.5);c.lineTo(x+t*.5,y);c.lineTo(x,y+t*.5);c.closePath();c.stroke();c.fill()}
+  }
+  c.globalAlpha=1;
+  const disc=(x,y,r,col)=>{c.beginPath();c.fillStyle=hallHex(col);c.arc(x*w,y*l,r*w,0,h.TAU);c.fill()};
+  const waves=(top,step)=>{
+   for(let j=0;j<8;j++)for(let i=-1;i<5;i++){
+    const x=(i+(j%2)*.5)*w*.28,y=l*top+j*step;
+    for(let r=4;r>0;r--){
+     c.fillStyle=hallHex(j%2?base:ink,1+j*.04);c.strokeStyle=hallHex(r===4?gold:hallMix(gold,base,.35));c.lineWidth=r===4?3:1.8;
+     c.beginPath();c.arc(x,y,w*.035*r,Math.PI,h.TAU);c.fill();c.stroke()
+    }
+   }
+  };
+  if(fold){
+   disc(.33,.29,.167,motif==='moon'?ivory:0xae4730);
+   HB.kasumi(c,w*.08,l*.36,w*.36,9,ivory,.75);
+   HB.kasumi(c,w*.59,l*.18,w*.45,11,ivory,.72);
+   HB.peaks(c,w,l,l*.706,l*.31,3,R,hallMix(gold,base,.52),ivory);
+   HB.peaks(c,w,l,l*.812,l*.26,4,R,base,ivory);
+   if(motif==='plum'){
+    HB.bough(c,w*.99,l*.87,-2.14,w*.29,18,R,(x,y,d)=>{if(d<=1)HB.flower(c,x,y,R(9,24),R()<.6?0xfadfd9:0xb33349,gold,5,R)},ink,4)
+   }else if(motif==='leaf'){
+    for(let i=0;i<5;i++)HB.bamboo(c,w*(.5+i*.115),l,l*R(.07,.65),R(13,21),i%2?ink:base,R)
+   }else if(motif==='wing'||motif==='tide'){
+    HB.crane(c,w*.63,l*.405,w*.239,-1);HB.crane(c,w*.34,l*.62,w*.154,-1)
+   }else{
+    HB.pine(c,w*.83,l*.825,w*(motif==='peak'?.24:.335),ink,ink);
+    HB.pine(c,w*.09,l*.91,w*.186,base,ink)
+   }
+   waves(motif==='tide'?.706:.862,w*.082)
+  }else{
+   c.save();c.translate(w*.5,l*.224);c.scale(w*.35,w*.35);hallRosette(c,h.art,true);c.restore();
+   const jewel=(x,y,r,a)=>{c.save();c.translate(x*w,y*l);c.rotate(Math.PI/4);c.fillStyle=hallHex(a);c.fillRect(-r,-r,r*2,r*2);c.restore()};
+   for(let j=0;j<3;j++)jewel(.5,.375+j*.036,j===1?10:5,j===1?ivory:gold);
+   if(['laurel','rice','leaf','flame'].includes(motif)){
+    for(const s of [-1,1]){
+     c.beginPath();c.moveTo(.5*w,.82*l);c.quadraticCurveTo((.5+.35*s)*w,.64*l,(.5+.22*s)*w,.51*l);c.strokeStyle=hallHex(gold);c.lineWidth=4;c.stroke();
+     for(let j=0;j<7;j++){
+      const v=j/7,x=(.5+s*(.7*v-.48*v*v))*w,y=(.82-.36*v+.05*v*v)*l;
+      for(const d of [-1,1]){
+       c.beginPath();c.fillStyle=hallHex(d>0?gold:ivory);
+       c.ellipse(x+s*d*w*.055,y-l*.024,w*(motif==='rice'?.027:.036),l*.036,s*d*.65,0,h.TAU);c.fill()
+      }
+     }
+    }
+    jewel(.5,.699,15,light)
+   }else if(['star','key','knot','sun','ice'].includes(motif)){
+    for(let i=0;i<3;i++){
+     c.save();c.translate(w*.5,l*(.56+i*.116));c.scale(1,1.18);c.rotate(Math.PI/4);
+     c.lineWidth=5;c.strokeStyle=hallHex(gold);c.strokeRect(-42,-42,84,84);c.strokeRect(-32,-32,64,64);
+     c.fillStyle=hallHex(i%2?light:ivory);c.fillRect(-15,-15,30,30);c.restore()
+    }
+   }else{
+    HB.kasumi(c,-.04*w,l*.58,w*.57,9,gold,.75);HB.kasumi(c,.56*w,l*.49,w*.65,6,ivory);
+    if(motif==='wing')HB.crane(c,w*.55,l*.715,w*.32,-1,ivory);
+    else if(motif==='pine')HB.pine(c,w*.545,l*.831,w*.313,gold,ivory);
+    else if(motif==='fan')HB.flower(c,w*.5,l*.69,w*.26,gold,light,7,R);
+    else{
+     disc(.61,.62,.181,motif==='moon'?ivory:gold);
+     if(motif!=='tide')HB.peaks(c,w,l,.817*l,l*.168,2,R,hallMix(gold,base,.32),ivory)
+    }
+   }
+   waves(motif==='tide'?.708:.839,w*.079)
+  }
+  c.restore();
+  for(const [q,r,a] of [[0,7,ink],[.023,4,gold],[.063,5,gold],[.085,1.6,ivory]]){
+   const y=q*l*.665;c.strokeStyle=hallHex(a);c.lineWidth=r;c.strokeRect(q*w,y,(1-2*q)*w,l-2*y)
+  }
+  for(const dx of [0,1])for(const dy of [0,1]){
+   c.save();c.translate(w*dx,l*dy);c.scale(1-2*dx,1-2*dy);
+   c.fillStyle=hallHex(ink);c.fillRect(.032*w,.021*l,.146*w,.061*l);
+   c.lineWidth=4;c.strokeStyle=hallHex(gold);c.strokeRect(.04*w,.026*l,.126*w,.052*l);
+   c.fillStyle=hallHex(ivory);c.fillRect(.078*w,.042*l,.051*w,.02*l);c.restore()
+  }
+  // The gilded edges catch light even on deep, dark silk.
+  if(!fold&&!slab)for(let j=0;j<3;j++){
+   const x=w*j/3,f=c.createLinearGradient(x,0,x+w/3,0);
+   for(const [u,a] of [[0,'#0000'],[.29,'#fff1'],[.76,'#15051240'],[1,'#0000']])f.addColorStop(u,a);
+   c.fillStyle=f;c.fillRect(x,0,w/3,l)
+  }
+ },fold?448:256,fold?640:768,{},'sanctuary-art')
+}
+// Shape the hem in geometry. The shared unit quad belongs to the rest of
+// the hall, so each section gets its own UVs, tracked by the hall disposer.
+function sanctuaryPanel(h,t,s,x,y,z,w,l,a,part=-1,silk=false){
+ const q=h.pic(t,x,y,z,w,l,a,{rough:.79,two:true});
+ const geo=h.own(new T.PlaneGeometry(1,1,silk?24:1,silk?6:1));
+ const {uv,position:v}=geo.attributes;
+ for(let j=0;j<v.count;j++){
+  const u=part<0?uv.getX(j):(part+uv.getX(j))*.5;
+  uv.setX(j,s<0?1-u:u);
+  if(silk){
+   const X=v.getX(j),d=.5-v.getY(j);
+   v.setZ(j,.022*Math.sin(X*h.TAU*3)*(.35+.65*d));
+   v.setY(j,v.getY(j)-.012*d*Math.cos(X*h.TAU))
+  }
+ }
+ if(silk)geo.computeVertexNormals();
+ q.geometry=geo
+}
+function hallStandard(h,p,t,s,x,H,w,z){
+ const {b,m}=h,{gold,ivory,ink,base,light}=p;
+ const a=-s*.11,L=H*.6,foot=Math.abs(x)<1.61?.4:.012,P=z-.096;
+ const X=d=>x+Math.cos(a)*d,Z=d=>z-Math.sin(a)*d;
+ b.lathe(ink,[[foot,.121],[foot+.07,.12],[foot+.098,.077],[foot+.18,.049],[H+.05,.024]],{x,z:P,n:8});
+ for(const y of [foot+.078,foot+.16,H-.09,H+.04])
+  m.lathe(gold,[[y-.018,.049],[y,.064],[y+.018,.048]],{x,z:P,n:8});
+ m.rod(gold,[x,H,P],[x,H,z],.026);
+ b.box(ink,x,H,z,w+.21,.044,.045,{r:.006,ry:a});
+ m.lathe(gold,[[H+.047,.02],[H+.088,.047],[H+.128,.018],[H+.165,.003]],{x,z:P,n:8});
+ h.both(e=>{
+  const u=e*(w*.5+.079),v=e*w*.42;
+  m.ball(gold,X(u),H,Z(u),.04,.04,.04,{n:8});
+  m.ball(ivory,X(v),H-.068-L,Z(v),.021,.034,.021,{n:6});
+  b.tassel(hallMix(light,base,.47),X(v),H-.09-L,Z(v),.164,.024)
+ });
+ for(let i=-2;i<=2;i++){
+  const d=i*w*.195;
+  b.box(i%2?base:gold,X(d),H-.028,Z(d),w*.091,.088,.023,{ry:a,r:.003})
+ }
+ sanctuaryPanel(h,t,s,x,H-.061-L/2,z,w,L,a,-1,true);
+ b.box(ink,x,H-.059-L,z,w+.035,.024,.046,{r:.005,ry:a});
+ m.box(gold,x,H-.068-L,z+.019,w+.043,.012,.011,{r:0,ry:a})
+}
+function hallScreens(h,p,t,s,x,l,w,z){
+ const {m,b}=h,{ink,gold}=p,y=.405;
+ const W=w*.51;
+ for(const i of [0,1]){
+  const e=i?1:-1,a=-s*(i?.51:-.21);
+  const X=x+s*e*W*.5*Math.cos(a),Z=z-s*e*W*.5*Math.sin(a);
+  b.box(ink,X,y+l/2,Z,W,l,.049,{ry:a,r:.009});
+  sanctuaryPanel(h,t,s,X+.028*Math.sin(a),y+l*.514,Z+.028*Math.cos(a),W-.035,l-.093,a,s>0?i:1-i);
+  m.on([X,y,Z],[0,a,0],1,()=>{
+   h.both(q=>{
+    for(const v of [.038,l-.025]){
+     m.box(gold,q*(W*.5-.02),v,.029,.049,.046,.014,{rz:h.PI/4,r:.004});
+     m.box(gold,q*(W*.5-.052),v,.029,.082,.014,.012,{r:0})
+    }
+   });
+   m.box(gold,0,.023,.024,W-.025,.012,.012,{r:0})
+  });
+  b.box(ink,X,y-.007,Z,W+.006,.056,.126,{r:.006,ry:a});
+  if(i===1){
+   const u=X+s*.34*W*Math.cos(a),v=Z-s*.34*W*Math.sin(a);
+   b.box(ink,u,.2,v,.065,.403,.082,{ry:a,r:.006});
+   m.box(gold,u,.048,v,.082,.061,.098,{ry:a,r:.005})
+  }
+ }
+ for(const v of [.16,.51,.84])m.lathe(gold,[[-.062,.018],[-.054,.023],[.056,.023],[.062,.018]],{x,y:y+l*v,z:z+.021,n:8})
+}
+function hallStela(h,p,t,s,x,l,w,z){
+ const {b,m}=h,{base,gold,ivory,ink,light}=p,a=-s*.14;
+ const stone=hallMix(base,0x665a56,.47),y=.4;
+ b.on([x,y,z],[0,a,0],1,()=>{
+  b.box(ink,0,.057,0,w+.136,.13,.36,{r:.021});
+  b.box(stone,0,l*.48,0,w,l*.85,.188,{r:.018});
+  for(const k of [.14,l-.169]){
+   b.box(stone,0,k,0,w+.08,.07,.246,{r:.012});
+   b.box(ink,0,k+.046,0,w+.11,.04,.282,{r:.008})
+  }
+  b.board(stone,[[-w*.53,0],[w*.53,0],[w*.4,.075],[0,.143],[-w*.4,.075]],0,l-.114,0,.197,{r:.006});
+  b.lit(.39,()=>b.box(light,0,l-.061,.12,.045,.045,.013,{rz:h.PI/4,r:.003}))
+ });
+ m.on([x,y,z],[0,a,0],1,()=>{
+  for(const k of [.104,l-.151])m.box(gold,0,k,0,w+.106,.016,.262,{r:.002});
+  h.both(e=>{
+   m.box(gold,e*(w*.5-.025),l*.504,.094,.017,l-.35,.014,{r:.003});
+   m.rod(gold,[0,l+.024,.105],[e*w*.46,l-.054,.105],.012);
+   m.ball(ivory,e*w*.45,.141,.13,.014,.014,.013,{n:6})
+  });
+  m.box(gold,0,l-.061,.105,.084,.084,.014,{rz:h.PI/4,r:.005})
+ });
+ sanctuaryPanel(h,t,s,x+.098*Math.sin(a),y+l*.505,z+.098*Math.cos(a),w-.062,l-.419,a)
+}
+// A pair of floor lanterns with pierced brass ribs. Use the existing
+// emissive paint and a small halo so the hall's light count stays constant.
+function sanctuaryLamp(h,p,motif,x,l,w,z){
+ const {m,b}=h,{base,ink,gold,light,ivory}=p,y=.401,r=w/2;
+ const pearl=motif==='shell'||motif==='moon',petal=['lotus','leaf','flame','sun'].includes(motif),n=pearl?10:petal?8:6;
+ const body=hallMix(base,pearl?0x9ecad0:gold,pearl?.55:.28);
+ const glass=hallMix(light,0xfff0d6,.43),Y=y+l-.315,D=.17;
+ const q={x,z,n};
+ b.lathe(body,[[y,r],[y+.054,r],[y+.077,.81*r],[y+.133,.75*r],[y+.184,.29*r],[Y-.29,.19*r],[Y-.19,.66*r]],q);
+ for(const k of [y+.072,Y-.231])m.lathe(gold,[[k-.015,.53*r],[k,.9*r],[k+.015,.55*r]],q);
+ const waist=(y+.17+Y-.25)/2;
+ m.lathe(gold,[[-.089,.035],[-.073,.063],[-.054,.046],[0,.078],[.047,.046],[.064,.068],[.079,.034]],{x,y:waist,z,n});
+ b.lathe(base,[[-.026,.07],[0,.082],[.026,.07]],{x,y:waist,z,n,cap:0});
+ b.lathe(body,[[Y-.247,.48*r],[Y-.192,r],[Y-.151,.78*r]],q);
+ b.lit(.85,()=>b.lathe(glass,pearl?[[Y-D,.38*r],[Y-.106,.72*r],[Y,.91*r],[Y+.106,.72*r],[Y+D,.38*r]]:[[Y-D,.68*r],[Y+D,.68*r]],q));
+ for(const s of [-1,1]){
+  const v=Y+s*D;
+  m.lathe(gold,[[v-.013,.778*r],[v+.013,.778*r]],q);
+  m.lathe(gold,[[v-s*.058,.694*r],[v-s*.058+.012,.694*r]],{...q,cap:0})
+ }
+ for(let i=0;i<n;i++){
+  const a=h.TAU*i/n,S=Math.sin(a),C=Math.cos(a),u=x+r*.706*S,v=z+r*.706*C;
+  if(pearl)m.tube(gold,[[x+r*.53*S,Y-D,z+r*.53*C],[x+r*.95*S,Y,z+r*.95*C],[x+r*.53*S,Y+D,z+r*.53*C]],.008,{n:4,s:6});
+  else m.rod(gold,[u,Y-D,v],[u,Y+D,v],.009,.009,{n:5});
+  if(petal)b.leaf(i%2?base:gold,[x+r*.48*S,Y-.223,z+r*.48*C],[S*.75,1,C*.75],.148,r*.58,{two:1,droop:0,tip:ivory});
+  else if(!pearl)m.box(gold,u,Y,v,.048,.048,.012,{ry:a,rz:h.PI/4,r:0});
+  m.rod(gold,[x+S*r*1.11,Y+.198,z+C*r*1.11],[x+S*r*.25,Y+.255,z+C*r*.25],.008);
+  if(i%2===0)m.ball(gold,x+S*r*1.09,Y+.172,z+C*r*1.09,.014,.028,.014,{n:6})
+ }
+ b.lathe(pearl?body:ink,[[Y+.167,.76*r],[Y+.185,r*1.18],[Y+.2,1.18*r],[Y+.214,.79*r],[Y+.26,.24*r]],q);
+ m.lathe(gold,[[Y+.178,1.13*r],[Y+.192,1.2*r]],q);
+ m.lathe(gold,[[Y+.24,.046],[Y+.266,.03],[Y+.295,.046],[Y+.351,.001]],q);
+ h.wash(light,x,Y,z+r,.84,.96,.31)
+}
+function altarFittings(h,p){
+ if(!h.dais)return;
+ const {k,W}=h.dais,{b,m}=h,{gold,base,ink,ivory}=p;
+ // Front edge, setback per tier, width change, centre height, rise.
+ const edge={
+  wood:[-1.85,.1,.16,.075,.135],lacquer:[-1.86,.06,.1,.086,.125],
+  red:[-1.85,.09,.16,.072,.133],stone:[-1.84,.11,.24,.072,.133],
+  ice:[-1.85,.1,.2,.072,.133],metal:[-1.85,.1,.22,.07,.133],
+  marble:[-1.67,.16,.34,.07,.136]
+ }[k];
+ if(!edge)return;
+ const [z0,d,t,y0,rise]=edge;
+ h.both(s=>{
+  for(let j=0;j<3;j++){
+   const y=y0+j*rise,z=z0-d*j+.007,w=(W+(k==='marble'?.5:k==='stone'?.1:0)-j*t)/2;
+   const span=w-.833,x=s*(w-.043-span*.5);
+   if(span<.16)continue;
+   if(j===1){
+    b.box(hallMix(base,ink,.25),x,y,z,span,.092,.02,{r:.006});
+    for(const v of [-1,1])m.box(gold,x,y+.041*v,z+.012,span-.01,.009,.009,{r:0});
+    const n=Math.floor(span/.129);
+    for(let i=0;i<n;i++){
+     const X=x+((i+.5)/n-.5)*span;
+     m.box(i%2?ivory:gold,X,y,z+.013,.042,.042,.01,{rz:h.PI/4,r:0});
+     b.box(base,X,y,z+.021,.024,.024,.008,{rz:h.PI/4,r:0})
+    }
+   }else{
+    for(const u of [-1,1]){
+     const X=x+u*(span*.5-.056);
+     m.box(gold,X,y,z,.085,.104,.018,{r:.004});
+     b.box(ink,X,y,z+.012,.05,.088,.01,{r:.003});
+     m.box(ivory,X,y,z+.021,.028,.028,.011,{rz:h.PI/4,r:0})
+    }
+    if(!['marble','metal','lacquer'].includes(k))m.box(gold,x,y+.036,z,span,.013,.012,{r:0})
+   }
+  }
+  if(k==='wood'){
+   for(const X of [.95,W/2-.12]){
+    for(const y of [.45,.564,.739,.8])m.box(gold,s*X,y,-1.933,.075,.023,.08,{r:.002})
+   }
+   const L=W/2-1.125;
+   for(let i=0;i<5;i++)b.box(i%2?base:ink,s*(.99+L*(i+.5)/5),.666,-1.931,.031,.173,.027,{r:0})
+  }
+ })
+}
+function furnishSanctum(h){
+ const layout=SANCTUM_LAYOUT[h.fam];
+ if(!layout)return;
+ const [type,motif,X,H,W,z]=layout,p=sanctuaryTones(h);
+ const img=type==='lamp'?null:sanctuaryArt(h,p,type,motif);
+ h.both(s=>{
+  const x=s*X;
+  if(type==='silk')hallStandard(h,p,img,s,x,H,W,z);
+  if(type==='fold')hallScreens(h,p,img,s,x,H,W,z);
+  if(type==='slab')hallStela(h,p,img,s,x,H,W,z);
+  if(type==='lamp')sanctuaryLamp(h,p,motif,x,H,W,z)
+ });
+ altarFittings(h,p);
+ ritualFittings(h,p)
+}
+function ritualFittings(h,p){
+ const {base,gold,ink,ivory,light}=p,k=h.offeringStyle;
+ // Work in the moving coordinate systems of the ritual objects.
+ if(['wood','red','stone'].includes(k)){
+  const {b,m}=h.boxKit,z=k==='wood'?.256:k==='red'?.247:.257,y=k==='stone'?.301:.277;
+  h.both(s=>{
+   const x=s*.281,w=k==='stone'?.18:.211;
+   b.box(ink,x,y,z,w+.022,.177,.018,{r:.012});
+   b.box(base,x,y,z+.011,w,.156,.013,{r:.007});
+   for(const v of [-1,1]){
+    m.box(gold,x,y+.075*v,z+.019,w,.011,.009,{r:0});
+    m.box(gold,x+v*(w*.5-.004),y,z+.019,.01,.154,.009,{r:0})
+   }
+   for(let j=-2;j<=2;j++){
+    const a=j*.619;
+    m.leaf(j%2?gold:ivory,[x,y-.045,z+.024],[Math.sin(a),Math.cos(a),0],.102-.011*Math.abs(j),.032,{up:[0,0,1],two:1,droop:0})
+   }
+   m.ball(gold,x,y-.042,z+.03,.02,.016,.009,{n:6})
+  })
+ }else if(k==='marble'){
+  const {b,m}=h.boxKit;
+  h.both(s=>{
+   for(const y of [.132,.362])m.lathe(gold,[[y-.01,.093],[y+.01,.093]],{x:s*.34,n:14});
+   b.box(base,s*.34,.438,.313,.239,.037,.01,{r:0});
+   for(let j=-1;j<=1;j++)m.box(gold,s*.34+j*.062,.44,.322,.025,.025,.008,{rz:h.PI/4,r:0})
+  })
+ }
+ if(h.bellStyle==='suzu'||h.bellStyle==='bronze'){
+  const {m,b}=h.bellKit,suzu=h.bellStyle==='suzu';
+  const y=suzu?-.224:-.268,r=suzu?.158:.154;
+  for(let i=0;i<10;i++){
+   const a=i*h.TAU/10,X=Math.sin(a),Z=Math.cos(a);
+   m.box(ivory,X*r,y,Z*r,.044,.044,.009,{ry:a,rz:h.PI/4,rx:suzu?-.23:0,r:.002});
+   b.box(base,X*(r+.005),y,Z*(r+.005),.026,.026,.011,{ry:a,rz:h.PI/4,r:0})
+  }
+  m.lathe(gold,[[-.128,.081],[-.116,.08],[-.103,.04]],{n:14})
+ }
+ if(h.basinStyle==='stone'){
+  const {b,m}=h.basinKit;
+  b.box(ink,0,.426,.32,.718,.081,.014,{r:.008});
+  h.both(s=>{
+   m.box(gold,s*.378,.424,.321,.041,.124,.019,{r:.005});
+   for(const y of [.392,.458])m.box(gold,s*.178,y,.328,.335,.009,.009,{r:0});
+   for(let i=0;i<3;i++)m.box(ivory,s*(.114+i*.079),.426,.33,.025,.025,.01,{rz:h.PI/4,r:0})
+  });
+  m.box(gold,0,.427,.33,.077,.077,.017,{rz:h.PI/4,r:.002});
+  b.box(base,0,.427,.341,.055,.055,.01,{rz:h.PI/4,r:.002});
+  b.ball(light,0,.427,.35,.021,.021,.01,{n:8})
+ }
+}
+function tabletEdges(c,w,l,k){
+ const d=Math.min(w,l)*.039;
+ c.save();c.strokeStyle=hallHex(k);c.lineWidth=d*.35;
+ for(const u of [0,1])for(const v of [0,1]){
+  c.save();c.translate(w*u,l*v);c.scale(1-2*u,1-2*v);
+  c.beginPath();c.moveTo(3.75*d,1.13*d);c.lineTo(1.13*d,1.13*d);c.lineTo(1.13*d,3.75*d);c.stroke();
+  c.strokeRect(1.96*d,1.96*d,d,d);c.restore()
+ }
+ c.restore()
+}
+function sanctumRunner(h,c,w,l,R,o){
+ const gold=o.g??0xe2ae60;
+ HP.runner(c,w,l,R,{...o,a:hallMix(o.a??0x852532,0x200e18,.21)});
+ c.save();c.fillStyle=hallHex(gold);c.strokeStyle=hallHex(gold);c.lineWidth=1.5;
+ for(const s of [-1,1]){
+  const x=w*(.5+s*.306);
+  c.fillRect(x+s*6,0,2,l);
+  c.globalAlpha=.64;
+  for(let j=0;j<32;j++){
+   const y=l*(j+.5)/32;c.beginPath();c.moveTo(x,y-16);c.lineTo(x-s*13,y);c.lineTo(x,y+16);c.stroke();
+   c.fillRect(x-s*4-2,y-2,4,4)
+  }
+  c.globalAlpha=1
+ }
+ c.restore()
+}
 function hallRitual(h){
  const [kind,n,c,g,light]=h.art,{b,m}=h.bellKit;
  // Metal bindings follow the rope and hand during the bell animation.
@@ -329,7 +768,8 @@ function hallRitual(h){
  },128,128,{},'flow');
  const rip=h.pic(wave,-.144,h.waterLine,.053,.29,.205,0,{rx:-h.PI/2,on:h.basinKit.o,lit:true,alpha:true});
  h.anim.push(t=>{const k=(t*.62)%1;rip.scale.set(.224+.181*k,.161+.116*k,1);rip.material.opacity=.65*Math.sin(Math.PI*k);rip.rotation.z=t*.45});
- hallNiche(h)
+ hallNiche(h);
+ furnishSanctum(h)
 }
 // Fitted corners and enamel studs sit outside the slots, where the offering lands.
 function hallBoxTrim(h,k){
@@ -403,7 +843,7 @@ function hallKit(sc,d,i){
  // Paper and silk lanterns hang on a cord and glow.
  h.lantern=(x,y,z,s=1,o={})=>{const q=o.on?h.side(o.on):null,b=q?q.b:h.b,m=q?q.m:h.m,c=o.c??0xffb555,r=.17*s,H=(o.tall??[1.35,1.05,1.65,1.2][(seed>>3)%4])*r,top=o.top??3.6;const N1=o.many?10:18,K1=o.many?1:3;b.lit(o.e??.85,()=>b.ball(c,x,y,z,r,H,r,{n:N1,t:1.05,b:.95}));for(let j=-K1;j<=K1;j++){const u=j/(o.many?2:3.6);m.lathe(o.rib??hallMix(c,0x5a2010,.45),[[y+H*u-.004*s,r*Math.sqrt(1-u*u)*1.012],[y+H*u+.004*s,r*Math.sqrt(1-u*u)*1.012]],{x,z,n:o.many?9:16,cap:0})}for(const e of [-1,1])b.lathe(o.cap??0x25191b,[[y+e*H*.93-.03*s,.1*s],[y+e*H*.93+.03*s,.1*s]],{x,z,n:o.many?7:14});if(top>y)b.rod(0x25191b,[x,y+H,z],[x,top,z],.008,.008,{n:4});if(o.tassel!==0){m.ball(0xe8af52,x,y-H-.05*s,z,.022*s,.022*s,.022*s,{n:8});b.tassel(o.tc??0xc8382a,x,y-H-.06*s,z,.17*s,.024*s)}if(o.wash!==0)h.wash(o.glow??0xffb357,x,y,z,1*s,1.05*s,o.wash??.3,q?q.o:g)};
  h.sign=(o={})=>{ // the shrine's own name on a board
-  const t=(o.text??(d.name||'').split('・')[0]).slice(0,9),v=!!o.vertical,W=o.w??(v?.42:Math.max(.9,.24*t.length+.25)),H=o.h??(v?Math.max(.9,.24*t.length+.2):.36),x=o.x??0,y=o.y??2.68,z=o.z??-1.96,px=512,tex=h.tex((c,w,hh)=>{c.fillStyle=hallHex(o.bg??0x2a1a16);c.fillRect(0,0,w,hh);for(let k=0;k<60;k++){c.fillStyle='rgba(255,255,255,.02)';c.fillRect(0,hallRandom(k+3)()*hh,w,2)}c.fillStyle=hallHex(o.fg??0xf0c462);c.textAlign='center';c.textBaseline='middle';const n=t.length||1;if(v){const q=Math.min(w*.7,hh*.9/n);c.font=`700 ${q}px ${HALL_FONT}`;[...t].forEach((e,j)=>c.fillText(e,w/2,hh/2+(j-(n-1)/2)*q*1.08))}else{const q=Math.min(hh*.68,w*.88/n);c.font=`700 ${q}px ${HALL_FONT}`;[...t].forEach((e,j)=>c.fillText(e,w/2+(j-(n-1)/2)*q*1.08,hh/2))}},v?Math.round(px*W/H):px,v?px:Math.round(px*H/W),{},'sign'+(o.id||'')+t+v+(o.bg||'')+(o.fg||''));
+  const t=(o.text??(d.name||'').split('・')[0]).slice(0,9),v=!!o.vertical,W=o.w??(v?.42:Math.max(.9,.24*t.length+.25)),H=o.h??(v?Math.max(.9,.24*t.length+.2):.36),x=o.x??0,y=o.y??2.68,z=o.z??-1.96,px=512,tex=h.tex((c,w,hh)=>{c.fillStyle=hallHex(o.bg??0x2a1a16);c.fillRect(0,0,w,hh);for(let k=0;k<60;k++){c.fillStyle='rgba(255,255,255,.02)';c.fillRect(0,hallRandom(k+3)()*hh,w,2)}tabletEdges(c,w,hh,o.fg??0xf0c462);c.fillStyle=hallHex(o.fg??0xf0c462);c.textAlign='center';c.textBaseline='middle';const n=t.length||1;if(v){const q=Math.min(w*.7,hh*.9/n);c.font=`700 ${q}px ${HALL_FONT}`;[...t].forEach((e,j)=>c.fillText(e,w/2,hh/2+(j-(n-1)/2)*q*1.08))}else{const q=Math.min(hh*.68,w*.88/n);c.font=`700 ${q}px ${HALL_FONT}`;[...t].forEach((e,j)=>c.fillText(e,w/2+(j-(n-1)/2)*q*1.08,hh/2))}},v?Math.round(px*W/H):px,v?px:Math.round(px*H/W),{},'sign'+(o.id||'')+t+v+(o.bg||'')+(o.fg||''));
   hallFinials(h,x,y,z,W,H,o.rx??.12,o.ry||0);h.pic(tex,x,y,z+.021,W,H,o.ry||0,{rough:.7,rx:o.rx??.12});const b=h.b,m=o.frame===undefined||o.frame===0?h.m:h.b,c=o.fr??0xd9a03f;b.on([x,y,z],[o.rx??.12,o.ry||0,0],1,()=>{b.box(o.back??0x25191b,0,0,-.01,W+.05,H+.05,.05,{r:.01})});m.on([x,y,z],[o.rx??.12,o.ry||0,0],1,()=>{for(const s of [-1,1]){m.box(c,0,s*(H/2+.018),.018,W+.1,.04,.05,{r:.01});m.box(c,s*(W/2+.018),0,.018,.04,H+.1,.05,{r:.01})}})};
  // Still or moving water: a coloured sheet with light running over it.
  h.water=(o={})=>{const w=o.w??9,l=o.l??10,x=o.x??0,z=o.z??1,y=o.y??.004,m=own(new T.MeshStandardMaterial({color:o.c??0x2f8fa0,roughness:.22,metalness:.1,transparent:true,opacity:o.op??.9,emissive:o.e??0x0a3a44,emissiveIntensity:.6})),a=new T.Mesh(quad,m);g.add(a);a.rotation.x=-PI/2;a.position.set(x,y,z);a.scale.set(w,l,1);h.wet=(h.wet||[]);h.wet.push(m);const t=h.tex((c,W,H,R)=>{c.clearRect(0,0,W,H);c.strokeStyle='rgba(255,255,255,.55)';for(let j=0;j<26;j++){let X=R(0,W),Y=R(0,H);c.lineWidth=R(1,3.2);for(const [dx,dy] of [[0,0],[W,0],[0,H],[-W,0],[0,-H]]){c.beginPath();c.ellipse(X+dx,Y+dy,R(18,44),R(10,26),j*.7,0,R(2,5));c.stroke()}}},256,256,{},'ripple');t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(w/1.5,l/1.5);const n=own(new T.MeshBasicMaterial({map:t,transparent:true,opacity:o.shine??.32,depthWrite:false,blending:T.AdditiveBlending,color:o.sc??0xbff4ff})),r=new T.Mesh(quad,n);g.add(r);r.rotation.x=-PI/2;r.position.set(x,y+.004,z);r.scale.set(w,l,1);anim.push(q=>{t.offset.set(Math.sin(q*.11)*.35,q*.028)});return a};
@@ -470,7 +910,7 @@ const HR={
 };
 // ---- altars: the steps, what hangs over them, and what the ritual needs ----
 const HA={
- dais(h,k='lacquer',o={}){const b=h.b,m=h.m,g=o.g??0xe8af52,c=o.c,W=o.w??3.78;h.shade(0,.022,-2.08,W*1.62,3.4);h.shade(0,.03,-.96,2,.96);
+ dais(h,k='lacquer',o={}){const b=h.b,m=h.m,g=o.g??0xe8af52,c=o.c,W=o.w??3.78;h.dais={k,W};h.shade(0,.022,-2.08,W*1.62,3.4);h.shade(0,.03,-.96,2,.96);
   if(k==='lacquer'){const A=c??0x25191b,B=o.c2??0xa8392b;for(let j=0;j<3;j++){const z=-2.63-j*.04,w=W-j*.1;b.box(j===1?B:A,0,.086+j*.125,z,w,.133,1.54-j*.04,{r:.012});m.box(g,0,.136+j*.125,z,w+.03,.022,1.56-j*.04,{r:.006});b.box(o.step??0x4e3a2c,0,.076+j*.116,-1.522-.175*j,1.54,.112,.19,{r:.012});m.box(g,0,.131+j*.116,-1.605-j*.175,1.55,.016,.192,{r:.004})}}
   else if(k==='wood'){const A=c??0xc99f6c;for(let j=0;j<3;j++){b.box(hallMix(A,0xffffff,j*.06),0,.075+j*.135,-2.6-j*.05,W-j*.16,.125,1.5-j*.1,{r:.014});b.box(hallMix(A,0,.08),0,.07+j*.125,-1.55-j*.17,1.5,.11,.2,{r:.014})}h.both(s=>{for(const z of [-1.95,-2.6,-3.2])b.box(A,s*(W/2-.12),.6,z,.06,.42,.06,{r:.012});for(const y of [.58,.76])b.rod(A,[s*(W/2-.12),y,-1.9],[s*(W/2-.12),y,-3.3],.022,.022,{n:8});b.rod(A,[s*.95,.76,-1.93],[s*(W/2-.06),.76,-1.93],.024,.024,{n:8});b.rod(A,[s*.95,.58,-1.93],[s*(W/2-.06),.58,-1.93],.018,.018,{n:8});b.box(A,s*.95,.6,-1.93,.06,.46,.06,{r:.012});brOnion(b,s*.95,.82,-1.93,.03);brOnion(b,s*(W/2-.12),.82,-1.93,.03)})}
   else if(k==='stone'){const C=c?[c,hallMix(c,0xffffff,.09),hallMix(c,0,.1)]:[0x8f9188,0x9c9e94,0x82847c];for(let j=0;j<3;j++){const n=6-j,w=(W+.1-j*.24)/n;for(let q=0;q<n;q++)b.box(C[(q+j)%3],-(W+.1-j*.24)/2+w*(q+.5),.072+j*.133,-2.62-j*.05,w-.014,.134,1.56-j*.12+.02*Math.sin(q*4+j),{r:.02});b.box(C[j],0,.07+j*.125,-1.54-j*.17,1.5+.04*Math.sin(j*3),.112,.22,{r:.022})}if(o.moss)for(let q=0;q<10;q++){const x=-1.8+q*.4;b.ball(o.moss,x,.16+.133*(q%3),-1.86-.03*(q%3),.11,.03,.06,{n:8})}}
@@ -491,7 +931,7 @@ const HA={
  // a plain gable of thatch or bark with crossed finials
  gable(h,o={}){const b=h.b,m=h.m,w=o.c??0xb98a58,k=o.skin??0x7a6544,Y=o.y??2.42,W=o.w??1.5,H=o.h??.72,z0=-3.3,z1=o.z1??-2.02;if(o.posts!==0)h.both(s=>{for(const z of [-2.7])b.lathe(w,[[.41,.075,.9],[Y+.06,.07,1.05]],{x:s*.95,z,n:14})});b.box(w,0,Y,-2.62,2.3,.13,.2,{r:.016});b.box(w,0,Y+.12,-2.62,2.6,.09,1.1,{r:.016});h.both(s=>{b.sheet(k,(u,v)=>{const q=v*v*.10;return [s*(W*v),Y+.14+H*(1-v)-q+(v>.96?-.02:0),z0+(z1-z0)*u]},16,8,{under:.7,flip:s<0,dye:(u,v)=>.86+.14*Math.sin(v*46)+(Math.sin(u*31+v*9)*.05)});b.sheet(hallMix(k,0,.25),(u,v)=>{const y=Y+.14+H*(1-u)-u*u*.1;return [s*W*u,y-.11*v,z1+.002]},10,1,{under:1})});b.lathe(w,[[z0-.12,.06],[z1+.12,.06]],{y:Y+.22+H,rx:h.PI/2,n:12});if(o.logs!==0)for(let j=0;j<4;j++)b.lathe(hallMix(w,0xffffff,.1),[[-.26,.032,.9],[-.05,.052],[.05,.052],[.26,.032,.9]],{y:Y+.33+H,z:z0+.22+j*(z1-z0-.44)/3,rz:h.PI/2,n:10});if(o.chigi!==0)for(const s of [-1,1])b.box(w,s*.17,Y+.4+H,z1+.02,.055,.78,.05,{r:.01,rz:-s*.62})},
  // rows of vermilion gates
- torii(h,o={}){const b=h.b,n=o.n??4;for(let j=0;j<n;j++){const k=(o.s0??1.42)-j*(o.ds??.13),z=(o.z0??-1.72)-j*(o.dz??.36),y0=o.y0??(j?.41*Math.min(1,j*.6):.0),W=k*.92,H=2.05*k,c=j%2?0xc83a26:0xd8452c;h.both(s=>{b.rod(c,[s*W,y0,z],[s*W*.93,H,z],.062*k,.054*k,{n:12});b.lathe(0x25191b,[[y0,.085*k],[y0+.14*k,.08*k]],{x:s*W,z,n:12})});b.box(c,0,H*.83,z,W*2.16,.07*k,.055*k,{r:.01});b.tube(c,[[-W*1.3,H+.075*k,z],[-W*.6,H+.01*k,z],[W*.6,H+.01*k,z],[W*1.3,H+.075*k,z]],.058*k,{n:8});b.tube(0x25191b,[[-W*1.34,H+.15*k,z],[-W*.6,H+.075*k,z],[W*.6,H+.075*k,z],[W*1.34,H+.15*k,z]],.034*k,{n:8});if(!j||o.plaque)h.m.box(0xe8af52,0,H*.92,z+.03,.16*k,.2*k,.03,{r:.006})}},
+ torii(h,o={}){const b=h.b,n=o.n??4;for(let j=0;j<n;j++){const k=(o.s0??1.42)-j*(o.ds??.13),z=(o.z0??-1.72)-j*(o.dz??.36),y0=o.y0??(j?.41*Math.min(1,j*.6):.0),W=k*.92,H=2.05*k+j*(o.lift??0),c=j%2?0xc83a26:0xd8452c;h.both(s=>{b.rod(c,[s*W,y0,z],[s*W*.93,H,z],.062*k,.054*k,{n:12});b.lathe(0x25191b,[[y0,.085*k],[y0+.14*k,.08*k]],{x:s*W,z,n:12})});b.box(c,0,H*.83,z,W*2.16,.07*k,.055*k,{r:.01});b.tube(c,[[-W*1.3,H+.075*k,z],[-W*.6,H+.01*k,z],[W*.6,H+.01*k,z],[W*1.3,H+.075*k,z]],.058*k,{n:8});b.tube(0x25191b,[[-W*1.34,H+.15*k,z],[-W*.6,H+.075*k,z],[W*.6,H+.075*k,z],[W*1.34,H+.15*k,z]],.034*k,{n:8});if(!j||o.plaque)h.m.box(0xe8af52,0,H*.92,z+.03,.16*k,.2*k,.03,{r:.006})}},
  // a hanging rolled up at the sides and tied in the middle
  drape(h,o={}){const b=h.b,m=h.m,c=o.c??0x5a2a6a,W=o.w??1.5,y=o.y??2.42,z=o.z??-2.2,dr=(u,v)=>.07*Math.sin(u*26)*(.4+.6*v);b.lathe(o.rod??0x25191b,[[-W-.08,.03],[W+.08,.03]],{y:y+.02,z,rz:h.PI/2,n:10});h.both(s=>b.sheet(c,(u,v)=>{const q=s*(W-(W-.04)*u*(1-.72*Math.pow(v,.6))-.0),L=(o.l??1.5)*(1-.42*u);return [q,y-L*v,z+dr(u,v)]},22,10,{under:.7,dye:(u,v)=>.82+.24*Math.sin(u*26+1.2)}));b.sheet(hallMix(c,0xffffff,.1),(u,v)=>[(u*2-1)*W,y-(.2+.14*Math.pow(Math.abs(Math.sin(u*h.PI*3)),.7))*v,z+.05+.03*Math.sin(u*36)],36,3,{under:.7,dye:(u,v)=>v>.8?(o.edge??0xf0c866):.92+.14*Math.sin(u*36)});h.both(s=>{m.rope(o.cord??0xe8b84a,[[s*W*.98,y-.72,z+.1],[s*W*.7,y-.8,z+.16],[s*W*.62,y-.76,z+.1]],.022);b.tassel(o.tassel??0xe8b84a,s*W*.7,y-.8,z+.16,.3,.04)})},
  // fine blinds with a brocade edge, half rolled up
@@ -517,7 +957,7 @@ const HX={
    else if(k==='skyTransit')for(const s of [-1,1])for(let j=0;j<4;j++)m.leaf(g,[s*.01,.02-j*.022,.004],[s,.42-j*.2,0],.105-j*.014,.03,{up:[0,0,1],two:1,droop:0});
    else if(k==='royalGuardian'){m.board(g,[[-.08,-.05],[.08,-.05],[.09,.05],[.045,.0],[0,.085],[-.045,.0],[-.09,.05]],0,0,0,.016,{r:.003})}
    else{for(let j=0;j<6;j++){const a=j*b.TAU/6;m.ball(g,Math.sin(a)*.058,Math.cos(a)*.058,0,.024,.046,.012,{n:9,rz:-a})}m.ball(0x923221,0,0,.004,.024,.024,.014,{n:9})}})},
- box(h,k='wood',o={}){const {b,m}=h.boxKit,g=o.g??0xe8af52,c=o.c??0x5e4430,ink=o.ink??0x25191b,kind=h.d.divineType||h.d.type;h.shade(0,.028,-.96,1.8,1.05);hallBoxTrim(h,k);
+ box(h,k='wood',o={}){h.offeringStyle=k;const {b,m}=h.boxKit,g=o.g??0xe8af52,c=o.c??0x5e4430,ink=o.ink??0x25191b,kind=h.d.divineType||h.d.type;h.shade(0,.028,-.96,1.8,1.05);hallBoxTrim(h,k);
   if(k==='wood'){b.box(c,0,.284,0,1.052,.435,.474,{r:.012});b.box(ink,0,.506,0,1.006,.014,.421,{r:0});for(let j=-5;j<=5;j++){b.box(hallMix(c,0xffffff,.18),j*.09,.516,0,.038,.048,.439,{r:.008});b.box(hallMix(c,0xffffff,.08),j*.09,.27,.242,.077,.316,.014,{r:.004})}for(const y of [.092,.45]){b.box(ink,0,y,0,1.152,.069,.563,{r:.012});m.box(g,0,y+.011,.286,1.16,.014,.015,{r:.003})}h.both(s=>{b.box(ink,s*.475,.273,.261,.067,.348,.048,{r:.01});for(const y of [.165,.377])m.ball(g,s*.475,y,.295,.019,.02,.016,{n:8})});HX.crest(b,m,kind,0,.279,.292,.115,g,ink)}
   else if(k==='red'){b.box(o.c??0xb23024,0,.29,0,1.06,.42,.48,{r:.02});b.box(ink,0,.506,0,1.0,.014,.42,{r:0});for(let j=-6;j<=6;j++)b.box(o.slat??0xc83c2a,j*.076,.516,0,.03,.045,.44,{r:.008});for(const y of [.1,.47])m.box(g,0,y,0,1.1,.05,.52,{r:.012});for(let j=0;j<4;j++)m.leaf(g,[-.42+j*.28,.2,.246],[.2,1,0],.17,.09,{up:[0,0,1],two:1,droop:0});HX.crest(b,m,kind,0,.285,.252,.12,g,ink)}
   else if(k==='censer'){const B=o.c??0xb28035;m.lathe(B,[[0,.26,.7],[.052,.244],[.139,.183],[.2,.24],[.3,.431],[.44,.383],[.482,.413,1.1],[.5,.38],[.47,.34]],{n:32,sz:.82,cap:0});for(const s of [-1,1]){m.tube(B,[[s*.4,.36,0],[s*.52,.42,0],[s*.5,.56,0],[s*.38,.52,0]],.032,{n:8});m.ball(B,s*.24,.03,.16,.06,.06,.06,{n:8})}b.lathe(0x6a5a50,[[.455,.33],[.47,.32]],{n:26,sz:.82});for(let j=0;j<7;j++){const x=(j-3)*.05,l=.26+.05*(j%3);b.rod(0x972822,[x,.46,.02*Math.sin(j*3)],[x*1.25,.46+l,.03*Math.sin(j*3)],.006,.005,{n:4});b.lit(1.3,()=>b.ball(0xff7a30,x*1.25,.465+l,.03*Math.sin(j*3),.01,.012,.01,{n:6}))}HX.crest(b,m,kind,0,.33,.335,.1,0xffd98a,0x7a4a18)}
@@ -531,7 +971,7 @@ const HX={
   else if(k==='tub'){for(let j=0;j<18;j++){const a=j*h.TAU/18;b.box(hallMix(o.c??0xc99a62,j%2?0xffffff:0,.07),Math.sin(a)*.42,.25,Math.cos(a)*.34,.13,.5,.04,{r:.01,ry:a})}for(const y of [.1,.4])m.tube(o.hoop??0xc98f3a,Array.from({length:18},(_,j)=>[Math.sin(j*h.TAU/18)*.445,y,Math.cos(j*h.TAU/18)*.365]),.016,{loop:true,n:6});b.lathe(0x8a5a34,[[.34,.41],[.35,.4]],{n:28,sz:.8});for(let j=0;j<10;j++)m.lathe(0xffd76a,[[0,.036],[.01,.036]],{x:.26*Math.sin(j*2.4)*(j/10),y:.355,z:.2*Math.cos(j*2.4)*(j/10),n:10})}
   else if(k==='urn'){const A=o.c??0xe0b468,P=[0x1f6f9a,0xc8502e,0x2f8f6a];b.box(0xcfa566,0,.05,0,.9,.1,.56,{r:.014});b.box(A,0,.28,0,.8,.38,.46,{r:.012});for(const y of [.13,.42])b.box(P[0],0,y,.232,.8,.03,.01,{r:0});for(let j=0;j<7;j++)b.box(P[j%3],-.33+j*.11,.275,.232,.06,.2,.01,{r:0});m.box(0xf0c24a,0,.49,0,.92,.05,.56,{r:.012});b.box(0x5a3a1c,0,.517,0,.7,.006,.36,{r:0});HX.crest(b,m,kind,0,.275,.243,.1,0xf0c24a,P[0])}
   else if(k==='leaf'){b.lathe(o.c??0x5a8a4a,[[0,.3,.7],[.05,.36],[.2,.24]],{n:14});for(let j=0;j<14;j++){const a=j*h.TAU/14;b.leaf(hallMix(o.p??0xf4b8cc,0xffffff,.25*(j%2)),[Math.sin(a)*.16,.2,Math.cos(a)*.13],[Math.sin(a)*.9,j%2?.9:.55,Math.cos(a)*.8],.46,.24,{two:1,droop:-.12,mid:.55,tip:o.tip??0xf07aa4})}b.lathe(0xf0d060,[[.2,.1],[.3,.15,1.1],[.31,.14]],{n:16})}},
- bell(h,k='suzu',o={}){const {b,m}=h.bellKit,g=o.g??0xe6a937,C=o.rope||[0xd3372b,0xffefd3,0x432655],beam=o.beam??0x4e3a2c;if(o.hang==='cord'){h.b.rod(beam,[-.87,2.42,-1.21],[-.87,3.7,-1.21],.012,.012,{n:5});h.m.lathe(g,[[2.41,.03],[2.44,.05,1.1],[2.47,.03]],{x:-.87,z:-1.21,n:12})}else if(o.hang!==0)h.b.box(beam,-.87,2.464,-1.95,.116,.095,1.62,{r:.014});m.lathe(g,[[-.16,.025],[.0,.025]],{n:10});
+ bell(h,k='suzu',o={}){h.bellStyle=k;const {b,m}=h.bellKit,g=o.g??0xe6a937,C=o.rope||[0xd3372b,0xffefd3,0x432655],beam=o.beam??0x4e3a2c;if(o.hang==='cord'){h.b.rod(beam,[-.87,2.42,-1.21],[-.87,3.7,-1.21],.012,.012,{n:5});h.m.lathe(g,[[2.41,.03],[2.44,.05,1.1],[2.47,.03]],{x:-.87,z:-1.21,n:12})}else if(o.hang!==0)h.b.box(beam,-.87,2.464,-1.95,.116,.095,1.62,{r:.014});m.lathe(g,[[-.16,.025],[.0,.025]],{n:10});
   if(k==='suzu'){m.ball(g,0,-.266,0,.161,.159,.161,{n:22});m.lathe(0xffcf63,[[-.3,.164],[-.284,.173,1.1],[-.268,.164]],{n:24,cap:0});b.box(0x25191b,0,-.36,0,.2,.05,.03,{r:.01})}
   else if(k==='bronze'){m.lathe(g,[[-.42,.17,.8],[-.38,.165],[-.2,.14],[-.1,.1],[-.06,.03]],{n:24});for(const y of [-.33,-.2])m.lathe(hallMix(g,0xffffff,.2),[[y-.01,.165-.02*(y>-.3)],[y+.01,.165-.02*(y>-.3)]],{n:24,cap:0});for(let j=0;j<12;j++){const a=j*b.TAU/12;m.ball(g,Math.sin(a)*.13,-.14,Math.cos(a)*.13,.014,.014,.014,{n:6})}}
   else if(k==='chime'){for(let j=0;j<5;j++){const a=j*1.257,x=j?Math.sin(a)*.13:0,z=j?Math.cos(a)*.13:0,y=-.22-.05*(j%2);b.rod(0xe8e0d0,[0,-.04,0],[x,y+.08,z],.005,.005,{n:4});b.ball([0x9fd8e4,0xf4b8cc,0xc8e8b0,0xf8dc9a,0xcdb8ee][j],x,y,z,.075,.065,.075,{n:14,t:1.15,b:.95,cut:.7});b.box(0xfdf6e6,x,y-.13,z,.045,.09,.004,{r:0,ry:a})}}
@@ -541,7 +981,7 @@ const HX={
   else if(k==='drum'){b.lathe(0xa82a20,[[-.1,.17],[0,.2,1.05],[.1,.17]],{y:-.27,rx:b.PI/2,n:26});for(const z of [-.105,.105])b.lathe(0xf4ead2,[[0,.165],[.006,.16]],{y:-.27,z:z-.003,rx:b.PI/2,n:24});for(let j=0;j<14;j++){const a=j*b.TAU/14;m.ball(g,Math.sin(a)*.17,-.27+Math.cos(a)*.17,.1,.012,.012,.012,{n:6})}for(const s of [-1,1])b.rod(0x5a3a2a,[s*.1,-.02,0],[s*.13,-.12,0],.01,.01,{n:5})}
   else if(k==='halo'){b.lit(1.5,()=>{m.lathe;b.tube(o.n??0x5fe6ff,Array.from({length:20},(_,j)=>[Math.sin(j*b.TAU/20)*.17,-.27,Math.cos(j*b.TAU/20)*.17]),.013,{loop:true,n:6});b.tube(o.n2??0xff7ad8,Array.from({length:20},(_,j)=>[Math.sin(j*b.TAU/20)*.15,-.27+Math.cos(j*b.TAU/20)*.15,0]),.009,{loop:true,n:6});b.ball(0xffffff,0,-.27,0,.055,.055,.055,{n:12})})}
   const cords=o.cords??3;for(let j=0;j<cords;j++)b.tube(C[j%C.length],Array.from({length:29},(_,q)=>{const a=q*1.44+h.TAU*j/cords;return [.021*Math.cos(a),-.42-q*.0345,.021*Math.sin(a)]}),.0225,{n:7,s:62,ends:0});m.lathe(g,[[-1.46,.069],[-1.427,.074,1.1],[-1.395,.069]],{n:16});b.tassel(o.tassel??0xc44329,0,-1.45,0,.19,.075)},
- basin(h,k='stone',o={}){const {b,m}=h.basinKit,D=h.dipKit,g=o.g??0xe8af52;h.shade(-1.76,.004,.94,1.82,1.47);let wy=.5,W=.79,L=.51,wc=o.w??0x3da3af,spout=o.spout??'bamboo';
+ basin(h,k='stone',o={}){h.basinStyle=k;const {b,m}=h.basinKit,D=h.dipKit,g=o.g??0xe8af52;h.shade(-1.76,.004,.94,1.82,1.47);let wy=.5,W=.79,L=.51,wc=o.w??0x3da3af,spout=o.spout??'bamboo';
   if(k==='stone'){const A=o.c??0x8a857a;for(const [y,w,H,l,q] of [[.068,.74,.136,.61,.14],[.246,.508,.267,.425,.06],[.42,.9,.192,.63,0]])b.box(hallMix(A,0,q),0,y,0,w,H,l,{r:.03});h.both(s=>{b.box(hallMix(A,0xffffff,.14),.431*s,.525,0,.063,.05,.66,{r:.016});b.box(hallMix(A,0xffffff,.14),0,.525,.289*s,.84,.05,.063,{r:.016})});if(o.moss)for(let j=0;j<7;j++)b.ball(o.moss,-.38+j*.13,.34+.17*(j%2),.32,.07,.025,.04,{n:7})}
   else if(k==='rock'){b.rock(o.c??0x6f6a60,0,.24,0,.56,.36,.44,{rough:.24,moss:o.moss,flat:-.6});b.lathe(hallMix(o.c??0x6f6a60,0xffffff,.1),[[.44,.36],[.53,.42],[.55,.38],[.48,.34]],{n:18,sz:.74,cap:0,rib:a=>.06*Math.sin(a*5)});W=.7;L=.5}
   else if(k==='font'){const A=o.c??0xf4eee2;b.lathe(A,[[0,.24,.85],[.05,.25],[.08,.13],[.3,.1],[.36,.18],[.46,.4,1.05],[.54,.44,1.1],[.55,.41],[.47,.36,.8]],{n:36,sz:.78,cap:0,rib:(a,u)=>u>.55?.035*Math.sin(a*16):0});m.lathe(g,[[.33,.14],[.345,.155,1.1],[.36,.14]],{n:24,sz:.8,cap:0});W=.74;L=.56;spout='none'}
@@ -586,7 +1026,7 @@ Object.assign(HP,{
  flame(c,w,h,R,o){HB.sky(c,w,h,[[0,o.a??0x3a0f12],[1,o.b??0xa8321c]]);for(let l=0;l<3;l++)for(let i=0;i<13;i++){const x=w*(i+R())/13,s=h*R(.3,.62)*(1-l*.22);c.fillStyle=hallHex([0xc8401c,0xf07a24,0xffc24a][l],R(.9,1.1));c.beginPath();c.moveTo(x-s*.22,h);c.bezierCurveTo(x-s*.34,h-s*.4,x+s*.02,h-s*.5,x-s*.05,h-s);c.bezierCurveTo(x+s*.26,h-s*.66,x+s*.1,h-s*.42,x+s*.24,h);c.fill()}}
 });
 const HD={
- run(h,a,g,o={}){h.runner=true;const v=h.seed%4;a=v===1?hallMix(a,0x1c2c4a,.26):v===2?hallMix(a,0xffffff,.13):v===3?hallMix(a,0x4a1420,.28):a;if(!o.m||o.m!=='wave')o={...o,m:['dot','leaf','key','dot'][(h.seed>>2)%4]};return h.pic(h.tex('runner',256,1024,{a,g,m:o.m,big:o.big},'run'+a+g+(o.m||'')),0,.021,o.z??1.72,o.w??1.5,o.l??5,0,{rx:-h.PI/2,rough:.96})},
+ run(h,a,g,o={}){h.runner=true;const v=h.seed%4;a=v===1?hallMix(a,0x1c2c4a,.26):v===2?hallMix(a,0xffffff,.13):v===3?hallMix(a,0x4a1420,.28):a;if(!o.m||o.m!=='wave')o={...o,m:['dot','leaf','key','dot'][(h.seed>>2)%4]};return h.pic(h.tex((ctx,W,H,R,opts)=>sanctumRunner(h,ctx,W,H,R,opts),384,1024,{a,g,m:o.m,big:o.big},'run'+a+g+(o.m||'')),0,.021,o.z??1.72,o.w??1.5,o.l??5,0,{rx:-h.PI/2,rough:.96})},
  mats(h,o={}){return h.pic(h.tex('tatami',768,512,{cols:o.cols||5,rows:o.rows||2,c:o.c,edge:o.edge,gold:o.gold},'mats'+(o.c||'')+(o.edge||'')),0,.012,o.z??-1.95,o.w??5.2,o.l??2.7,0,{rx:-h.PI/2,rough:.95})},
  vase(h,x,y,z,s=1,o={}){const b=h.b,c=o.c??0xe7d4ad,k=o.kind||{spring:'sakura',summer:'iris',autumn:'maple',winter:'plum'}[h.season]||'sakaki',q0=Math.round(x*31)+h.seed%50,R=j=>h.rnd(q0+j),f=x<0?-1:1;
   b.on([x,y,z],null,s,()=>{if(o.pot!==0){b.lathe(c,[[0,.07,.8],[.03,.085],[.12,.125],[.2,.112],[.27,.055],[.31,.05],[.34,.074,1.1],[.33,.05,.6]],{n:20,cap:0});if(o.band)for(const y0 of [.09,.17])b.lathe(o.band,[[y0-.008,.12],[y0+.008,.124]],{n:20,cap:0})}
@@ -660,14 +1100,14 @@ HALLS.classic=h=>{const P=HALL_KIND[h.d.divineType]||HALL_KIND[h.d.type]||HALL_K
  else if(w===3){HA.dais(h,'lacquer',{c2:P.post,g});h.both(s=>HR.post(b,m,s*1.36,-2.3,'lacquer',{c:P.post,g,h:2.62,r:.075}));b.box(P.post,0,2.66,-2.3,3.1,.13,.16,{r:.02});HA.drape(h,{c:P.cloth,w:1.28,y:2.56,z:-2.2,edge:g});HA.board(h,{tex:'screenPine',w:2.7,h:2.1,frame:0x25191b,o:{n:2,crane:2}})}
  else{HA.dais(h,'lacquer',{c2:P.post,g});HA.board(h,{c:P.cloth});for(let j=-5;j<=5;j++)b.box(hallMix(P.cloth,0,.25),j*.17,1.35,-3.27,.02,1.76,.02,{r:0});HA.karahafu(h,{red:P.post,tile:P.tile,g});HA.rope(h,{});h.both(s=>{for(let k=0;k<3;k++)b.box(hallMix(P.cloth,k%2?0xffffff:0,.12),s*(1.13+k*.13),1.34,-3.19,.1,1.72,.04,{r:.01})})}
  h.both(s=>HX.crest(b,m,ty,s*2.12,1.95,-3.55,.25,g,hallMix(P.cloth,0,.3)));
- const core=h.rnd(6);core<.62?HC.mirror(h,{ring:P.ring,g,stand:P.post}):core<.82?HC.gohei(h,{}):HC.jewel(h,{g,c:hallMix(0xffe9b0,P.cloth,.12),petal:hallMix(0xf4a8bc,P.cloth,.2)});h.both(s=>{HD.vase(h,s*1.45,.41,-2.3,1.05,{kind:v===1?'sakaki':v===2?'pine':undefined,c:[0xe7d4ad,0x3f6a86,0x8a4a34][v]});h.lantern(s*1.62,2.05,-1.75,1.15,{c:hallMix(0xffb555,P.post,.18)})});
+ const core=h.rnd(6);core<.62?HC.mirror(h,{ring:P.ring,g,stand:P.post}):core<.82?HC.gohei(h,{}):HC.jewel(h,{g,c:hallMix(0xffe9b0,P.cloth,.12),petal:hallMix(0xf4a8bc,P.cloth,.2)});h.both(s=>{HD.vase(h,s*1.45,.41,-2.3,1.05,{kind:v===1?'sakaki':v===2?'pine':undefined,c:[0xe7d4ad,0x3f6a86,0x8a4a34][v]});h.lantern(s*2.14,2.05,-1.75,1.1,{c:hallMix(0xffb555,P.post,.18)})});
  w===1?h.both(s=>HD.andon(h,s*1.5,-1.35,.95)):HD.candles(h);hallSet(h,{box:[w===3?'red':'wood',w===3?{g,c:P.post,slat:hallMix(P.post,0xffffff,.12)}:{g}],bell:['suzu',{rope:[P.run,0xffefd3,P.cloth]}],basin:[v===2?'tub':'stone'],sign:w===0?{y:2.46,z:-1.93,w:.01,h:.01}:{y:[0,2.86,2.24,2.84][w],z:[0,-1.93,-1.86,-2.1][w],bg:hallMix(P.cloth,0,.45),fr:g,w:1.0,h:.29}})};
 // 稲荷: a tunnel of vermilion gates, two foxes, rice and small lamps.
 HALLS.inari=h=>{h.light({bg:0x3a1a14,fog:[0x7a3a22,9,20],hemi:[0xffe6d0,0xa86a4c,1.02],key:[0xfff0d8,1.3,-2,4,3],lamps:[[0xffa860,2.4,5,1.6,1.7,-1.6],[0xffa860,2.4,5,-1.6,1.7,-1.6]]});
  h.view(h.some(['maple','forest','rice'],1),{r:7.4});h.floor('flags',{moss:0x6a8a3e,n:8});HR.open(h,{c:0xd4442c,beam:0xc23a26});HR.posts(h,'lacquer',{c:0xd8452c,back:0});HR.rafters(h,{c:0x8a2c1c,lid:0x4a1c14});
- HA.dais(h,'red');HA.torii(h,{n:6,z0:-1.68,dz:.3,ds:.115,s0:1.36,plaque:0});h.both(s=>{h.prop('fox',s*1.52,0,-1.35,1.95,-s*.35,{v:1});for(let j=0;j<3;j++)h.prop('senbon',s*(2.5+j*.05),0,-3.0+j*2.0,1.75,h.PI/2*0+s*.12,{on:s,v:0})});
+ HA.dais(h,'red');HA.torii(h,{n:6,z0:-1.68,dz:.3,ds:.115,s0:1.36,lift:.197,plaque:0});h.both(s=>{h.prop('fox',s*1.52,0,-1.35,1.95,-s*.35,{v:1});for(let j=0;j<3;j++)h.prop('senbon',s*(2.5+j*.05),0,-3.0+j*2.0,1.75,h.PI/2*0+s*.12,{on:s,v:0})});
  h.core((b,m)=>{h.prop('giftSheaf',0,h.top+.0,-2.95,1.8,0,{to:b});b.lathe(0x25191b,[[h.top,.3],[h.top+.1,.28]],{z:-2.45,n:24});m.lathe(0xe8af52,[[h.top+.1,.2,.8],[h.top+.16,.1],[h.top+.3,.09],[h.top+.36,.2,1.1]],{z:-2.45,n:22});b.lit(.6,()=>b.lathe(0xffe2a0,[[h.top+.35,.03],[h.top+.4,.12],[h.top+.52,.17],[h.top+.64,.13],[h.top+.8,.005]],{z:-2.45,n:22}));for(let j=0;j<7;j++){const a=-.3+j*.624;m.leaf(j%2?0xf08a30:0xe8af52,[Math.cos(a)*.17,h.top+.54+Math.sin(a)*.17,-2.5],[Math.cos(a)*.7,Math.sin(a)+.8,0],.2,.08,{up:[0,0,1],two:1,droop:.1})}});
- h.both(s=>{for(let j=0;j<3;j++)h.lantern(s*(1.75+.0*j),2.35-.0*j,-1.1+j*1.5,.72,{c:0xff7a3c,tall:1.2,on:s,wash:.22})});h.both(s=>{HD.vase(h,s*.62,.41,-2.05,.78,{kind:'reed',c:0xfaf2e2})});h.motes('ember',14,{box:[-2.6,2.6,.6,2.8,-3.2,.8],speed:.25,size:1.6,c:'#ffb060'});
+ h.both(s=>{for(let j=0;j<3;j++)h.lantern(s*(2.03+.165*j),2.35+.328*j,-1.1+j*1.5,.72,{c:0xff7a3c,tall:1.2,on:s,wash:.22})});h.both(s=>{HD.vase(h,s*.62,.41,-2.05,.78,{kind:'reed',c:0xfaf2e2})});h.motes('ember',14,{box:[-2.6,2.6,.6,2.8,-3.2,.8],speed:.25,size:1.6,c:'#ffb060'});
  hallSet(h,{box:['red',{c:0xb8301f}],bell:['suzu',{beam:0x8a2c1c}],basin:['stone',{moss:0x6a8a3e}],gifts:{kinds:['rice','mochi','sake','fruit'],x:1.12,z:-2.0},sign:{y:2.36,z:-1.6,vertical:0,w:.95,h:.3,bg:0x1c1210}})};
 // 海: a deck above the tide, open on three sides, nets and glass floats overhead.
 HALLS.sea=h=>{h.light({bg:0x9fd0e0,fog:[0xbfe2ea,12,26],hemi:[0xf2fbff,0x7fa8b0,1.18],key:[0xfff6e2,1.5,-2,4,3],fill:[0xa8dcf4,.8,2,3,-3],lamps:[[0xffdca0,1.2,5,1.5,1.6,-1.8],[0xffdca0,1.2,5,-1.5,1.6,-1.8]]});
