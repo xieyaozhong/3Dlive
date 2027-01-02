@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="377"><script>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182b29"><meta name="moriniwa-release" content="378"><script>
 /* v294 語言: 中文 (the game's own words) / English / ไทย, and the v250 menus in 日本語. Each Chinese string on the page is
    looked up whole in the dictionary, and failing that piece by piece (longest piece first), so text built from parts
    ('已經長出 '+n+' 格新陸地') is translated too. Applied to text, labels, tooltips, alerts and canvas text as they appear. */
@@ -54,7 +54,7 @@
    const r=await fetch(String(cfg.api).replace(/\/+$/,'')+'/game',{method:'POST',signal:c.signal,body:JSON.stringify({action:'bootstrap',home:1,client:rel,idToken:token})});if(!r.ok)return null;const v=await r.json();return v?.player?{uid:me.uid,data:v}:null}
   catch(e){return null}finally{clearTimeout(timer)}})()})();
 </script><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://moriniwa.handsomeboy784.workers.dev" crossorigin><link rel="preconnect" href="https://securetoken.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
-<link rel="manifest" href="./manifest.webmanifest?v=377"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="./manifest.webmanifest?v=378"><link rel="icon" href="./icons/moriniwa.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="森庭"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>森庭 · MORINIWA</title><meta name="description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:type" content="website"><meta property="og:site_name" content="森庭 MORINIWA"><meta property="og:title" content="森庭 MORINIWA · 海上的神社島"><meta property="og:description" content="在海上蓋一座自己的神社島：參拜、供奉主神、抽取物塊，和好友互相傳送參拜、逛廟口。"><meta property="og:image" content="https://xieyaozhong.github.io/3Dlive/icons/og-moriniwa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <style>
 html.i18n-wait body{visibility:hidden} html[data-lang=th] body,html[data-lang=th] button,html[data-lang=th] select,html[data-lang=th] input{font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set",Thonburi,"Noto Sans Thai","Leelawadee UI",sans-serif} html[data-lang=en] body,html[data-lang=en] button,html[data-lang=en] select,html[data-lang=en] input{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Serif TC",sans-serif} html[data-lang=en] button,html[data-lang=th] button{overflow-wrap:anywhere} html[data-lang=th] *{letter-spacing:0!important} html[data-lang=en] #cloudGate h1{letter-spacing:.03em} .lang-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}.lang-row button{min-width:74px;padding:6px 10px;font-size:14px}.lang-row button.on{border-color:#e0b85a;background:#e0b85a33} .lang-dialog{border:1px solid #ceae6e88;border-radius:18px;background:#14231f;color:#f3e6c4;padding:18px 16px 14px;text-align:center;max-width:min(92vw,380px)}.lang-dialog::backdrop{background:#0009}.lang-dialog h3{margin:0 0 6px;font-size:17px}.lang-dialog p{margin:0 0 12px;font-size:12.5px;opacity:.75}.lang-dialog .lang-row{flex-direction:column}.lang-dialog .lang-row button{min-height:44px;font-size:16px}.lang-dialog .lang-close{margin-top:6px;background:none;border:0;color:#f3e6c4aa}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#162a29;color:#eee9d9;font-family:-apple-system,BlinkMacSystemFont,"Noto Serif TC",serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}button,a,select{font:inherit;touch-action:manipulation}button,a{color:inherit}button{cursor:pointer;border:1px solid #95bfa052;background:linear-gradient(165deg,#33594f,#203d37);border-radius:11px;padding:9px 11px;box-shadow:inset 0 1px #fff2,0 2px 3px #06161138;color:#f6f2df;transition:filter .14s,border-color .14s,box-shadow .14s; -webkit-tap-highlight-color:transparent}button.active{background:#dec79c;color:#243329;border-color:#dec79c;font-weight:bold}button:disabled{opacity:.6;cursor:default}#view{position:absolute;inset:0;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#top{position:absolute;top:max(13px,env(safe-area-inset-top));left:13px;right:13px;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:8px}#top>*{pointer-events:auto}.brand{padding:11px 14px;background:#142a27d9;border:1px solid #a8ba9b42;border-radius:15px;backdrop-filter:blur(12px)}.eyebrow{font:9px sans-serif;letter-spacing:.3em;color:#c3b995}.brand h1{font-weight:500;letter-spacing:.2em;font-size:24px;margin:2px 0}.brand a{font:10px sans-serif;text-decoration:none;color:#b4c4b5}.actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:220px}.actions button{font-size:12px;white-space:nowrap;backdrop-filter:blur(8px)}#bottom{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:700px;margin:auto;display:flex;flex-direction:column;gap:7px;pointer-events:none}#bottom>*{pointer-events:auto}.panel{padding:10px;background:#132823e8;border:1px solid #a8ba9b45;border-radius:17px;backdrop-filter:blur(13px);box-shadow:0 10px 38px #0004}.bar{display:flex;align-items:center;justify-content:space-between;gap:7px;font:11px sans-serif;color:#b9c9b9;margin-bottom:8px}.bar select{background:#233c36;color:#eee9d9;border:1px solid #5b7165;border-radius:7px;padding:5px;font-size:12px}#tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#tools button{padding:7px 2px;font:11px sans-serif;min-width:0;white-space:nowrap}#tools b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}#message{padding:9px 13px;border-radius:12px;background:#142a27df;border:1px solid #9ba78b4d;color:#e5d9b7;font:12px/1.5 sans-serif;min-height:34px}#stats{font:11px sans-serif;color:#c7d1bd;text-align:right;margin-right:4px;text-shadow:0 2px 4px #000}#load{position:absolute;inset:0;display:grid;place-items:center;background:#182b29;z-index:5;text-align:center;padding:25px}#load[hidden]{display:none}#hide{font-size:11px}body.clean #bottom,body.clean .brand{display:none}#top button{min-height:36px}#hint{font-size:10px;color:#a5b8a6;margin-top:8px;text-align:center}@media(min-width:750px){#top{top:22px;left:24px;right:24px}.actions{max-width:unset}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#bottom{max-width:920px;bottom:22px}#tools button{font-size:12px;padding:10px 3px}}@media(max-height:550px){.brand h1{font-size:18px}#tools{grid-template-columns:repeat(13,minmax(0,1fr))}#tools b{font-size:15px}#hint{display:none}.panel{padding:6px}}
@@ -1902,8 +1902,8 @@ body{grid-template-columns:minmax(0,1fr)}#stats{overflow:hidden;text-overflow:el
  if(installed()||st.done||(st.skips||0)>=3||(st.t&&Date.now()-st.t<3*864e5))return;
  render();
 })();
-</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=377">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
-<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v377</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+</script><div id="view"><div id="trainDark" aria-hidden="true"><i></i></div><div id="zoomPad" hidden role="group" aria-label="縮放"><button type="button" id="zoomIn" aria-label="拉近"></button><button type="button" id="zoomOut" aria-label="拉遠"></button></div></div><div id="cloudGate" hidden><section><div class="lang-row" translate="no"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">English</button><button type="button" data-lang="th">ไทย</button></div><div class="cloud-kicker">MORINIWA ONLINE</div><h1>森庭 · 雲端神域</h1><p id="cloudGateMessage">正在連接雲端服務…</p><button id="cloudGoogle" disabled>使用 Google 帳號登入</button><button id="cloudAlt" hidden></button><div id="cloudInApp" hidden><button id="cloudCopyLink">複製連結（含好友代碼）</button><a id="cloudOpenChrome" hidden>用 Chrome 開啟</a></div><button id="cloudRetry">重新連線</button><a id="cloudOffline" href="./island.html?v=378">返回原本的本機遊戲</a></section></div><div id="pwaBanner" hidden role="status"><span id="pwaBannerText">有新的森庭版本</span><button id="pwaReload">更新</button><button id="pwaLater">稍後</button></div><div id="load"><div class="load-in"><b>森庭</b><span id="loadStep">下載遊戲資料…</span><i class="load-bar"></i></div></div>
+<div id="immerseHint" hidden>輕點畫面，叫回選單</div><div id="top"><div class="brand"><div class="eyebrow">MORINIWA / v378</div><h1>森 庭</h1><span style="font:10px sans-serif;color:#b4c4b5">日式微縮造島 · 自由建造</span></div><div class="actions"><button id="day">夜晚</button><button id="hide">純觀景</button><button id="photo" aria-label="拍照" title="拍照" class="icon-only"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button id="musicToggle" aria-label="開啟配樂" aria-pressed="false" title="開啟配樂">配樂</button><button id="more" aria-expanded="false" aria-controls="moreMenu">⋯</button></div></div><div id="moreScrim" hidden></div><div id="moreMenu" role="dialog" aria-label="選單" tabindex="-1" hidden><div class="mm-head"><i class="mm-grip" aria-hidden="true"></i><div class="mm-tabs" role="tablist"><button type="button" role="tab" data-mm="go" aria-selected="true">島上</button><button type="button" role="tab" data-mm="look" aria-selected="false">畫面</button><button type="button" role="tab" data-mm="sound" aria-selected="false">聲音</button><button type="button" role="tab" data-mm="set" aria-selected="false">設定</button></div><button type="button" id="moreClose" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
 <div class="mm-pane" role="tabpanel" data-pane="go"><h4>今天</h4><div class="mm-grid"><button id="todayMenu" data-mm-tile="sun">今日</button><button id="commMenu" data-mm-tile="ema">島民委託</button><button id="svcMenu" data-mm-tile="mmRite">神務</button><button id="storyMenu" data-mm-tile="book">主神物語</button><button id="festMenu" data-mm-tile="redLantern" hidden>節慶與節氣</button></div><h4>島與朋友</h4><div class="mm-grid"><button id="isleMenu" data-mm-tile="isle">島嶼群</button><button id="friendsMenu" data-mm-tile="friends">好友神社</button><button id="rankMenu" data-mm-tile="offering">好友供台</button><button id="clubMenu" data-mm-tile="chochin">結社</button><button id="hanaMenu" data-mm-tile="hanaro">牌樓</button><button id="fishMenu" data-mm-tile="fiRod">釣魚</button><button id="postMenu" data-mm-tile="fiPost">郵局</button><button id="heartMenu" data-mm-tile="mmHeart">島民的心事</button></div><h4>圖鑑</h4><div class="mm-grid"><button id="dexMenu" data-mm-tile="stamp">收藏圖鑑</button><button id="achMenu" data-mm-tile="mmMedal">成就與稱號</button><button id="shrineBook" data-mm-tile="torii">神社圖鑑</button><button id="kamiBook" data-mm-tile="mmKami">神明顯現錄</button><button id="animalBook" data-mm-tile="rabbit">島上生靈</button><button id="marineBook" data-mm-tile="mmFish">海洋生靈</button><button id="fishBookMenu" data-mm-tile="fiFish">魚圖鑑</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="look" hidden><h4>天氣<span id="weatherStatus"></span></h4><div id="weatherControls"><div class="mm-sky" id="mmSky"></div><select id="weatherSelect" aria-label="島嶼天氣" hidden><option value="auto">自然變化</option><option value="clear">晴朗</option><option value="cloudy">陰天</option><option value="drizzle">細雨</option><option value="rain">大雨</option><option value="thunder">雷雨</option><option value="fog">濃霧</option><option value="snow">飄雪</option><option value="wind">強風</option></select></div><h4>鏡頭</h4><div class="mm-pills"><button id="fit">重設取景</button><button id="shot">截圖</button><button id="record">錄影</button><button id="watchSunset">觀賞日落</button><button id="returnIslandView" hidden>返回島嶼視角</button></div><h4>特效</h4><div class="mm-list two"><button id="skyFx" data-mm-sw="sun" aria-pressed="true">天空特效</button><button id="seaFx" data-mm-sw="water" aria-pressed="true">海面特效</button><button id="fallFx" data-mm-sw="mmFall" aria-pressed="true">瀑布特效</button><button id="kamiQuality" data-mm-sw="mmSpark" aria-pressed="true">神影細節</button></div><h4>島上看得到</h4><div class="mm-list two"><button id="animalToggle" data-mm-sw="rabbit" aria-pressed="true">小動物</button><button id="marineToggle" data-mm-sw="mmFish" aria-pressed="true">海洋生態</button><button id="fireflyToggle" data-mm-sw="firefly" aria-pressed="true">螢火蟲</button><button id="kamiToggle" data-mm-sw="mmKami" aria-pressed="true">神明顯現</button></div><h4>觀看方式</h4><div class="mm-list"><button id="powerSave" data-mm-sw="mmPower" data-note="畫面每秒 30 格，比較不耗電" aria-pressed="false">省電模式</button><button id="immerseToggle" data-mm-sw="view" data-note="一陣子沒動作，選單會自己收起來" aria-pressed="true">沉浸模式</button><button id="caveView" data-mm-sw="cave" data-note="移開洞頂，看得到洞裡" aria-pressed="false">洞窟剖視</button></div></div>
 <div class="mm-pane" role="tabpanel" data-pane="sound" hidden><div id="musicSettings"><div class="mm-card"><button type="button" id="mmMusic" data-mm-sw="music" aria-pressed="false">配樂</button><span id="musicTitle" role="status">原創島嶼配樂</span><label for="musicVolume">音量<output id="musicPercent">40%</output></label><input id="musicVolume" type="range" min="0" max="100" value="40" aria-label="配樂音量"></div><div class="mm-card"><button id="weatherSound" data-mm-sw="sound" aria-pressed="true">環境音效</button><span id="weatherSoundTitle">海浪、天氣、鳥鳴蟲聲隨環境變化</span><label for="weatherVolume">音量<output id="weatherPercent">55%</output></label><input id="weatherVolume" type="range" min="0" max="100" value="55" aria-label="環境與天氣音量"></div><button id="musicRetry" type="button">沒有聲音？重新啟用</button></div></div>
@@ -7419,7 +7419,7 @@ function bodyTick(t){const dt=Math.min(.1,Math.max(0,t-(bodyAt||t)));bodyAt=t;if
  for(const a of rideFolk)if(a.fig.visible&&a.mode!=='ride'&&a.mode!=='off')bodyPut(a,a.fig.position,'trip',BODY_R*(a.kid?.8:1),a.mode==='walk'?.8:.28,null,dt,a.mode==='walk'&&a.path.length>0);
  const W=walkW,foot=(W,w)=>{if(!W||W.act||W.rail||W.ride?.on||!W.pad&&!W.play||W.play?.fl)return;bodyPut(W,W,'walk',BODY_R*.95*(W.k||1)*(W.size||1),W.play||W.trip?0:w,null,dt,!W.play&&(!!W.way||W.v>.05))};
  if(W&&visitorAvatar?.root&&(W.play||visitorAvatar.root.visible))foot(W,.28);for(const g of guestAvatars.values())foot(g.W,.8);for(const w of linkWalkers)if(w.fig.visible)foot(w.W,.8);
- for(const o of [wanderer,yokai]){const r=o?.av?.root;if(r?.visible&&r.parent)bodyPut(o,r.position,'keep',BODY_R,0,null,dt,false)}
+ for(const o of [wanderer,yokai,bride]){const r=o?.av?.root;if(r?.visible&&r.parent)bodyPut(o,r.position,'keep',BODY_R,0,null,dt,false)}
  if(B.length>1)bodySolve(B,t,dt);for(const b of B){b.lx=b.x;b.lz=b.z}}
 // ---------- v377 被車撞飛 ----------
 // Whoever stands on the rails when a train comes is sent flying: up in an arc, head over heels, and down on the grass or into the sea.
@@ -18076,11 +18076,11 @@ function divineDepth(){
 }
 // The face is painted: left half with open eyes, right half with the eyes closed.
 function divineFaceMap(o){
- const W=640,cv=document.createElement('canvas');cv.width=W*2;cv.height=W;
+ const F=o.sing?4:2,W=o.sing?512:640,cv=document.createElement('canvas');cv.width=W*F;cv.height=W;
  const g=cv.getContext('2d'),mix=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t);
  const css=(c,a=1)=>{const h=new T.Color(c).getHexString();return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4),16)+','+a+')'};
  const {skin,hair,iris,sex,rouge,jewel,gold,mark,smile,war}=o,f=sex==='f',old=sex==='e';
- const ink=mix(hair,0x140c1a,.78),shade=mix(skin,0xa8432f,.42),deep=mix(skin,0x6a2a2a,.55),lip=f?mix(skin,0xc9203a,.70):mix(skin,0xa84a42,.5);
+ const ink=mix(hair,0x140c1a,.78),shade=mix(skin,0xa8432f,.42),deep=mix(skin,0x6a2a2a,.55),lip=o.big?mix(skin,0xd8344c,.66):f?mix(skin,0xc9203a,.70):mix(skin,0xa84a42,.5);
  const soft=(x,y,rx,ry,c,a)=>{g.save();g.translate(x,y);g.scale(rx,ry);const q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,css(c,a));q.addColorStop(.5,css(c,a*.55));q.addColorStop(1,css(c,0));g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore()};
  const path=(...p)=>{g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=6)g.bezierCurveTo(...p.slice(i,i+6))};
  const brush=(pts,w,c,a=1)=>{ // tapered stroke through points [x,y,width]
@@ -18088,13 +18088,13 @@ function divineFaceMap(o){
   for(let i=0;i<=n;i++){const p=curve.getPoint(i/n),d=curve.getTangent(i/n),k=Math.hypot(d.x,d.y)||1,h=w*p.z*.5;L.push([p.x-d.y/k*h,p.y+d.x/k*h]);R.push([p.x+d.y/k*h,p.y-d.x/k*h])}
   g.beginPath();for(const p of [...L,...R.reverse()])g.lineTo(p[0],p[1]);g.closePath();g.fillStyle=css(c,a);g.fill()
  };
- for(const shut of [0,1]){
-  g.save();g.beginPath();g.rect(shut*W,0,W,W);g.clip();g.translate(shut*W+W/2,W/2);g.scale(W/.26,-W/.28);
+ for(let fr=0;fr<F;fr++){const shut=fr&1,open=fr>1;
+  g.save();g.beginPath();g.rect(fr*W,0,W,W);g.clip();g.translate(fr*W+W/2,W/2);g.scale(W/.26,-W/.28);
   g.fillStyle=css(skin);g.fillRect(-.13,-.14,.26,.28);
   // modelling: temples, eye hollows, sides of the nose, below the lip and jaw
   for(const s of [-1,1]){
    soft(s*.118,-.01,.034,.14,shade,.42);soft(s*.047,.014,.034,.017,shade,f?.24:.34);soft(s*.021,-.004,.011,.024,shade,f?.18:.32);
-   soft(s*.064,-.045,.03,.02,f?0xff7a78:shade,f?.34:.16);soft(s*.088,-.082,.03,.03,shade,.32);if(old){soft(s*.05,-.038,.03,.01,deep,.3)}
+   soft(s*.064,-.045,.03,.02,f?0xff7a78:shade,o.big?.46:f?.34:.16);soft(s*.088,-.082,.03,.03,shade,.32);if(old){soft(s*.05,-.038,.03,.01,deep,.3)}
   }
   soft(0,.088,.12,.03,ink,.38);soft(0,-.058,.017,.008,deep,.30);soft(0,-.0965,.022,.006,deep,f?.2:.26);soft(0,-.136,.06,.016,shade,.5);
   soft(0,.045,.05,.03,0xffffff,.22);soft(.001,-.03,.0055,.03,0xffffff,.32);soft(0,-.048,.007,.006,0xffffff,.34);
@@ -18102,23 +18102,26 @@ function divineFaceMap(o){
   brush([[.0035,.004,.1],[.0062,-.026,.7],[.0085,-.044,.3]],.0022,deep,.32);
   for(const s of [-1,1])brush([[s*.0030,-.0555,.5],[s*.0065,-.0565,1],[s*.0098,-.0528,.3]],.0024,deep,.62);
   // mouth
-  const up=o.guide?.0062:smile?.0042:.0014,mw=o.guide?.019:f?.0165:.0195,my=-.0785;
+  const up=o.big?.0060:o.guide?.0062:smile?.0042:.0014,mw=o.big?.0180:o.guide?.019:f?.0165:.0195,my=-.0785;
+  if(open){const w=.0152,b=my-.0205;path(-w,my+.0035,-.0105,my+.0098,-.0045,my+.0108,0,my+.0082,.0045,my+.0108,.0105,my+.0098,w,my+.0035,.0130,my-.0135,.0062,b,0,b,-.0062,b,-.0130,my-.0135,-w,my+.0035);g.fillStyle=css(lip);g.fill();soft(0,b+.0028,.007,.0024,0xffffff,.5);
+   g.save();path(-w*.82,my+.0030,-.0080,my+.0062,-.0040,my+.0066,0,my+.0050,.0040,my+.0066,.0080,my+.0062,w*.82,my+.0030,.0102,my-.0110,.0050,b+.0046,0,b+.0046,-.0050,b+.0046,-.0102,my-.0110,-w*.82,my+.0030);g.fillStyle='#5b1526';g.fill();g.clip();g.fillStyle='#fffaf6';g.beginPath();g.ellipse(0,my+.0060,.0100,.0040,0,0,7);g.fill();soft(0,my-.0150,.0105,.0072,0xf0868c,1);g.restore()
+  }else{
   path(-mw,my+up,-.009,my+.0055,-.004,my+.0068,0,my+.0045,.004,my+.0068,.009,my+.0055,mw,my+up,.007,my-.0012,-.007,my-.0012,-mw,my+up);g.fillStyle=css(mix(lip,0x5a1420,.22),f?.95:.72);g.fill();
   path(-mw*.9,my+up*.8,-.007,my-.0015,.007,my-.0015,mw*.9,my+up*.8,.010,my-.0105,-.010,my-.0105,-mw*.9,my+up*.8);g.fillStyle=css(lip,f?.95:.62);g.fill();
   soft(0,my-.0045,.007,.0026,0xffffff,f?.55:.3);
-  brush([[-mw-.001,my+up+.0004,.3],[-.008,my-.0002,1],[0,my+.0011,.8],[.008,my-.0002,1],[mw+.001,my+up+.0004,.3]],.0019,mix(deep,0x2a0a12,.55),.9);
+  brush([[-mw-.001,my+up+.0004,.3],[-.008,my-.0002,1],[0,my+.0011,.8],[.008,my-.0002,1],[mw+.001,my+up+.0004,.3]],.0019,mix(deep,0x2a0a12,.55),.9);}
   for(const s of [-1,1]){
    g.save();g.scale(s,1);
-   const T0=old?.0062:f?.0142:.0098,B0=old?-.0135:f?-.0185:-.0150,ox=f?.0715:.0720,oy=f?.0012:.0030;
+   const T0=old?.0062:o.big?.0138:f?.0142:.0098,B0=old?-.0135:o.big?-.0176:f?-.0185:-.0150,ox=f?.0715:.0720,oy=f?.0012:.0030;
    const lid=()=>path(.0235,-.0112,.0300,T0*.55,.0385,T0,.0490,T0,.0590,T0*.98,.0660,T0*.55,ox,oy,.0640,B0*.72,.0540,B0,.0440,B0,.0350,B0,.0280,-.0148,.0235,-.0112);
    // painted corner of the eye, as on the scrolls
-   soft(.070,.004,.022,.0135,rouge,f?.72:.52);soft(.047,T0+.006,.030,.008,rouge,f?.30:.17);
+   soft(.070,.004,.022,.0135,rouge,o.big?.36:f?.72:.52);soft(.047,T0+.006,.030,.008,rouge,f?.30:.17);
    if(shut){
     brush([[.0235,-.0105,.3],[.036,-.0150,.8],[.050,-.0156,1],[.063,-.0100,1],[.0765,-.0005,.25]],.0052,ink)
    }else{
     g.save();lid();g.fillStyle='#fdf8f3';g.fill();g.clip();
     soft(.047,T0+.003,.034,.012,0x5a4a6a,.62);
-    const ix=.0476,iy=(T0+B0)*.5+.0022,r=o.guide?.0168:old?.0112:f?.0152:.0128;
+    const ix=.0476,iy=(T0+B0)*.5+.0022,r=o.big?.0174:o.guide?.0168:old?.0112:f?.0152:.0128;
     g.beginPath();g.ellipse(ix,iy,r*.94,r,0,0,7);g.fillStyle=css(mix(iris,0x0c0814,.74));g.fill();
     g.save();g.beginPath();g.ellipse(ix,iy,r*.82,r*.88,0,0,7);g.clip();
     const q=g.createLinearGradient(0,iy+r,0,iy-r);q.addColorStop(0,css(mix(iris,0x0c0814,.72)));q.addColorStop(.48,css(iris));q.addColorStop(1,css(mix(iris,0xffffff,.55)));g.fillStyle=q;g.fillRect(ix-r,iy-r,2*r,2*r);
@@ -18129,7 +18132,7 @@ function divineFaceMap(o){
     g.fillStyle='#fff';g.beginPath();g.ellipse(ix-s*r*.36,iy+r*.34,r*.25,r*.27,0,0,7);g.fill();g.globalAlpha=.8;g.beginPath();g.arc(ix+s*r*.40,iy-r*.42,r*.12,0,7);g.fill();g.globalAlpha=1;
     g.restore();
     // upper lash with its wing, crease, lower lash
-    brush([[.0222,-.0122,.25],[.0290,T0*.42,.62],[.0385,T0*.93,.95],[.0495,T0*1.02,1.08],[.0610,T0*.80,1.15],[.0700,oy+.0022,1],[.0820,oy+.0092,.08]],f?.0052:.0049,ink);
+    brush([[.0222,-.0122,.25],[.0290,T0*.42,.62],[.0385,T0*.93,.95],[.0495,T0*1.02,1.08],[.0610,T0*.80,1.15],[.0700,oy+.0022,1],[.0820,oy+.0092,.08]],o.big?.0068:f?.0052:.0049,ink);
     if(f)for(let i=0;i<4;i++)brush([[.0600+i*.0046,T0*(.86-i*.13),1],[.0655+i*.0052,T0*(1.10-i*.10)+.0032,.1]],.0021,ink);
     brush([[.0290,T0+.0030,.2],[.0430,T0+.0070,1],[.0580,T0+.0064,1],[.0720,T0*.55+.0040,.2]],.0016,deep,.72);
     brush([[.0400,B0-.0002,.15],[.0540,B0+.0008,.9],[.0660,B0*.55,.9],[.0715,oy-.0010,.4]],.0018,mix(ink,deep,.35),.85)
@@ -18153,10 +18156,10 @@ function divineFaceMap(o){
    else if(mark==='flame'){path(0,h*1.1,w*.3,h*.4,w*1.7,.001,0,-h*.8,-w*1.7,.001,-w*.3,h*.4,0,h*1.1);g.fill();for(const s of [-1,1])brush([[s*.0062,-.0062,.9],[s*.0102,.0015,.6],[s*.0080,.0092,.1]],.0032*k,c)}
    else if(mark==='moon'){g.beginPath();g.arc(0,0,.0095*k,.2,Math.PI-.2,true);g.arc(0,.0052,.0085*k,Math.PI-.02,.02);g.fill();g.beginPath();g.arc(0,.0058,.0026*k,0,7);g.fill()}
    else{path(0,h,w*.35,h*.35,w*.6,h*.2,w,0,w*.6,-h*.2,w*.35,-h*.35,0,-h,-w*.35,-h*.35,-w*.6,-h*.2,-w,0,-w*.6,h*.2,-w*.35,h*.35,0,h);g.fill();for(const s of [-1,1]){g.beginPath();g.arc(s*.0098,0,.0015*k,0,7);g.fill()}}};
-  M(gold,1.22);M(jewel,.92);g.restore();
+  if(mark!=='none'){M(gold,1.22);M(jewel,.92)}g.restore();
   g.restore()
  }
- const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;tex.repeat.set(.5,1);return tex
+ const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;tex.repeat.set(1/F,1);return tex
 }
 // The same drawing calls as figureStudio, plus woven cloth, tapered strands and the four surface values.
 function divineStudio(metals,skin=-1,detail=1){
@@ -19969,14 +19972,14 @@ function divineCamera(root,model){
  const camera=new T.OrthographicCamera(-a,a,a,-a,.01,20);
  camera.position.set(0,center+.32,3);camera.lookAt(0,center,0);return camera
 }
-function startDivineView(cv,e){
+function startDivineView(cv,e,make){
  const scene=new T.Scene(),pivot=new T.Group(),root=new T.Group(),r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
  r.setSize(896,896,false);scene.add(pivot);pivot.add(root);divineLights(scene,r);
- const model=buildDivineModel(e,root),camera=divineCamera(root,model);
+ const made=make?.(root),model=made||buildDivineModel(e,root),camera=made?made.camera:divineCamera(root,model);
  const v=divineView={renderer:r,model,root,raf:0};
  const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  let last=0,t=.8,born=0,pinch=0;
- const detail=node('button','近看','kamiDetail'),center=camera.position.y-.32,face=.965*root.scale.y,hands=new Map();
+ const detail=node('button','近看','kamiDetail'),center=camera.position.y-.32,face=made?made.face:.965*root.scale.y,hands=new Map();
  pivot.position.y=center;root.position.y=-center;root.rotation.y=-.18;
  detail.setAttribute('aria-pressed','false');
  function look(z){ // the closer the view, the nearer it moves to the face
@@ -19989,7 +19992,7 @@ function startDivineView(cv,e){
  cv.parentElement.append(detail);
  function draw(){
   if(divineView!==v)return;
-  poseDivinity(model,t);r.render(scene,camera)
+  if(made)made.pose(t);else poseDivinity(model,t);r.render(scene,camera)
  }
  function frame(ms){
   if(divineView!==v)return;
@@ -20105,19 +20108,27 @@ function encounterFrame(kind,thumb=false){
  };
  image.src=src(thumb);frame.append(image);return frame
 }
-function showEncounterArt(kind){
+function showEncounterArt(kind,figure=false){
  ensureKamiDialog();stopDivineView();
  const d=encounterArt[kind],all=Object.keys(encounterArt),i=all.indexOf(kind);
  const close=node('button','×','kamiDismiss'),row=node('div',undefined,'kamiBrowse');
  close.setAttribute('aria-label','關閉立繪');close.onclick=()=>kamiArtDialog.close();
  const prev=node('button','上一張'),next=node('button','下一張');
  function move(n){
-  showEncounterArt(all[(i+n+all.length)%all.length]);
+  showEncounterArt(all[(i+n+all.length)%all.length],!!divineView);
   kamiArtDialog.querySelector(n>0?'.kamiBrowse button:last-child':'.kamiBrowse button:first-child').focus({preventScroll:true})
  }
  prev.onclick=()=>move(-1);next.onclick=()=>move(1);
  row.append(prev,node('small',(i+1)+' / '+all.length),next);
- kamiArtDialog.replaceChildren(node('h3',d.name),close,node('p',d.title,'kamiAccent'),paintingFrame(encounterFrame(kind)),row);
+ const panel=paintingFrame(encounterFrame(kind)),look=MER_LOOKS.findIndex(L=>L.portrait===kind),parts=[panel];
+ if(look>=0){ // the mermaids also as a figure that can be turned
+  const tabs=node('div',undefined,'kamiModes'),art=node('button','立繪'),view=node('button','3D 美人魚'),box=node('div');box.append(panel);tabs.append(art,view);parts.splice(0,1,tabs,box);
+  const mode=on=>{stopDivineView();art.setAttribute('aria-pressed',String(!on));view.setAttribute('aria-pressed',String(on));if(!on){box.replaceChildren(panel);return}
+   const stage=node('div',undefined,'kamiFigure'),cv=node('canvas');cv.tabIndex=0;cv.setAttribute('aria-label',d.name+'，拖曳或按左右鍵旋轉');stage.append(cv,node('small','拖曳旋轉，雙指縮放'));box.replaceChildren(stage);
+   try{startDivineView(cv,null,root=>merFigure(root,look))}catch(err){console.warn('mermaid view',err);mode(false)}};
+  art.onclick=()=>{if(art.getAttribute('aria-pressed')!=='true')mode(false)};view.onclick=()=>{if(view.getAttribute('aria-pressed')!=='true')mode(true)};art.setAttribute('aria-pressed','true');view.setAttribute('aria-pressed','false');if(figure)setTimeout(()=>{if(view.isConnected&&!divineView)mode(true)},60)
+ }
+ kamiArtDialog.replaceChildren(node('h3',d.name),close,node('p',d.title,'kamiAccent'),...parts,row);
  if(!kamiArtDialog.open)kamiArtDialog.showModal();kamiArtDialog.scrollTop=0
 }
 function encounterGallery(){
@@ -26607,17 +26618,17 @@ const FISH_MOVE={shiranui:'snake',akaei:'flat',aurora:'flat',hotaru:'jet',suzura
 //      how far the body bends, waves along it, how fast; how much it turns about; how fast it pulses
 const SHADE_WAY={swim:[.075,5,15,.5,0],leap:[.085,5,19,.6,0],snake:[.13,9,13,.45,0],jet:[.035,7,8,.4,5],crawl:[.012,3,24,1.3,0],flat:[.03,3,8,.35,2.2],puff:[.03,4,16,.7,3.4],dead:[0,1,1,.12,0],shark:[.075,3.2,8,.3,0],whale:[.02,2,2.4,.14,0],maid:[.05,4.5,6,.4,0]};
 const fishBig=k=>FISH_GIANT[k],fishWay=k=>k==='mermaid'?'maid':['humpback','blue'].includes(k)?'whale':fishBig(k)?'shark':FISH_MOVE[k]||'swim';
-const shadeLong=(k,cm,a='')=>({goblin:1.5,megalodon:2.5,humpback:2.5,blue:3.1,mermaid:.95})[k]||fishLong(k,cm||30,a)*(FISH[k]?1.2:.9);
+const shadeLong=(k,cm,a='')=>({goblin:1.5,megalodon:2.5,humpback:2.5,blue:3.1,mermaid:1.35})[k]||fishLong(k,cm||30,a)*(FISH[k]?1.2:.9);
 var bigArt=new Map(),shadeGeo=null;
 // One of the big ones, built like the one that swims round the islands. → { root, act(t, o), end() }, nose towards +z.
 function bigMake(k){
  if(k==='goblin'||k==='megalodon'){const m=buildShark(k);return {k,root:m.root,m,act:(t,o={})=>{m.swim(t,o.power??1);m.gape(o.gape||0);m.pitch.rotation.set(o.pitch||0,0,o.roll||0)},end:()=>m.dispose()}}
- if(k==='mermaid'){const m=merBuild();m.rock.visible=false;m.hit.visible=false;m.state='guest';m.lock.visible=false;m.armR.el.children.forEach(c=>{if(c.isGroup)c.visible=false});m.age=0;m.side??=1;return {k,root:m.g,m,act:()=>{},end:()=>{}}}
+ if(k==='mermaid'){const m=merBuild({detail:.5});m.hit.visible=false;m.plain=true;m.age=0;merWear(m,merPoseOf(m,'rise',0),0,'hold');return {k,root:m.g,m,act:()=>{},end:()=>m.dispose()}}
  const m=buildWhaleModel(k),s0=m.root.scale.x*.84;m.root.scale.setScalar(s0);const root=new T.Group();root.add(m.root);return {k,root,m,act:(t,o={})=>{m.lastDeform=-1;deformWhale(m,t,o.fluke||0);m.fins.forEach((f,i)=>{f.rotation.z=(i?1:-1)*(.12*Math.sin(t*1.3)+(o.fin||0))});m.root.rotation.x=o.pitch||0},end:()=>m.root.traverse(o=>{if(o.isMesh&&o.geometry!==G.ball&&o.geometry!==G.smooth)o.geometry.dispose()})}}
 // Its picture: from the side for the book, black and from above for the shadow.
 function bigShot(k,top){const key=k+(top?'^':'');if(bigArt.has(key))return bigArt.get(key);const c=document.createElement('canvas');c.width=512;c.height=320;bigArt.set(key,c);let B=null;try{B=bigMake(k);const sc=new T.Scene();figureLights(sc);const maid=k==='mermaid';
-  if(maid){merPose(B.m,top?'swim':'sit',1.2);B.m.ripples.forEach(r=>r.visible=false);if(B.m.sing)B.m.sing.visible=false}else B.act(top?.4:1.1,{power:top?.6:.8,gape:top?0:.55,pitch:top?0:-.12,fluke:.2,fin:.2});
-  const hold=new T.Group();hold.add(B.root);sc.add(hold);hold.updateMatrixWorld(true);if(!top)hold.rotation.y=maid?.35:k==='humpback'||k==='blue'?1.05:.98;hold.updateMatrixWorld(true);const b=new T.Box3().setFromObject(hold),o=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3());
+  if(maid)merLay(B.m,top);else B.act(top?.4:1.1,{power:top?.6:.8,gape:top?0:.55,pitch:top?0:-.12,fluke:.2,fin:.2});
+  const hold=new T.Group();hold.add(B.root);sc.add(hold);hold.updateMatrixWorld(true);if(!top)hold.rotation.y=maid?1.12:k==='humpback'||k==='blue'?1.05:.98;hold.updateMatrixWorld(true);const b=new T.Box3().setFromObject(hold,maid),o=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3());
   const w=top?z.z:Math.max(z.x,z.z*.5),h=top?z.x:z.y,W=Math.max(w*1.06,h*1.12*1.6)/2,cam=new T.OrthographicCamera(-W,W,W/1.6,-W/1.6,.01,60);if(top){cam.position.set(o.x,o.y+20,o.z);cam.up.set(-1,0,0);cam.lookAt(o)}else{cam.position.set(o.x,o.y+3.5,o.z+18);cam.lookAt(o)}
   if(top)sc.overrideMaterial=new T.MeshBasicMaterial({color:0x000000,side:T.DoubleSide});const r=thumbRenderer(),old=r.getSize(new T.Vector2());r.setSize(512,320,false);r.setClearColor(0,0);r.clear();r.render(sc,cam);const g=c.getContext('2d');if(top){g.save();g.translate(512,0);g.scale(-1,1)}g.drawImage(r.domElement,0,0,512,320);if(top)g.restore();r.setSize(old.x,old.y,false);c.dataset.w=w/(W*2)}catch(e){console.error('big',k,e)}finally{try{B?.end()}catch(e){}}return c}
 // The shadow itself: a soft sheet lying on the water.
@@ -26715,16 +26726,16 @@ function bigWhale(R,B,q,t,dt,arm,av,{E,dx,dz,X,Z,y0,yaw,face}){const M=B.M,r=M.r
  const bo=vs(bigIn(q,2.8,3.8))*(1-vs(bigIn(q,6.6,7.6)));B.bow.visible=bo>.01;if(bo>.01){const c=viewCamera().position;B.g.getWorldPosition(playV);B.bow.position.set(C[0]+dx*.5,y0+.02,C[1]+dz*.5);B.bow.rotation.y=Math.atan2(c.x-C[0],c.z-C[1])-(a_rot(R));B.bow.scale.setScalar(1.35);for(const m of B.bow.children)m.material.opacity=.42*bo}
  if(q>9.2)r.visible=false;return [px,py,pz,yaw,lean,look]}
 const a_rot=R=>R.who[0]?.rot||0;
-function bigMaid(R,B,q,t,dt,arm,av,{E,dx,dz,X,Z,y0,yaw,face}){const M=B.M.m,g=M.g,home=Math.atan2(-dx,-dz),side=clamp(fishTurn(az,home),-1.7,1.7),turn=home+(B.side=B.side===undefined?side:B.side+(side-B.side)*Math.min(1,dt*3)),up=vs(bigIn(q,.1,1.6)),go=bigIn(q,6.9,8.7),Q=[X+dx*.18,Z+dz*.18];let py=R.Y,lean=0,look=.12;M.age+=dt;g.visible=q<8.75;
+function bigMaid(R,B,q,t,dt,arm,av,{E,dx,dz,X,Z,y0,yaw,face}){const M=B.M.m,g=M.g,home=Math.atan2(-dx,-dz);
+ // she greets whoever is watching, turns to the angler to give the pearl, and looks back once more
+ let s0=fishTurn(az,home);if(B.side!==undefined&&Math.abs(s0)>2.3&&s0*B.side<0)s0-=Math.sign(s0)*Math.PI*2;const lim=q<3.1||q>5.2?2.5:1.25,side=clamp(s0,-lim,lim),turn=home+(B.side=B.side===undefined?side:B.side+(side-B.side)*Math.min(1,dt*3.4)),up=vs(bigIn(q,.1,1.6)),go=bigIn(q,6.9,8.7),Q=[X+dx*.18,Z+dz*.18];let py=R.Y,lean=0,look=.12;M.age+=dt;divineClock.value=t;g.visible=q<8.75;
  for(const [i,x] of [.1,.6].entries())if(q>x)bigOnce(B,'r'+i,()=>{bigRing(R,Q[0],Q[1],.9+i*.4);fishDrops(R,Q[0],Q[1],18,.8,{r:.15});if(R.you&&!i){afSound('splash');bigCry('maid')}});
- if(q<6.9){merPose(M,'sit',M.age);M.body.rotation.x=0;M.back.forEach((b,k)=>{b.rotation.x=(k?.02:.2)+.03*Math.sin(M.age*1.1-k*.7)});M.segs.forEach((s,k)=>s.rotation.set(.1+Math.sin(M.age*2.2-k*.8)*.1,0,Math.sin(M.age*1.6-k*.7)*.07));g.rotation.order='YXZ';g.rotation.set(-.07,turn+(1-up)*Math.PI*2.2+.12*Math.sin(t*1.3),.05*Math.sin(t*1.1));g.position.set(Q[0],y0-.62+.61*up+.018*Math.sin(t*2.1),Q[1]);
-  const wave=q>1.5&&q<3.3,give=bigUp(q,3.3,3.8)*(1-bigUp(q,5,5.4)),love=bigUp(q,5.4,5.8);M.head.rotation.set(-.16+.05*Math.sin(t*1.7),-.2*B.side*up,.12*Math.sin(t*1.9));
-  if(wave){M.armR.sh.rotation.set(-.2,0,2.5+.3*Math.sin(t*9),'XYZ');M.armR.el.rotation.set(0,0,.35+.4*Math.sin(t*9))}else{M.armR.sh.rotation.set(-1.35*give-.9*love-.15,-.62*B.side*give,.3+.2*love,'YXZ');M.armR.el.rotation.set(-.25-1.2*love,0,.1)}
-  M.armL.sh.rotation.set(-.95-.35*love,0,-.3-.15*love);M.armL.el.rotation.set(-.5-.8*love,0,-.1);const F=R.gear.float;if(q>.35&&q<4.2){F.visible=true;g.updateMatrixWorld(true);M.armL.el.getWorldPosition(playV);(R.root||world).worldToLocal(playV);F.position.set(playV.x-dx*.06,playV.y-.02+.01*Math.sin(t*4),playV.z-dz*.06);F.rotation.set(0,0,.2)}}
- else{M.state='guest';merPose(M,'swim',M.age*1.4);const u=go,h=Math.sin(Math.PI*Math.min(1,u*1.12)),s=Math.cos(Math.PI*Math.min(1,u*1.12));g.rotation.set(0,Math.atan2(dx,dz),0);g.rotation.x=-.95*s;g.position.set(Q[0]+dx*(.15+1.9*u),y0-.3+.95*h-.35*u,Q[1]+dz*(.15+1.9*u));if(u>.08)bigOnce(B,'jump',()=>{fishDrops(R,Q[0],Q[1],34,1.25,{r:.2,s:.02});bigRing(R,Q[0],Q[1],1.1);if(R.you)afSound('splash')});if(u>.8)bigOnce(B,'in',()=>{fishDrops(R,g.position.x,g.position.z,40,1.2,{r:.2,s:.02});bigRing(R,g.position.x,g.position.z,1.4);if(R.you)afSound('splash')});if(u<.8&&Math.random()<dt*26)fishDrops(R,g.position.x,g.position.z,2,.4,{y:g.position.y,up:.5,s:.014})}
- merLife(M,0);M.blink-=dt;M.ripples.forEach(r=>{r.visible=false});if(M.smile)M.smile.visible=true;if(M.sing)M.sing.visible=q>1.6&&q<6.6&&Math.sin(t*7)>.35;
+ if(q<6.9){const p=merPoseOf(M,'rise',M.age);p.b[0]=-.07;p.c[0]+=.04;p.h[0]-=.14;p.h[1]-=clamp(.24*B.side,-.45,.45)*up;p.h[2]+=.05*Math.sin(t*1.9);g.rotation.order='YXZ';g.rotation.set(0,turn+(1-up)*Math.PI*2.2+.12*Math.sin(t*1.3),.05*Math.sin(t*1.1));g.position.set(Q[0],y0-.62+.61*up+.018*Math.sin(t*2.1),Q[1]);merWear(M,p,M.age,q<1.5?'hold':q<3.3?'greet':q<5.1?'give':'love',dt);
+  const F=R.gear.float;if(q>.35&&q<4.2){F.visible=true;merPalm(M,0,playV);(R.root||world).worldToLocal(playV);F.position.set(playV.x-dx*.02,playV.y+.01+.01*Math.sin(t*4),playV.z-dz*.02);F.rotation.set(0,0,.2)}}
+ else{const u=go,h=Math.sin(Math.PI*Math.min(1,u*1.12)),s=Math.cos(Math.PI*Math.min(1,u*1.12)),p=merPoseOf(M,'leap',M.age*1.4);p.b[0]=1.35-.95*s;g.rotation.set(0,Math.atan2(dx,dz),0);g.position.set(Q[0]+dx*(.15+1.9*u),y0-.3+.95*h-.35*u,Q[1]+dz*(.15+1.9*u));merWear(M,p,M.age,'dive',dt);if(u>.08)bigOnce(B,'jump',()=>{fishDrops(R,Q[0],Q[1],34,1.25,{r:.2,s:.02});bigRing(R,Q[0],Q[1],1.1);if(R.you)afSound('splash')});if(u>.8)bigOnce(B,'in',()=>{fishDrops(R,g.position.x,g.position.z,40,1.2,{r:.2,s:.02});bigRing(R,g.position.x,g.position.z,1.4);if(R.you)afSound('splash')});if(u<.8&&Math.random()<dt*26)fishDrops(R,g.position.x,g.position.z,2,.4,{y:g.position.y,up:.5,s:.014})}
+ merFace(M,dt,q>1.6&&q<6.6);
  // the pearl goes from her hand to theirs
- const a=R.who[0],P=B.pearl;if(q>3.5&&q<5.05){const u=vs(bigIn(q,3.95,5)),h1=meetHand(R,a,1),h0=meetHand(R,a,0);M.armR.el.getWorldPosition(playV);(R.root||world).worldToLocal(playV);P.visible=true;P.position.set(vmix(playV.x-dx*.09,(h1[0]+h0[0])/2,u),vmix(playV.y+.02,h1[1]+.04,u)+.4*Math.sin(Math.PI*u),vmix(playV.z-dz*.09,(h1[2]+h0[2])/2,u));if(Math.random()<dt*14)sparkle(P.position.x,P.position.y,P.position.z,0xffd8f6,2,.09,.08,.3);if(q>3.95&&q<4.1)R.gear.float.visible=true}else P.visible=false;
+ const a=R.who[0],P=B.pearl;if(q>3.5&&q<5.05){const u=vs(bigIn(q,3.95,5)),h1=meetHand(R,a,1),h0=meetHand(R,a,0);merPalm(M,1,playV);(R.root||world).worldToLocal(playV);P.visible=true;P.position.set(vmix(playV.x,(h1[0]+h0[0])/2,u),vmix(playV.y+.045,h1[1]+.04,u)+.4*Math.sin(Math.PI*u),vmix(playV.z,(h1[2]+h0[2])/2,u));if(Math.random()<dt*14)sparkle(P.position.x,P.position.y,P.position.z,0xffd8f6,2,.09,.08,.3);if(q>3.95&&q<4.1)R.gear.float.visible=true}else P.visible=false;
  if(q>5)bigOnce(B,'have',()=>{B.hold.visible=true;if(R.you)afSound('pick');sparkle(E[0],R.Y+.4,E[1],0xffc8f0,12,.16,.4,.6)});if(q>5.6&&q<6.6&&(B.h=(B.h||0)-dt)<=0){B.h=.3;sparkle(g.position.x,g.position.y+.45,g.position.z,0xff9ac8,4,.12,.3,.6)}
  if(q<.8){lean=-.18;arm(1,-1.3,.1,-.8);arm(0,-1.2,-.22,-.9)}
  else if(q<1.7){const e=(q-.8)/.6;if(e<1)py+=.2*Math.sin(Math.PI*e);arm(1,-2.1,.5,-.5);arm(0,-2.1,.5,-.5);look=.02}
@@ -27842,7 +27853,7 @@ function roamCard(uid){const g=guestAvatars.get(uid);if(!g||visitor)return [];re
 
 
  // PWA keeps the same app identity and local save keys. Updates never interrupt construction or a visit.
- const MORINIWA_RELEASE=377;
+ const MORINIWA_RELEASE=378;
  let pwaReg=null,pwaLatest=0,pwaLastCheck=0,pwaChecking=false,pwaReloading=false;
  function pwaStatus(msg){moreRow('pwaUpdate','版本更新','v'+MORINIWA_RELEASE+(msg?' · '+msg:''))}
  function pwaOffer(v){if(!Number.isInteger(v)||v<=MORINIWA_RELEASE)return;pwaLatest=Math.max(v,pwaLatest);pwaStatus('有新版');$('pwaBannerText').textContent='森庭 v'+pwaLatest+' 已有新版。儲存後即可更新。';$('pwaBanner').hidden=false}
@@ -28980,7 +28991,7 @@ function spawnBride(){
  const route=wanderRoute(),path=route?.path?.slice()||[];
  if(!path.length)return false;
  const b=buildBride(),first=path[0],hit=new T.Mesh(G.box,hitMat);
- hit.scale.set(.6,1,.6);hit.position.y=.46;hit.userData={bride:true};b.av.root.add(hit);
+ b.av.root.scale.setScalar(AV_S);hit.scale.set(.86,1.35,.86);hit.position.y=.56;hit.userData={bride:true};b.av.root.add(hit);
  b.av.root.position.set(first.x,first.y,first.z);b.fade(0);scene.add(b.av.root);
  bride={...b,hit,path,face:route.face??null,seg:0,u:0,t0:null,last:null,arrived:null,leaving:null,leaveY:0,blessed:false,bow:null,bowAsk:false,grid:tiles,sig:brideSig()};
  message('霧裡好像有人……一位身穿白無垢的新娘，撐著紅傘，正往神社走去。');
@@ -28998,22 +29009,22 @@ function animateBride(t){
  const age=t-b.t0;
  b.lamp.position.y=.42+.03*Math.sin(t*1.7);b.lamp.rotation.y=t*.4;
  if(b.leaving!==null){
-  const q=kamiSmooth((t-b.leaving)/2.8);b.fade(1-q);r.position.y=b.leaveY+q*.12;poseFigure(a,t,0);
+  const q=kamiSmooth((t-b.leaving)/2.8);b.fade(1-q);r.position.y=b.leaveY+q*.07;poseFigure(a,t,0);
   if(q>=1)dropBride();return
  }
  if(b.grid!==tiles){b.grid=tiles;if(brideSig()!==b.sig)b.sig=''}
  if(!fog&&age>6||b.arrived!==null&&t-b.arrived>BRIDE_STAY||auto||!b.sig){
-  b.leaving=t;b.leaveY=r.position.y;sparkle(r.position.x,r.position.y+.5,r.position.z,0xffffff,16,.4,.7,.9);return
+  b.leaving=t;b.leaveY=r.position.y;sparkle(r.position.x,r.position.y+.28,r.position.z,0xffffff,14,.24,.42,.7);return
  }
  b.fade(kamiSmooth(age/3));
  if(b.bowAsk){b.bowAsk=false;b.bow=t}
  if(b.seg<b.path.length-1){
   const from=b.path[b.seg],to=b.path[b.seg+1];
   const greeting=b.bow!==null&&t-b.bow<2.6;
-  if(!greeting)b.u=Math.min(1,b.u+dt*.26/Math.max(.05,Math.hypot(to.x-from.x,to.z-from.z)));
+  if(!greeting)b.u=Math.min(1,b.u+dt*.185/Math.max(.05,Math.hypot(to.x-from.x,to.z-from.z)));
   r.position.set(from.x+(to.x-from.x)*b.u,from.y+(to.y-from.y)*b.u,from.z+(to.z-from.z)*b.u);
   r.rotation.y=Math.atan2(to.x-from.x,to.z-from.z);
-  poseFigure(a,t,greeting?0:Math.sin(t*5.4)*.5,greeting?'pray':'idle');
+  poseFigure(a,t,greeting?0:Math.sin(t*5.8)*.5,greeting?'pray':'idle');
   if(b.u===1){b.seg++;b.u=0}
  }else{
   if(b.arrived===null)b.arrived=t;
@@ -29023,10 +29034,10 @@ function animateBride(t){
 }
 function showBride(){
  const b=bride;if(!b||b.leaving!==null)return;
- const p=b.av.root.position;b.bowAsk=true;sparkle(p.x,p.y+.55,p.z,0xffffff,12,.35,.6,.8);
+ const p=b.av.root.position;b.bowAsk=true;sparkle(p.x,p.y+.31,p.z,0xffffff,12,.22,.36,.65);
  if(b.blessed){message('白無垢在霧中又靜靜地行了一禮。');return}
  b.blessed=true;
- if(cloudMode&&cloudPlayer&&!visitor&&choreLeft('bride')>0){choreEarn('bride',1,p.x,p.y+1.15,p.z);message('霧中的白無垢向你回了一禮——遇見出嫁的新娘是好兆頭。信仰 +'+CHORE_FAITH.bride)}
+ if(cloudMode&&cloudPlayer&&!visitor&&choreLeft('bride')>0){choreEarn('bride',1,p.x,p.y+.72,p.z);message('霧中的白無垢向你回了一禮——遇見出嫁的新娘是好兆頭。信仰 +'+CHORE_FAITH.bride)}
  else message(visitor?'霧中的白無垢向你點頭致意，又望向神社。':'白無垢向你回了一禮。今天已經受過她的祝福了。')
 }
 function buildYokai(kind){
@@ -29880,7 +29891,7 @@ function showYokai(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visitor){visitor.syncAt=0;syncCloudVisit(false)}});
 
  let cloudLeaving=false;async function cloudReturnHome(){if(cloudLeaving)return;cloudLeaving=true;const over=walkOver(),foot=over||!!visitor?.onFoot,own=over||visitor?.back==='gate';try{for(let k=0;k<80&&cloudBusy;k++)await new Promise(r=>setTimeout(r,120));const out=await cloudRequest('home');cloudSession=null;if(foot){walkHomeSpot();walkResume=true}leaveFriendVisit(true);if(out.island){applyCloudIsland(out.island);guideEvent('home');}message(own?'回到自己的島上了。':foot?'回到相連的島上，可以繼續走。':'已返回雲端的自己的島嶼。');pollGuests(false);setTimeout(()=>pollWanderer(),3000)}catch(e){cloudError(e)}finally{cloudLeaving=false}}
- async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=377')}
+ async function cloudLogout(){if(cloudBusy)return;dropYokai();cloudGate('正在登出…');if(visitor)leaveFriendVisit(true);cloudSession=null;cloudPlayer=null;cloudIsland=null;guideRun=null;guideNotice=false;guideSchedule();$('cloudQuick').hidden=true;if(shrineDialog.open)shrineDialog.close();if(cloudAuth)await cloudAuth.logout();location.replace(location.pathname+'?online=1&v=378')}
  const INVITE_KEY='moriniwa-invite';
  function inviteUrl(code,withName){const n=withName&&cloudPlayer?.name?String(cloudPlayer.name).slice(0,20):'';return location.origin+location.pathname.replace(/[^/]*$/,'')+'invite.html?c='+code+'&openExternalBrowser=1'+(n?'&n='+encodeURIComponent(n):'')}
  function pendingInvite(){const u=friendCodeFrom(location.search+location.hash);if(u)return u;try{const v=JSON.parse(localStorage.getItem(INVITE_KEY)||'null');if(v&&/^[A-F0-9]{12}$/.test(v.c)&&Date.now()-v.t<864e5)return v.c}catch(e){}return ''}
@@ -29888,7 +29899,7 @@ function showYokai(){
  async function handleInvite(openFriends){const inv=pendingInvite();if(!inv||!cloudPlayer?.generated)return false;clearInvite();if(inv===cloudPlayer.code){message('這是你自己的邀請連結，傳給朋友就能加好友。');return true}if(confirm('要送出好友申請給好友代碼 '+inv+' 嗎？')){try{await cloudRequest('request',{code:inv});message('已送出好友申請，等對方接受後就能互相拜訪。')}catch(e){message(String(e?.message||e))}}if(openFriends)showCloudFriends();return true}
  function inAppBrowser(){const ua=navigator.userAgent||'';if(/\bLine\//i.test(ua))return 'LINE';if(/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua))return 'Facebook';if(/Instagram/i.test(ua))return 'Instagram';if(/MicroMessenger/i.test(ua))return '微信';if(/KAKAOTALK/i.test(ua))return 'KakaoTalk';if(/Threads|Barcelona/i.test(ua))return 'Threads';if(/Android/i.test(ua)&&/; wv\)/.test(ua))return 'App';if(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//.test(ua)&&!navigator.standalone)return 'App';return ''}
  function cloudInAppGate(name){const inv=pendingInvite(),clean=inv?inviteUrl(inv,false):location.origin+location.pathname+'?online=1';cloudGate('你正在 '+(name==='App'?'App':name)+' 內建的瀏覽器裡，Google 不允許在這裡登入。\n請點畫面角落的「⋯」或「⋮」，選「用瀏覽器開啟」（Chrome 或 Safari），或用下面的按鈕。');$('cloudGoogle').disabled=true;$('cloudAlt').hidden=true;$('cloudGoogle').textContent='請改用瀏覽器開啟後登入';$('cloudInApp').hidden=false;$('cloudCopyLink').onclick=async()=>{try{await navigator.clipboard.writeText(clean);$('cloudCopyLink').textContent='已複製，請貼到 Chrome 或 Safari'}catch(e){prompt('複製這個連結，貼到 Chrome 或 Safari：',clean)}};if(/Android/i.test(navigator.userAgent)){const a=$('cloudOpenChrome');a.hidden=false;a.href='intent://'+location.host+location.pathname+'?online=1'+(inv?'&friend='+inv:'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
- async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=377'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
+ async function initCloud(){if(!cloudMode){$('cloudMenu').onclick=()=>{location.href=location.pathname+'?online=1&v=378'};return}document.body.classList.add('cloud-world');$('cloudGate').hidden=false;$('cloudRetry').onclick=()=>location.reload();$('cloudQuick').onclick=()=>showCloudShop('home');$('mailQuick').onclick=()=>showMailbox().catch(cloudError);$('cloudMenu').onclick=showCloudAccount;$('cloudOffline').hidden=cloudRequired;try{let cfg=cloudConfigEarly;if(!cfg){const response=await fetch('./online-config.json?ts='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('尚未啟用 Firebase 雲端專案');cfg=await response.json()}if(!cfg.enabled||!cfg.firebase?.apiKey||!cfg.firebase?.projectId||!cfg.api)throw Error('雲端伺服器程式已準備，但 Firebase 專案尚未連接。原本的本機遊戲可繼續使用。');const api=String(cfg.api).replace(/\/+$/,'')+'/game';let signed,early=window.MORI_EARLY?.boot||null,inAs=null;const signIn=new Promise(r=>{signed=r}); // signIn: Firebase, once it is ready; inAs: the player whose island is open
 cloudApiRoot=String(cfg.api).replace(/\/+$/,'');setInterval(()=>pollGuests(false),6000);setInterval(()=>syncCloudVisit(false),6000);setInterval(()=>pollWanderer(),55000);cloudApi=async payload=>{if(payload.action==='bootstrap'&&early){const b=await early;early=null;if(b)return {data:b.data}}const ctl=new AbortController(),slow=()=>Error('連線逾時，請檢查網路後再試一次'),gone=new Promise((_,no)=>ctl.signal.addEventListener('abort',()=>no(slow()),{once:true}));gone.catch(()=>{});let late=false;const timer=setTimeout(()=>{late=true;ctl.abort()},cloudWait(payload.action));const pulseGo=payload.action.startsWith('admin')?null:pulseOut;let user=null;try{user=await Promise.race([signIn.then(async a=>{await a.authStateReady?.();return a.currentUser}),gone]);if(!user)throw Error('請先使用 Google 帳號登入')}catch(e){clearTimeout(timer);throw e}const token=force=>Promise.race([user.getIdToken(force),gone]);const call=async force=>{try{return await fetch(api,{method:'POST',signal:ctl.signal,headers:{'content-type':'application/json',authorization:'Bearer '+await token(force)},body:JSON.stringify({...payload,client:MORINIWA_RELEASE,...(pulseGo?{perf:pulseGo}:{})})})}catch(e){throw late?slow():Error('無法連線到森庭伺服器，請檢查網路後重試')}};try{let r=await call(false);if(r.status===401)r=await call(true);let body=null;try{body=await r.json()}catch(e){if(late)throw slow()}if(!r.ok){const e=Error(body?.error||'伺服器暫時無法處理，請稍後重試');e.code=body?.code;e.status=r.status;throw e}srvBusy=body?.busy|0;if(pulseGo&&pulseOut===pulseGo)pulseOut=null;return {data:body}}finally{clearTimeout(timer)}};let signedNow=false; // the player had to sign in during this visit
 const enter=async()=>{cloudGate('正在讀取雲端島嶼…');try{const out=await cloudRequest('bootstrap',{home:1});try{localStorage.setItem('moriniwa-login-seen','1')}catch(e){}let me=out.player;if(!out.homed){await new Promise(resolve=>setTimeout(resolve,200));const home=await cloudRequest('home');if(home.island)out.island=home.island;me=home.player}if(me?.dressLeft)out.island=await finishGoldDress(out.island,me.dressLeft);if(!out.island)cloudGate('',false);if(out.island){applyCloudIsland(out.island);firstLook();cloudGate('',false);if(!signedNow)pulseOpen();setTimeout(()=>pollGuests(true),1500);if(cloudPlayer.wanderer)showWandererData(cloudPlayer.wanderer);if(cloudPlayer.yokai)showYokaiData(cloudPlayer.yokai);if(cloudPlayer.kamiGuest)setTimeout(()=>showKamiGuest(cloudPlayer?.kamiGuest),2500);updateBlessChip();setTimeout(()=>pollWanderer(),20000);if(!(await handleInvite(true))){if(adminRequested()){showAdmin()}else{message('歡迎回到你的雲端神域。');queueCloudGuide();setTimeout(()=>{if(musicPref.enabled||visitor||shrineDialog.open)return;let n=0;try{n=Number(localStorage.getItem('moriniwa-sound-hint'))||0}catch(e){}if(n>=2)return;try{localStorage.setItem('moriniwa-sound-hint',String(n+1))}catch(e){}message('戴上耳機、點右上「開聲音」：島上有鳥鳴、蟬聲、蛙鳴、浪聲與遠方的鐘聲。')},14000);if(cloudPlayer.mailNew)setTimeout(()=>{if(!shrineDialog.open&&!visitor&&cloudPlayer?.mailNew)showMailbox().catch(cloudError);else if(cloudPlayer?.mailNew)message('你有 '+cloudPlayer.mailNew+' 封新信件，點下方的「信箱」查看。')},2600)}}}else showCloudGenerate()}catch(e){cloudGate(e.message||'雲端資料讀取失敗')}};
 if(early)early.then(b=>{if(b&&!inAs){inAs=b.uid;enter()}});
@@ -30310,10 +30321,11 @@ async function openNewYearBag(){const r=await cloudRequest('eventBag'),list=r.ba
  book.append(node('p','打開福袋，裡面有：','sub'),box,cloudAction('回到新春祭',async()=>showCloudShop('event')),plainAction('好',()=>shrineDialog.close()))}
 // v237 最新更新: a one-time card for players who were already here, introducing what has been added lately.
 // It waits until no other window is open, and can be opened again from the ⋯ menu.
-const NEWS_ID='2027-01-news-72',NEWS_KEY='moriniwa-news-seen';
+const NEWS_ID='2027-01-news-73',NEWS_KEY='moriniwa-news-seen';
 // To the shore in front, close enough to see the stones under the water.
 function seaLook(){shrineDialog.close();if(walkOn||visitor)return;let b=null;tiles.forEach((a,i)=>{if(a.h>0&&!a.f&&!a.u){const x=i%N-10,z=Math.floor(i/N)-10,v=x+z-Math.abs(x-z)*.35;if(!b||v>b.v)b={v,x,z}}});if(!b)return;if(sunsetViewActive)leaveSunsetView();isleCam=null;isleFocus=false;az=.78;el=.62;zoom=Math.max(4.4,2.7/viewAspect());pan.set((b.x+.9)*S,0,(b.z+.9)*S);updateCamera()}
 function newsItems(){const p=cloudPlayer||{},sh=tiles.findIndex(a=>a.o==='shrine'),list=[];
+ list.push(['美人魚換了新模樣','四位美人魚照著立繪重新雕刻：會眨眼、會開口唱歌，長髮和薄紗隨風飄動，尾巴和尾鰭柔軟地擺動，夜裡鱗片還會微微發光。她會從海裡游來，躍出水面，再坐上礁石；點她聽歌之後可以靠近看。霧裡的白無垢也縮小了，現在和島民一樣高。','看美人魚',()=>showEncounterArt('mermaid',true)]);
  list.push(['小心列車，別被撞飛','島民、貓咪和分身會互相讓路，不再穿過彼此。橋上的小火車旁邊多了人行道；站在鐵軌上發呆會被撞飛到海裡，再自己游回岸邊，不會受傷。海上列車的站牌和車燈看得出往哪邊開，也能自己安排行車方向和停靠站。',trainRun?.P?'安排列車路線':'知道了',()=>trainRun?.P?trainBook():shrineDialog.close()]);
  list.push(['梯子不再穿過屋頂','車站的梯子移到屋頂旁邊，不再埋在岩壁裡。橋、碼頭、港口和藤蔓不會互相穿過；分身會繞過樹、石頭和房子走，遇到窄的地方就側身過去。向日葵、大漁旗和酒樽的背面也補好了。','知道了',()=>shrineDialog.close()]);
  list.push(['海水煥然一新','岸邊是清澈的淺綠，看得見水底長著青苔的石頭和晃動的光網；越往外越深藍，水面閃著細細的亮點。島、船和碼頭會倒映在海上，船開過會留下跟著航線彎的波紋，木樁旁也有一圈圈漣漪。','看看海面',()=>seaLook()]);
@@ -31793,100 +31805,354 @@ Object.assign(AMB_VOICE,{
 // v251 人魚: now and then a mermaid swims in, sits on a rock off the shore and sings, then dives away.
 // Tap her for her song, once a day; sometimes she leaves a pearl.
 let merRig=null,merNext=0;
-// v253 人魚 model: painted scales and fin veins, eyes that blink, a mouth that sings, fuller hair, ripples,
-// a leap as she swims in, and tail spots that glow softly at night.
+// v378: sculpted anew after her four portraits, with the tools of the deities: a painted face that blinks and sings, long hair
+// in strands, pearls and gold coral, sheer silk. The tail is one smooth skin, laid afresh in every frame along a line.
 const MER_LOOKS=[
- {portrait:'mermaid',hair:0xdfe6f2,tail:0x2a9a9a,fin:0x9ae8dc,top:0x5a9ab8,eye:0x3a8ad0},
- {portrait:'mermaid-coral',hair:0x1c1820,tail:0xd86a78,fin:0xf6c0b8,top:0x5ab8a8,eye:0x6a3a2a},
- {portrait:'mermaid-sapphire',hair:0xe8c46a,tail:0x2a4ab0,fin:0x8ab8f6,top:0x8a7ad0,eye:0x2a9a8a},
- {portrait:'mermaid-jade',hair:0x7a4a2a,tail:0x4aa070,fin:0xc0e8b0,top:0xc85a7a,eye:0x4a7a3a}
+ {portrait:'mermaid',side:1,way:'raise',hair:0xd6d8ec,tips:0x6a9ee2,sheen:0xf6f4fd,tail:0x1a7f9a,mid:0x2aa9b4,tip:0x7fd6cf,fin:0x9be8da,cloth:0x243c8a,sash:0x2c98a0,veil:0xe4defa,eye:0x3c86e4},
+ {portrait:'mermaid-coral',side:-1,way:'chest',hair:0x2b2230,tips:0x5a4664,tail:0xcf4a66,mid:0xea7882,tip:0xf8ab98,fin:0xfbb9a8,cloth:0x17604f,sash:0x2c8c76,veil:0xd2f2e8,eye:0x94582e},
+ {portrait:'mermaid-sapphire',side:-1,way:'raise',hair:0xeebc58,tips:0xfae6a8,tail:0x1f3cc4,mid:0x2c68e8,tip:0x58aef6,fin:0x8fd0fc,cloth:0x5442ae,sash:0x8c78e0,veil:0xe8dafb,eye:0x1fa898},
+ {portrait:'mermaid-jade',side:1,way:'offer',hair:0x74402a,tips:0xbd7a4e,tail:0x127a4c,mid:0x2ba465,tip:0x8ad07c,fin:0xc6ec8a,cloth:0x96284a,sash:0xca5470,veil:0xfcd6dc,eye:0x4fa23c}
 ];
-const MG={torso:(()=>{const g=new T.LatheGeometry([[0,-.012],[.04,-.01],[.038,.02],[.035,.05],[.04,.085],[.048,.125],[.047,.15],[.034,.162],[0,.165]].map(([x,y])=>new T.Vector2(x,y)),22);g.scale(1,1,.78);return g})(),
- ball:new T.SphereGeometry(1,18,14),cap:new T.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI*.6),smile:new T.TorusGeometry(1,.22,6,14,Math.PI),limb:new T.CylinderGeometry(1,.8,1,12),ring:new T.RingGeometry(.94,1,48),lash:new T.TorusGeometry(1,.13,6,16,Math.PI),torus:new T.TorusGeometry(1,.18,6,18)};
-const merMats=new Map(),merTex=new Map();
-function merMat(c,o={}){const k=c+'|'+JSON.stringify(o,(key,v)=>v&&v.isTexture?v.uuid:v);if(!merMats.has(k))merMats.set(k,new T.MeshStandardMaterial({color:c,map:o.map||null,roughness:o.r??.55,metalness:o.m??0,transparent:o.op<1||!!o.alpha,opacity:o.op??1,side:o.side?T.DoubleSide:T.FrontSide,emissive:o.e??0x000000,emissiveIntensity:o.ei??0,depthWrite:!(o.op<1||o.alpha)}));return merMats.get(k)}
-function merM(parent,geo,c,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0,o){const m=new T.Mesh(geo,merMat(c,o));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);parent.add(m);return m}
-const merHex=c=>'#'+new T.Color(c).getHexString(),merShade=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();
-// overlapping scales, each with a light rim, in the tail's own colour
-function merScaleTex(base,tip){const key='s'+base+tip;if(merTex.has(key))return merTex.get(key);const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d'),gr=c.createLinearGradient(0,0,0,128);gr.addColorStop(0,merHex(base));gr.addColorStop(1,merHex(new T.Color(base).lerp(new T.Color(tip),.35)));c.fillStyle=gr;c.fillRect(0,0,128,128);
- for(let row=0;row<9;row++)for(let col=-1;col<9;col++){const x=col*16+(row%2?8:0),y=row*15-4;c.beginPath();c.arc(x+8,y,9,0,Math.PI);c.fillStyle=merShade(base,.82+(row%3)*.06);c.fill();c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.4;c.beginPath();c.arc(x+8,y,8.5,.15,Math.PI-.15);c.stroke()}
- const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,1.2);merTex.set(key,t);return t}
-// fin: opaque at the root, fading to the tips, with fine veins
-function merFinTex(col){const key='f'+col;if(merTex.has(key))return merTex.get(key);const cv=document.createElement('canvas');cv.width=cv.height=128;const c=cv.getContext('2d'),gr=c.createLinearGradient(0,128,0,0);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(.75,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(255,255,255,1)');c.fillStyle=gr;c.fillRect(0,0,128,128);
- c.strokeStyle=merShade(col,.75);c.lineWidth=1.5;for(let k=0;k<13;k++){const a=-1.25+k*(2.5/12);c.beginPath();c.moveTo(64,128);c.quadraticCurveTo(64+Math.sin(a)*40,70,64+Math.sin(a)*70,0);c.stroke()}
- const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;merTex.set(key,t);return t}
 function merFinGeo(w,h){const s=new T.Shape();s.moveTo(0,0);s.bezierCurveTo(-w*.25,-h*.15,-w*.9,-h*.55,-w,-h);s.bezierCurveTo(-w*.55,-h*.82,-w*.2,-h*.7,0,-h*.55);s.bezierCurveTo(w*.2,-h*.7,w*.55,-h*.82,w,-h);s.bezierCurveTo(w*.9,-h*.55,w*.25,-h*.15,0,0);
  const g=new T.ShapeGeometry(s,12),p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+w)/(2*w),1+p.getY(i)/h);return g}
-function merBuild(){const L=MER_LOOKS[Math.floor(Math.random()*MER_LOOKS.length)],skin=0xf4dcc8,g=new T.Group(),body=new T.Group();g.add(body);
- const scaleTex=merScaleTex(L.tail,L.fin),finTex=merFinTex(L.fin),dotMat=new T.MeshStandardMaterial({color:L.fin,roughness:.25,metalness:.35,emissive:L.fin,emissiveIntensity:0});
- // tail: five tapering, jointed segments wrapped in painted scales, glowing spots down the back, a dorsal frill
- const tail=new T.Group();body.add(tail);const segs=[];let parent=tail,rTop=.047;const lens=[.1,.095,.088,.08,.07],ca=new T.Color(L.tail),cb=new T.Color(L.fin);
- lens.forEach((len,k)=>{const rBot=Math.max(.012,rTop*.78),seg=new T.Group();seg.position.y=k?-lens[k-1]:0;parent.add(seg);const col=ca.clone().lerp(cb,k/7).getHex(),geo=new T.CylinderGeometry(rTop,rBot,len,18,1,true);geo.translate(0,-len/2,0);
-  const m=new T.Mesh(geo,merMat(0xffffff,{map:scaleTex,r:.3,m:.3}));m.material.color.set(0xffffff);m.scale.z=.82;seg.add(m);merM(seg,MG.ball,col,0,0,0,rTop,rTop,rTop*.82,0,0,0,{r:.32,m:.3});
-  for(let j=0;j<2;j++){const d=new T.Mesh(MG.ball,dotMat);d.position.set(0,-len*(.3+j*.4),rTop*.74);d.scale.set(rTop*.22,rTop*.22,rTop*.1);seg.add(d)}
-  if(k>0&&k<4){const fr=new T.Mesh(merFinGeo(.012,len*.9),merMat(0xffffff,{map:finTex,alpha:true,side:true,r:.3}));fr.material.color.set(L.fin);fr.position.set(0,0,-rTop*.75);fr.rotation.y=Math.PI/2;seg.add(fr)}
-  segs.push(seg);parent=seg;rTop=rBot});
- const finG=new T.Group();finG.position.y=-lens[4];parent.add(finG);const finMat=new T.MeshStandardMaterial({color:L.fin,map:finTex,transparent:true,side:T.DoubleSide,roughness:.3,metalness:.15,depthWrite:false});const fin=new T.Mesh(merFinGeo(.14,.17),finMat);finG.add(fin);
- // waist: a band of scales; little side fins
- for(let k=0;k<12;k++){const a=k/12*Math.PI*2;merM(body,MG.ball,L.tail,Math.sin(a)*.042,-.016,Math.cos(a)*.034,.0095,.0075,.005,0,a,0,{r:.3,m:.3})}
- for(const sd of [-1,1]){const f=new T.Mesh(merFinGeo(.05,.075),finMat);f.position.set(sd*.045,-.03,0);f.rotation.set(0,sd*Math.PI/2,sd*.9);body.add(f)}
- // torso: wrapped top with a scalloped hem, thin straps, a shell brooch; necklace of shells and a pearl
- merM(body,MG.torso,L.top,0,0,0,1,1,1,0,0,0,{r:.6});for(let k=0;k<10;k++){const a=k/10*Math.PI*2;merM(body,MG.ball,L.top,Math.sin(a)*.04,-.008,Math.cos(a)*.031,.012,.01,.008,0,a,0,{r:.6})}
- for(const sd of [-1,1])merM(body,MG.limb,L.top,sd*.028,.166,0,.005,.03,.005,0,0,sd*-.5);
- for(let k=0;k<5;k++)merM(body,MG.ball,0xf6d8e0,(k-2)*.006,.128,.038-Math.abs(k-2)*.002,.004,.012,.003,0,0,(k-2)*.3,{r:.3,m:.2});merM(body,MG.ball,0xffffff,0,.118,.039,.005,.005,.004,0,0,0,{r:.15,m:.5});
- merM(body,MG.ball,skin,0,.168,0,.044,.016,.032);merM(body,MG.ball,skin,0,.195,0,.015,.025,.015);
- for(let k=0;k<5;k++){const a=(k-2)*.32;merM(body,MG.ball,k===2?0xffffff:[0xf6b0c0,0xf6d8c8][k%2],Math.sin(a)*.03,.168-Math.abs(k-2)*.004,.031+Math.cos(a)*.004,k===2?.008:.006,k===2?.008:.005,.004,0,0,0,{r:.2,m:k===2?.4:0})}
- // arms: tapered, with a wrist of pearls and a little thumb
- const arm=(sd)=>{const sh=new T.Group();sh.position.set(sd*.052,.165,0);body.add(sh);merM(sh,MG.ball,skin,0,0,0,.016,.016,.016);merM(sh,MG.limb,skin,0,-.04,0,.013,.08,.013);const el=new T.Group();el.position.y=-.08;sh.add(el);merM(el,MG.ball,skin,0,0,0,.0105,.0105,.0105);merM(el,MG.limb,skin,0,-.036,0,.0098,.072,.0098);
-  merM(el,MG.torus,0xffffff,0,-.064,0,.0105,.0105,.0105,Math.PI/2,0,0,{r:.15,m:.4});merM(el,MG.ball,skin,0,-.08,0,.012,.015,.008);merM(el,MG.ball,skin,sd*-.008,-.075,.005,.004,.008,.004,0,0,sd*.5);return {sh,el}};
- const armR=arm(1),armL=arm(-1);const comb=new T.Group();comb.position.set(0,-.09,.01);armR.el.add(comb);for(let k=0;k<7;k++)merM(comb,MG.ball,0xf6c8d0,(k-3)*.0055,-.01-Math.abs(k-3)*.0016,0,.0035,.017,.003,0,0,(k-3)*.2,{r:.3,m:.2});
- // head: eyes with iris, pupil and two glints (they blink), brows, blush, a smile that opens when she sings
- const head=new T.Group();head.position.y=.25;body.add(head);merM(head,MG.ball,skin,0,0,0,.048,.052,.046);const eyes=new T.Group();head.add(eyes);
- for(const sd of [-1,1]){const e=new T.Group();e.position.set(sd*.0185,.002,.041);eyes.add(e);merM(e,MG.ball,0xffffff,0,0,0,.0112,.0138,.004,0,0,0,{r:.3});merM(e,MG.ball,L.eye,0,-.0012,.0022,.0092,.0112,.003,0,0,0,{r:.25});merM(e,MG.ball,merShade(L.eye,1.5),0,-.006,.0034,.006,.004,.0015,0,0,0,{r:.25});merM(e,MG.ball,0x101018,0,-.0008,.0036,.0048,.0058,.0018,0,0,0,{r:.2});
-  merM(e,MG.ball,0xffffff,.003,.0038,.0052,.0026,.0026,.001,0,0,0,{e:0xffffff,ei:.9});merM(e,MG.ball,0xffffff,-.003,-.0045,.0052,.0013,.0013,.001,0,0,0,{e:0xffffff,ei:.9});merM(e,MG.lash,0x2a1e28,0,.001,.003,.0122,.0128,.006,0,0,0);merM(e,MG.ball,0x2a1e28,sd*.0118,.0085,.003,.0032,.0012,.0012,0,0,sd*.6)}
- for(const sd of [-1,1]){merM(head,MG.smile,merShade(L.hair,.8),sd*.019,.024,.043,.008,.004,.004,0,0,sd*.1);merM(head,MG.ball,0xf2a0a8,sd*.029,-.012,.036,.009,.005,.003,0,0,0,{op:.65})}
- const smile=merM(head,MG.smile,0xd06070,0,-.018,.044,.006,.006,.006,0,0,Math.PI),sing=merM(head,MG.ball,0xb84a5a,0,-.02,.044,.005,.0065,.003);sing.visible=false;
- // hair: crown, highlight, bangs, side locks, a lock over the shoulder, three swaying panels down the back, a starfish clip
- const hair=new T.Group();head.add(hair);merM(hair,MG.cap,L.hair,0,.004,-.004,.055,.06,.055,-.25,0,0,{r:.45});merM(hair,MG.ball,merShade(L.hair,1.25),-.015,.045,.02,.018,.006,.012,.3,0,.3,{r:.3});
- for(let k=0;k<7;k++)merM(hair,MG.ball,L.hair,(k-3)*.012,.032-Math.abs(k-3)*.004,.038,.011,.019,.008,.2,0,(k-3)*.14,{r:.45});
- for(const sd of [-1,1])for(let k=0;k<3;k++){const zz=.016-k*.014,xx=sd*(.045+k*.003);merM(hair,MG.ball,L.hair,xx,-.03,zz,.0085,.05,.0085,0,0,sd*(.06+k*.04),{r:.45});merM(hair,MG.ball,L.hair,xx-sd*.002,-.082,zz+.004,.0068,.03,.0068,0,0,-sd*(.2+k*.08),{r:.45});merM(hair,MG.ball,L.hair,xx+sd*.004,-.106,zz+.006,.005,.012,.005,0,0,sd*.6,{r:.45})}
- const lock=new T.Group();lock.position.set(.034,-.04,.02);hair.add(lock);merM(lock,MG.ball,L.hair,0,-.04,.012,.009,.045,.008,.15,0,.12,{r:.45});merM(lock,MG.ball,L.hair,.007,-.1,.024,.007,.035,.0065,.25,0,.05,{r:.45});merM(lock,MG.ball,L.hair,.004,-.135,.03,.005,.014,.005,.3,0,-.5,{r:.45});
- const back=[];let bp=hair;[[.054,.05],[.048,.05],[.04,.046],[.03,.04]].forEach(([w,h],k)=>{const b=new T.Group();b.position.set(0,k?-.085:-.02,k?0:-.04);bp.add(b);merM(b,MG.ball,L.hair,0,-.045,0,w,h,.016,0,0,0,{r:.45});for(const sd of [-1,1])merM(b,MG.ball,L.hair,sd*w*.7,-.05,.004,w*.35,h*.95,.012,0,0,sd*.12,{r:.45});back.push(b);bp=b});
- const star=new T.Group();star.position.set(-.042,.03,.024);hair.add(star);for(let k=0;k<5;k++){const a=k/5*Math.PI*2;merM(star,MG.ball,0xf28a6a,Math.sin(a)*.007,Math.cos(a)*.007,0,.003,.007,.002,0,0,-a)}merM(star,MG.ball,0xf6b08a,0,0,.001,.004,.004,.003);
- for(let k=0;k<4;k++)merM(hair,MG.ball,0xffffff,.03+k*.006,.05-k*.006,.03,.003,.003,.003,0,0,0,{r:.15,m:.5});
- // the rock: weed, barnacles, and rings spreading on the water around it
- const rock=new T.Group();merM(rock,G.rock,0x6e6a64,0,-.05,0,.32,.34,.26,0,0,0,{r:.7,m:.05});merM(rock,G.rock,0x5e5a54,.18,-.1,.1,.16,.2,.14,0,0,0,{r:.7});merM(rock,G.rock,0x7a766e,-.16,-.12,-.06,.12,.14,.12,0,0,0,{r:.7});
- for(let k=0;k<5;k++)merM(rock,G.leaf,[0x4a8a6a,0x3a7a5a][k%2],-.18+k*.08,.12-k*.035,.19,.045,.012,.03,0,k,0);for(let k=0;k<7;k++)merM(rock,MG.ball,0xd8d0c0,-.15+k*.05,.0+(k%3)*.05,.22,.011,.007,.009);
- const ripples=[0,1,2].map(k=>{const r=new T.Mesh(MG.ring,new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.y=.012;rock.add(r);return r});
- const hit=rigHit(body,.5,.8,.5,-.05,{mermaid:true});return {portrait:L.portrait,g,body,tail,segs,fin:finG,head,hair,back,lock,armR,armL,eyes,smile,sing,rock,ripples,dotMat,hit,side:Math.random()<.5?-1:1}}
-// Poses: swimming flat with the tail rippling; sitting with the tail swept down the rock and the fin dipping in the sea.
-function merPose(M,kind,age){const sw=kind==='swim';M.body.rotation.x=sw?1.35:0;
- M.segs.forEach((s,k)=>{if(sw){s.rotation.set(Math.sin(age*5-k*.9)*.28,0,0)}else{const bend=[1.05,-.35,-.3,-.25,-.15][k];s.rotation.set(k?.12:.25,0,M.side*bend+Math.sin(age*1.3-k*.6)*.05)}});
- M.fin.rotation.x=sw?Math.sin(age*5-4.5)*.4:Math.sin(age*2)*.25;
- M.back.forEach((b,k)=>{b.rotation.x=sw?(k?Math.sin(age*5-k*.9)*.12:1.05):Math.sin(age*1.1-k*.7)*.08;b.rotation.z=sw?0:Math.sin(age*.8-k*.5)*.05});M.lock.rotation.z=sw?.6:Math.sin(age*1.2)*.06;
- if(sw){M.armR.sh.rotation.set(.2,0,.25);M.armR.el.rotation.set(0,0,0);M.armL.sh.rotation.set(.2,0,-.25);M.armL.el.rotation.set(0,0,0)}
- else{M.armR.sh.rotation.set(-.3,0,2.25+Math.sin(age*1.8)*.1);M.armR.el.rotation.set(0,0,1.35);M.armL.sh.rotation.set(.15,0,-.35);M.armL.el.rotation.set(-.3,0,.2)}
- M.head.rotation.set(sw?-1.1:Math.sin(age*.7)*.06,0,sw?0:Math.sin(age*.9)*.12+.08)}
-// Every frame: blinking, singing, breathing, ripples, and the tail spots lighting up after dark.
-function merLife(M,dt){M.blink=(M.blink??2)-dt;const b=M.blink<0?Math.max(.08,Math.abs(M.blink+.07)/.07):1;if(M.blink<-.14)M.blink=2.5+Math.random()*3;M.eyes.scale.y=Math.min(1,b);
- const singing=M.state==='sit';M.sing.visible=singing&&Math.sin(M.age*5.5)>.2;M.smile.visible=!M.sing.visible;M.sing.scale.y=.0065*(.7+.3*Math.abs(Math.sin(M.age*5.5)));
- M.body.scale.set(1,1+Math.sin(M.age*2.2)*.008,1);
- const dark=timeOfDay==='night'?1:timeOfDay==='sunset'?.5:0;M.dotMat.emissiveIntensity+=(dark*(.7+.3*Math.sin(M.age*2))-M.dotMat.emissiveIntensity)*Math.min(1,dt*3);
- M.ripples.forEach((r,k)=>{const ph=((M.age*.45+k/3)%1);r.scale.setScalar(.25+ph*.55);r.material.opacity=M.state==='sit'?(1-ph)*.22:0})}
-function merSpot(){const a=Math.random()*Math.PI*2;return {a,x:Math.sin(a)*10.4,z:Math.cos(a)*10.4}}
+// Her measure: 1 = the height of a deity. MER_S brings it down to the old size, so that whoever places her need not change anything.
+const MER_S=.66,MER_TAIL=1.04,MER_UP=.165,MER_LOW=.145,MER_SEAT=.615,merGa=(x,s)=>Math.exp(-x*x/(s*s)),merLerp=(a,b,q)=>a+(b-a)*q;
+// A row of numbers read off smoothly: L holds [place, value, value …].
+function merRead(L,x,j){let i=1;while(i<L.length-1&&L[i][0]<x)i++;const a=L[i-1],b=L[i],t=Math.max(0,Math.min(1,(x-a[0])/(b[0]-a[0])));return a[j]+(b[j]-a[j])*(t*t*(3-2*t)*.5+t*.5)}
+// ---- pictures: one sheet of scales for every tail (relief, gold embroidery, chance), one of coral twigs for the bodice
+let merScalePic=null,merTwigPic=null;var merKeep=[];
+function merCoral(g,x,y,a,l,w,k,bend=.5){g.lineCap='round';const n=8;let px=x,py=y;for(let i=0;i<n;i++){const q=a+bend*(i/n-.35)+.13*Math.sin(i*1.7+l),s=l/n,nx=px+Math.sin(q)*s,ny=py+Math.cos(q)*s;g.lineWidth=w*(1-.5*i/n);g.beginPath();g.moveTo(px,py);g.lineTo(nx,ny);g.stroke();
+  if(i&&k){const d=i%2?1:-1;merCoral(g,nx,ny,q+d*(.72+.05*i),l*(k>1?.34:.42)*(1-.055*i),w*.74,k-1,-d*.5)}px=nx;py=ny}}
+const merGirth=[[0,.060,.050],[.05,.080,.065],[.11,.102,.084],[.19,.113,.096],[.29,.112,.099],[.40,.099,.090],[.52,.081,.075],[.64,.061,.056],[.76,.044,.039],[.87,.031,.025],[.95,.027,.017],[1,.030,.012]];
+function merScales(){if(merScalePic)return merScalePic;const W=512,H=1024,N=20,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.fillStyle='rgb(70,0,128)';c.fillRect(0,0,W,H);
+ // rows follow the girth, so that the scales grow smaller with the tail; the last ones are laid first, each row covers the next
+ const rows=[];for(let v=-.01;v<1.02;){rows.push(v);v+=.0052+.0165*merRead(merGirth,Math.max(0,v),1)/.113}
+ for(let j=rows.length-1;j>=0;j--){const y=rows[j]*H,h=((rows[j+1]??rows[j]+.008)-rows[j])*H,w=W/N;for(let i=-1;i<=N;i++){const x=(i+(j&1?.5:0)+.5)*w,r=w*.56,b=Math.floor(255*rng(((i+N)%N)*37+j*101+5)),k=.9+.1*rng(i%N*13+j*7),d=h*1.95;
+   const g=c.createLinearGradient(0,y-h*.3,0,y+d);g.addColorStop(0,`rgb(${52*k|0},0,${b})`);g.addColorStop(.45,`rgb(${118*k|0},0,${b})`);g.addColorStop(.86,`rgb(${178*k|0},0,${b})`);g.addColorStop(1,`rgb(${205*k|0},0,${b})`);
+   const path=()=>{c.beginPath();c.moveTo(x-r,y-h*.4);c.bezierCurveTo(x-r,y+d*.62,x-r*.5,y+d*.93,x,y+d);c.bezierCurveTo(x+r*.5,y+d*.93,x+r,y+d*.62,x+r,y-h*.4)};path();c.fillStyle=g;c.fill();c.lineWidth=2.6;c.strokeStyle=`rgb(252,0,${b})`;path();c.stroke();c.lineWidth=1;c.strokeStyle=`rgb(40,0,${b})`;c.beginPath();c.moveTo(x-r*1.03,y+d*.4);c.bezierCurveTo(x-r*.98,y+d*.66,x-r*.5,y+d*.98,x,y+d*1.05);c.bezierCurveTo(x+r*.5,y+d*.98,x+r*.98,y+d*.66,x+r*1.03,y+d*.4);c.stroke()}}
+ // gold coral down both hips and again above the fin
+ c.globalCompositeOperation='lighter';c.strokeStyle='rgb(0,255,0)';for(const [u,v,a,l,w,b] of [[.155,.035,.10,300,9,.5],[.155,.10,.55,150,7,-.5],[.865,.03,-.12,330,9,-.5],[.865,.12,-.55,150,7,.5],[.20,.60,.05,210,6.5,.3],[.80,.52,-.05,240,7,-.35],[.5,.66,0,150,5,.3]])for(const s of [-1,0,1])merCoral(c,(u+s)*W,v*H,a,l,w,2,b);
+ const t=new T.CanvasTexture(cv);t.flipY=false;t.colorSpace=T.NoColorSpace;t.wrapS=T.RepeatWrapping;t.anisotropy=8;return merScalePic=t}
+function merTwigs(){if(merTwigPic)return merTwigPic;const N=512,cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,N,N);c.strokeStyle='rgb(255,0,0)';c.globalCompositeOperation='lighter';
+ for(const [x,y,a,l,w] of [[70,500,Math.PI-.12,250,11],[200,330,Math.PI+.35,210,10],[330,520,Math.PI+.1,270,11],[450,300,Math.PI-.3,220,10],[130,180,Math.PI+.2,160,9],[300,190,Math.PI-.3,170,9]])for(const dx of [-N,0,N])for(const dy of [-N,0,N])merCoral(c,x+dx,y+dy,a,l,w,2,.45);
+ c.fillStyle='rgb(0,255,0)';for(let i=0;i<8;i++)for(let j=0;j<8;j++){c.beginPath();c.arc(i*64+(j&1?32:0)+16,j*64+32,7,0,7);c.fill()}
+ const t=new T.CanvasTexture(cv);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return merTwigPic=t}
+// ---- two paints of her own: the scales, and everything sheer (fin, sleeves, veil)
+const merDark={value:0};
+function merPaint(L,kind,o={}){const sheer=kind==='sheer',m=new T.MeshStandardMaterial({color:0xffffff,roughness:sheer?.62:.5,side:sheer?T.DoubleSide:T.FrontSide,transparent:sheer,depthWrite:!sheer||!!o.solid,forceSinglePass:true}),C=c=>({value:new T.Color(c)});
+ const u={uTime:divineClock,uDark:merDark,uA:C(o.a??L.tail),uB:C(o.b??L.mid),uC:C(o.c??L.tip),uF:C(o.f??L.fin),uGold:C(0xe6b65e),uPic:{value:sheer?null:merScales()},uRay:{value:o.rays||0},uSee:{value:new T.Vector4(...(o.see||[1,1,.04,0]))},uSway:{value:o.sway||0},uOn:{value:1}};
+ m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);if(sheer)delete sh.uniforms.uPic;
+  sh.vertexShader='varying vec2 vT;uniform float uTime,uSway;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vT=uv;').replace('#include <begin_vertex>',`#include <begin_vertex>
+   if(uSway>0.){float w=uSway*uv.y*uv.y,g=uTime*1.5+position.x*9.+uv.y*3.;transformed+=w*vec3(sin(g),.35*sin(g*1.3+1.),cos(g*.8+position.y*7.));}`);
+  sh.fragmentShader=(sheer?'#define MER_SHEER\n':'uniform sampler2D uPic;\n')+`varying vec2 vT;uniform float uTime,uDark,uRay,uOn;uniform vec3 uA,uB,uC,uF,uGold;uniform vec4 uSee;
+  float mh(float n){return fract(sin(n*12.9898)*43758.5453);}float mn(float x){float i=floor(x),f=fract(x);return mix(mh(i),mh(i+1.),f*f*(3.-2.*f));}
+`+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+   float v=vT.y,gild=0.,rim=0.,luck=.5,relief=1.;
+   #ifdef MER_SHEER
+    float q=abs(vT.x),ray=0.;
+    vec3 c=mix(uC,uF,smoothstep(.10,.80,v));if(uRay>0.)c=c*c*.55+c*.52;c=mix(c,mix(uF,vec3(1.),.35),smoothstep(.70,1.,v)*.5);
+    if(uRay>0.){float x=vT.x*uRay,a=abs(fract(x)-.5),b=abs(fract(x*2.+.5)-.5);ray=smoothstep(.40,.475,a)*smoothstep(0.,.2,v)+.6*smoothstep(.36,.47,b)*smoothstep(.34,.62,v);c=mix(c,mix(uF,vec3(1.),.75),ray*.62);c*=1.-.16*smoothstep(.28,.0,a)*(1.-v*.6);}
+    else{float f=mn(vT.x*23.+v*2.)*.6+mn(vT.x*61.-v*5.)*.4;c*=.90+.20*f;ray=f*.5;}
+    gild=smoothstep(1.-uSee.z*1.15,1.-uSee.z*.85,v);
+    if(uRay>0.)gild=max(gild,ray*.30*smoothstep(.15,.5,v)*(1.-smoothstep(.55,.95,v)));
+    diffuseColor=vec4(mix(c,uGold,gild),clamp(mix(uSee.x,uSee.y,smoothstep(.15,.95,v))+ray*.16+gild,0.,1.)*uOn);
+   #else
+    vec3 k=texture2D(uPic,vT).rgb;luck=k.b;relief=smoothstep(.18,.80,k.r);float front=.5+.5*cos(6.2832*vT.x);
+    vec3 c=mix(uA,uB,smoothstep(.02,.50,v));c=mix(c,uC,smoothstep(.56,1.,v));
+    c*=mix(.80,1.10,front)*(.90+.22*luck);
+    rim=smoothstep(.84,.99,k.r);gild=k.g*.95;
+    c=c*(.34+.92*k.r)+c*c*.25;c=mix(c,mix(uF,c,.25),rim*.62);
+    diffuseColor.rgb=mix(c,uGold,gild);
+   #endif`)
+   .replace('#include <opaque_fragment>',`{
+    vec3 sun=normalize(vec3(-.46,.62,.64)),r=reflect(-geometryViewDir,normal);float face=clamp(dot(normal,geometryViewDir),0.,1.),lit=dot(normal,sun),shade=1.-smoothstep(-.4,.6,lit),edge=pow(1.-face,2.6);
+    vec3 pearl=.5+.5*cos(6.2832*(face*1.15+v*1.7+luck*.30+vT.x*.6+vec3(0.,.33,.67)));
+    #ifdef MER_SHEER
+     vec3 opal=.5+.5*cos(6.2832*(face*.8+v*1.1+mn(vT.x*7.+v*3.)*.7+vec3(.05,.38,.72)));
+     outgoingLight=mix(outgoingLight,diffuseColor.rgb*1.02,.34)+(opal-.35)*uSee.w*(1.-gild)+uF*edge*.28;
+     outgoingLight*=mix(vec3(1.03,1.02,1.),vec3(.80,.82,.95),shade*.7);
+     diffuseColor.a=clamp(diffuseColor.a*(.82+.55*edge),0.,1.);
+     outgoingLight+=uF*uDark*.20*(.6+.4*ray);
+    #else
+     outgoingLight*=mix(vec3(1.06,1.04,1.),vec3(.62,.64,.82),shade*(1.-gild*.5));
+     float gloss=pow(max(0.,dot(r,sun)),14.),wide=pow(max(0.,dot(r,normalize(vec3(.5,.55,.5)))),7.),tw=pow(max(0.,sin(luck*71.+uTime*1.15+(normal.x*3.+normal.y*5.)*2.6)),44.);
+     outgoingLight+=(pearl-.25)*(.10+.34*edge)*(1.-gild)*(.45+.55*rim+.3*luck);
+     outgoingLight+=(uF*.55+.25)*(gloss*(.35+.75*rim)+wide*.16*(.5+rim))*(1.-gild);
+     outgoingLight+=mix(uF,vec3(1.),.5)*tw*.42*relief*(1.-gild)*smoothstep(-.3,.4,lit);
+     outgoingLight+=uF*edge*.42*(1.-gild);
+     // after dark a scale here and there gives off light
+     float lamp=step(.925,luck)*(1.-gild)*(.55+.45*sin(uTime*1.7+luck*900.));outgoingLight+=mix(uF,vec3(.75,1.,1.),.5)*lamp*relief*(.10+.78*uDark);outgoingLight+=uB*uDark*.16;
+    #endif
+    vec3 au=uGold*(.34+.70*smoothstep(-.4,.9,r.y)+.5*exp(-18.*pow(r.y-.15,2.)))+vec3(1.,.9,.66)*pow(max(0.,dot(r,sun)),20.)*.9;
+    outgoingLight=mix(outgoingLight,au*mix(1.,.62,shade),gild*.9);
+   }
+   #include <opaque_fragment>`)};
+ m.customProgramCacheKey=()=>'mer378'+kind;m.userData.u=u;return m}
+// ---- a thin skin of (nu+1)×(nv+1) points; lay(f) puts every point where f(u,v,out) says and works out which way it faces
+function merSheet(nu,nv,mat,u0=0,u1=1){const w=nu+1,n=w*(nv+1),g=new T.BufferGeometry(),P=new Float32Array(n*3),Q=new Float32Array(n*3),U=new Float32Array(n*2),I=[],o=[0,0,0];
+ for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const k=j*w+i;U[k*2]=merLerp(u0,u1,i/nu);U[k*2+1]=j/nv;if(i&&j)I.push(k-w-1,k-1,k-w,k-w,k-1,k)}
+ for(const [name,a,s] of [['position',P,3],['normal',Q,3],['uv',U,2]]){const A=new T.BufferAttribute(a,s);if(s===3)A.setUsage(T.DynamicDrawUsage);g.setAttribute(name,A)}g.setIndex(I);const m=new T.Mesh(g,mat);m.frustumCulled=false;
+ const face=()=>{for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){const k=j*w+i,a=(i<nu?k+1:k)*3,b=(i?k-1:k)*3,c=(j<nv?k+w:k)*3,d=(j?k-w:k)*3,ax=P[a]-P[b],ay=P[a+1]-P[b+1],az=P[a+2]-P[b+2],bx=P[c]-P[d],by=P[c+1]-P[d+1],bz=P[c+2]-P[d+2];let x=by*az-bz*ay,y=bz*ax-bx*az,z=bx*ay-by*ax;const l=Math.sqrt(x*x+y*y+z*z)||1;Q[k*3]=x/l;Q[k*3+1]=y/l;Q[k*3+2]=z/l}};
+ return {m,g,P,Q,lay(f){for(let k=0;k<n;k++){f(U[k*2],U[k*2+1],o,k);P[k*3]=o[0];P[k*3+1]=o[1];P[k*3+2]=o[2]}face();g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true}}}
+// ---- the line of the tail: equal steps along a curve through the points C
+const merFine=new Float32Array(97*3),merLong=new Float32Array(97);
+function merLine(C,n,P){const k=C.length/3-1,A=merFine;let L=0;for(let j=0;j<97;j++){const u=j/96*k,i=Math.min(k-1,u|0),f=u-i,a=Math.max(0,i-1)*3,b=i*3,c=(i+1)*3,d=Math.min(k,i+2)*3,f2=f*f,f3=f2*f;for(let q=0;q<3;q++)A[j*3+q]=.5*(2*C[b+q]+(C[c+q]-C[a+q])*f+(2*C[a+q]-5*C[b+q]+4*C[c+q]-C[d+q])*f2+(3*C[b+q]-C[a+q]-3*C[c+q]+C[d+q])*f3);if(j)L+=Math.hypot(A[j*3]-A[j*3-3],A[j*3+1]-A[j*3-2],A[j*3+2]-A[j*3-1]);merLong[j]=L}
+ let s=1;for(let j=0;j<=n;j++){const t=L*j/n;while(s<96&&merLong[s]<t)s++;const e=Math.max(0,Math.min(1,(t-merLong[s-1])/((merLong[s]-merLong[s-1])||1)));for(let q=0;q<3;q++)P[j*3+q]=merLerp(A[s*3-3+q],A[s*3+q],e)}return L}
+const MER_FAN=[[0,.275],[.09,.305],[.24,.405],[.42,.500],[.62,.545],[.80,.515],[.93,.430],[1,.335]];
+// Everything below the waist follows C (ten points from the waist to the fin) and N (the way the open fin faces).
+function merBend(M,C,N,t,flick=0){const X=M.fish,n=X.nv,nu=X.nu,R=X.R,P=X.P,Q=X.Q;merLine(C,n,R);
+ let fx=0,fy=0,fz=1,dx=0,dy=-1,dz=0;const F=X.F,D=X.D;
+ for(let j=0;j<=n;j++){const a=Math.max(0,j-1)*3,b=Math.min(n,j+1)*3;dx=R[b]-R[a];dy=R[b+1]-R[a+1];dz=R[b+2]-R[a+2];let l=Math.hypot(dx,dy,dz)||1;dx/=l;dy/=l;dz/=l;const k=fx*dx+fy*dy+fz*dz;fx-=dx*k;fy-=dy*k;fz-=dz*k;l=Math.hypot(fx,fy,fz)||1;fx/=l;fy/=l;fz/=l;F[j*3]=fx;F[j*3+1]=fy;F[j*3+2]=fz;D[j*3]=dx;D[j*3+1]=dy;D[j*3+2]=dz}
+ // how far it must turn on the way for the fin to face N
+ let k=N[0]*dx+N[1]*dy+N[2]*dz,nx=N[0]-dx*k,ny=N[1]-dy*k,nz=N[2]-dz*k,bx=dy*fz-dz*fy,by=dz*fx-dx*fz,bz=dx*fy-dy*fx,turn=Math.atan2(nx*bx+ny*by+nz*bz,nx*fx+ny*fy+nz*fz);if(M.turn!==undefined)turn=M.turn+walkTurn(turn,M.turn);M.turn=turn;
+ let ex=0,ey=0,ez=0;for(let j=0;j<=n;j++){const s=j/n,h=Math.max(0,Math.min(1,(s-.32)/.64)),w=turn*h*h*(3-2*h),c=Math.cos(w),i3=j*3,a=F[i3],b=F[i3+1],e=F[i3+2],dx=D[i3],dy=D[i3+1],dz=D[i3+2],px=dy*e-dz*b,py=dz*a-dx*e,pz=dx*b-dy*a,si=Math.sin(w);
+  fx=a*c+px*si;fy=b*c+py*si;fz=e*c+pz*si;ex=fy*dz-fz*dy;ey=fz*dx-fx*dz;ez=fx*dy-fy*dx;const hw=X.W[j*2],hd=X.W[j*2+1],q=j*(nu+1);
+  for(let i=0;i<=nu;i++){const sa=X.S[i*2],ca=X.S[i*2+1],o=(q+i)*3,x=sa*hw,z=ca*hd;P[o]=R[i3]+ex*x+fx*z;P[o+1]=R[i3+1]+ey*x+fy*z;P[o+2]=R[i3+2]+ez*x+fz*z;let u=sa/hw,v=ca/hd;const l=Math.sqrt(u*u+v*v)||1;u/=l;v/=l;Q[o]=ex*u+fx*v;Q[o+1]=ey*u+fy*v;Q[o+2]=ez*u+fz*v}}
+ X.g.attributes.position.needsUpdate=X.g.attributes.normal.needsUpdate=true;
+ const e=n*3,ox=R[e]-D[e]*.03,oy=R[e+1]-D[e+1]*.03,oz=R[e+2]-D[e+2]*.03,tx=D[e],ty=D[e+1],tz=D[e+2];M.end[0]=ox;M.end[1]=oy;M.end[2]=oz;
+ // the open fin: rays that spread from the end of the tail, two broad lobes, a hem that never lies still
+ M.fin.lay((u,v,out)=>{const q=Math.abs(u),s=u<0?-1:1,l=merRead(MER_FAN,q,1)*(1+.012*Math.sin(u*40)),a=u*(.50+.66*Math.pow(v,.85)),r=l*v,curl=Math.max(0,q-.8)*v*v*.5,x=u*.026+r*Math.sin(a)+s*curl*.10,y=r*Math.cos(a)-curl*.16,w=v*v;
+  let z=.07*w*(1-1.7*q*q)+(.036*Math.sin(u*10.5+t*1.1+v*1.2)+.017*Math.sin(u*25-t*1.7+v*3))*w*(.30+.70*v)+.045*w*Math.sin(t*1.45-v*2.3+q*1.7);const b=flick*v*1.15,y2=y*Math.cos(b)-z*Math.sin(b),z2=y*Math.sin(b)+z*Math.cos(b);
+  out[0]=ox+ex*x+tx*y2+fx*z2;out[1]=oy+ey*x+ty*y2+fy*z2;out[2]=oz+ez*x+tz*y2+fz*z2})}
+// ---- her body: height, half the width, depth before and behind
+const MER_ROWS=[[-.085,.106,.082,.092],[-.045,.096,.072,.082],[0,.071,.053,.058],[.030,.064,.049,.051],[.070,.067,.053,.048],[.115,.076,.060,.050],[.155,.083,.063,.053],[.195,.087,.058,.055],[.222,.090,.049,.051],[.243,.079,.041,.046],[.260,.056,.035,.041],[.278,.035,.031,.037],[.298,.0285,.0305,.0345],[.330,.0272,.0305,.0335],[.365,.029,.033,.036]];
+function merBody(a,y,off=0){const s=Math.sin(a),c=Math.cos(a),x=s*(merRead(MER_ROWS,y,1)+off);let z=c*(merRead(MER_ROWS,y,c>0?2:3)+off);if(c>0)z+=.029*c*merGa(y-.148,.036)*(merGa(x-.041,.028)+merGa(x+.041,.028));return [x,y,z]}
+function merBuild(o={}){
+ const L=MER_LOOKS[o.look??Math.floor(Math.random()*MER_LOOKS.length)],detail=o.detail??(kamiRich?.62:.45),fine=detail>.7,tau=2*Math.PI,sides=[-1,1],HEAD=.67,gold=0xe2b25a,goldShine=0xf3d592,pearl=0xd6c6cc,skin=0xffdcca;
+ const V=(x,y,z)=>new T.Vector3(x,y,z),mix=(a,b,t)=>new T.Color(a).lerp(new T.Color(b),t),metals=new Set([gold,goldShine]),studio=divineStudio(metals,skin,detail),facePaint=divineStudio(metals,-1,detail),{M:put,cord,cloth,strand,grid}=studio;
+ const joint=(p,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g},g=new T.Group(),body=joint(g),torso=joint(body),head=joint(torso,0,.380,.010),train=joint(torso,0,.380,.010);body.scale.setScalar(MER_S);head.scale.setScalar(HEAD);train.scale.setScalar(HEAD);
+ const PF=[0,.07,0,-2],SK=[-1,0,0,0],AU=[1,0,0,0],bead=merBuild.bead||=new T.SphereGeometry(1,7,5),ball=(p,c,x,y,z,r,fx=null)=>put(p,r>.012?'ball':bead,c,x,y,z,r,r,r,0,0,0,0,fx);
+ const pearls=(p,f,n,r,tone=pearl)=>{for(let i=0;i<n;i++){const [x,y,z]=f(n>1?i/(n-1):0),q=typeof r==='function'?r(i/(n-1)):r;put(p,bead,tone,x,y,z,q,q,q,0,0,0,0,PF)}};
+ const drop=(p,x,y,z,s=1)=>{put(p,bead,gold,x,y-.006*s,z,.0042*s,.0042*s,.0042*s);put(p,'ball',pearl,x,y-.024*s,z,.0088*s,.0145*s,.0088*s,0,0,0,0,PF)};
+ // A twig of gold coral from p towards d, lying in the plane that faces n.
+ const twig=(p,at,d,n,l,r,k=1)=>{d=V(...d).normalize();n=V(...n);const w=V().crossVectors(n,d).normalize(),P=t=>[at[0]+d.x*l*t+w.x*l*.10*Math.sin(t*3),at[1]+d.y*l*t+w.y*l*.10*Math.sin(t*3),at[2]+d.z*l*t+w.z*l*.10*Math.sin(t*3)];cord(p,gold,r,[P(0),P(.35),P(.7),P(1)],5);const e=P(1);put(p,bead,goldShine,...e,r*1.5,r*1.5,r*1.5);if(k)for(let i=1;i<(fine?6:4);i++){const s=i&1?1:-1,q=P(i/(fine?6.4:4.4));twig(p,q,[d.x*.62+w.x*s,d.y*.62+w.y*s,d.z*.62+w.z*s],[n.x,n.y,n.z],l*(.40-.045*i),r*.82,0)}};
+ // ── Face ──
+ const profile=[[-.1265,.012,.086,.0],[-.1215,.029,.0955,.01],[-.112,.043,.1005,.02],[-.098,.053,.103,.035],[-.078,.0675,.1035,.05],[-.055,.0835,.1045,.062],[-.028,.0965,.106,.075],[.002,.1045,.1065,.085],[.032,.1085,.109,.09],[.06,.1095,.1085,.092],[.088,.104,.099,.09],[.112,.086,.078,.075],[.13,.056,.049,.05],[.142,.012,.012,.012]];
+ const prow=y=>{let i=1;while(i<profile.length-1&&profile[i][0]<y)i++;const a=profile[i-1],b=profile[i],t=Math.max(0,Math.min(1,(y-a[0])/(b[0]-a[0]))),q=t*t*(3-2*t)*.35+t*.65;return [1,2,3].map(j=>a[j]+(b[j]-a[j])*q)},ga=merGa;
+ const faceAt=(a,y)=>{const [w,d,b]=prow(y),s=Math.sin(a),c=Math.cos(a),x=s*w*.945;let z=c>0?Math.pow(c,.80)*d:c*b;if(c>.2){const ax=Math.abs(x),bridge=y>-.047?.0225*Math.pow(Math.max(0,Math.min(1,(.020-y)/.067)),1.25):.0225*ga(y+.047,.0082),sig=.0068+.0046*Math.max(0,Math.min(1,(.01-y)/.05));
+   z+=bridge*ga(x,sig)*.80+.0050*ga(ax-.0080,.0060)*ga(y+.0525,.0060)-.0066*ga(ax-.040,.022)*ga(y+.001,.0175)+.0012*ga(y-.026,.0100)*ga(ax-.045,.040)+.0030*ga(ax-.064,.024)*ga(y+.036,.018)+.0056*ga(x,.0185)*(ga(y+.0735,.0046)+1.05*ga(y+.0850,.0052))-.0026*ga(x,.02)*ga(y+.0785,.0021)-.0032*ga(x,.024)*ga(y+.0970,.0052)+.0026*ga(x,.0205)*ga(y+.1130,.0100)}return [x,y,z]};
+ {const vs=[],us=grid(44),n=Math.round(50*Math.max(.6,detail)),white=new T.Color(1,1,1),spread=u=>{const q=2*u-1;return 2.15*(q*.62+q*q*q*.38)};for(let j=0;j<=n;j++)vs.push(.142-.2685*j/n);facePaint.cloth(head,us,vs,(u,y)=>faceAt(spread(u),y),()=>white,()=>[0,0,0,0],(u,y)=>{const p=faceAt(spread(u),y);return [Math.max(.006,Math.min(.994,p[0]/.26+.5)),Math.max(.004,Math.min(.996,(p[1]+.14)/.28))]})}
+ for(const s of sides){put(head,'ball',skin,s*.1010,-.012,-.012,.010,.025,.017,s*-.12);put(head,'leaf',mix(skin,0xd0706a,.35),s*.1062,-.010,-.006,.006,.014,.008,s*-.12,0,0,0,SK);ball(head,pearl,s*.1085,-.040,-.003,.0095,PF);drop(head,s*.1095,-.046,-.002,1.45)}
+ // ── Hair: a combed cap, waves that frame the face, and a long stream to one side ──
+ const hair=new T.Color(L.hair),tips=new T.Color(L.tips),pale=mix(L.hair,L.sheen??L.tips,.55),light=mix(L.hair,L.sheen??L.tips,.28),deep=mix(L.hair,mix(L.tips,0x1a1430,.62).getHex(),.42),comb=a=>.5+.5*Math.cos(a*31+2*Math.sin(a*7)),HS=[0,0,0,-1];
+ cloth(head,grid(64),grid(14),(u,v)=>{const a=(u-.5)*tau,q=Math.abs(a),lim=q<.62?.985+.012*Math.cos(q*5):q<1.27?.973+(q-.62)/.65*.967:1.94+Math.min(1,(q-1.27)/.9)*.88,ph=v*lim,r=1.055+.022*comb(a)*Math.sin(Math.min(1.57,ph))+(v>.93?-.03*(v-.93)/.07:0),part=ga(a-.10,.10)*Math.max(0,Math.sin(ph))*(ph<1.5?.022:0);return [Math.sin(a)*Math.sin(ph)*.1300*r,.018+Math.cos(ph)*.1540*r-part*.3,-.015+Math.cos(a)*Math.sin(ph)*(Math.cos(a)>0?.1275:.144)*r-part]},
+  (u,v)=>{const a=(u-.5)*tau,ring=ga(v*1.5-.95,.18)*(.55+.45*Math.cos(a*17));return deep.clone().lerp(hair,.45+.55*comb(a)).lerp(pale,.55*Math.max(0,ring)).multiplyScalar(1-.72*kamiSmooth((v-.62)/.26)*kamiSmooth((Math.abs(a)-1.1)/.5))},()=>HS,(u,v)=>[u*7,v*1.6],true);
+ let no=0;const swayed=(q,p=1.5)=>t=>[0,0,q*Math.pow(t,p),-1],lock=(p,pts,w,th,o={})=>strand(p,o.c||hair,pts,w,th,{n:15,m:8,ref:(t,q)=>[q.x*1.2,.02,q.z||.01],flat:true,uv:.9,uv0:(no++)*1.37,fx:()=>HS,tip:tips,fade:t=>t*t*.5,...o});
+ for(const s of sides){const f=s>0?1:.92;
+  lock(head,[[s*.004+.012,.156,.040],[s*.040+.010,.134,.088],[s*.079,.098,.1095],[s*.1045,.040,.101],[s*.1205,-.024,.084],[s*.1175,-.090,.084],[s*.131,-.155,.094],[s*.124,-.222,.108]],.0235*f,.0085,{n:24,prof:t=>Math.min(1,.55+3*t)*(1-.55*t)*Math.pow(Math.max(0,1-Math.pow(t,3.5)),.8)});
+  lock(head,[[s*.003+.012,.154,.048],[s*.027+.010,.128,.0980],[s*.060,.096,.1150],[s*.0890,.052,.1130],[s*.1040,.004,.1020],[s*.1095,-.052,.098],[s*.1085,-.105,.096],[s*.1130,-.158,.097]],.0150,.0066,{c:light,n:18,prof:t=>Math.min(1,.55+3*t)*(1-.55*t)*Math.pow(Math.max(0,1-Math.pow(t,3.5)),.8)});
+  lock(head,[[s*.002+.012,.152,.052],[s*.018+.010,.118,.1065],[s*.040,.086,.1200],[s*.0630,.050,.1180],[s*.0760,.022,.1130]],.0078,.0044,{c:pale,n:11})}
+ const side=-1; // the stream goes to her right; she is mirrored as a whole when it should go the other way
+ for(const s of sides)for(let j=0;j<(s===side?6:3);j++){const o=(j-1.5)*.012,z=.014*Math.abs(j-2),r=rng(j*7+(s>0?31:3)),near=s!==side,l=(near?.62:1.15)*(1-.07*Math.abs(j-1.5)-.16*r),W=k=>(near?.018:.046)*Math.sin(k*2.0+j*.45+(s>0?2:0)),out=near?.02:.17;
+  const on0=[[s*.016,.166,.030-z],[s*.058,.172,.026-z],[s*.101,.152,.022-z],[s*.1385,.098,.022-z],[s*(.1500+o*.2),.020,.026-z]];
+  const ph=j*.62+(j&1?.5:0),run=near?[[s*(.1570+o*.5),-.070,.022-z],[s*(.150+o+W(1)*.7),-.168,.050-z],[s*(.145+o*1.2+W(2)),-.265,.086-z],[s*(.147+o*1.5+W(3)),-.355,.108-z],[s*(.142+o*1.9+W(4)),-.440,.114-z],[s*(.150+o*2.1+W(5)),-.515+.05*r,.106-z]]:[.11,.21,.31,.41,.51,.61,.71,.81,.91,1].map(t=>{const bx=t=>s*(.153-.010*Math.min(1,t*4)+o*(1+t)+.30*Math.pow(t,1.65)),by=t=>-.015-.84*l*t*(1-.17*t)+.05*t*t*t,dx=bx(t+.01)-bx(t-.01),dy=by(t+.01)-by(t-.01),m=Math.hypot(dx,dy)||1,w=.078*t*Math.sin(t*9.6+ph);return [bx(t)-dy/m*w,by(t)+dx/m*w,.012+.128*Math.sin(Math.min(1,t*1.1)*2.5)-.07*t-z*(1+t)+.060*t*Math.cos(t*9.6+ph)]});
+
+  lock(near?head:train,on0.concat(run),near?.0225:.0270-.0020*Math.abs(j-2),.0090,{c:j&1?near?mix(L.hair,deep,.5):deep:j===2&&!near?light:hair,n:fine?42:52,ref:(t,p)=>{const w=kamiSmooth((t-.07)/.17);return [merLerp(p.x,p.x*.62,w),merLerp(p.y-.018,.05,w),merLerp(p.z+.015,near?.15:.11,w)]},fx:swayed(near?.35:.55,2.2),fade:t=>t*t*.8,prof:t=>Math.min(1,.12+5*t)*(1-.42*t)*Math.pow(Math.max(0,1-Math.pow(t,4)),.7)})}
+ {const N=fine?32:22;for(let i=0;i<N;i++){const q=i/(N-1)*2-1,aq=Math.abs(q),r=rng(i*13+7),r2=rng(i*17+3),c=Math.floor(i*8/N),cr=rng(c*23+5),cs=rng(c*31+9),len=1.30*(1-.10*aq-.20*r-.12*cr),x0=q*.114,z0=-.114+.080*aq*aq,ph=c*1.9+r*.55,amp=.55+.45*cr;
+   // the waves swing across the way the hair flows, so that they stay round
+   const bx=t=>x0*(1+.4*t)+q*.20*Math.pow(t,1.4)+q*.030*Math.sin(Math.PI*Math.min(1,t*2))+side*(.25+.25*cs+.09*r2)*Math.pow(t,1.45),by=t=>-len*t*(1-.20*t)+(.11*cs+.06*r2)*Math.pow(t,2.6),at=t=>{const e=.012,a=Math.max(0,t-e),dx=bx(t+e)-bx(a),dy=by(t+e)-by(a),l=Math.hypot(dx,dy)||1,w=(.016+.098*t)*amp*Math.sin(t*9.4+ph)*Math.min(1,t*2.2);return [bx(t)-dy/l*w,by(t)+dx/l*w,z0-.085*Math.min(1,t*3)-.10*t-.100*amp*Math.cos(t*9.4+ph)*t]},X=t=>at(t)[0],Y=t=>at(t)[1],Z=t=>at(t)[2];
+   const crown=i%3!==1,b=Math.PI-q*1.95,on=(ph,k)=>[Math.sin(b)*Math.sin(ph)*.130*k,.018+Math.cos(ph)*.154*k,-.015+Math.cos(b)*Math.sin(ph)*.144*k],pts=crown?[on(.30,1.05),on(.72,1.08),on(1.14,1.10),on(1.54,1.115)]:[[x0*.80,.085,z0+.02]];for(const t of crown?[.13,.22,.31,.40,.49,.58,.67,.76,.85,.93,1]:[0,.08,.17,.26,.35,.44,.53,.62,.71,.80,.89,1])pts.push([X(t),Y(t),Z(t)]);
+   lock(train,pts,.052*(1-.34*r),crown?.0135:.0175,{c:i%4===1?deep:i%4===3?light:hair,n:fine?46:54,m:8,ref:(t,p)=>{const w=crown?kamiSmooth((t-.14)/.26):1;return [merLerp(p.x,p.x*.6+(q<0?-1:1)*.2*t,w),merLerp(Math.max(0,p.y-.018),.12,w),merLerp(p.z+.015,-1,w)]},fx:swayed(.80,1.7),fade:t=>Math.pow(t,1.5)*.95,prof:t=>Math.min(1,.55+3*t)*(1-.45*t*t)*Math.pow(Math.max(0,1-Math.pow(t,3.2)),.75)})}
+  for(let i=0;i<8;i++){const r=rng(i*29+4),s=i%3?side:-side,l=.95*(.6+.4*r),p=i*1.7,X=t=>s*(.10+.10*t)+side*(.10+.34*r)*Math.pow(t,1.5)+.055*t*Math.sin(t*9+p),pts=[];for(const t of [0,.12,.25,.38,.5,.62,.75,.88,1])pts.push([X(t),.02-l*t*(1-.25*t),-.05-.09*Math.min(1,t*2)-.045*t*Math.cos(t*8+p)]);lock(train,pts,.0068,.0042,{c:pale,n:fine?28:40,m:4,fx:swayed(1.3,1.5)})}}
+ // starfish, gold coral and strands of pearls where the hair is gathered
+ {const S=joint(head,side*.1120,.070,.048),at=new T.Matrix4().lookAt(V(side*.80,.38,.60),V(0,0,0),V(0,1,0));S.quaternion.setFromRotationMatrix(at);S.scale.setScalar(1.12);
+  for(const [a,l] of [[.35,.088],[1.25,.078],[-.55,.082],[2.15,.070],[-1.45,.074],[3.0,.066],[-2.35,.062]])twig(S,[Math.sin(a)*.012,Math.cos(a)*.012,.000],[Math.sin(a),Math.cos(a),.10],[0,0,1],l,.0030);
+  for(let i=0;i<5;i++){const a=i*tau/5+.2,x=Math.sin(a),y=Math.cos(a);strand(S,0xf28a48,[[0,0,.013],[x*.026,y*.026,.013],[x*.049,y*.049,.009],[x*.062+.005*y,y*.062-.005*x,.010]],.0165,.0085,{n:8,m:8,ref:[0,0,1],flat:true,tip:0xf8b070,prof:t=>(1-.80*t)*Math.pow(1-Math.pow(t,6),.5),fx:()=>[0,.05,0,0]});for(let j=0;j<(fine?5:3);j++)put(S,bead,0xffdcae,x*(.006+j*.0115),y*(.006+j*.0115),.0235-j*.0028,.0030-.0003*j,.0030-.0003*j,.0024)}
+  const hang=(A,B,dip,n,r)=>{pearls(head,t=>{const k=4*t*(1-t);return [A[0]+(B[0]-A[0])*t+side*.016*k,A[1]+(B[1]-A[1])*t-dip*k,A[2]+(B[2]-A[2])*t]},n,r);drop(head,...B,1.25)};
+  hang([side*.120,.045,.035],[side*.150,-.030,-.075],.055,fine?13:9,.0064);hang([side*.118,.040,.050],[side*.148,-.105,-.040],.040,fine?15:10,.0062);hang([side*.112,.095,.030],[side*.120,.100,-.110],.022,fine?12:8,.0060);
+  pearls(head,t=>{const a=side*(.25+1.05*t),p=.62+.20*Math.sin(t*3);return [Math.sin(a)*Math.sin(p)*.140,.018+Math.cos(p)*.166,-.015+Math.cos(a)*Math.sin(p)*.140]},fine?12:8,.0056)}
+ // ── Skin: neck, shoulders and breast, then the arms ──
+ const SC=new T.Color(skin);cloth(torso,grid(34),grid(34),(u,v)=>merBody((u-.5)*tau,.365-.42*v),(u,v)=>{const y=.365-.42*v,a=(u-.5)*tau;return SC.clone().multiplyScalar(1-.10*merGa(y-.300,.016)*(Math.cos(a)>0?1:.4)).lerp(new T.Color(0xf4a894),.16*merGa(y-.232,.016)*merGa(Math.abs(Math.sin(a))-.42,.24))},()=>SK,null,true);
+ const G1=new T.Color(gold),arms=[];
+ const limb=(p,len,R,n)=>cloth(p,grid(14),grid(n),(u,t)=>{const a=u*tau,r=R(t);return [Math.sin(a)*r,-len*t,Math.cos(a)*r]},(u,t)=>SC.clone().multiplyScalar(.97+.03*Math.cos(u*tau)),()=>SK,null,true);
+ for(const s of sides){const sh=joint(torso,s*.102,.221,-.004),el=joint(sh,0,-MER_UP),hand=joint(el,0,-MER_LOW-.010);put(torso,'ball',skin,s*.096,.220,-.004,.0345,.0335,.0335);
+  limb(sh,MER_UP+.004,t=>.0300+.0035*ga(t-.16,.16)-.0085*Math.pow(t,1.3),14);put(el,'ball',skin,0,0,0,.0220,.0215,.0220);limb(el,MER_LOW+.008,t=>.0216+.0022*ga(t-.22,.18)-.0078*Math.pow(t,1.1),14);
+  // palm towards flip·z, thumb on +x
+  const flip=-s;strand(hand,skin,[[0,-.024,0],[0,-.004,0],[0,.016,0],[0,.032,0]],.0190,.0100,{n:9,m:10,flat:true,fx:()=>SK,prof:t=>t<.5?.72+.56*t:1-.26*(t-.5)});
+  for(let i=0;i<4;i++){const x=(i-1.5)*.0094,l=[.040,.047,.044,.034][3-i],c=(.007+.002*i)*flip;cord(hand,skin,.0050,[[x,.022,0],[x*1.22,.022+l*.42,c*.30],[x*1.30,.022+l*.76,c*.95],[x*1.24,.022+l,c*1.9]],8);put(hand,bead,skin,x*1.24,.022+l,c*1.9,.0049,.0054,.0049,0,0,0,0,SK);}
+  cord(hand,skin,.0056,[[.013,-.006,.002*flip],[.026,.012,.006*flip],[.031,.030,.011*flip],[.029,.043,.016*flip]],9);put(hand,bead,skin,.029,.043,.016*flip,.0054,.0058,.0054,0,0,0,0,SK);
+  for(const [y,n,r] of [[-.118,fine?15:11,.0052],[-.131,fine?15:11,.0056]])pearls(el,t=>[Math.sin(t*tau)*.0178,y,Math.cos(t*tau)*.0178],n,r);drop(el,0,-.136,.0185,.8);
+  // a ring of pearls round the arm where the sleeve begins, with a twig of coral
+  pearls(sh,t=>[Math.sin(t*tau)*.0350,-.050-.008*Math.cos(t*tau),Math.cos(t*tau)*.0350],fine?17:12,.0062);pearls(sh,t=>[Math.sin(t*tau)*.0362,-.064-.016*Math.max(0,Math.cos(t*tau)),Math.cos(t*tau)*.0362],fine?17:12,.0048);twig(sh,[s*.010,-.052,.036],[s*.55,-.8,.15],[s*.2,.1,1],.060,.0026);twig(sh,[s*.020,-.050,.032],[s*.9,-.1,.05],[s*.3,.1,1],.040,.0024,0);
+  arms.push({s,sh,el,hand,at:sh.position.clone(),palm:joint(hand,0,.030,.020*flip)})}
+ // ── Bodice with its coral embroidery, a sash from shoulder to hip, straps, belt, necklaces ──
+ const top=a=>{const q=Math.abs(a);return q<1.35?.168+.030*ga(q-.58,.34)-.010*ga(q,.16):.160-.030*Math.min(1,(q-1.35)/1.0)},low=a=>-.042-.020*Math.cos(a)*(Math.cos(a)>0?1:.3)+.006*Math.cos(a*9),clothC=new T.Color(L.cloth),clothD=mix(L.cloth,0x080614,.42);
+ cloth(torso,grid(48),grid(20,.055,.945),(u,v)=>{const a=(u-.5)*tau,t=top(a),y=t+(low(a)-t)*v,p=merBody(a,y,.0045+.0018*Math.cos(a*26+v*5)*Math.min(1,v*3));return p},(u,v)=>v<.055||v>.945?G1:clothC.clone().lerp(clothD,.45*Math.abs(Math.sin((u-.5)*tau))+.15*v),(u,v)=>v<.055||v>.945?[1,0,0,.001]:[0,0,0,.96],(u,v)=>[u*2.0,-v*.62],true);
+ {const sashC=new T.Color(L.sash),sashD=mix(L.sash,L.cloth,.55),sashP=mix(L.sash,0xffffff,.22),wave=(u,v)=>Math.cos(u*tau*3+v*2.4),at=(u,v)=>{const q=u-.5;return [merLerp(.80,-1.30,Math.pow(v,.9))+q*merLerp(.55,.20,v),merLerp(.228,-.010,Math.pow(v,1.05))+q*merLerp(.050,.105,v)]};
+  cloth(torso,grid(20,.06,.94),grid(28),(u,v)=>{const [a,y]=at(u,v);return merBody(a,y,.0110+.0036*wave(u,v)-.0060*Math.pow(Math.abs(2*u-1),4))},(u,v)=>u<.06||u>.94?G1:sashD.clone().lerp(sashC,.5+.5*wave(u,v)).lerp(sashP,.35*Math.max(0,wave(u,v))),(u,v)=>u<.06||u>.94?[1,0,0,.001]:[0,0,0,.001],(u,v)=>[v*1.4,u*.5],false,true);
+  for(const s of sides)cord(torso,s>0?goldShine:gold,.0030,[merBody(s*.62,.196,.006),merBody(s*.86,.226,.006),[s*.070,.2465,.004],merBody(s*(Math.PI-.9),.222,.006),merBody(s*(Math.PI-.75),.145,.006)],14)}
+ const lay=(a,y,off)=>merBody(a,y,off);
+ for(const [y,dip,w,n,r] of [[.262,.016,1.9,21,.0056],[.248,.030,1.75,25,.0054],[.236,.050,1.45,27,.0050]])pearls(torso,t=>{const a=(t-.5)*2*w;return lay(a,y-dip*Math.pow(Math.cos(a*Math.PI/2/w),1.6),.0052)},fine?n:Math.round(n*.7),r);
+ drop(torso,...lay(0,.180,.006),1.0);
+ {// scallop brooch
+  const S=joint(torso,...lay(.0,.158,.012));S.rotation.x=-.10;S.scale.setScalar(1.05);cloth(S,grid(30),grid(8),(u,v)=>{const a=(u-.5)*2.5,r=.034*v*(1+.035*Math.cos(u*tau*6.5+Math.PI)*v),b=.013*Math.sin(Math.PI*Math.min(1,v*.86+.06));return [Math.sin(a)*r,-.012+Math.cos(a)*r,b*(1-.25*Math.abs(2*u-1))+.0016*Math.cos(u*tau*6.5+Math.PI)*v]},(u,v)=>mix(0xfff6f0,0xf2c0cc,.35*(1-v)+.22*Math.pow(.5-.5*Math.cos(u*tau*6.5+Math.PI),2)),()=>[0,.10,0,0]);put(S,'ball',gold,0,-.013,.004,.0100,.0062,.0062);ball(S,pearl,0,-.008,.0115,.0082,PF);drop(S,0,-.018,.008,1.15);for(const s of sides)twig(S,[s*.010,-.014,.002],[s*.9,-.45,.0],[0,0,1],.042,.0024)}
+ {const B=(a,y)=>lay(a,y,.013);for(const [dip,n,r,y,w] of [[.000,34,.0056,-.004,3.14],[.034,17,.0052,-.004,1.05],[.060,19,.0050,-.006,1.25]])pearls(torso,t=>{const a=(t-.5)*2*w;return B(a,y-(dip?dip*Math.cos(a*Math.PI/2/w):0))},fine?n:Math.round(n*.66),r);
+  const [x,y,z]=B(0,-.004);put(torso,'ball',gold,x,y,z+.002,.0150,.0150,.0070);ball(torso,pearl,x,y,z+.0075,.0098,PF);for(const s of sides){twig(torso,[x+s*.012,y,z+.002],[s,.22,-.12],[0,0,1],.062,.0028);twig(torso,[x+s*.010,y-.006,z+.002],[s*.75,-.75,0],[0,.1,1],.050,.0026);drop(torso,...B(s*.52,-.030),1.2)}drop(torso,x,y-.060,z+.006,1.6)}
+ // ── Below the waist, and everything sheer ──
+ const nu=fine?22:16,nv=fine?46:32,X=merSheet(nu,nv,merPaint(L,'scale'));X.nu=nu;X.nv=nv;X.R=new Float32Array((nv+1)*3);X.F=new Float32Array((nv+1)*3);X.D=new Float32Array((nv+1)*3);X.W=new Float32Array((nv+1)*2);X.S=new Float32Array((nu+1)*2);for(let j=0;j<=nv;j++){X.W[j*2]=merRead(merGirth,j/nv,1);X.W[j*2+1]=merRead(merGirth,j/nv,2)}for(let i=0;i<=nu;i++){X.S[i*2]=Math.sin(i/nu*tau);X.S[i*2+1]=Math.cos(i/nu*tau)}body.add(X.m);
+ const fin=merSheet(fine?52:36,fine?15:10,merPaint(L,'sheer',{rays:8.5,see:[1,.78,.018,.14]}),-1,1),veilPaint=merPaint(L,'sheer',{c:mix(L.veil,L.sash,.35).getHex(),f:L.veil,see:[.64,.42,.020,.13]}),veil=merSheet(fine?64:42,fine?14:9,veilPaint);body.add(fin.m,veil.m);fin.m.renderOrder=1;veil.m.renderOrder=2;
+ const sleevePaint=merPaint(L,'sheer',{c:mix(L.veil,0xffffff,.2).getHex(),f:L.veil,see:[.74,.44,.022,.13],sway:.020});
+ for(const A of arms){const S=A.slv=joint(torso),Y=merSheet(fine?44:30,fine?12:8,sleevePaint);S.add(Y.m);Y.m.renderOrder=3;Y.lay((u,v,p)=>{const a=(u-.5)*(tau-.5)+Math.PI+A.s*.35,f=Math.cos(a*6+1.2*Math.sin(a*2)+v*1.5),k=Math.pow(v,1.15),r=1+.17*f*Math.min(1,v*2.2),x=Math.sin(a)*(.0335+.092*k)*r,z=Math.cos(a)*(.0335+.060*k)*r;p[0]=x+A.s*.030*k;p[1]=-.285*v*(1+.20*Math.sin(a+A.s)*v)+.012*f*v;p[2]=z-.020*k});A.cloth=Y}
+ // ── Colours and light ──
+ const own={form:{value:new T.Vector4(0,0,0,0)},rim:{value:mix(L.fin,0xffffff,.35)},inner:{value:mix(L.cloth,0xffffff,.25)},thread:{value:new T.Color(0xf0c670)},weave:merTwigs()},faceMap=divineFaceMap({skin,hair:L.hair,iris:L.eye,sex:'f',rouge:mix(0xf06a7a,L.fin,.15).getHex(),jewel:L.tail,gold,mark:'none',smile:true,sing:true,big:true}),paint=divineMaterial(own),skinPaint=divineMaterial(own,{map:faceMap,roughness:.58},'skin');
+ const geometries=[...studio.bake(paint),...facePaint.bake(skinPaint,'face'),X.g,fin.g,veil.g,...arms.map(A=>A.cloth.g)],materials=[paint,skinPaint,X.m.material,fin.m.material,veilPaint,sleevePaint];body.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=false});
+ // what she holds: a great pearl, or a shell with one
+ const pearlBall=new T.Mesh(merBuild.orb||=new T.SphereGeometry(1,20,14),merBuild.lustre||=new T.MeshStandardMaterial({color:0xfff6f6,roughness:.14,metalness:.12,emissive:0xf6d6ff,emissiveIntensity:.42}));pearlBall.scale.setScalar(.0285);torso.add(pearlBall);const shell=L.way==='offer'?afMesh('shell',1,.30):null;if(shell)torso.add(shell);
+ const hit=rigHit(body,.9,1.5,.9,-.05,{mermaid:true});
+ const M={look:L,portrait:L.portrait,g,body,torso,head,train,arms,armL:arms[0],armR:arms[1],fish:X,fin,veil,faceMap,pearl:pearlBall,shell,hit,side:L.side,end:[0,0,0],age:Math.random()*20,form:own.form,
+  // keep: the paints stay until the next one has come, so that the graphics card need not work out their shaders again
+  dispose(keep=false){for(const x of geometries)x.dispose();for(const m of keep?merKeep:materials)m.dispose();if(keep)merKeep=materials;faceMap.dispose();hit.geometry.dispose();hit.material.dispose();M.gone=true}};
+ return M}
+// ---- how she holds her arms. For the arm on +x: where the wrist is, where the elbow points, where the fingers point, where the palm faces.
+const MER_ARMS={
+ rest:[.232,-.045,.020, .35,.05,-1, .62,-.25,.72, 0,-1,-.05],
+ lap:[.165,.000,.150, .9,-.2,-.5, .10,-.28,.95, .1,-1,-.25],
+ raise:[.205,.215,.165, .75,-.75,-.25, .42,.40,.62, -.20,.95,-.15],
+ chest:[.050,.128,.128, .85,-.60,-.05, -.66,.62,.10, -.25,-.15,-1],
+ offer:[.040,.066,.230, .85,-.55,-.1, -.16,.10,.95, -.22,1,-.10],
+ wave:[.185,.345,.070, .85,-.45,-.2, .12,1,.05, -.05,0,1],
+ comb:[.150,.330,.075, .9,.15,-.2, -.55,.55,-.30, -.7,.1,-.5],
+ kiss:[.060,.235,.160, .85,-.6,0, -.45,.80,.10, 0,.10,1],
+ send:[.120,.190,.270, .8,-.6,0, .05,.25,1, 0,1,.05],
+ back:[.160,-.055,-.045, .7,.1,-.9, .25,-1,-.20, -1,.0,.1],
+ glide:[.215,.060,-.060, .5,.3,-1, .55,-.85,-.30, -.3,-.2,1],
+ dive:[.030,.500,.040, 1,.1,.25, -.10,1,.05, 0,0,-1]
+};
+const merQ1=new T.Quaternion(),merQ2=new T.Quaternion(),merQ3=new T.Quaternion(),merM4=new T.Matrix4(),mvA=new T.Vector3(),mvB=new T.Vector3(),mvC=new T.Vector3(),mvD=new T.Vector3(),mvE=new T.Vector3(),mvF=new T.Vector3(),mvX=new T.Vector3(1,0,0),mvY=new T.Vector3(0,1,0);
+// Shoulder and elbow are worked out from the place of the wrist.
+function merReach(A,p){const s=A.s,a=MER_UP,b=MER_LOW,dir=mvA.set(p[0]*s,p[1],p[2]).sub(A.at),pole=mvB.set(p[3]*s,p[4],p[5]);let d=Math.max(.07,Math.min(a+b-.003,dir.length()));dir.normalize();
+ const n=mvC.crossVectors(dir,pole).normalize(),up=mvD.copy(dir).applyAxisAngle(n,Math.acos(Math.max(-1,Math.min(1,(a*a+d*d-b*b)/(2*a*d))))),fore=mvE.copy(dir).multiplyScalar(d).addScaledVector(up,-a).normalize(),bend=Math.atan2(mvF.crossVectors(up,fore).dot(n),up.dot(fore));
+ merM4.makeBasis(n,mvA.copy(up).negate(),mvF.crossVectors(n,mvA));A.sh.quaternion.setFromRotationMatrix(merM4);A.el.quaternion.setFromAxisAngle(mvX,bend);
+ const Y=mvA.set(p[6]*s,p[7],p[8]).normalize(),Z=mvB.set(p[9]*s,p[10],p[11]);Z.addScaledVector(Y,-Z.dot(Y)).normalize().multiplyScalar(-s);merM4.makeBasis(mvC.crossVectors(Y,Z),Y,Z);merQ1.setFromRotationMatrix(merM4);merQ2.copy(A.sh.quaternion).multiply(A.el.quaternion).invert();A.hand.quaternion.copy(merQ2.multiply(merQ1));
+ // the sleeve hangs from the arm
+ A.slv.position.copy(A.at).addScaledVector(up,a*.34);mvF.copy(up).multiplyScalar(-.55).addScaledVector(mvY,.62);mvF.z+=up.z*-.10;A.slv.quaternion.setFromUnitVectors(mvY,mvF.normalize())}
+// ---- poses. Numbers only, so that one can pass into the next: pitch of the body, chest, head, line of the tail, face of the fin, arms, veil (0 streaming, 1 over the rock), flick of the fin
+const MER_LINE={
+ sit:[0,.03,0, 0,-.055,.012, .060,-.112,.090, .172,-.126,.175, .285,-.180,.215, .338,-.275,.245, .310,-.375,.310, .225,-.440,.392, .115,-.462,.478, .010,-.500,.560],
+ hang:[0,.03,0, 0,-.085,.006, .004,-.20,.020, .010,-.315,.030, .016,-.43,.020, .018,-.545,-.005, .012,-.66,-.030, 0,-.775,-.045, -.010,-.89,-.040, -.014,-1.00,-.020]
+};
+function merPoseOf(M,kind,t){const S=Math.sin,C=new Array(30),sit=kind==='sit';let p;
+ if(sit){const L=MER_LINE.sit;for(let i=0;i<10;i++){const k=i/9,w=k*k;C[i*3]=L[i*3]+w*.020*S(t*.9-k*3);C[i*3+1]=L[i*3+1]+w*(.026*S(t*1.15-k*2.2)+.016);C[i*3+2]=L[i*3+2]+w*.018*S(t*.8-k*2)}
+  const br=S(t*1.5);p={b:[0,.012*S(t*.7),.008*br],c:[-.030+.012*br,-.16+.030*S(t*.43),.045+.018*S(t*.62)],h:[-.045+.045*S(t*.71),.14+.10*S(t*.37),-.065+.060*S(t*.53)],C,N:[.10*S(t*.6)-.10,.80,.55],v:1,f:-.06+.50*Math.max(0,S(t*1.15-2.0))}}
+ else if(kind==='rise'){const L=MER_LINE.hang;for(let i=0;i<10;i++){const k=i/9;C[i*3]=L[i*3]+k*.05*S(t*1.9-k*3.4);C[i*3+1]=L[i*3+1];C[i*3+2]=L[i*3+2]+k*.10*S(t*2.4-k*3.1)}
+  p={b:[0,0,0],c:[-.02+.02*S(t*1.6),.05*S(t*.9),.02*S(t*1.2)],h:[-.05+.04*S(t*1.1),.06*S(t*.7),.05*S(t*.9)],C,N:[0,.2,1],v:.25,f:.25*S(t*2.4-3)}}
+ else{const leap=kind==='leap',dive=kind==='dive',w=leap||dive?3.2:5.2;for(let i=0;i<10;i++){const k=i/9;C[i*3]=.012*S(t*2.1-k*3)*k;C[i*3+1]=.03-MER_TAIL*.985*k*(leap?1-.10*k:1);C[i*3+2]=(.018+.135*Math.pow(k,1.25))*S(t*w-k*3.9)*(leap||dive?.5:1)+(leap?.30*k*k:dive?.05*k*k:0)}
+  p={b:[leap?0:dive?2.9:1.22,0,0],c:[leap?.05:-.10+.05*S(t*w+.6),0,.03*S(t*w*.5)],h:[leap?-.25:dive?-.1:-.72-.05*S(t*w+.9),.05*S(t*.8),0],C,N:[0,0,1],v:0,f:(leap||dive?.25:.55)*S(t*w-4.6)}}
+ return p}
+const merArmOf=(a,b,q)=>a.map((x,i)=>merLerp(x,b[i],q));
+// What her two hands do: [left (on -x), right (on +x)].
+const MER_WAYS={raise:['rest','raise'],chest:['chest','chest'],offer:['offer','offer'],wave:['rest','wave'],lap:['rest','lap'],comb:['lap','comb'],kiss:['rest','kiss'],send:['rest','send'],hold:['offer','lap'],greet:['offer','wave'],give:['offer','send'],love:['lap','kiss'],swim:['glide','glide'],back:['back','back'],dive:['dive','dive']};
+// The great pearl lies in one palm, or between both hands (in a shell, where her portrait has one).
+const MER_HOLD={raise:1,send:1,chest:2,offer:3};
+const merIn=(A,o,x,y,z)=>o.set(x,y,z).applyQuaternion(A.hand.quaternion).add(mvF.set(0,-MER_LOW-.010,0)).applyQuaternion(A.el.quaternion).add(mvF.set(0,-MER_UP,0)).applyQuaternion(A.sh.quaternion).add(A.at);
+function merPearl(M,hands,dt){const k=M.plain?0:MER_HOLD[hands]||0,o=M.pearl,h=M.shell;M.pq=M.pq===undefined||!dt?k?1:0:M.pq+((k?1:0)-M.pq)*Math.min(1,dt*6);if(k)M.pk=k;const on=M.pk||1,[a,b]=M.arms,f=A=>.038*-A.s;if(on===1)merIn(b,mvD,0,.030,f(b));else if(on===2){merIn(a,mvD,0,.064,0);merIn(b,mvE,0,.064,0);mvD.add(mvE).multiplyScalar(.5);mvD.y+=.014;mvD.z+=.010}else{merIn(a,mvD,0,.022,f(a));merIn(b,mvE,0,.022,f(b));mvD.add(mvE).multiplyScalar(.5)}
+ const q=h&&on===3;if(!M.pp)M.pp=mvD.clone();else M.pp.lerp(mvD,dt?Math.min(1,dt*12):1);o.position.copy(M.pp);o.scale.setScalar(.0285*M.pq*(on===2?.78:1));o.visible=!q&&M.pq>.03;if(h){h.visible=!!q&&M.pq>.03;h.position.copy(M.pp);h.position.y-=.020;h.rotation.set(.15,0,0);h.scale.setScalar(.30*M.pq)}}
+function merMix(a,b,q){const o={};for(const k in a)o[k]=Array.isArray(a[k])?a[k].map((x,i)=>merLerp(x,b[k][i],q)):merLerp(a[k],b[k],q);return o}
+// Lay her out: p from merPoseOf, hands by name; hands pass over into each other by themselves (M.hq, dt).
+function merWear(M,p,t,hands,dt=0){
+ if(hands!==M.hands){M.from=M.now||MER_WAYS[hands].map(k=>MER_ARMS[k]);M.hands=hands;M.hq=M.now?0:1}M.hq=Math.min(1,M.hq+dt/.85);const e=M.hq*M.hq*(3-2*M.hq),W=MER_WAYS[hands];M.now=M.arms.map((A,i)=>M.hq<1?merArmOf(M.from[i],MER_ARMS[W[i]],e):MER_ARMS[W[i]]);
+ M.body.rotation.set(p.b[0],p.b[1],p.b[2]);const br=Math.sin(t*1.7);M.torso.rotation.set(p.c[0],p.c[1],p.c[2]);M.torso.scale.set(1+.004*br,1,1+.010*br);M.head.rotation.set(p.h[0],p.h[1],p.h[2],'YXZ');M.train.quaternion.identity().slerp(M.head.quaternion,p.b[0]>.3?.30:.62);
+ for(let i=0;i<2;i++){const a=M.now[i].slice(),k=i?1:-1;if(hands==='wave'&&i)a[0]+=.030*Math.sin(t*5.6),a[6]+=.42*Math.sin(t*5.6);else{a[1]+=.006*Math.sin(t*1.1+i*2);a[0]+=.004*Math.sin(t*.9+i)}if(hands==='chest')a[2]+=i?.020:0,a[1]+=i?.016:0;merReach(M.arms[i],a)}
+ merPearl(M,hands,dt);
+ merBend(M,p.C,p.N,t,p.f);merVeil(M,p.v,t)}
+// The veil: from the belt, over the rock and down its sides; in the water it streams along the tail.
+const MER_V1=[[0,.092,-.020],[.14,.128,-.062],[.34,.225,-.118],[.55,.325,-.170],[.76,.412,-.285],[1,.480,-.470]],MER_V0=[[0,.092,-.020],[.14,.106,-.080],[.34,.122,-.190],[.55,.138,-.300],[.76,.152,-.410],[1,.172,-.520]];
+function merVeil(M,w,t){const H=w>.6?merRockTop():null,hw=clamp((w-.6)*3,0,1);M.veil.lay((u,v,o)=>{const a=1.32+u*(Math.PI*2-1.32-.55),k=1+(.13*Math.sin(a*3+.6)+.07*Math.sin(a*5+1))*v,r0=merRead(MER_V0,v,1),y0=merRead(MER_V0,v,2),r1=merRead(MER_V1,v,1),y1=merRead(MER_V1,v,2),f=Math.cos(a*10+1.4*Math.sin(a*2)),vv=Math.pow(v,1.1);
+  const r=merLerp(r0,r1,w)*k*(1+.085*f*vv)+.010*vv*Math.sin(t*1.5+a*3.1),s=Math.sin(a),c=Math.cos(a);o[0]=s*r*1.02;o[2]=c*r*.90-.01*vv;o[1]=merLerp(y0,y1,w)*k+.016*f*vv+.008*vv*Math.sin(t*1.2+a*2.3);
+  if(hw>0){const y=H(o[0],o[2])-MER_SEAT+.014+.010*f*vv;if(y>o[1])o[1]=merLerp(o[1],y,hw)}})}
+// The eyes close now and then; the mouth opens with the song.
+function merFace(M,dt,sing){M.blink=(M.blink??2)-dt;if(M.blink<-.13)M.blink=Math.random()<.2?.16:2.2+Math.random()*3.2;const joy=sing&&Math.sin(M.age*.47)>.55,open=sing&&Math.sin(M.age*5.3)+.5*Math.sin(M.age*3.1)>-.15;M.faceMap.offset.x=(M.blink<0||joy?.25:0)+(open?.5:0)}
+// ---- the rock she sits on. Its foot is at the level of the sea.
+CARVE.merRock={v:1,ao:.6,snow:0,make(b){const {R,TAU}=b,K=[0x5f6f86,0x52627a,0x6d7e95,0x46566d],P=[];
+ b.rock(K[0],-.03,.10,-.09,.47,.40,.37,{d:3,rough:.22,ry:.5});b.rock(K[1],-.27,.28,-.02,.17,.27,.19,{d:3,rough:.24,ry:1.3});b.rock(K[2],.27,.05,-.16,.27,.27,.25,{d:3,rough:.24,ry:2.2});b.rock(K[3],-.33,-.02,.22,.25,.17,.20,{d:3,rough:.26,ry:.2});b.rock(K[1],.05,.02,.22,.24,.20,.16,{d:3,rough:.24,ry:3.1});b.rock(K[2],.50,-.03,.08,.15,.12,.14,{d:2,rough:.26,ry:1});b.rock(K[0],-.56,-.05,-.05,.14,.13,.15,{d:2,rough:.25,ry:4});b.rock(K[3],.05,-.04,-.47,.24,.15,.14,{d:2,rough:.25,ry:5});
+ // red coral, white and blue shells, a few anemones
+ const br=(c,p,d,l,r,k)=>{const e=b.sum(p,d,l),q=b.sum(p,d,l*.5).map(x=>x+R(-.006,.006));b.tube(c,[p,q,e],u=>r*(1-.22*u),{n:6,s:5,dye:u=>k?b.paint(c,.88+.14*u):b.mix(c,0xffffff,.42*u)});b.ball(k?c:b.mix(c,0xffffff,.42),...e,r*.84,r*.84,r*.84,{n:6});if(k)for(const s of [-1,1]){const a=R(0,TAU);br(c,e,b.unit([d[0]+Math.sin(a)*.6*s,d[1]+.2,d[2]+Math.cos(a)*.6*s]),l*R(.58,.74),r*.74,k-1)}};
+ for(const [c,x,y,z,n,l,r] of [[0xe8545a,-.34,.125,.27,4,.052,.0115],[0xf0a25c,.36,.205,-.02,3,.036,.0085]])for(let i=0;i<n;i++){const a=i*TAU/n+.5;br(c,[x+Math.sin(a)*.018,y,z+Math.cos(a)*.018],b.unit([Math.sin(a)*.55,1,Math.cos(a)*.55]),l*R(.85,1.15),r,2)}
+ const shell=(x,y,z,s,c,ry,rx=-.5)=>b.on([x,y,z],[rx,ry,0],s,()=>b.sheet(c,(u,v)=>{const a=(u-.5)*2.4,q=v*(1+.05*Math.cos(u*TAU*6));return [Math.sin(a)*q,Math.cos(a)*q,.34*Math.sin(Math.PI*Math.min(1,v*.9))+.03*Math.cos(u*TAU*6)*v]},22,5,{back:0xffe8ee,dye:(u,v)=>.80+.30*(.5+.5*Math.cos(u*TAU*6))*v}));
+ shell(-.20,.145,.335,.046,0xfff0ea,.2);shell(.40,.090,.155,.040,0x9cc4ea,.6);shell(-.44,.130,.10,.038,0xf6c8d2,-.9);
+ for(const [x,y,z,c] of [[-.16,.118,.36,0xf3d8c8],[.47,.065,.14,0xe8c8d8]])for(let i=0;i<9;i++){const a=i*2.4,r=.010*Math.sqrt(i);b.tube(c,[[x+Math.sin(a)*r,y-.02,z+Math.cos(a)*r],[x+Math.sin(a)*r*1.8,y+.012,z+Math.cos(a)*r*1.8],[x+Math.sin(a)*r*2.6,y+.030,z+Math.cos(a)*r*2.6]],u=>.0056*(1-.3*u),{n:5,s:4,t:1.2})}
+ for(let i=0;i<16;i++){const a=R(0,TAU),q=R(.40,.50);b.ball(0xd8cfc2,Math.sin(a)*q,R(.0,.07),Math.cos(a)*q*.82,.011,.010,.011,{n:6})}}};
+let merRockGeo=null,merTops=null;
+// Cut once. Where the tail and the hips lie the stone gives way, so that nothing passes through anything.
+function merRock(){if(merRockGeo)return merRockGeo;const g=carveMake('merRock',0,'any',false),p=g.attributes.position,L=new Float32Array(41*3);merLine(MER_LINE.sit,40,L);
+ for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);if(y<-.25)continue;for(let k=0;k<3;k++){let best=9,at=0;for(let j=0;j<=40;j++){const dx=x-L[j*3],dy=y-MER_SEAT-L[j*3+1],dz=z-L[j*3+2],d=dx*dx+dy*dy+dz*dz;if(d<best){best=d;at=j}}const r=merRead(merGirth,at/40,1)*(at<6?.90:.97)+.004,d=Math.sqrt(best);if(d>=r)break;const q=(r-d)*1.02,dx=x-L[at*3],dz=z-L[at*3+2];const nx=dx*.5,ny=(y-MER_SEAT-L[at*3+1])-.9*r,nz=dz*.5-.6*r,l=Math.hypot(nx,ny,nz)||1;x+=nx/l*q*1.25;y+=ny/l*q*1.25;z+=nz/l*q*1.25}p.setXYZ(i,x,y,z)}
+ g.computeBoundingSphere();return merRockGeo=g}
+// How high the stone reaches at (x, z): for the veil that lies on it.
+function merRockTop(){if(merTops)return merTops;const g=merRock(),p=g.attributes.position.array,I=g.index.array,N=48,W=.72,H=new Float32Array(N*N).fill(-.1),at=q=>(q/W*.5+.5)*(N-1);
+ for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3;for(let i=0;i<=4;i++)for(let j=0;j<=4-i;j++){const u=i/4,v=j/4,w=1-u-v,x=Math.round(at(p[a]*w+p[b]*u+p[c]*v)),z=Math.round(at(p[a+2]*w+p[b+2]*u+p[c+2]*v)),y=p[a+1]*w+p[b+1]*u+p[c+1]*v;if(x>=0&&z>=0&&x<N&&z<N&&y>H[z*N+x])H[z*N+x]=y}}
+ const at2=(i,j)=>H[Math.max(0,Math.min(N-1,j))*N+Math.max(0,Math.min(N-1,i))];return merTops=(x,z)=>{const u=at(x),v=at(z),i=Math.floor(u),j=Math.floor(v),f=u-i,h=v-j;return (at2(i,j)*(1-f)+at2(i+1,j)*f)*(1-h)+(at2(i,j+1)*(1-f)+at2(i+1,j+1)*f)*h}}
+
+// Where her palm is in the world.
+function merPalm(M,i,o){M.g.updateMatrixWorld(true);return M.arms[i].palm.getWorldPosition(o)}
+// Her picture for the fish book, and her outline under the water.
+function merLay(M,top){const t=1.9;divineClock.value=t;M.hit.removeFromParent();M.plain=top;const p=merPoseOf(M,'swim',t);if(top){p.b[0]=Math.PI/2;p.h[0]=-.35}else{M.g.scale.x=-1;p.b=[.98,0,0];p.h=[-.52,.82,.16];p.c=[-.14,.34,.04];p.f=-.35;for(let i=0;i<10;i++){const k=i/9;p.C[i*3+2]=.16*Math.sin(k*4.4)*k+.02}p.N=[.55,0,1]}merWear(M,p,t,top?'back':'send');merFace(M,0,false);if(!top)M.faceMap.offset.x=0}
+// ---- foam where the sea breaks on the stone
+let merFoamGeo=null,merFoamMat=null;
+function merFoam(){if(!merFoamGeo){const H=(()=>{const top=merRockTop();return a=>{let r=.2;while(r<.72&&top(Math.sin(a)*r,Math.cos(a)*r)>.004)r+=.012;return r}})(),n=72,P=[],U=[],I=[];for(let j=0;j<=n;j++){const a=j/n*Math.PI*2,r=(H(a)+H(a-.09)+H(a+.09))/3;for(const [q,v] of [[r-.05,0],[r+.34,1]]){P.push(Math.sin(a)*q,0,Math.cos(a)*q);U.push(j/n,v)}if(j){const k=j*2;I.push(k-2,k-1,k,k,k-1,k+1)}}merFoamGeo=new T.BufferGeometry();merFoamGeo.setAttribute('position',new T.Float32BufferAttribute(P,3));merFoamGeo.setAttribute('uv',new T.Float32BufferAttribute(U,2));merFoamGeo.setIndex(I);
+  merFoamMat=new T.ShaderMaterial({uniforms:{uTime:seaU.uTime,uMode:seaU.uMode,uFoam:seaU.uFoam,uLandTex:seaU.uLandTex,uOn:{value:1}},transparent:true,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,vertexShader:`varying vec2 vT,vP;void main(){vT=uv;vec4 w=modelMatrix*vec4(position,1.);vP=w.xz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`uniform float uTime,uMode,uOn;uniform vec3 uFoam;uniform sampler2D uLandTex;varying vec2 vT,vP;
+   void main(){vec4 a=texture2D(uLandTex,vP*.42+vec2(uTime*.010,-uTime*.007)),b=texture2D(uLandTex,vP.yx*1.25-vec2(uTime*.016,uTime*.012));float v=vT.y,n=a.g*.6+b.r*.4,swell=.5+.5*sin(uTime*.9+a.r*5.);
+    float near=1.-smoothstep(.03+.09*n,.11+.24*n*swell,v),ring=pow(.5+.5*sin(v*15.-uTime*1.25+(n-.5)*7.),5.)*(1.-smoothstep(.45,1.,v))*smoothstep(.32,.60,b.g*.5+n*.5),lace=smoothstep(.30,.55,b.g*.6+b.b*.4);
+    float k=clamp(near*(.45+.55*lace)+ring*.55,0.,1.)*smoothstep(0.,.05,v)*(uMode==2.?.46:uMode==1.?.68:.86)*uOn;if(k<.012)discard;gl_FragColor=vec4(mix(uFoam,vec3(1.),.35),k);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+   }`})}const m=new T.Mesh(merFoamGeo,merFoamMat);m.renderOrder=1;return m}
+// ---- where she comes: open water with a clear way out to the sea, clear of islands, bridges, piers and rails; on the near side if there is room
+const MER_K=1.5,MER_SEA=-.21;
+function merSpot(){const cam=viewCamera().position,home=Math.atan2(cam.x-pan.x,cam.z-pan.z),rails=bigRails(),boats=portWays.flat(),far=[...linkGeo.values()].flatMap(L=>(L.pieces||[]).map(p=>p.box)).filter(Boolean),free=(x,z,r)=>sharkSea(x,z,r)&&!rails.some(p=>Math.hypot(p[0]-x,p[1]-z)<r+.7)&&!boats.some(p=>Math.hypot(p[0]-x,p[1]-z)<r+.5)&&!far.some(b=>x>b.x0-r&&x<b.x1+r&&z>b.z0-r&&z<b.z1+r)&&!walkPads.some(p=>Math.abs(p.x-x)<p.hx+r&&Math.abs(p.z-z)<p.hz+r),L=[];
+ for(const r of [10.6,11.7,13,14.6,16.4]){for(let k=0;k<48;k++){const a=home+((k+1)>>1)*(k&1?1:-1)*Math.PI/24,x=Math.sin(a),z=Math.cos(a);if(free(x*r,z*r,1.1)&&free(x*(r+1.5),z*(r+1.5),.7)&&free(x*(r+2.6),z*(r+2.6),.7)&&free(x*(r+3.7),z*(r+3.7),.7)){L.push({a,r,x:x*r,z:z*r});if(L.length>6)break}}if(L.length>2)break}
+ return L.length?L[Math.floor(Math.random()*L.length)]:null}
 function merCan(){return cloudMode&&cloudPlayer?.generated&&!cloudBuilding&&!photo&&!(visitor?.stage)}
-function spawnMermaid(){const r=merBuild(),spot=merSpot();merRig={...r,spot,state:'in',t:0,age:0,tiles};r.g.scale.setScalar(1.6);r.rock.scale.setScalar(1.6);r.rock.position.set(spot.x,0,spot.z);r.rock.visible=true;scene.add(r.g,r.rock);return true}
-function dropMermaid(){if(merRig)scene.remove(merRig.g,merRig.rock);merRig=null}
+function spawnMermaid(o={}){const spot=o.spot||merSpot();if(!spot)return false;const r=merBuild(o),cam=viewCamera().position,rock=new T.Group(),stone=new T.Mesh(merRock(),kitSolo),foam=merFoam(),s=r.side,yaw=Math.atan2(cam.x-pan.x,cam.z-pan.z)-.12*s;
+ stone.scale.set(MER_K*MER_S*s,MER_K*MER_S,MER_K*MER_S);foam.scale.copy(stone.scale);foam.position.y=.012;rock.add(stone,foam);rock.position.set(spot.x,MER_SEA-1,spot.z);rock.rotation.y=yaw;
+ merRig={...r,spot,rock,stone,foam,yaw,state:'in',t:0,tiles,ready:false,wet:{sp:{y:MER_SEA},props:[]}};const M=merRig;M.g.scale.set(MER_K*s,MER_K,MER_K);M.g.visible=false;scene.add(M.g,rock);
+ // her paints are made ready first, so that the picture does not stop when she comes up
+ const go=()=>{if(M.ready)return;M.ready=true;if(merRig!==M)M.dispose(true)};try{M.g.visible=true;const p=renderer.compileAsync?.(M.g,viewCamera(),scene);M.g.visible=false;if(p)p.then(go,go);else go()}catch(e){go()}setTimeout(go,4000);return true}
+function dropMermaid(){const M=merRig;if(!M)return;merRig=null;scene.remove(M.g,M.rock);for(const p of M.wet.props){p.removeFromParent();p.material?.dispose();p.isInstancedMesh&&p.dispose()}if(M.ready)M.dispose(true);if(M.near&&inspecting)inspectEnd()}
 function merSinging(){try{return merRig?.state==='sit'}catch(e){return false}}
+var merPrep=0;
+const merDrops=(M,x,z,n,v=1)=>{fishDrops(M.wet,x,z,n,v,{r:.10+.18*v,s:.013+.008*v,out:.75});bigRing(M.wet,x,z,.6+1.0*v)};
+// What her hands are doing while she sings, in the course of a minute.
+function merWay(M){const w=M.look.way,t=M.t%38;if(M.greet>M.t)return M.greet-M.t>1.9?'wave':'kiss';return t<13?w:t<17.5?'comb':t<21?'lap':t<31?w:t<34?'wave':'lap'}
 function animateMermaid(t,dt){
- if(!merRig){if(!merCan()){merNext=0;return}if(!merNext)merNext=performance.now()+(60+Math.random()*60)*1000;if(performance.now()>merNext){const late=timeOfDay==='sunset'||timeOfDay==='night';merNext=performance.now()+(240+Math.random()*240)*1000;if(Math.random()<(late?.75:.5))spawnMermaid()}return}
- const M=merRig;if(!merCan()||M.tiles!==tiles){dropMermaid();return}if(!M.frozen){M.t+=dt;M.age+=dt}merLife(M,M.frozen?0:dt);
- const {a,x,z}=M.spot,out=Math.sin(a),in_=Math.cos(a),face=Math.atan2(-out,-in_);
- if(M.state==='in'){const f=Math.min(1,M.t/7),r=13.5-(13.5-10.7)*f;M.g.position.set(out*r,-.02,in_*r);M.g.rotation.y=face;merPose(M,'swim',M.age);M.body.position.y=.03+Math.sin(M.age*3)*.02;const lf=M.t>2.6&&M.t<3.7?(M.t-2.6)/1.1:-1;if(lf>=0){const h=Math.sin(lf*Math.PI);M.g.position.y+=h*.7;M.body.rotation.x=1.35-Math.cos(lf*Math.PI)*.9;if(!M.up){M.up=1;sparkle(M.g.position.x,.1,M.g.position.z,0xcfefff,16,.25,.6,1)}}else if(M.up===1&&M.t>=3.7){M.up=2;sparkle(M.g.position.x,.1,M.g.position.z,0xcfefff,22,.32,.8,1.1)}if(f>=1){M.state='sit';M.t=0;M.g.position.set(x,.0,z);sparkle(x,.2,z,0xcfefff,14,.25,.6,1)}}
- else if(M.state==='sit'){const cam=viewCamera().position;M.g.position.set(x,0,z);M.g.rotation.y=Math.atan2(cam.x-x,cam.z-z)+Math.sin(M.age*.3)*.35;merPose(M,'sit',M.age);M.body.position.y=.3;
-  M.note=(M.note??0)-dt;if(M.note<0){M.note=1.1+Math.random()*.6;const p=M.g.position;sparkle(p.x,p.y+1.1,p.z,[0xfff2c8,0xcfe8ff,0xffd0e8][Math.floor(Math.random()*3)],3,.18,.35,1.6)}if(M.t>45){M.state='out';M.t=0;sparkle(x,.15,z,0xcfefff,16,.3,.7,1)}}
- else{const f=Math.min(1,M.t/5),r=10.7+3*f;M.g.position.set(out*r,-.02-f*.6,in_*r);M.g.rotation.y=face+Math.PI;merPose(M,'swim',M.age*1.2);M.body.rotation.x=1.35+f*.4;M.body.position.y=.03;if(f>=1)dropMermaid()}}
-function merHit(){return merRig&&merRig.g.visible?merRig.hit:null}
+ if(!merRig){if(!merCan()){merNext=0;return}if(!merNext)merNext=performance.now()+(60+Math.random()*60)*1000;
+  // what all four share is drawn and cut beforehand, one piece in a frame, so that her coming does not hold up the picture
+  if(merPrep<4&&performance.now()>merNext-4000){try{[merScales,merTwigs,merRock,merRockTop][merPrep]()}catch(e){}merPrep++;return}
+  if(performance.now()>merNext){const late=timeOfDay==='sunset'||timeOfDay==='night';merNext=performance.now()+(240+Math.random()*240)*1000;if(Math.random()<(late?.75:.5))spawnMermaid()}return}
+ const M=merRig;if(!merCan()||M.tiles!==tiles){dropMermaid();return}if(!M.ready)return;dt=Math.min(dt,.1);if(!M.frozen){M.t+=dt;M.age+=dt}const now=M.age;divineClock.value=t;
+ const dark=timeOfDay==='night'?1:timeOfDay==='sunset'?.5:0;merDark.value+=(dark-merDark.value)*Math.min(1,dt*2);
+ const {a,r,x,z}=M.spot,ox=Math.sin(a),oz=Math.cos(a),face=Math.atan2(-ox,-oz),g=M.g,sea=MER_SEA,seat=sea+MER_SEAT*MER_S*MER_K,at=(d,y)=>g.position.set(ox*(r+d),y,oz*(r+d)),turn=(from,to,q)=>from+walkTurn(to,from)*q;
+ // the stone rises out of the sea before she comes and goes down after her
+ const up=M.state==='in'?kamiSmooth((M.t-1)/2.2):M.state==='out'?1-kamiSmooth((M.t-2.4)/2.2):1;M.rock.position.y=sea-1.05*(1-up);M.foam.position.y=.012+1.05*(1-up);merFoamMat.uniforms.uOn.value=kamiSmooth((up-.45)/.5);M.foam.visible=up>.45;M.rock.visible=up>0;
+ const S=M.state,Q=M.t;g.visible=true;dropsTick(M.wet,dt);bigRings(M.wet,dt);M.body.position.y=0;
+ if(S==='in'){ // swimming in, with one leap on the way, and then up onto the stone
+  const f=Math.min(1,Q/6.6),d=3.7-2.45*f,lf=(Q-2.5)/1.25,leap=lf>0&&lf<1;
+  let p=merPoseOf(M,'swim',now),hands='swim',y=sea-.035+.02*Math.sin(now*2.6);
+  if(leap){const q=kamiSmooth(lf*6)*kamiSmooth((1-lf)*6);p=merMix(p,merPoseOf(M,'leap',now),q);p.b[0]=merLerp(1.22,1.45-1.05*Math.cos(lf*Math.PI),q);y+=Math.sin(lf*Math.PI)*.92;hands='dive'}
+  at(d,y);g.rotation.set(0,face,0);if(Q>2.5&&!M.up){M.up=1;merDrops(M,g.position.x,g.position.z,22)}if(Q>3.7&&M.up===1){M.up=2;merDrops(M,g.position.x,g.position.z,30,1.2)}
+  if(Q<6.6)merWear(M,p,now,hands,dt);
+  else{const u=Math.min(1,(Q-6.6)/1.7),e=kamiSmooth(u);if(!M.hop){M.hop=1;merDrops(M,g.position.x,g.position.z,30,1.2)}const w=kamiSmooth((u-.15)/.75),q=merMix(merMix(merPoseOf(M,'swim',now),merPoseOf(M,'leap',now),kamiSmooth(u*4)),merPoseOf(M,'sit',now),w);q.b[0]=merLerp(merLerp(1.22,.35,kamiSmooth(u*3)),0,w);
+   g.position.set(merLerp(ox*(r+1.25),x,e),merLerp(sea-.035,seat,kamiSmooth(u*1.25))+.34*Math.sin(Math.PI*Math.min(1,u*1.08)),merLerp(oz*(r+1.25),z,e));g.rotation.set(0,turn(face,M.yaw,kamiSmooth((u-.1)/.8)),0);merWear(M,q,now,u<.45?'dive':M.look.way,dt);
+   if(!catchQuiet.matches&&u<.8&&Math.random()<dt*26)fishDrops(M.wet,g.position.x,g.position.z,2,.4,{y:g.position.y-.1,up:.5,s:.014});
+   if(u>=1){M.state='sit';M.t=0;sparkle(x,seat-.3,z,0xcfefff,14,.18,.7,.7)}}}
+ else if(S==='sit'){ // she keeps her place on the stone; only her eyes, head and shoulders follow you
+  const cam=viewCamera().position,rel=clamp(walkTurn(Math.atan2(cam.x-pan.x,cam.z-pan.z),M.yaw),-1.15,1.15)*M.side,p=merPoseOf(M,'sit',now),hands=merWay(M);M.rel=(M.rel??rel)+(rel-(M.rel??rel))*Math.min(1,dt*2);const pitch=clamp(el,.1,1.1);
+  p.c[1]+=M.rel*.28;p.h[1]+=M.rel*.46;p.c[0]-=.06*pitch;p.h[0]-=.34*pitch;if(hands==='comb'){p.h[1]-=.12;p.h[2]-=.10}else if(hands==='raise')p.h[1]+=.10;
+  g.position.set(x,seat,z);g.rotation.set(0,M.yaw,0);merWear(M,p,now,hands,dt);
+  // the fin beats the water now and then
+  const beat=Math.sin(now*1.15-2.0);if(M.beat>.2&&beat<=.2&&!M.frozen){M.fin.m.getWorldPosition(mvA);mvA.set(M.end[0],M.end[1],M.end[2]);M.body.localToWorld(mvA);merDrops(M,mvA.x+Math.sin(M.yaw)*.25,mvA.z+Math.cos(M.yaw)*.25,7,.55)}M.beat=beat;
+  M.note=(M.note??0)-dt;if(M.note<0){M.note=.9+Math.random()*.7;const q=g.position;noteSpark(q.x,q.y+.54,q.z,[0xfff2c8,0xcfe8ff,0xffd0e8][Math.floor(Math.random()*3)]);const n=sparks[sparks.length-1];n.sz*=.55;n.s.scale.multiplyScalar(.55)}if(Q>45){M.state='out';M.t=0}}
+ else{ // off the stone, head first into the sea; the fin comes up once more in farewell
+  const u=Math.min(1,Q/1.45);
+  if(Q<1.45){const w=kamiSmooth(u*2.6),q=merMix(merPoseOf(M,'sit',now),merPoseOf(M,'leap',now),w);q.b[0]=merLerp(0,merLerp(.55,2.55,kamiSmooth((u-.22)/.72)),kamiSmooth(u*3.2));const e=u*(.55+.45*u);g.position.set(x+ox*2.0*e,seat+.40*Math.sin(Math.PI*Math.min(1,u*1.25))-(seat-sea+.55)*Math.pow(u,2.3),z+oz*2.0*e);g.rotation.set(0,turn(M.yaw,face+Math.PI,kamiSmooth(u*2.1)),0);merWear(M,q,now,'dive',dt);if(u>.72&&!M.down){M.down=1;merDrops(M,x+ox*1.75,z+oz*1.75,40,1.35)}}
+  else{const e=kamiSmooth((Q-2.3)/.7)*(1-kamiSmooth((Q-4.0)/.9)),p=merPoseOf(M,'dive',now*1.5);p.f=.55*Math.sin(now*5.2);at(3.1,sea-1.62+.70*e);g.rotation.set(0,face+Math.PI,0);g.visible=e>.01;merWear(M,p,now,'dive',dt);if(e>.5&&!M.bye){M.bye=1;merDrops(M,ox*(r+3.1),oz*(r+3.1),16,.9)}if(Q>4.3&&M.bye===1){M.bye=2;merDrops(M,ox*(r+3.1),oz*(r+3.1),30,1.2)}if(Q>5.4){dropMermaid();return}}}
+ if(merRig===M)merFace(M,M.frozen?0:dt,M.state==='sit'&&!(M.greet>M.t))}
+function merHit(){return merRig&&merRig.ready&&merRig.g.visible?merRig.hit:null}
+// Close enough to see her face; the same bar as for anything else that is looked at closely.
+function merNear(){const M=merRig;if(!M)return;if(shrineDialog.open)shrineDialog.close();if(sunsetViewActive)leaveSunsetView();isleWatchStop(true);if(walkOn)walkFollow=false;if(visitor&&!visitor.stage)visitor.follow=false;if(!inspecting)inspecting={back:{pan:pan.clone(),zoom,az,el}};inspecting.x=inspecting.z=-1;M.near=true;
+ isleCam={pan:new T.Vector3(M.spot.x,.30,M.spot.z),zoom:Math.max(1.05,.80/viewAspect()),az:M.yaw+.10*M.side};el=.36;for(const k of ['inspectHana','inspectSpin','inspectTake'])$(k).hidden=true;$('inspectBar').hidden=false;$('inspectName').textContent='美人魚';document.body.classList.add('inspecting');islandBarUI()}
+// On her stone, in a picture of her own that can be turned about.
+function merFigure(root,look){const M=merBuild({look,detail:1}),stone=new T.Mesh(merRock(),kitSolo),k=1/MER_S,s=M.side;M.g.scale.set(k*s,k,k);M.hit.visible=false;M.g.position.y=MER_SEAT;stone.scale.x=s;root.add(M.g,stone);const a=.80,camera=new T.OrthographicCamera(-a,a,a,-a,.01,20);camera.position.set(0,.86,3);camera.lookAt(0,.54,0);let last=0;
+ return {camera,face:1.0,form(){},dispose(){M.dispose()},pose(t){const dt=last?clamp(t-last,0,.1):0;last=t;M.age=t;M.t=t;divineClock.value=t;merWear(M,merPoseOf(M,'sit',t),t,merWay(M),dt);merFace(M,dt,true)}}}
 function merSongCard(portrait,r){
  cloudPanel('人魚的歌');
  const card=node('div',undefined,'deity-result mermaid-result');
@@ -31897,11 +32163,13 @@ function merSongCard(portrait,r){
   card.append(node('p','她坐在礁石上，唱起一首很古老的歌。歌聲隨著浪花飄上岸，你的心裡變得好平靜。','deity-line'),prize,
    node('p','人魚每天只為你唱一次。黃昏和夜晚比較常見到她。','small'))
  }else card.append(node('p','人魚今天已經為你唱過歌了，明天再來海邊看看。','deity-line'));
- book.append(card,plainAction('好',()=>shrineDialog.close()))
+ book.append(card,...(merRig?.portrait===portrait&&merRig.state==='sit'?[plainAction('靠近看她',merNear)]:[]),plainAction('好',()=>shrineDialog.close()))
 }
 async function merTap(){
  // Keep the tapped appearance even if she swims away before the reply.
  const singer=merRig;if(!singer||singer.songPending)return;
+ if(singer.state==='sit')singer.greet=singer.t+4.2;
+ if(singer.near&&inspecting)return;
  if(cloudPlayer?.mermaidToday){merSongCard(singer.portrait);return}
  singer.songPending=true;
  try{
