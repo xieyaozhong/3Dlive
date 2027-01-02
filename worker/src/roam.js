@@ -30,7 +30,9 @@ export function say(db, p, d, now, host = '') {
   const duo = !ride && d.duo && typeof d.duo === 'object' && PAL.has(d.duo.k) && /^[\w-]{4,64}$/.test(String(d.duo.u)) ? { u: String(d.duo.u), k: d.duo.k, n: String(d.duo.n || '').replace(/[^a-z0-9]/gi, '').slice(0, 10) } : null;
   const fish = !ride && !does ? angling(d.fish) : null;
   const hold = typeof d.hold === 'string' && Object.hasOwn(RODS, d.hold) && (p.fish?.rods || ['bamboo']).includes(d.hold) ? d.hold : ''; // v355: the rod it carries
-  at.set(p.uid, { duo, fish, hold, uid: p.uid, name: p.name, title: A.titleOf(p), look: W.publicLook(p), o, k, ride, act: does, t: now });
+  // v377: a train has just sent the avatar flying: which time (n), which kind of train (b), which way (a, an angle) and how fast (v)
+  const hit = !ride && d.hit && typeof d.hit === 'object' && typeof d.hit.n === 'string' && /^[a-z0-9]{1,10}$/.test(d.hit.n) ? { n: d.hit.n, b: d.hit.b === 'sea' ? 'sea' : 'car', a: Math.max(-3.15, Math.min(3.15, Number(d.hit.a) || 0)), v: Math.max(0, Math.min(3, Number(d.hit.v) || 1)) } : null;
+  at.set(p.uid, { duo, fish, hold, hit, uid: p.uid, name: p.name, title: A.titleOf(p), look: W.publicLook(p), o, k, ride, act: does, t: now });
   if (at.size > 300 || awake.size > 600) { for (const [u, e] of at) if (now - e.t > TTL) at.delete(u); for (const [u, t] of awake) if (now - t > AWAKE) awake.delete(u); }
 }
 export function gone(db, uid) { book(db).at.delete(uid); }
@@ -39,7 +41,7 @@ export function gone(db, uid) { book(db).at.delete(uid); }
 const view = (e, seen, now) => {
   const known = w => seen.has(w) ? w : '?';
   return { uid: e.uid, name: e.name, title: e.title, look: e.look, o: known(e.o), k: seen.has(e.o) ? e.k : '', t: e.t, ago: Math.max(0, now - e.t),
-    ...(e.act && seen.has(e.o) ? { act: e.act } : {}), ...(e.duo && seen.has(e.o) ? { duo: e.duo } : {}), ...(e.fish && seen.has(e.o) ? { fish: e.fish } : {}), ...(e.hold ? { hold: e.hold } : {}),
+    ...(e.act && seen.has(e.o) ? { act: e.act } : {}), ...(e.duo && seen.has(e.o) ? { duo: e.duo } : {}), ...(e.fish && seen.has(e.o) ? { fish: e.fish } : {}), ...(e.hold ? { hold: e.hold } : {}), ...(e.hit && seen.has(e.o) ? { hit: e.hit } : {}),
     ...(e.ride ? { ride: { ...e.ride, a: [known(e.ride.a[0]), e.ride.a[1]], b: [known(e.ride.b[0]), e.ride.b[1]] } } : {}) };
 };
 const touches = (e, seen) => seen.has(e.o) || !!e.ride && (seen.has(e.ride.a[0]) || seen.has(e.ride.b[0]));
